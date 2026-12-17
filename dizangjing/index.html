@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#b8862f">
+<meta name="description" content="Puti-AI - 地藏菩薩本願經翻頁誦讀：十三品流通本直書翻頁、注音、搜尋、朗讀試聽，可安裝到手機主畫面、離線誦讀。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="data:image/png;base64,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t5umsfCdd2669pq33njdNM0x48bddd/9sqzU7tr1hyd+d9ettzQ2NCj/hZwtmFIjHB527pnb33ir8t0Pxt9yg+B2DTj2GDkYGHzqPCngzxk3pmbJJ1YymdZQ8R+CdOv0Rz924MH+XIRgwzDKysvPv/jiO++796xLL63esf2lv//d7fGEQqGTTj315rvusm3LqZ/CmE0pOftnP/N4vaqqvvXGG488+GCopWXK9BlHH3ccoRQB+sMTT/z9z89rujZj1qxjjj3ONM3snJzV339/z+23NTc1SpJTTOOADB5hQqxksmj61MFnnF772ZeH33vHoFNOKpw25avb71Zycr6+90FPafGnV17fvHqN4OpopehZL3s26bJ5P+QcCCHn2c49//y8vLxdmzc9+dhjgiBEo9FTzzjjsiuv/MvTT9fu3OkPBjhnBONkMjl23Lix48cnEom8vLzPly195aUXCSWnnH66x+PhnGdlZ7/6r38t/fhjQskZ55ydk5urpVKBrKzKysqX/v73fSsx/MdjB4RRcteuI+67U1CUhfPONEJh0eNhmqZkZaXq6oeedZocCHDG/tv6QX8lDgQAWiqFEHrmqad27txpmuZPzz33imuukWR544YN1/78yvfeftvtdgPGjvY75+ijnZxgXp/v048/rqmsHDJs2JRp05KJBMFYkqRFH3yQiMeLiovnHnecrmnAucfjWbdmTTgczjAcJKNhcy563PVffv3D40/uWvbFtw894srPq132xZF/fTa6vXLGc08lanYVzZg28ueXmLFYWt31P0RmOcG64z298eKMA4DP7//Lc3/6ZMm/KSEXX3b5xZddHo/FEKBTzzjTNPXfP/LIn57+oyLJBBNd00eNHp1fUGDbtiiKyUQiHApjhKfNmCnJMkJIEMVoJGKZlmWY02fNcqmqZVmpVEqWZVmSOeetZyH/010FYULslJY7Yey03z9qp7TcQ8cd+/o/jWi0cuGieGXVt/c/pDU2Nnz9jdbQgDsavv6DHrtp3g85h5OU2Ofz/+3Pf359/iuDhwx+6JFHz7viCkDI5/NjjEeNGTOsosKlul575eWXX3rJ7fEYhpGdnVNUVBSLRmOxWFZ2TlFxcSIeHzJsmN/vb2lpiYTj4ycc6vX5UqlUaemAmXPmIIRKBwz42YUXKorCD0TQ8u7xMyZ6vXZKM6PR2mVfNHz9Te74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">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="地藏經">
+<title>Puti-AI - 地藏菩薩本願經翻頁誦讀</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@500;700&family=Noto+Serif+TC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+@font-face{font-family:"DizangRare";src:url(data:application/octet-stream;base64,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) format("woff2");unicode-range:U+9212,U+9457;font-display:swap}
+body{margin:0;font-family:var(--font-main);--font-main:"DizangRare","LXGW WenKai TC","DFKai-SB","標楷體","KaiTi","楷體","Noto Serif TC","Songti TC","PMingLiU",serif;background:#e9dcba;color:#3a2c1c;display:flex;flex-direction:column;height:100dvh;overflow:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font-family:inherit;cursor:pointer}
+body[data-font="serif"]{--font-main:"DizangRare","Noto Serif TC","Songti TC","PMingLiU","新細明體",serif}
+body[data-font="kai"]{--font-main:"DizangRare","LXGW WenKai TC","DFKai-SB","標楷體","KaiTi","楷體","Noto Serif TC","Songti TC","PMingLiU",serif}
+/* ===== 上方品名＋工具列（選品走目錄，高度全給書頁） ===== */
+header{background:linear-gradient(#f6ecc9,#efe0b4);border-bottom:1px solid #cbb26a;padding:5px 8px 6px;flex:none}
+.titlerow{max-width:980px;margin:0 auto;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#chapName{flex:1 1 100%;min-width:0;font-size:15px;font-weight:700;color:#5d4510;white-space:nowrap;line-height:1.25}
+.toolrow{flex:1 1 100%;display:flex;gap:5px;min-width:0}
+.tool{min-width:0;min-height:38px;border:1px solid #b8933f;background:#fbf4dc;color:#6d5312;border-radius:8px;font-size:14px;font-weight:700;padding:0 8px;flex:1;white-space:nowrap}
+.tool.on{background:#a67c2e;color:#fff8e6}
+#btnToc{flex:1.7;background:#a67c2e;color:#fff8e6;border-color:#8a641f}
+.tool:active{transform:scale(.96)}
+/* ===== 書頁 ===== */
+main{flex:1;min-height:0;display:flex;justify-content:center;padding:6px 6px 4px}
+#book{position:relative;width:100%;max-width:980px;background:radial-gradient(ellipse at 50% 40%,#fdf8e7 0%,#f8f0da 55%,#f3e7c6 100%);border:1px solid #c3a356;box-shadow:0 4px 18px rgba(90,64,10,.35);display:flex;flex-direction:column;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+.floral{flex:none;height:24px;background-repeat:repeat-x;background-position:center;background-size:auto 24px;opacity:.95}
+.floral.flip{transform:scaleY(-1)}
+#frame{flex:1;min-height:0;margin:2px 8px;border:1px solid #bfa05e;position:relative;display:flex;overflow:hidden}
+#bookmark{flex:none;width:32px;background:linear-gradient(#b98f3e,#a67c2e);color:#fff6dd;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 0;font-size:14px;font-weight:700;line-height:1.5}
+#pageWrap{flex:1;min-width:0;position:relative;overflow:hidden}
+#page{position:absolute;inset:0;display:flex;flex-direction:row-reverse;justify-content:flex-start;padding:10px 6px 12px}
+#page.anim-next{animation:slideNext.26s ease}
+#page.anim-prev{animation:slidePrev.26s ease}
+@keyframes slideNext{from{transform:translateX(-26px);opacity:.25}to{transform:none;opacity:1}}
+@keyframes slidePrev{from{transform:translateX(26px);opacity:.25}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){#page.anim-next,#page.anim-prev{animation:none}}
+.col{display:flex;flex-direction:column;align-items:center;flex:none}
+.cell{position:relative;display:flex;align-items:center;justify-content:center;flex:none;color:#33270f}
+.cell .unit{display:flex;align-items:center;justify-content:center}
+.cell .ch{flex:none;text-align:center;line-height:1}
+/* 注音欄幾何（em 以注音字級計＝國字的 .30 倍）：
+   margin-left .87em ≈ 國字寬 .26 倍，國字墨跡到注音符號留明確間隙，寬字也不貼；
+   width 1.95em 容納符號＋右上角聲調，聲調 left 1.16em 與符號間留小間隙不貼 */
+.zy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;width:1.95em;margin-left:.87em;color:#6e5a26;font-weight:500;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei","微軟正黑體",sans-serif}
+.cell .zy{font-size:.30em}
+.zy i{font-style:normal;position:relative;display:flex;align-items:center;height:1.02em;line-height:1}
+.zy i.light{height:.58em;width:1em;justify-content:center}
+.zy .tone{position:absolute;left:1.16em;top:-.30em;font-size:.68em;line-height:1}
+.cell.ttl{color:#7a5510;font-weight:900}
+.cell.hl{background:#f3d97e;border-radius:6px}
+.cell.press{background:#f3d97e;border-radius:6px}
+/* 直式標點（教育部《重訂標點符號手冊》直式慣例，偏移量依字型字形實測）：
+   ，。 、；：？！占一格、直立居正中（兩字型字形本身已置中，不旋轉、不右移）；
+   引號/夾注號/方頭括號/書名號/破折號/刪節號用直式呈現形（﹁﹂﹃﹄︵︶︻︼︽︾︿﹀︱︙），
+   其字形在橫排盒內偏低（前括）/偏高（後括），以 translateY 校正到格子上/下部 */
+body[data-font="kai"]{--oy:-.63em;--cy:.62em;--oby:-.55em;--cby:.54em;--semi-y:-.055em;--colon-y:-.011em;--dash-sy:1.38}
+body[data-font="serif"]{--oy:-.62em;--cy:.58em;--oby:-.56em;--cby:.53em;--semi-y:-.116em;--colon-y:-.054em;--dash-sy:1.62}
+.cell .punct{display:inline-block;line-height:1}
+.cell .punct.p-open{transform:translateY(var(--oy))}
+.cell .punct.p-close{transform:translateY(var(--cy))}
+.cell .punct.p-open-b{transform:translateY(var(--oby))}
+.cell .punct.p-close-b{transform:translateY(var(--cby))}
+.cell .punct.p-dash{transform:scaleY(var(--dash-sy))}
+.cell .punct.p-ellipsis{transform:scaleY(1.32)}
+.cell .punct.p-semi{transform:translateY(var(--semi-y))}
+.cell .punct.p-colon{transform:translateY(var(--colon-y))}
+.cell .punct.p-comma{transform:translate(.01em,-.015em)}
+.cell .punct.p-dun{transform:translate(.02em,-.02em)}
+#bookmark .bm-open{transform:translateY(-.63em)}
+#bookmark .bm-close{transform:translateY(.62em)}
+/* 封面 */
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:10px 12px 8px}
+.coverCols{flex:1;min-height:0;display:flex;flex-direction:row-reverse;align-items:center;justify-content:center;gap:min(10vw,72px)}
+.cover .vcol{display:flex;flex-direction:column;align-items:center;flex:none}
+.cover .big{font-size:44px;font-weight:900;line-height:1.18;color:#4a3508}
+.cover .sub{font-size:15px;line-height:1.35;color:#7a5c14;font-weight:600}
+.cover .seal{background:#a63d2a;color:#fff6dd;font-size:14px;font-weight:700;line-height:1.5;padding:10px 6px;border-radius:4px}
+.coverFoot{flex:none;text-align:center;font-size:13px;letter-spacing:2px;color:#8a641f;font-weight:700;white-space:nowrap}
+/* ===== 底部翻頁列 ===== */
+#nav{flex:none;display:flex;align-items:center;gap:8px;max-width:980px;width:100%;margin:0 auto;padding:0 8px 6px}
+#nav button{min-height:44px;flex:none;padding:0 16px;white-space:nowrap;border:1px solid #b8933f;background:#fbf4dc;color:#6d5312;border-radius:10px;font-size:16px;font-weight:700}
+#nav button:active{background:#a67c2e;color:#fff8e6}
+#progress{flex:1;min-width:0;text-align:center;font-size:13px;color:#6d5312;line-height:1.35}
+#progText{display:block;white-space:nowrap}
+#bar{height:5px;background:#e2d09a;border-radius:99px;margin-top:3px;overflow:hidden}
+#bar i{display:block;height:100%;background:#a67c2e;width:0}
+.about{margin-top:12px;padding-top:10px;border-top:1px solid #e2d09a;text-align:center;font-size:12px;line-height:1.7;color:#7a6430}
+.about a{color:#7a5510;font-weight:700}
+/* ===== 長按注音卡 ===== */
+#zyCard{position:fixed;z-index:60;display:none;align-items:center;background:#fffaf0;border:2px solid #b8933f;border-radius:14px;box-shadow:0 8px 24px rgba(80,55,5,.4);padding:10px 20px 10px 24px;pointer-events:none;transform:translate(-50%,-115%)}
+#zyCard.c{font-size:52px;font-weight:900;line-height:1.1;color:#33270f}
+#zyCard .zy{font-size:18px;margin-left:14px}
+/* ===== 目錄 / 搜尋 ===== */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(58,42,8,.45);display:none;align-items:flex-start;justify-content:center;padding:14px}
+.overlay.open{display:flex}
+.panel{background:#fbf4dc;border:1px solid #b8933f;border-radius:14px;max-width:560px;width:100%;max-height:88dvh;overflow:auto;padding:14px;box-shadow:0 12px 32px rgba(60,40,0,.4)}
+.panel h2{margin:2px 0 10px;font-size:19px;color:#5d4510;display:flex;justify-content:space-between;align-items:center}
+.panel h2 button{min-height:36px;min-width:44px;border:1px solid #b8933f;background:#fff8e6;border-radius:8px;font-size:15px;color:#6d5312}
+.tocitem{display:flex;width:100%;text-align:left;min-height:46px;align-items:center;gap:10px;border:none;border-bottom:1px solid #e2d09a;background:none;font-size:17px;color:#3a2c1c;padding:6px 4px}
+.tocitem b{color:#a67c2e;font-size:14px;flex:none;width:34px}
+.tocitem.on{color:#8a641f;font-weight:900}
+#searchInput{width:100%;min-height:46px;font-size:18px;font-family:inherit;border:1px solid #b8933f;border-radius:10px;padding:6px 12px;background:#fffdf4;color:#33270f}
+.sres{display:block;width:100%;text-align:left;border:none;border-bottom:1px solid #e2d09a;background:none;padding:9px 4px;font-size:15px;color:#3a2c1c;line-height:1.55}
+.sres b{color:#a67c2e}
+.sres mark{background:#f3d97e;padding:0 1px}
+.hint{font-size:13px;color:#8a6d2a;margin-top:8px;line-height:1.6}
+.fontrow{display:flex;align-items:center;gap:8px;margin:2px 0 10px;padding-bottom:12px;border-bottom:1px solid #e2d09a;font-size:15px;color:#5d4510;font-weight:700}
+.fontbtn{flex:1;min-height:44px;border:1px solid #b8933f;background:#fff8e6;color:#6d5312;border-radius:10px;font-size:17px;font-weight:700}
+.fontbtn.on{background:#a67c2e;color:#fff8e6;border-color:#8a641f}
+#fontKai{font-family:"LXGW WenKai TC","DFKai-SB","標楷體","KaiTi",serif}
+#fontSerif{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif}
+/* ===== 朗讀控制列（朗讀中才出現）＋提示訊息 ===== */
+.readbar{display:none;flex:1 1 100%;gap:5px;align-items:center}
+.readbar.open{display:flex}
+.readbar .tool{flex:1.1}
+.speedlab{flex:none;font-size:13px;font-weight:700;color:#6d5312}
+.speedbtn{flex:.85}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 70px);transform:translateX(-50%) translateY(-8px);background:rgba(74,53,8,.95);color:#fff6dd;padding:10px 16px;border-radius:10px;font-size:15px;font-weight:700;z-index:70;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;text-align:center;line-height:1.55;box-shadow:0 6px 20px rgba(60,40,0,.35)}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media (prefers-reduced-motion:reduce){#toast{transition:none}}
+@media (min-width:760px){#chapName{flex:1 1 auto;font-size:16px}.toolrow{flex:none}.tool{flex:none;padding:0 14px}#btnToc{flex:none;padding:0 22px}.readbar .tool{flex:none;padding:0 16px}.speedbtn{flex:none;padding:0 12px}}
+@media (max-width:759px){.toolrow{gap:4px}.tool{padding:0 2px;font-size:14px}#btnToc{flex:1.55}#nav{gap:6px}#nav button{padding:0 10px;font-size:15px}#progress{font-size:13px}}
+</style>
+</head>
+<body data-font="kai">
+<header>
+<div class="titlerow">
+<div id="chapName">封面</div>
+<div class="toolrow">
+<button class="tool" id="btnToc">目錄選品</button>
+<button class="tool" id="btnSearch">搜尋</button>
+<button class="tool" id="btnZy" aria-pressed="false">注音</button>
+<button class="tool" id="btnRead" aria-pressed="false">朗讀</button>
+<button class="tool" id="btnFontMinus" aria-label="字體縮小">字－</button>
+<button class="tool" id="btnFontPlus" aria-label="字體放大">字＋</button>
+</div>
+<div class="readbar" id="readbar">
+<button class="tool" id="btnPause">暫停</button>
+<button class="tool" id="btnStop">停止</button>
+<span class="speedlab">語速</span>
+<button class="tool speedbtn" data-rate="0.75">慢</button>
+<button class="tool speedbtn" data-rate="0.85">正常</button>
+<button class="tool speedbtn" data-rate="1">稍快</button>
+</div>
+</div>
+</header>
+<div id="toast" role="status"></div>
+<main>
+<div id="book">
+<div class="floral" id="floralTop"></div>
+<div id="frame">
+<div id="pageWrap"><div id="page"></div></div>
+<div id="bookmark"><span class="bm-open">︻</span><span>地</span><span>藏</span><span>菩</span><span>薩</span><span>本</span><span>願</span><span>經</span><span class="bm-close">︼</span></div>
+</div>
+<div class="floral flip" id="floralBottom"></div>
+</div>
+</main>
+<div id="nav">
+<button id="btnNext">◀ 下一頁</button>
+<div id="progress"><span id="progText"></span><div id="bar"><i></i></div></div>
+<button id="btnPrev">上一頁 ▶</button>
+</div>
+<div id="zyCard"><div class="c"></div><div class="z"></div></div>
+<div class="overlay" id="tocOverlay"><div class="panel">
+<h2>目錄<button data-close>關閉</button></h2>
+<div class="fontrow"><span>字體</span><button class="fontbtn" id="fontKai" aria-pressed="true">標楷體</button><button class="fontbtn" id="fontSerif" aria-pressed="false">宋體</button></div>
+<div id="tocList"></div>
+<button class="tocitem" id="btnRestart"><b>↺</b>從頭開始（回到封面）</button>
+<p class="hint">翻頁：向右滑或點書頁左邊＝下一頁；向左滑或點右邊＝上一頁。長按任一經文字，注音就會浮出來。「朗讀」使用手機內建語音，試聽版先開放開經偈與第一品，會逐句高亮、自動翻頁。</p>
+<div class="about">
+經文底本：課誦流通本（唐・于闐國三藏沙門實叉難陀譯），與《大正藏》T13 No.412 有少數字句出入時以流通本為準；注音逐字校訂，長按經文字可看注音。<br>
+屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為 ｜ <a href="https://padlet.com/clongwh/puti_ai_tools" target="_blank" rel="noopener">更多 Puti-AI 教學工具</a>
+</div>
+</div></div>
+<div class="overlay" id="searchOverlay"><div class="panel">
+<h2>經文搜尋<button data-close>關閉</button></h2>
+<input id="searchInput" type="search" placeholder="輸入關鍵字，如：地獄不空、光目、無間" autocomplete="off">
+<div id="searchResults"></div>
+</div></div>
+<script>
+"use strict";
+/* 金色纏枝花邊（原創紋樣） */
+(function(){
+var tile='<svg xmlns="http://www.w3.org/2000/svg" width="132" height="34" viewBox="0 0 132 34">'
++'<rect width="132" height="34" fill="#f3e3ae"/>'
++'<g fill="none" stroke="#c9a13b" stroke-width="2">'
++'<path d="M0 22 Q16 4 33 17 T66 17 T99 17 T132 17"/>'
++'<path d="M0 12 Q16 30 33 17 T66 17 T99 17 T132 17" opacity=".55"/></g>'
++'<g fill="#d9b45b" stroke="#b8933f" stroke-width="1">'
++'<circle cx="33" cy="17" r="3.4" fill="#e8cd7d"/>'
++'<ellipse cx="33" cy="9.5" rx="3" ry="4.6"/><ellipse cx="33" cy="24.5" rx="3" ry="4.6"/>'
++'<ellipse cx="25.5" cy="17" rx="4.6" ry="3"/><ellipse cx="40.5" cy="17" rx="4.6" ry="3"/>'
++'<circle cx="99" cy="17" r="3.4" fill="#e8cd7d"/>'
++'<ellipse cx="99" cy="9.5" rx="3" ry="4.6"/><ellipse cx="99" cy="24.5" rx="3" ry="4.6"/>'
++'<ellipse cx="91.5" cy="17" rx="4.6" ry="3"/><ellipse cx="106.5" cy="17" rx="4.6" ry="3"/>'
++'<circle cx="0" cy="17" r="2.6"/><circle cx="66" cy="17" r="2.6"/><circle cx="132" cy="17" r="2.6"/></g></svg>';
+var url='url("data:image/svg+xml,'+encodeURIComponent(tile)+'")';
+document.getElementById('floralTop').style.backgroundImage=url;
+document.getElementById('floralBottom').style.backgroundImage=url;
+})();
+
+var CHAPTERS=[{"t":"忉利天宮神通品第一","p":[["如是我聞：","ㄖㄨˊ ㄕˋ ㄨㄛˇ ㄨㄣˊ"],["一時，佛在忉利天，為母說法。爾時，十方無量世界，不可說不可說一切諸佛，及大菩薩摩訶薩，皆來集會。讚歎釋迦牟尼佛，能於五濁惡世，現不可思議大智慧神通之力，調伏剛強眾生，知苦樂法，各遣侍者，問訊世尊。是時，如來含笑，放百千萬億大光明雲——所謂大圓滿光明雲、大慈悲光明雲、大智慧光明雲、大般若光明雲、大三昧光明雲、大吉祥光明雲、大福德光明雲、大功德光明雲、大歸依光明雲、大讚歎光明雲。放如是等不可說光明雲已，又出種種微妙之音——所謂檀波羅蜜音、尸波羅蜜音、羼提波羅蜜音、毗離耶波羅蜜音、禪波羅蜜音、般若波羅蜜音、慈悲音、喜捨音、解脫音、無漏音、智慧音、大智慧音、師子吼音、大師子吼音、雲雷音、大雲雷音。","ㄧ ㄕˊ ㄈㄛˊ ㄗㄞˋ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄨㄟˋ ㄇㄨˇ ㄕㄨㄛ ㄈㄚˇ ㄦˇ ㄕˊ ㄕˊ ㄈㄤ ㄨˊ ㄌㄧㄤˋ ㄕˋ ㄐㄧㄝˋ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄧ ㄑㄧㄝˋ ㄓㄨ ㄈㄛˊ ㄐㄧˊ ㄉㄚˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄐㄧㄝ ㄌㄞˊ ㄐㄧˊ ㄏㄨㄟˋ ㄗㄢˋ ㄊㄢˋ ㄕˋ ㄐㄧㄚ ㄇㄡˊ ㄋㄧˊ ㄈㄛˊ ㄋㄥˊ ㄩˊ ㄨˇ ㄓㄨㄛˊ ㄜˋ ㄕˋ ㄒㄧㄢˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄉㄚˋ ㄓˋ ㄏㄨㄟˋ ㄕㄣˊ ㄊㄨㄥ ㄓ ㄌㄧˋ ㄊㄧㄠˊ ㄈㄨˊ ㄍㄤ ㄐㄧㄤˋ ㄓㄨㄥˋ ㄕㄥ ㄓ ㄎㄨˇ ㄌㄜˋ ㄈㄚˇ ㄍㄜˋ ㄑㄧㄢˇ ㄕˋ ㄓㄜˇ ㄨㄣˋ ㄒㄩㄣˋ ㄕˋ ㄗㄨㄣ ㄕˋ ㄕˊ ㄖㄨˊ ㄌㄞˊ ㄏㄢˊ ㄒㄧㄠˋ ㄈㄤˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄉㄚˋ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄙㄨㄛˇ ㄨㄟˋ ㄉㄚˋ ㄩㄢˊ ㄇㄢˇ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄉㄚˋ ㄘˊ ㄅㄟ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄉㄚˋ ㄓˋ ㄏㄨㄟˋ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄉㄚˋ ㄅㄛ ㄖㄜˇ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄉㄚˋ ㄙㄢ ㄇㄟˋ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄉㄚˋ ㄐㄧˊ ㄒㄧㄤˊ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄉㄚˋ ㄈㄨˊ ㄉㄜˊ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄉㄚˋ ㄍㄨㄥ ㄉㄜˊ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄉㄚˋ ㄍㄨㄟ ㄧ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄉㄚˋ ㄗㄢˋ ㄊㄢˋ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄈㄤˋ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄍㄨㄤ ㄇㄧㄥˊ ㄩㄣˊ ㄧˇ ㄧㄡˋ ㄔㄨ ㄓㄨㄥˇ ㄓㄨㄥˇ ㄨㄟˊ ㄇㄧㄠˋ ㄓ ㄧㄣ ㄙㄨㄛˇ ㄨㄟˋ ㄊㄢˊ ㄅㄛ ㄌㄨㄛˊ ㄇㄧˋ ㄧㄣ ㄕ ㄅㄛ ㄌㄨㄛˊ ㄇㄧˋ ㄧㄣ ㄔㄢˋ ㄊㄧˊ ㄅㄛ ㄌㄨㄛˊ ㄇㄧˋ ㄧㄣ ㄆㄧˊ ㄌㄧˊ ㄧㄝˊ ㄅㄛ ㄌㄨㄛˊ ㄇㄧˋ ㄧㄣ ㄔㄢˊ ㄅㄛ ㄌㄨㄛˊ ㄇㄧˋ ㄧㄣ ㄅㄛ ㄖㄜˇ ㄅㄛ ㄌㄨㄛˊ ㄇㄧˋ ㄧㄣ ㄘˊ ㄅㄟ ㄧㄣ ㄒㄧˇ ㄕㄜˇ ㄧㄣ ㄐㄧㄝˇ ㄊㄨㄛ ㄧㄣ ㄨˊ ㄌㄡˋ ㄧㄣ ㄓˋ ㄏㄨㄟˋ ㄧㄣ ㄉㄚˋ ㄓˋ ㄏㄨㄟˋ ㄧㄣ ㄕ ˙ㄗ ㄏㄡˇ ㄧㄣ ㄉㄚˋ ㄕ ˙ㄗ ㄏㄡˇ ㄧㄣ ㄩㄣˊ ㄌㄟˊ ㄧㄣ ㄉㄚˋ ㄩㄣˊ ㄌㄟˊ ㄧㄣ"],["出如是等不可說不可說音已，娑婆世界及他方國土，有無量億天龍鬼神，亦集到忉利天宮。所謂四天王天、忉利天、須燄摩天、兜率陀天、化樂天、他化自在天、梵眾天、梵輔天、大梵天、少光天、無量光天、光音天、少淨天、無量淨天、遍淨天、福生天、福愛天、廣果天、無想天、無煩天、無熱天、善見天、善現天、色究竟天、摩醯首羅天，乃至非想非非想處天，一切天眾、龍眾、鬼神等眾，悉來集會。","ㄔㄨ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄧㄣ ㄧˇ ㄙㄨㄛ ㄆㄛˊ ㄕˋ ㄐㄧㄝˋ ㄐㄧˊ ㄊㄚ ㄈㄤ ㄍㄨㄛˊ ㄊㄨˇ ㄧㄡˇ ㄨˊ ㄌㄧㄤˋ ㄧˋ ㄊㄧㄢ ㄌㄨㄥˊ ㄍㄨㄟˇ ㄕㄣˊ ㄧˋ ㄐㄧˊ ㄉㄠˋ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄍㄨㄥ ㄙㄨㄛˇ ㄨㄟˋ ㄙˋ ㄊㄧㄢ ㄨㄤˊ ㄊㄧㄢ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄒㄩ ㄧㄢˋ ㄇㄛˊ ㄊㄧㄢ ㄉㄡ ㄕㄨㄞˋ ㄊㄨㄛˊ ㄊㄧㄢ ㄏㄨㄚˋ ㄌㄜˋ ㄊㄧㄢ ㄊㄚ ㄏㄨㄚˋ ㄗˋ ㄗㄞˋ ㄊㄧㄢ ㄈㄢˋ ㄓㄨㄥˋ ㄊㄧㄢ ㄈㄢˋ ㄈㄨˇ ㄊㄧㄢ ㄉㄚˋ ㄈㄢˋ ㄊㄧㄢ ㄕㄠˇ ㄍㄨㄤ ㄊㄧㄢ ㄨˊ ㄌㄧㄤˋ ㄍㄨㄤ ㄊㄧㄢ ㄍㄨㄤ ㄧㄣ ㄊㄧㄢ ㄕㄠˇ ㄐㄧㄥˋ ㄊㄧㄢ ㄨˊ ㄌㄧㄤˋ ㄐㄧㄥˋ ㄊㄧㄢ ㄅㄧㄢˋ ㄐㄧㄥˋ ㄊㄧㄢ ㄈㄨˊ ㄕㄥ ㄊㄧㄢ ㄈㄨˊ ㄞˋ ㄊㄧㄢ ㄍㄨㄤˇ ㄍㄨㄛˇ ㄊㄧㄢ ㄨˊ ㄒㄧㄤˇ ㄊㄧㄢ ㄨˊ ㄈㄢˊ ㄊㄧㄢ ㄨˊ ㄖㄜˋ ㄊㄧㄢ ㄕㄢˋ ㄐㄧㄢˋ ㄊㄧㄢ ㄕㄢˋ ㄒㄧㄢˋ ㄊㄧㄢ ㄙㄜˋ ㄐㄧㄡˋ ㄐㄧㄥˋ ㄊㄧㄢ ㄇㄛˊ ㄒㄧ ㄕㄡˇ ㄌㄨㄛˊ ㄊㄧㄢ ㄋㄞˇ ㄓˋ ㄈㄟ ㄒㄧㄤˇ ㄈㄟ ㄈㄟ ㄒㄧㄤˇ ㄔㄨˋ ㄊㄧㄢ ㄧ ㄑㄧㄝˋ ㄊㄧㄢ ㄓㄨㄥˋ ㄌㄨㄥˊ ㄓㄨㄥˋ ㄍㄨㄟˇ ㄕㄣˊ ㄉㄥˇ ㄓㄨㄥˋ ㄒㄧ ㄌㄞˊ ㄐㄧˊ ㄏㄨㄟˋ"],["復有他方國土，及娑婆世界海神、江神、河神、樹神、山神、地神、川澤神、苗稼神、晝神、夜神、空神、天神、飲食神、草木神，如是等神，皆來集會。","ㄈㄨˋ ㄧㄡˇ ㄊㄚ ㄈㄤ ㄍㄨㄛˊ ㄊㄨˇ ㄐㄧˊ ㄙㄨㄛ ㄆㄛˊ ㄕˋ ㄐㄧㄝˋ ㄏㄞˇ ㄕㄣˊ ㄐㄧㄤ ㄕㄣˊ ㄏㄜˊ ㄕㄣˊ ㄕㄨˋ ㄕㄣˊ ㄕㄢ ㄕㄣˊ ㄉㄧˋ ㄕㄣˊ ㄔㄨㄢ ㄗㄜˊ ㄕㄣˊ ㄇㄧㄠˊ ㄐㄧㄚˋ ㄕㄣˊ ㄓㄡˋ ㄕㄣˊ ㄧㄝˋ ㄕㄣˊ ㄎㄨㄥ ㄕㄣˊ ㄊㄧㄢ ㄕㄣˊ ㄧㄣˇ ㄕˊ ㄕㄣˊ ㄘㄠˇ ㄇㄨˋ ㄕㄣˊ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄕㄣˊ ㄐㄧㄝ ㄌㄞˊ ㄐㄧˊ ㄏㄨㄟˋ"],["復有他方國土，及娑婆世界諸大鬼王——所謂惡目鬼王、噉血鬼王、噉精氣鬼王、噉胎卵鬼王、行病鬼王、攝毒鬼王、慈心鬼王、福利鬼王、大愛敬鬼王，如是等鬼王，皆來集會。","ㄈㄨˋ ㄧㄡˇ ㄊㄚ ㄈㄤ ㄍㄨㄛˊ ㄊㄨˇ ㄐㄧˊ ㄙㄨㄛ ㄆㄛˊ ㄕˋ ㄐㄧㄝˋ ㄓㄨ ㄉㄚˋ ㄍㄨㄟˇ ㄨㄤˊ ㄙㄨㄛˇ ㄨㄟˋ ㄜˋ ㄇㄨˋ ㄍㄨㄟˇ ㄨㄤˊ ㄉㄢˋ ㄒㄧㄝˇ ㄍㄨㄟˇ ㄨㄤˊ ㄉㄢˋ ㄐㄧㄥ ㄑㄧˋ ㄍㄨㄟˇ ㄨㄤˊ ㄉㄢˋ ㄊㄞ ㄌㄨㄢˇ ㄍㄨㄟˇ ㄨㄤˊ ㄒㄧㄥˊ ㄅㄧㄥˋ ㄍㄨㄟˇ ㄨㄤˊ ㄕㄜˋ ㄉㄨˊ ㄍㄨㄟˇ ㄨㄤˊ ㄘˊ ㄒㄧㄣ ㄍㄨㄟˇ ㄨㄤˊ ㄈㄨˊ ㄌㄧˋ ㄍㄨㄟˇ ㄨㄤˊ ㄉㄚˋ ㄞˋ ㄐㄧㄥˋ ㄍㄨㄟˇ ㄨㄤˊ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄍㄨㄟˇ ㄨㄤˊ ㄐㄧㄝ ㄌㄞˊ ㄐㄧˊ ㄏㄨㄟˋ"],["爾時，釋迦牟尼佛告文殊師利法王子菩薩摩訶薩：「汝觀是一切諸佛菩薩，及天龍鬼神，此世界，他世界，此國土，他國土，如是今來集會，到忉利天者，汝知數不？」","ㄦˇ ㄕˊ ㄕˋ ㄐㄧㄚ ㄇㄡˊ ㄋㄧˊ ㄈㄛˊ ㄍㄠˋ ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄈㄚˇ ㄨㄤˊ ㄗˇ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄖㄨˇ ㄍㄨㄢ ㄕˋ ㄧ ㄑㄧㄝˋ ㄓㄨ ㄈㄛˊ ㄆㄨˊ ㄙㄚˋ ㄐㄧˊ ㄊㄧㄢ ㄌㄨㄥˊ ㄍㄨㄟˇ ㄕㄣˊ ㄘˇ ㄕˋ ㄐㄧㄝˋ ㄊㄚ ㄕˋ ㄐㄧㄝˋ ㄘˇ ㄍㄨㄛˊ ㄊㄨˇ ㄊㄚ ㄍㄨㄛˊ ㄊㄨˇ ㄖㄨˊ ㄕˋ ㄐㄧㄣ ㄌㄞˊ ㄐㄧˊ ㄏㄨㄟˋ ㄉㄠˋ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄓㄜˇ ㄖㄨˇ ㄓ ㄕㄨˋ ㄈㄡˇ"],["文殊師利白佛言：「世尊！若以我神力，千劫測度，不能得知。」","ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄖㄨㄛˋ ㄧˇ ㄨㄛˇ ㄕㄣˊ ㄌㄧˋ ㄑㄧㄢ ㄐㄧㄝˊ ㄘㄜˋ ㄉㄨㄛˋ ㄅㄨˋ ㄋㄥˊ ㄉㄜˊ ㄓ"],["佛告文殊師利：「吾以佛眼觀故，猶不盡數。此皆是地藏菩薩久遠劫來，已度、當度、未度，已成就、當成就、未成就。」","ㄈㄛˊ ㄍㄠˋ ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄨˊ ㄧˇ ㄈㄛˊ ㄧㄢˇ ㄍㄨㄢ ㄍㄨˋ ㄧㄡˊ ㄅㄨˋ ㄐㄧㄣˋ ㄕㄨˋ ㄘˇ ㄐㄧㄝ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄐㄧㄡˇ ㄩㄢˇ ㄐㄧㄝˊ ㄌㄞˊ ㄧˇ ㄉㄨˋ ㄉㄤ ㄉㄨˋ ㄨㄟˋ ㄉㄨˋ ㄧˇ ㄔㄥˊ ㄐㄧㄡˋ ㄉㄤ ㄔㄥˊ ㄐㄧㄡˋ ㄨㄟˋ ㄔㄥˊ ㄐㄧㄡˋ"],["文殊師利白佛言：「世尊！我已過去久修善根，證無礙智，聞佛所言，即當信受。小果聲聞、天龍八部，及未來世諸眾生等，雖聞如來誠實之語，必懷疑惑，設使頂受，未免興謗。唯願世尊，廣說地藏菩薩摩訶薩因地作何行、立何願，而能成就不思議事？」","ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄧˇ ㄍㄨㄛˋ ㄑㄩˋ ㄐㄧㄡˇ ㄒㄧㄡ ㄕㄢˋ ㄍㄣ ㄓㄥˋ ㄨˊ ㄞˋ ㄓˋ ㄨㄣˊ ㄈㄛˊ ㄙㄨㄛˇ ㄧㄢˊ ㄐㄧˊ ㄉㄤ ㄒㄧㄣˋ ㄕㄡˋ ㄒㄧㄠˇ ㄍㄨㄛˇ ㄕㄥ ㄨㄣˊ ㄊㄧㄢ ㄌㄨㄥˊ ㄅㄚ ㄅㄨˋ ㄐㄧˊ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄉㄥˇ ㄙㄨㄟ ㄨㄣˊ ㄖㄨˊ ㄌㄞˊ ㄔㄥˊ ㄕˊ ㄓ ㄩˇ ㄅㄧˋ ㄏㄨㄞˊ ㄧˊ ㄏㄨㄛˋ ㄕㄜˋ ㄕˇ ㄉㄧㄥˇ ㄕㄡˋ ㄨㄟˋ ㄇㄧㄢˇ ㄒㄧㄥ ㄅㄤˋ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄍㄨㄤˇ ㄕㄨㄛ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄧㄣ ㄉㄧˋ ㄗㄨㄛˋ ㄏㄜˊ ㄒㄧㄥˋ ㄌㄧˋ ㄏㄜˊ ㄩㄢˋ ㄦˊ ㄋㄥˊ ㄔㄥˊ ㄐㄧㄡˋ ㄅㄨˋ ㄙ ㄧˋ ㄕˋ"],["佛告文殊師利：「譬如三千大千世界，所有草木叢林，稻麻竹葦，山石微塵，一物一數，作一恆河，一恆河沙，一沙一界。一界之內，一塵一劫，一劫之內，所積塵數，盡充為劫。地藏菩薩證十地果位以來，千倍多於上喻。何況地藏菩薩在聲聞、辟支佛地。文殊師利！此菩薩威神誓願，不可思議。若未來世，有善男子、善女人，聞是菩薩名字，或讚歎，或瞻禮，或稱名，或供養，乃至彩畫、刻鏤、塑漆形像，是人當得百返生於三十三天，永不墮惡道。","ㄈㄛˊ ㄍㄠˋ ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄆㄧˋ ㄖㄨˊ ㄙㄢ ㄑㄧㄢ ㄉㄚˋ ㄑㄧㄢ ㄕˋ ㄐㄧㄝˋ ㄙㄨㄛˇ ㄧㄡˇ ㄘㄠˇ ㄇㄨˋ ㄘㄨㄥˊ ㄌㄧㄣˊ ㄉㄠˋ ㄇㄚˊ ㄓㄨˊ ㄨㄟˇ ㄕㄢ ㄕˊ ㄨㄟˊ ㄔㄣˊ ㄧ ㄨˋ ㄧ ㄕㄨˋ ㄗㄨㄛˋ ㄧ ㄏㄥˊ ㄏㄜˊ ㄧ ㄏㄥˊ ㄏㄜˊ ㄕㄚ ㄧ ㄕㄚ ㄧ ㄐㄧㄝˋ ㄧ ㄐㄧㄝˋ ㄓ ㄋㄟˋ ㄧ ㄔㄣˊ ㄧ ㄐㄧㄝˊ ㄧ ㄐㄧㄝˊ ㄓ ㄋㄟˋ ㄙㄨㄛˇ ㄐㄧ ㄔㄣˊ ㄕㄨˋ ㄐㄧㄣˋ ㄔㄨㄥ ㄨㄟˊ ㄐㄧㄝˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄓㄥˋ ㄕˊ ㄉㄧˋ ㄍㄨㄛˇ ㄨㄟˋ ㄧˇ ㄌㄞˊ ㄑㄧㄢ ㄅㄟˋ ㄉㄨㄛ ㄩˊ ㄕㄤˋ ㄩˋ ㄏㄜˊ ㄎㄨㄤˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄗㄞˋ ㄕㄥ ㄨㄣˊ ㄆㄧˋ ㄓ ㄈㄛˊ ㄉㄧˋ ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄘˇ ㄆㄨˊ ㄙㄚˋ ㄨㄟ ㄕㄣˊ ㄕˋ ㄩㄢˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄗˋ ㄏㄨㄛˋ ㄗㄢˋ ㄊㄢˋ ㄏㄨㄛˋ ㄓㄢ ㄌㄧˇ ㄏㄨㄛˋ ㄔㄥ ㄇㄧㄥˊ ㄏㄨㄛˋ ㄍㄨㄥˋ ㄧㄤˋ ㄋㄞˇ ㄓˋ ㄘㄞˇ ㄏㄨㄚˋ ㄎㄜˋ ㄌㄡˋ ㄙㄨˋ ㄑㄧ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄕˋ ㄖㄣˊ ㄉㄤ ㄉㄜˊ ㄅㄞˇ ㄈㄢˇ ㄕㄥ ㄩˊ ㄙㄢ ㄕˊ ㄙㄢ ㄊㄧㄢ ㄩㄥˇ ㄅㄨˋ ㄉㄨㄛˋ ㄜˋ ㄉㄠˋ"],["「文殊師利！是地藏菩薩摩訶薩，於過去久遠不可說不可說劫前，身為大長者子。時世有佛，號曰師子奮迅具足萬行如來。時長者子，見佛相好，千福莊嚴，因問彼佛：『作何行願，而得此相？』時師子奮迅具足萬行如來告長者子：『欲證此身，當須久遠度脫一切受苦眾生。』","ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄐㄧㄡˇ ㄩㄢˇ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄐㄧㄝˊ ㄑㄧㄢˊ ㄕㄣ ㄨㄟˊ ㄉㄚˋ ㄓㄤˇ ㄓㄜˇ ㄗˇ ㄕˊ ㄕˋ ㄧㄡˇ ㄈㄛˊ ㄏㄠˋ ㄩㄝ ㄕ ˙ㄗ ㄈㄣˋ ㄒㄩㄣˋ ㄐㄩˋ ㄗㄨˊ ㄨㄢˋ ㄒㄧㄥˋ ㄖㄨˊ ㄌㄞˊ ㄕˊ ㄓㄤˇ ㄓㄜˇ ㄗˇ ㄐㄧㄢˋ ㄈㄛˊ ㄒㄧㄤˋ ㄏㄠˇ ㄑㄧㄢ ㄈㄨˊ ㄓㄨㄤ ㄧㄢˊ ㄧㄣ ㄨㄣˋ ㄅㄧˇ ㄈㄛˊ ㄗㄨㄛˋ ㄏㄜˊ ㄒㄧㄥˋ ㄩㄢˋ ㄦˊ ㄉㄜˊ ㄘˇ ㄒㄧㄤˋ ㄕˊ ㄕ ˙ㄗ ㄈㄣˋ ㄒㄩㄣˋ ㄐㄩˋ ㄗㄨˊ ㄨㄢˋ ㄒㄧㄥˋ ㄖㄨˊ ㄌㄞˊ ㄍㄠˋ ㄓㄤˇ ㄓㄜˇ ㄗˇ ㄩˋ ㄓㄥˋ ㄘˇ ㄕㄣ ㄉㄤ ㄒㄩ ㄐㄧㄡˇ ㄩㄢˇ ㄉㄨˋ ㄊㄨㄛ ㄧ ㄑㄧㄝˋ ㄕㄡˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ"],["「文殊師利！時長者子，因發願言：『我今盡未來際不可計劫，為是罪苦六道眾生，廣設方便，盡令解脫，而我自身，方成佛道。』以是於彼佛前，立斯大願，于今百千萬億那由他不可說劫，尚為菩薩。","ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄕˊ ㄓㄤˇ ㄓㄜˇ ㄗˇ ㄧㄣ ㄈㄚ ㄩㄢˋ ㄧㄢˊ ㄨㄛˇ ㄐㄧㄣ ㄐㄧㄣˋ ㄨㄟˋ ㄌㄞˊ ㄐㄧˋ ㄅㄨˋ ㄎㄜˇ ㄐㄧˋ ㄐㄧㄝˊ ㄨㄟˋ ㄕˋ ㄗㄨㄟˋ ㄎㄨˇ ㄌㄧㄡˋ ㄉㄠˋ ㄓㄨㄥˋ ㄕㄥ ㄍㄨㄤˇ ㄕㄜˋ ㄈㄤ ㄅㄧㄢˋ ㄐㄧㄣˋ ㄌㄧㄥˋ ㄐㄧㄝˇ ㄊㄨㄛ ㄦˊ ㄨㄛˇ ㄗˋ ㄕㄣ ㄈㄤ ㄔㄥˊ ㄈㄛˊ ㄉㄠˋ ㄧˇ ㄕˋ ㄩˊ ㄅㄧˇ ㄈㄛˊ ㄑㄧㄢˊ ㄌㄧˋ ㄙ ㄉㄚˋ ㄩㄢˋ ㄩˊ ㄐㄧㄣ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄋㄚˋ ㄧㄡˊ ㄊㄚ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄐㄧㄝˊ ㄕㄤˋ ㄨㄟˊ ㄆㄨˊ ㄙㄚˋ"],["「又於過去，不可思議阿僧祇劫，時世有佛，號曰覺華定自在王如來。彼佛壽命，四百千萬億阿僧祇劫。像法之中，有一婆羅門女，宿福深厚，眾所欽敬；行住坐臥，諸天衛護。其母信邪，常輕三寶。是時聖女，廣設方便，勸誘其母，令生正見。而此女母，未全生信，不久命終，魂神墮在無間地獄。時婆羅門女，知母在世不信因果，計當隨業，必生惡趣。遂賣家宅，廣求香華，及諸供具，於先佛塔寺，大興供養。見覺華定自在王如來，其形像在一寺中，塑畫威容，端嚴畢備。時婆羅門女，瞻禮尊容，倍生敬仰。私自念言：『佛名大覺，具一切智，若在世時，我母死後，儻來問佛，必知處所。』時婆羅門女，垂泣良久，瞻戀如來。忽聞空中聲曰：『泣者聖女！勿至悲哀，我今示汝母之去處。』婆羅門女合掌向空，而白空曰：『是何神德，寬我憂慮。我自失母以來，晝夜憶戀，無處可問知母生界。』時空中有聲，再報女曰：『我是汝所瞻禮者，過去覺華定自在王如來。見汝憶母，倍於常情眾生之分，故來告示。』婆羅門女聞此聲已，舉身自撲，肢節皆損。左右扶侍，良久方蘇，而白空曰：『願佛慈愍，速說我母生界。我今身心，將死不久。』時覺華定自在王如來告聖女曰：『汝供養畢，但早返舍。端坐思惟吾之名號，即當知母所生去處。』","ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄚ ㄙㄥ ㄑㄧˊ ㄐㄧㄝˊ ㄕˊ ㄕˋ ㄧㄡˇ ㄈㄛˊ ㄏㄠˋ ㄩㄝ ㄐㄩㄝˊ ㄏㄨㄚ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄖㄨˊ ㄌㄞˊ ㄅㄧˇ ㄈㄛˊ ㄕㄡˋ ㄇㄧㄥˋ ㄙˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄚ ㄙㄥ ㄑㄧˊ ㄐㄧㄝˊ ㄒㄧㄤˋ ㄈㄚˇ ㄓ ㄓㄨㄥ ㄧㄡˇ ㄧ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄙㄨˋ ㄈㄨˊ ㄕㄣ ㄏㄡˋ ㄓㄨㄥˋ ㄙㄨㄛˇ ㄑㄧㄣ ㄐㄧㄥˋ ㄒㄧㄥˊ ㄓㄨˋ ㄗㄨㄛˋ ㄨㄛˋ ㄓㄨ ㄊㄧㄢ ㄨㄟˋ ㄏㄨˋ ㄑㄧˊ ㄇㄨˇ ㄒㄧㄣˋ ㄒㄧㄝˊ ㄔㄤˊ ㄑㄧㄥ ㄙㄢ ㄅㄠˇ ㄕˋ ㄕˊ ㄕㄥˋ ㄋㄩˇ ㄍㄨㄤˇ ㄕㄜˋ ㄈㄤ ㄅㄧㄢˋ ㄑㄩㄢˋ ㄧㄡˋ ㄑㄧˊ ㄇㄨˇ ㄌㄧㄥˋ ㄕㄥ ㄓㄥˋ ㄐㄧㄢˋ ㄦˊ ㄘˇ ㄋㄩˇ ㄇㄨˇ ㄨㄟˋ ㄑㄩㄢˊ ㄕㄥ ㄒㄧㄣˋ ㄅㄨˋ ㄐㄧㄡˇ ㄇㄧㄥˋ ㄓㄨㄥ ㄏㄨㄣˊ ㄕㄣˊ ㄉㄨㄛˋ ㄗㄞˋ ㄨˊ ㄐㄧㄢˋ ㄉㄧˋ ㄩˋ ㄕˊ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄓ ㄇㄨˇ ㄗㄞˋ ㄕˋ ㄅㄨˋ ㄒㄧㄣˋ ㄧㄣ ㄍㄨㄛˇ ㄐㄧˋ ㄉㄤ ㄙㄨㄟˊ ㄧㄝˋ ㄅㄧˋ ㄕㄥ ㄜˋ ㄑㄩˋ ㄙㄨㄟˋ ㄇㄞˋ ㄐㄧㄚ ㄓㄞˊ ㄍㄨㄤˇ ㄑㄧㄡˊ ㄒㄧㄤ ㄏㄨㄚ ㄐㄧˊ ㄓㄨ ㄍㄨㄥˋ ㄐㄩˋ ㄩˊ ㄒㄧㄢ ㄈㄛˊ ㄊㄚˇ ㄙˋ ㄉㄚˋ ㄒㄧㄥ ㄍㄨㄥˋ ㄧㄤˋ ㄐㄧㄢˋ ㄐㄩㄝˊ ㄏㄨㄚ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄖㄨˊ ㄌㄞˊ ㄑㄧˊ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄗㄞˋ ㄧ ㄙˋ ㄓㄨㄥ ㄙㄨˋ ㄏㄨㄚˋ ㄨㄟ ㄖㄨㄥˊ ㄉㄨㄢ ㄧㄢˊ ㄅㄧˋ ㄅㄟˋ ㄕˊ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄓㄢ ㄌㄧˇ ㄗㄨㄣ ㄖㄨㄥˊ ㄅㄟˋ ㄕㄥ ㄐㄧㄥˋ ㄧㄤˇ ㄙ ㄗˋ ㄋㄧㄢˋ ㄧㄢˊ ㄈㄛˊ ㄇㄧㄥˊ ㄉㄚˋ ㄐㄩㄝˊ ㄐㄩˋ ㄧ ㄑㄧㄝˋ ㄓˋ ㄖㄨㄛˋ ㄗㄞˋ ㄕˋ ㄕˊ ㄨㄛˇ ㄇㄨˇ ㄙˇ ㄏㄡˋ ㄊㄤˇ ㄌㄞˊ ㄨㄣˋ ㄈㄛˊ ㄅㄧˋ ㄓ ㄔㄨˋ ㄙㄨㄛˇ ㄕˊ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄔㄨㄟˊ ㄑㄧˋ ㄌㄧㄤˊ ㄐㄧㄡˇ ㄓㄢ ㄌㄧㄢˋ ㄖㄨˊ ㄌㄞˊ ㄏㄨ ㄨㄣˊ ㄎㄨㄥ ㄓㄨㄥ ㄕㄥ ㄩㄝ ㄑㄧˋ ㄓㄜˇ ㄕㄥˋ ㄋㄩˇ ㄨˋ ㄓˋ ㄅㄟ ㄞ ㄨㄛˇ ㄐㄧㄣ ㄕˋ ㄖㄨˇ ㄇㄨˇ ㄓ ㄑㄩˋ ㄔㄨˋ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄏㄜˊ ㄓㄤˇ ㄒㄧㄤˋ ㄎㄨㄥ ㄦˊ ㄅㄛˊ ㄎㄨㄥ ㄩㄝ ㄕˋ ㄏㄜˊ ㄕㄣˊ ㄉㄜˊ ㄎㄨㄢ ㄨㄛˇ ㄧㄡ ㄌㄩˋ ㄨㄛˇ ㄗˋ ㄕ ㄇㄨˇ ㄧˇ ㄌㄞˊ ㄓㄡˋ ㄧㄝˋ ㄧˋ ㄌㄧㄢˋ ㄨˊ ㄔㄨˋ ㄎㄜˇ ㄨㄣˋ ㄓ ㄇㄨˇ ㄕㄥ ㄐㄧㄝˋ ㄕˊ ㄎㄨㄥ ㄓㄨㄥ ㄧㄡˇ ㄕㄥ ㄗㄞˋ ㄅㄠˋ ㄋㄩˇ ㄩㄝ ㄨㄛˇ ㄕˋ ㄖㄨˇ ㄙㄨㄛˇ ㄓㄢ ㄌㄧˇ ㄓㄜˇ ㄍㄨㄛˋ ㄑㄩˋ ㄐㄩㄝˊ ㄏㄨㄚ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄖㄨˊ ㄌㄞˊ ㄐㄧㄢˋ ㄖㄨˇ ㄧˋ ㄇㄨˇ ㄅㄟˋ ㄩˊ ㄔㄤˊ ㄑㄧㄥˊ ㄓㄨㄥˋ ㄕㄥ ㄓ ㄈㄣˋ ㄍㄨˋ ㄌㄞˊ ㄍㄠˋ ㄕˋ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄨㄣˊ ㄘˇ ㄕㄥ ㄧˇ ㄐㄩˇ ㄕㄣ ㄗˋ ㄆㄨ ㄓ ㄐㄧㄝˊ ㄐㄧㄝ ㄙㄨㄣˇ ㄗㄨㄛˇ ㄧㄡˋ ㄈㄨˊ ㄕˋ ㄌㄧㄤˊ ㄐㄧㄡˇ ㄈㄤ ㄙㄨ ㄦˊ ㄅㄛˊ ㄎㄨㄥ ㄩㄝ ㄩㄢˋ ㄈㄛˊ ㄘˊ ㄇㄧㄣˇ ㄙㄨˋ ㄕㄨㄛ ㄨㄛˇ ㄇㄨˇ ㄕㄥ ㄐㄧㄝˋ ㄨㄛˇ ㄐㄧㄣ ㄕㄣ ㄒㄧㄣ ㄐㄧㄤ ㄙˇ ㄅㄨˋ ㄐㄧㄡˇ ㄕˊ ㄐㄩㄝˊ ㄏㄨㄚ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄖㄨˊ ㄌㄞˊ ㄍㄠˋ ㄕㄥˋ ㄋㄩˇ ㄩㄝ ㄖㄨˇ ㄍㄨㄥˋ ㄧㄤˋ ㄅㄧˋ ㄉㄢˋ ㄗㄠˇ ㄈㄢˇ ㄕㄜˋ ㄉㄨㄢ ㄗㄨㄛˋ ㄙ ㄨㄟˊ ㄨˊ ㄓ ㄇㄧㄥˊ ㄏㄠˋ ㄐㄧˊ ㄉㄤ ㄓ ㄇㄨˇ ㄙㄨㄛˇ ㄕㄥ ㄑㄩˋ ㄔㄨˋ"],["「時婆羅門女，尋禮佛已，即歸其舍。以憶母故，端坐念覺華定自在王如來，經一日一夜。忽見自身，到一海邊。其水涌沸，多諸惡獸，盡復鐵身，飛走海上，東西馳逐。見諸男子女人，百千萬數，出沒海中，被諸惡獸爭取食噉。又見夜叉，其形各異，或多手多眼，多足多頭，口牙外出，利刃如劍，驅諸罪人，使近惡獸，復自搏攫，頭足相就。其形萬類，不敢久視。時婆羅門女，以念佛力故，自然無懼。","ㄕˊ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄒㄩㄣˊ ㄌㄧˇ ㄈㄛˊ ㄧˇ ㄐㄧˊ ㄍㄨㄟ ㄑㄧˊ ㄕㄜˋ ㄧˇ ㄧˋ ㄇㄨˇ ㄍㄨˋ ㄉㄨㄢ ㄗㄨㄛˋ ㄋㄧㄢˋ ㄐㄩㄝˊ ㄏㄨㄚ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄖㄨˊ ㄌㄞˊ ㄐㄧㄥ ㄧ ㄖˋ ㄧ ㄧㄝˋ ㄏㄨ ㄐㄧㄢˋ ㄗˋ ㄕㄣ ㄉㄠˋ ㄧ ㄏㄞˇ ㄅㄧㄢ ㄑㄧˊ ㄕㄨㄟˇ ㄩㄥˇ ㄈㄟˋ ㄉㄨㄛ ㄓㄨ ㄜˋ ㄕㄡˋ ㄐㄧㄣˋ ㄈㄨˋ ㄊㄧㄝˇ ㄕㄣ ㄈㄟ ㄗㄡˇ ㄏㄞˇ ㄕㄤˋ ㄉㄨㄥ ㄒㄧ ㄔˊ ㄓㄨˊ ㄐㄧㄢˋ ㄓㄨ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄕㄨˋ ㄔㄨ ㄇㄛˋ ㄏㄞˇ ㄓㄨㄥ ㄅㄟˋ ㄓㄨ ㄜˋ ㄕㄡˋ ㄓㄥ ㄑㄩˇ ㄕˊ ㄉㄢˋ ㄧㄡˋ ㄐㄧㄢˋ ㄧㄝˋ ㄔㄚ ㄑㄧˊ ㄒㄧㄥˊ ㄍㄜˋ ㄧˋ ㄏㄨㄛˋ ㄉㄨㄛ ㄕㄡˇ ㄉㄨㄛ ㄧㄢˇ ㄉㄨㄛ ㄗㄨˊ ㄉㄨㄛ ㄊㄡˊ ㄎㄡˇ ㄧㄚˊ ㄨㄞˋ ㄔㄨ ㄌㄧˋ ㄖㄣˋ ㄖㄨˊ ㄐㄧㄢˋ ㄑㄩ ㄓㄨ ㄗㄨㄟˋ ㄖㄣˊ ㄕˇ ㄐㄧㄣˋ ㄜˋ ㄕㄡˋ ㄈㄨˋ ㄗˋ ㄅㄛˊ ㄐㄩㄝˊ ㄊㄡˊ ㄗㄨˊ ㄒㄧㄤ ㄐㄧㄡˋ ㄑㄧˊ ㄒㄧㄥˊ ㄨㄢˋ ㄌㄟˋ ㄅㄨˋ ㄍㄢˇ ㄐㄧㄡˇ ㄕˋ ㄕˊ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄧˇ ㄋㄧㄢˋ ㄈㄛˊ ㄌㄧˋ ㄍㄨˋ ㄗˋ ㄖㄢˊ ㄨˊ ㄐㄩˋ"],["「有一鬼王，名曰無毒，稽首來迎，白聖女曰：『善哉！菩薩何緣來此？』時婆羅門女問鬼王曰：『此是何處？』無毒答曰：『此是大鐵圍山西面第一重海。』聖女問曰：『我聞鐵圍之內，地獄在中，是事實否？』無毒答曰：『實有地獄。』聖女問曰：『我今云何，得到獄所？』無毒答曰：『若非威神，即須業力，非此二事，終不能到。』聖女又問：『此水何緣，而乃涌沸？多諸罪人，及以惡獸？』無毒答曰：『此是閻浮提造惡眾生新死之者，經四十九日後，無人繼嗣為作功德，救拔苦難，生時又無善因，當據本業所感地獄，自然先渡此海。海東十萬由旬，又有一海，其苦倍此。彼海之東，又有一海，其苦復倍。三業惡因之所招感，共號業海，其處是也。』聖女又問鬼王無毒曰：『地獄何在？』無毒答曰：『三海之內，是大地獄，其數百千，各各差別。所謂大者，具有十八。次有五百，苦毒無量。次有千百，亦無量苦。』聖女又問大鬼王曰：『我母死來未久，不知魂神當至何趣？』鬼王問聖女曰：『菩薩之母，在生習何行業？』聖女答曰：『我母邪見，譏毀三寶。設或暫信，旋又不敬。死雖日淺，未知生處。』無毒問曰：『菩薩之母，姓氏何等？』聖女答曰：『我父我母，俱婆羅門種。父號尸羅善現，母號悅帝利。』無毒合掌，啟菩薩曰：『願聖者卻返本處，無至憂憶悲戀。悅帝利罪女，生天以來，經今三日。云承孝順之子，為母設供、修福，布施覺華定自在王如來塔寺。非唯菩薩之母得脫地獄，應是無間罪人，此日悉得受樂，俱同生訖。』鬼王言畢，合掌而退。婆羅門女，尋如夢歸。悟此事已，便於覺華定自在王如來塔像之前，立弘誓願：『願我盡未來劫，應有罪苦眾生，廣設方便，使令解脫。』」","ㄧㄡˇ ㄧ ㄍㄨㄟˇ ㄨㄤˊ ㄇㄧㄥˊ ㄩㄝ ㄨˊ ㄉㄨˊ ㄑㄧˇ ㄕㄡˇ ㄌㄞˊ ㄧㄥˊ ㄅㄛˊ ㄕㄥˋ ㄋㄩˇ ㄩㄝ ㄕㄢˋ ㄗㄞ ㄆㄨˊ ㄙㄚˋ ㄏㄜˊ ㄩㄢˊ ㄌㄞˊ ㄘˇ ㄕˊ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄨㄣˋ ㄍㄨㄟˇ ㄨㄤˊ ㄩㄝ ㄘˇ ㄕˋ ㄏㄜˊ ㄔㄨˋ ㄨˊ ㄉㄨˊ ㄉㄚˊ ㄩㄝ ㄘˇ ㄕˋ ㄉㄚˋ ㄊㄧㄝˇ ㄨㄟˊ ㄕㄢ ㄒㄧ ㄇㄧㄢˋ ㄉㄧˋ ㄧ ㄔㄨㄥˊ ㄏㄞˇ ㄕㄥˋ ㄋㄩˇ ㄨㄣˋ ㄩㄝ ㄨㄛˇ ㄨㄣˊ ㄊㄧㄝˇ ㄨㄟˊ ㄓ ㄋㄟˋ ㄉㄧˋ ㄩˋ ㄗㄞˋ ㄓㄨㄥ ㄕˋ ㄕˋ ㄕˊ ㄈㄡˇ ㄨˊ ㄉㄨˊ ㄉㄚˊ ㄩㄝ ㄕˊ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄕㄥˋ ㄋㄩˇ ㄨㄣˋ ㄩㄝ ㄨㄛˇ ㄐㄧㄣ ㄩㄣˊ ㄏㄜˊ ㄉㄜˊ ㄉㄠˋ ㄩˋ ㄙㄨㄛˇ ㄨˊ ㄉㄨˊ ㄉㄚˊ ㄩㄝ ㄖㄨㄛˋ ㄈㄟ ㄨㄟ ㄕㄣˊ ㄐㄧˊ ㄒㄩ ㄧㄝˋ ㄌㄧˋ ㄈㄟ ㄘˇ ㄦˋ ㄕˋ ㄓㄨㄥ ㄅㄨˋ ㄋㄥˊ ㄉㄠˋ ㄕㄥˋ ㄋㄩˇ ㄧㄡˋ ㄨㄣˋ ㄘˇ ㄕㄨㄟˇ ㄏㄜˊ ㄩㄢˊ ㄦˊ ㄋㄞˇ ㄩㄥˇ ㄈㄟˋ ㄉㄨㄛ ㄓㄨ ㄗㄨㄟˋ ㄖㄣˊ ㄐㄧˊ ㄧˇ ㄜˋ ㄕㄡˋ ㄨˊ ㄉㄨˊ ㄉㄚˊ ㄩㄝ ㄘˇ ㄕˋ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄗㄠˋ ㄜˋ ㄓㄨㄥˋ ㄕㄥ ㄒㄧㄣ ㄙˇ ㄓ ㄓㄜˇ ㄐㄧㄥ ㄙˋ ㄕˊ ㄐㄧㄡˇ ㄖˋ ㄏㄡˋ ㄨˊ ㄖㄣˊ ㄐㄧˋ ㄙˋ ㄨㄟˋ ㄗㄨㄛˋ ㄍㄨㄥ ㄉㄜˊ ㄐㄧㄡˋ ㄅㄚˊ ㄎㄨˇ ㄋㄢˋ ㄕㄥ ㄕˊ ㄧㄡˋ ㄨˊ ㄕㄢˋ ㄧㄣ ㄉㄤ ㄐㄩˋ ㄅㄣˇ ㄧㄝˋ ㄙㄨㄛˇ ㄍㄢˇ ㄉㄧˋ ㄩˋ ㄗˋ ㄖㄢˊ ㄒㄧㄢ ㄉㄨˋ ㄘˇ ㄏㄞˇ ㄏㄞˇ ㄉㄨㄥ ㄕˊ ㄨㄢˋ ㄧㄡˊ ㄒㄩㄣˊ ㄧㄡˋ ㄧㄡˇ ㄧ ㄏㄞˇ ㄑㄧˊ ㄎㄨˇ ㄅㄟˋ ㄘˇ ㄅㄧˇ ㄏㄞˇ ㄓ ㄉㄨㄥ ㄧㄡˋ ㄧㄡˇ ㄧ ㄏㄞˇ ㄑㄧˊ ㄎㄨˇ ㄈㄨˋ ㄅㄟˋ ㄙㄢ ㄧㄝˋ ㄜˋ ㄧㄣ ㄓ ㄙㄨㄛˇ ㄓㄠ ㄍㄢˇ ㄍㄨㄥˋ ㄏㄠˋ ㄧㄝˋ ㄏㄞˇ ㄑㄧˊ ㄔㄨˋ ㄕˋ ㄧㄝˇ ㄕㄥˋ ㄋㄩˇ ㄧㄡˋ ㄨㄣˋ ㄍㄨㄟˇ ㄨㄤˊ ㄨˊ ㄉㄨˊ ㄩㄝ ㄉㄧˋ ㄩˋ ㄏㄜˊ ㄗㄞˋ ㄨˊ ㄉㄨˊ ㄉㄚˊ ㄩㄝ ㄙㄢ ㄏㄞˇ ㄓ ㄋㄟˋ ㄕˋ ㄉㄚˋ ㄉㄧˋ ㄩˋ ㄑㄧˊ ㄕㄨˋ ㄅㄞˇ ㄑㄧㄢ ㄍㄜˋ ㄍㄜˋ ㄔㄚ ㄅㄧㄝˊ ㄙㄨㄛˇ ㄨㄟˋ ㄉㄚˋ ㄓㄜˇ ㄐㄩˋ ㄧㄡˇ ㄕˊ ㄅㄚ ㄘˋ ㄧㄡˇ ㄨˇ ㄅㄞˇ ㄎㄨˇ ㄉㄨˊ ㄨˊ ㄌㄧㄤˋ ㄘˋ ㄧㄡˇ ㄑㄧㄢ ㄅㄞˇ ㄧˋ ㄨˊ ㄌㄧㄤˋ ㄎㄨˇ ㄕㄥˋ ㄋㄩˇ ㄧㄡˋ ㄨㄣˋ ㄉㄚˋ ㄍㄨㄟˇ ㄨㄤˊ ㄩㄝ ㄨㄛˇ ㄇㄨˇ ㄙˇ ㄌㄞˊ ㄨㄟˋ ㄐㄧㄡˇ ㄅㄨˋ ㄓ ㄏㄨㄣˊ ㄕㄣˊ ㄉㄤ ㄓˋ ㄏㄜˊ ㄑㄩˋ ㄍㄨㄟˇ ㄨㄤˊ ㄨㄣˋ ㄕㄥˋ ㄋㄩˇ ㄩㄝ ㄆㄨˊ ㄙㄚˋ ㄓ ㄇㄨˇ ㄗㄞˋ ㄕㄥ ㄒㄧˊ ㄏㄜˊ ㄒㄧㄥˊ ㄧㄝˋ ㄕㄥˋ ㄋㄩˇ ㄉㄚˊ ㄩㄝ ㄨㄛˇ ㄇㄨˇ ㄒㄧㄝˊ ㄐㄧㄢˋ ㄐㄧ ㄏㄨㄟˇ ㄙㄢ ㄅㄠˇ ㄕㄜˋ ㄏㄨㄛˋ ㄓㄢˋ ㄒㄧㄣˋ ㄒㄩㄢˊ ㄧㄡˋ ㄅㄨˋ ㄐㄧㄥˋ ㄙˇ ㄙㄨㄟ ㄖˋ ㄑㄧㄢˇ ㄨㄟˋ ㄓ ㄕㄥ ㄔㄨˋ ㄨˊ ㄉㄨˊ ㄨㄣˋ ㄩㄝ ㄆㄨˊ ㄙㄚˋ ㄓ ㄇㄨˇ ㄒㄧㄥˋ ㄕˋ ㄏㄜˊ ㄉㄥˇ ㄕㄥˋ ㄋㄩˇ ㄉㄚˊ ㄩㄝ ㄨㄛˇ ㄈㄨˋ ㄨㄛˇ ㄇㄨˇ ㄐㄩˋ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄓㄨㄥˇ ㄈㄨˋ ㄏㄠˋ ㄕ ㄌㄨㄛˊ ㄕㄢˋ ㄒㄧㄢˋ ㄇㄨˇ ㄏㄠˋ ㄩㄝˋ ㄉㄧˋ ㄌㄧˋ ㄨˊ ㄉㄨˊ ㄏㄜˊ ㄓㄤˇ ㄑㄧˇ ㄆㄨˊ ㄙㄚˋ ㄩㄝ ㄩㄢˋ ㄕㄥˋ ㄓㄜˇ ㄑㄩㄝˋ ㄈㄢˇ ㄅㄣˇ ㄔㄨˋ ㄨˊ ㄓˋ ㄧㄡ ㄧˋ ㄅㄟ ㄌㄧㄢˋ ㄩㄝˋ ㄉㄧˋ ㄌㄧˋ ㄗㄨㄟˋ ㄋㄩˇ ㄕㄥ ㄊㄧㄢ ㄧˇ ㄌㄞˊ ㄐㄧㄥ ㄐㄧㄣ ㄙㄢ ㄖˋ ㄩㄣˊ ㄔㄥˊ ㄒㄧㄠˋ ㄕㄨㄣˋ ㄓ ㄗˇ ㄨㄟˋ ㄇㄨˇ ㄕㄜˋ ㄍㄨㄥˋ ㄒㄧㄡ ㄈㄨˊ ㄅㄨˋ ㄕ ㄐㄩㄝˊ ㄏㄨㄚ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄖㄨˊ ㄌㄞˊ ㄊㄚˇ ㄙˋ ㄈㄟ ㄨㄟˊ ㄆㄨˊ ㄙㄚˋ ㄓ ㄇㄨˇ ㄉㄜˊ ㄊㄨㄛ ㄉㄧˋ ㄩˋ ㄧㄥ ㄕˋ ㄨˊ ㄐㄧㄢˋ ㄗㄨㄟˋ ㄖㄣˊ ㄘˇ ㄖˋ ㄒㄧ ㄉㄜˊ ㄕㄡˋ ㄌㄜˋ ㄐㄩˋ ㄊㄨㄥˊ ㄕㄥ ㄑㄧˋ ㄍㄨㄟˇ ㄨㄤˊ ㄧㄢˊ ㄅㄧˋ ㄏㄜˊ ㄓㄤˇ ㄦˊ ㄊㄨㄟˋ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄒㄩㄣˊ ㄖㄨˊ ㄇㄥˋ ㄍㄨㄟ ㄨˋ ㄘˇ ㄕˋ ㄧˇ ㄅㄧㄢˋ ㄩˊ ㄐㄩㄝˊ ㄏㄨㄚ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄖㄨˊ ㄌㄞˊ ㄊㄚˇ ㄒㄧㄤˋ ㄓ ㄑㄧㄢˊ ㄌㄧˋ ㄏㄨㄥˊ ㄕˋ ㄩㄢˋ ㄩㄢˋ ㄨㄛˇ ㄐㄧㄣˋ ㄨㄟˋ ㄌㄞˊ ㄐㄧㄝˊ ㄧㄥ ㄧㄡˇ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄍㄨㄤˇ ㄕㄜˋ ㄈㄤ ㄅㄧㄢˋ ㄕˇ ㄌㄧㄥˋ ㄐㄧㄝˇ ㄊㄨㄛ"],["佛告文殊師利：「時鬼王無毒者，當今財首菩薩是。婆羅門女者，即地藏菩薩是。」","ㄈㄛˊ ㄍㄠˋ ㄨㄣˊ ㄕㄨ ㄕ ㄌㄧˋ ㄕˊ ㄍㄨㄟˇ ㄨㄤˊ ㄨˊ ㄉㄨˊ ㄓㄜˇ ㄉㄤ ㄐㄧㄣ ㄘㄞˊ ㄕㄡˇ ㄆㄨˊ ㄙㄚˋ ㄕˋ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄋㄩˇ ㄓㄜˇ ㄐㄧˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄕˋ"]]},{"t":"分身集會品第二","p":[["爾時，百千萬億不可思、不可議、不可量、不可說、無量阿僧祇世界，所有地獄處，分身地藏菩薩，俱來集在忉利天宮。以如來神力故，各以方面，與諸得解脫從業道出者，亦各有千萬億那由他數，共持香華，來供養佛。彼諸同來等輩，皆因地藏菩薩教化，永不退轉於阿耨多羅三藐三菩提。是諸眾等，久遠劫來，流浪生死，六道受苦，暫無休息。以地藏菩薩廣大慈悲，深誓願故，各獲果證。既至忉利，心懷踴躍，瞻仰如來，目不暫捨。","ㄦˇ ㄕˊ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄅㄨˋ ㄎㄜˇ ㄧˋ ㄅㄨˋ ㄎㄜˇ ㄌㄧㄤˊ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄨˊ ㄌㄧㄤˋ ㄚ ㄙㄥ ㄑㄧˊ ㄕˋ ㄐㄧㄝˋ ㄙㄨㄛˇ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄔㄨˋ ㄈㄣ ㄕㄣ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄐㄩˋ ㄌㄞˊ ㄐㄧˊ ㄗㄞˋ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄍㄨㄥ ㄧˇ ㄖㄨˊ ㄌㄞˊ ㄕㄣˊ ㄌㄧˋ ㄍㄨˋ ㄍㄜˋ ㄧˇ ㄈㄤ ㄇㄧㄢˋ ㄩˇ ㄓㄨ ㄉㄜˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄘㄨㄥˊ ㄧㄝˋ ㄉㄠˋ ㄔㄨ ㄓㄜˇ ㄧˋ ㄍㄜˋ ㄧㄡˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄋㄚˋ ㄧㄡˊ ㄊㄚ ㄕㄨˋ ㄍㄨㄥˋ ㄔˊ ㄒㄧㄤ ㄏㄨㄚ ㄌㄞˊ ㄍㄨㄥˋ ㄧㄤˋ ㄈㄛˊ ㄅㄧˇ ㄓㄨ ㄊㄨㄥˊ ㄌㄞˊ ㄉㄥˇ ㄅㄟˋ ㄐㄧㄝ ㄧㄣ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄐㄧㄠˋ ㄏㄨㄚˋ ㄩㄥˇ ㄅㄨˋ ㄊㄨㄟˋ ㄓㄨㄢˇ ㄩˊ ㄚ ㄋㄡˋ ㄉㄨㄛ ㄌㄨㄛˊ ㄙㄢ ㄇㄧㄠˇ ㄙㄢ ㄆㄨˊ ㄊㄧˊ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄉㄥˇ ㄐㄧㄡˇ ㄩㄢˇ ㄐㄧㄝˊ ㄌㄞˊ ㄌㄧㄡˊ ㄌㄤˋ ㄕㄥ ㄙˇ ㄌㄧㄡˋ ㄉㄠˋ ㄕㄡˋ ㄎㄨˇ ㄓㄢˋ ㄨˊ ㄒㄧㄡ ㄒㄧˊ ㄧˇ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄍㄨㄤˇ ㄉㄚˋ ㄘˊ ㄅㄟ ㄕㄣ ㄕˋ ㄩㄢˋ ㄍㄨˋ ㄍㄜˋ ㄏㄨㄛˋ ㄍㄨㄛˇ ㄓㄥˋ ㄐㄧˋ ㄓˋ ㄉㄠ ㄌㄧˋ ㄒㄧㄣ ㄏㄨㄞˊ ㄩㄥˇ ㄩㄝˋ ㄓㄢ ㄧㄤˇ ㄖㄨˊ ㄌㄞˊ ㄇㄨˋ ㄅㄨˋ ㄓㄢˋ ㄕㄜˇ"],["爾時，世尊舒金色臂，摩百千萬億不可思、不可議、不可量、不可說、無量阿僧祇世界諸分身地藏菩薩摩訶薩頂，而作是言：「吾於五濁惡世，教化如是剛強眾生，令心調伏，捨邪歸正。十有一二，尚惡習在。吾亦分身千百億，廣設方便。或有利根，聞即信受。或有善果，勤勸成就。或有暗鈍，久化方歸。或有業重，不生敬仰。如是等輩眾生，各各差別，分身度脫。或現男子身，或現女人身，或現天龍身，或現神鬼身，或現山林川原、河池泉井，利及於人，悉皆度脫。或現天帝身，或現梵王身，或現轉輪王身，或現居士身，或現國王身，或現宰輔身，或現官屬身，或現比丘、比丘尼、優婆塞、優婆夷身，乃至聲聞、羅漢、辟支佛、菩薩等身，而以化度。非但佛身，獨現其前。汝觀吾累劫勤苦，度脫如是等難化剛強罪苦眾生。其有未調伏者，隨業報應。若墮惡趣，受大苦時，汝當憶念吾在忉利天宮，殷懃付囑。令娑婆世界，至彌勒出世已來眾生，悉使解脫，永離諸苦，遇佛授記。」","ㄦˇ ㄕˊ ㄕˋ ㄗㄨㄣ ㄕㄨ ㄐㄧㄣ ㄙㄜˋ ㄅㄧˋ ㄇㄛˊ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄅㄨˋ ㄎㄜˇ ㄧˋ ㄅㄨˋ ㄎㄜˇ ㄌㄧㄤˊ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄨˊ ㄌㄧㄤˋ ㄚ ㄙㄥ ㄑㄧˊ ㄕˋ ㄐㄧㄝˋ ㄓㄨ ㄈㄣ ㄕㄣ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄉㄧㄥˇ ㄦˊ ㄗㄨㄛˋ ㄕˋ ㄧㄢˊ ㄨˊ ㄩˊ ㄨˇ ㄓㄨㄛˊ ㄜˋ ㄕˋ ㄐㄧㄠˋ ㄏㄨㄚˋ ㄖㄨˊ ㄕˋ ㄍㄤ ㄐㄧㄤˋ ㄓㄨㄥˋ ㄕㄥ ㄌㄧㄥˋ ㄒㄧㄣ ㄊㄧㄠˊ ㄈㄨˊ ㄕㄜˇ ㄒㄧㄝˊ ㄍㄨㄟ ㄓㄥˋ ㄕˊ ㄧㄡˇ ㄧ ㄦˋ ㄕㄤˋ ㄜˋ ㄒㄧˊ ㄗㄞˋ ㄨˊ ㄧˋ ㄈㄣ ㄕㄣ ㄑㄧㄢ ㄅㄞˇ ㄧˋ ㄍㄨㄤˇ ㄕㄜˋ ㄈㄤ ㄅㄧㄢˋ ㄏㄨㄛˋ ㄧㄡˇ ㄌㄧˋ ㄍㄣ ㄨㄣˊ ㄐㄧˊ ㄒㄧㄣˋ ㄕㄡˋ ㄏㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄍㄨㄛˇ ㄑㄧㄣˊ ㄑㄩㄢˋ ㄔㄥˊ ㄐㄧㄡˋ ㄏㄨㄛˋ ㄧㄡˇ ㄢˋ ㄉㄨㄣˋ ㄐㄧㄡˇ ㄏㄨㄚˋ ㄈㄤ ㄍㄨㄟ ㄏㄨㄛˋ ㄧㄡˇ ㄧㄝˋ ㄓㄨㄥˋ ㄅㄨˋ ㄕㄥ ㄐㄧㄥˋ ㄧㄤˇ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄟˋ ㄓㄨㄥˋ ㄕㄥ ㄍㄜˋ ㄍㄜˋ ㄔㄚ ㄅㄧㄝˊ ㄈㄣ ㄕㄣ ㄉㄨˋ ㄊㄨㄛ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄋㄢˊ ㄗˇ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄋㄩˇ ㄖㄣˊ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄊㄧㄢ ㄌㄨㄥˊ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄕㄣˊ ㄍㄨㄟˇ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄕㄢ ㄌㄧㄣˊ ㄔㄨㄢ ㄩㄢˊ ㄏㄜˊ ㄔˊ ㄑㄩㄢˊ ㄐㄧㄥˇ ㄌㄧˋ ㄐㄧˊ ㄩˊ ㄖㄣˊ ㄒㄧ ㄐㄧㄝ ㄉㄨˋ ㄊㄨㄛ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄊㄧㄢ ㄉㄧˋ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄈㄢˋ ㄨㄤˊ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄓㄨㄢˇ ㄌㄨㄣˊ ㄨㄤˊ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄐㄩ ㄕˋ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄍㄨㄛˊ ㄨㄤˊ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄗㄞˇ ㄈㄨˇ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄍㄨㄢ ㄕㄨˇ ㄕㄣ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄅㄧˇ ㄑㄧㄡ ㄅㄧˇ ㄑㄧㄡ ㄋㄧˊ ㄧㄡ ㄆㄛˊ ㄙㄜˋ ㄧㄡ ㄆㄛˊ ㄧˊ ㄕㄣ ㄋㄞˇ ㄓˋ ㄕㄥ ㄨㄣˊ ㄌㄨㄛˊ ㄏㄢˋ ㄆㄧˋ ㄓ ㄈㄛˊ ㄆㄨˊ ㄙㄚˋ ㄉㄥˇ ㄕㄣ ㄦˊ ㄧˇ ㄏㄨㄚˋ ㄉㄨˋ ㄈㄟ ㄉㄢˋ ㄈㄛˊ ㄕㄣ ㄉㄨˊ ㄒㄧㄢˋ ㄑㄧˊ ㄑㄧㄢˊ ㄖㄨˇ ㄍㄨㄢ ㄨˊ ㄌㄟˇ ㄐㄧㄝˊ ㄑㄧㄣˊ ㄎㄨˇ ㄉㄨˋ ㄊㄨㄛ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄋㄢˊ ㄏㄨㄚˋ ㄍㄤ ㄐㄧㄤˋ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄑㄧˊ ㄧㄡˇ ㄨㄟˋ ㄊㄧㄠˊ ㄈㄨˊ ㄓㄜˇ ㄙㄨㄟˊ ㄧㄝˋ ㄅㄠˋ ㄧㄥˋ ㄖㄨㄛˋ ㄉㄨㄛˋ ㄜˋ ㄑㄩˋ ㄕㄡˋ ㄉㄚˋ ㄎㄨˇ ㄕˊ ㄖㄨˇ ㄉㄤ ㄧˋ ㄋㄧㄢˋ ㄨˊ ㄗㄞˋ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄍㄨㄥ ㄧㄣ ㄑㄧㄣˊ ㄈㄨˋ ㄓㄨˇ ㄌㄧㄥˋ ㄙㄨㄛ ㄆㄛˊ ㄕˋ ㄐㄧㄝˋ ㄓˋ ㄇㄧˊ ㄌㄜˋ ㄔㄨ ㄕˋ ㄧˇ ㄌㄞˊ ㄓㄨㄥˋ ㄕㄥ ㄒㄧ ㄕˇ ㄐㄧㄝˇ ㄊㄨㄛ ㄩㄥˇ ㄌㄧˊ ㄓㄨ ㄎㄨˇ ㄩˋ ㄈㄛˊ ㄕㄡˋ ㄐㄧˋ"],["爾時，諸世界分身地藏菩薩，共復一形，涕淚哀戀，白其佛言：「我從久遠劫來，蒙佛接引，使獲不可思議神力，具大智慧。我所分身，遍滿百千萬億恆河沙世界。每一世界，化百千萬億身。每一身，度百千萬億人，令歸敬三寶，永離生死，至涅槃樂。但於佛法中，所為善事，一毛一渧，一沙一塵，或毫髮許，我漸度脫，使獲大利。唯願世尊不以後世惡業眾生為慮。」如是三白佛言：「唯願世尊不以後世惡業眾生為慮。」","ㄦˇ ㄕˊ ㄓㄨ ㄕˋ ㄐㄧㄝˋ ㄈㄣ ㄕㄣ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄍㄨㄥˋ ㄈㄨˋ ㄧ ㄒㄧㄥˊ ㄊㄧˋ ㄌㄟˋ ㄞ ㄌㄧㄢˋ ㄅㄛˊ ㄑㄧˊ ㄈㄛˊ ㄧㄢˊ ㄨㄛˇ ㄘㄨㄥˊ ㄐㄧㄡˇ ㄩㄢˇ ㄐㄧㄝˊ ㄌㄞˊ ㄇㄥˊ ㄈㄛˊ ㄐㄧㄝ ㄧㄣˇ ㄕˇ ㄏㄨㄛˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄕㄣˊ ㄌㄧˋ ㄐㄩˋ ㄉㄚˋ ㄓˋ ㄏㄨㄟˋ ㄨㄛˇ ㄙㄨㄛˇ ㄈㄣ ㄕㄣ ㄅㄧㄢˋ ㄇㄢˇ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄏㄥˊ ㄏㄜˊ ㄕㄚ ㄕˋ ㄐㄧㄝˋ ㄇㄟˇ ㄧ ㄕˋ ㄐㄧㄝˋ ㄏㄨㄚˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄕㄣ ㄇㄟˇ ㄧ ㄕㄣ ㄉㄨˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄖㄣˊ ㄌㄧㄥˋ ㄍㄨㄟ ㄐㄧㄥˋ ㄙㄢ ㄅㄠˇ ㄩㄥˇ ㄌㄧˊ ㄕㄥ ㄙˇ ㄓˋ ㄋㄧㄝˋ ㄆㄢˊ ㄌㄜˋ ㄉㄢˋ ㄩˊ ㄈㄛˊ ㄈㄚˇ ㄓㄨㄥ ㄙㄨㄛˇ ㄨㄟˊ ㄕㄢˋ ㄕˋ ㄧ ㄇㄠˊ ㄧ ㄉㄧˋ ㄧ ㄕㄚ ㄧ ㄔㄣˊ ㄏㄨㄛˋ ㄏㄠˊ ㄈㄚˇ ㄒㄩˇ ㄨㄛˇ ㄐㄧㄢˋ ㄉㄨˋ ㄊㄨㄛ ㄕˇ ㄏㄨㄛˋ ㄉㄚˋ ㄌㄧˋ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄅㄨˋ ㄧˇ ㄏㄡˋ ㄕˋ ㄜˋ ㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄨㄟˊ ㄌㄩˋ ㄖㄨˊ ㄕˋ ㄙㄢ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄅㄨˋ ㄧˇ ㄏㄡˋ ㄕˋ ㄜˋ ㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄨㄟˊ ㄌㄩˋ"],["爾時，佛讚地藏菩薩言：「善哉！善哉！吾助汝喜。汝能成就久遠劫來，發弘誓願，廣度將畢，即證菩提。」","ㄦˇ ㄕˊ ㄈㄛˊ ㄗㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧㄢˊ ㄕㄢˋ ㄗㄞ ㄕㄢˋ ㄗㄞ ㄨˊ ㄓㄨˋ ㄖㄨˇ ㄒㄧˇ ㄖㄨˇ ㄋㄥˊ ㄔㄥˊ ㄐㄧㄡˋ ㄐㄧㄡˇ ㄩㄢˇ ㄐㄧㄝˊ ㄌㄞˊ ㄈㄚ ㄏㄨㄥˊ ㄕˋ ㄩㄢˋ ㄍㄨㄤˇ ㄉㄨˋ ㄐㄧㄤ ㄅㄧˋ ㄐㄧˊ ㄓㄥˋ ㄆㄨˊ ㄊㄧˊ"]]},{"t":"觀眾生業緣品第三","p":[["爾時，佛母摩耶夫人，恭敬合掌，問地藏菩薩言：「聖者！閻浮眾生，造業差別，所受報應，其事云何？」","ㄦˇ ㄕˊ ㄈㄛˊ ㄇㄨˇ ㄇㄛˊ ㄧㄝˊ ㄈㄨ ㄖㄣˊ ㄍㄨㄥ ㄐㄧㄥˋ ㄏㄜˊ ㄓㄤˇ ㄨㄣˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧㄢˊ ㄕㄥˋ ㄓㄜˇ ㄧㄢˊ ㄈㄨˊ ㄓㄨㄥˋ ㄕㄥ ㄗㄠˋ ㄧㄝˋ ㄔㄚ ㄅㄧㄝˊ ㄙㄨㄛˇ ㄕㄡˋ ㄅㄠˋ ㄧㄥˋ ㄑㄧˊ ㄕˋ ㄩㄣˊ ㄏㄜˊ"],["地藏答言：「千萬世界，乃及國土，或有地獄，或無地獄，或有女人，或無女人，或有佛法，或無佛法，乃至聲聞、辟支佛，亦復如是。非但地獄，罪報一等。」摩耶夫人重白菩薩：「且願聞於閻浮罪報，所感惡趣。」地藏答言：「聖母！唯願聽受，我粗說之。」佛母白言：「願聖者說。」","ㄉㄧˋ ㄗㄤˋ ㄉㄚˊ ㄧㄢˊ ㄑㄧㄢ ㄨㄢˋ ㄕˋ ㄐㄧㄝˋ ㄋㄞˇ ㄐㄧˊ ㄍㄨㄛˊ ㄊㄨˇ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄏㄨㄛˋ ㄨˊ ㄉㄧˋ ㄩˋ ㄏㄨㄛˋ ㄧㄡˇ ㄋㄩˇ ㄖㄣˊ ㄏㄨㄛˋ ㄨˊ ㄋㄩˇ ㄖㄣˊ ㄏㄨㄛˋ ㄧㄡˇ ㄈㄛˊ ㄈㄚˇ ㄏㄨㄛˋ ㄨˊ ㄈㄛˊ ㄈㄚˇ ㄋㄞˇ ㄓˋ ㄕㄥ ㄨㄣˊ ㄆㄧˋ ㄓ ㄈㄛˊ ㄧˋ ㄈㄨˋ ㄖㄨˊ ㄕˋ ㄈㄟ ㄉㄢˋ ㄉㄧˋ ㄩˋ ㄗㄨㄟˋ ㄅㄠˋ ㄧ ㄉㄥˇ ㄇㄛˊ ㄧㄝˊ ㄈㄨ ㄖㄣˊ ㄔㄨㄥˊ ㄅㄛˊ ㄆㄨˊ ㄙㄚˋ ㄑㄧㄝˇ ㄩㄢˋ ㄨㄣˊ ㄩˊ ㄧㄢˊ ㄈㄨˊ ㄗㄨㄟˋ ㄅㄠˋ ㄙㄨㄛˇ ㄍㄢˇ ㄜˋ ㄑㄩˋ ㄉㄧˋ ㄗㄤˋ ㄉㄚˊ ㄧㄢˊ ㄕㄥˋ ㄇㄨˇ ㄨㄟˊ ㄩㄢˋ ㄊㄧㄥ ㄕㄡˋ ㄨㄛˇ ㄘㄨ ㄕㄨㄛ ㄓ ㄈㄛˊ ㄇㄨˇ ㄅㄛˊ ㄧㄢˊ ㄩㄢˋ ㄕㄥˋ ㄓㄜˇ ㄕㄨㄛ"],["爾時，地藏菩薩白聖母言：「南閻浮提罪報，名號如是：若有眾生，不孝父母，或至殺害，當墮無間地獄，千萬億劫，求出無期。若有眾生，出佛身血，毀謗三寶，不敬尊經，亦當墮於無間地獄，千萬億劫，求出無期。若有眾生，侵損常住，玷污僧尼，或伽藍內，恣行婬欲，或殺或害，如是等輩，當墮無間地獄，千萬億劫，求出無期。若有眾生，偽作沙門，心非沙門，破用常住，欺誑白衣，違背戒律，種種造惡，如是等輩，當墮無間地獄，千萬億劫，求出無期。若有眾生，偷竊常住財物穀米、飲食衣服，乃至一物不與取者，當墮無間地獄，千萬億劫，求出無期。」","ㄦˇ ㄕˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄅㄛˊ ㄕㄥˋ ㄇㄨˇ ㄧㄢˊ ㄋㄢˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄗㄨㄟˋ ㄅㄠˋ ㄇㄧㄥˊ ㄏㄠˋ ㄖㄨˊ ㄕˋ ㄖㄨㄛˋ ㄧㄡˇ ㄓㄨㄥˋ ㄕㄥ ㄅㄨˋ ㄒㄧㄠˋ ㄈㄨˋ ㄇㄨˇ ㄏㄨㄛˋ ㄓˋ ㄕㄚ ㄏㄞˋ ㄉㄤ ㄉㄨㄛˋ ㄨˊ ㄐㄧㄢˋ ㄉㄧˋ ㄩˋ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄐㄧㄝˊ ㄑㄧㄡˊ ㄔㄨ ㄨˊ ㄑㄧˊ ㄖㄨㄛˋ ㄧㄡˇ ㄓㄨㄥˋ ㄕㄥ ㄔㄨ ㄈㄛˊ ㄕㄣ ㄒㄧㄝˇ ㄏㄨㄟˇ ㄅㄤˋ ㄙㄢ ㄅㄠˇ ㄅㄨˋ ㄐㄧㄥˋ ㄗㄨㄣ ㄐㄧㄥ ㄧˋ ㄉㄤ ㄉㄨㄛˋ ㄩˊ ㄨˊ ㄐㄧㄢˋ ㄉㄧˋ ㄩˋ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄐㄧㄝˊ ㄑㄧㄡˊ ㄔㄨ ㄨˊ ㄑㄧˊ ㄖㄨㄛˋ ㄧㄡˇ ㄓㄨㄥˋ ㄕㄥ ㄑㄧㄣ ㄙㄨㄣˇ ㄔㄤˊ ㄓㄨˋ ㄉㄧㄢˋ ㄨ ㄙㄥ ㄋㄧˊ ㄏㄨㄛˋ ㄑㄧㄝˊ ㄌㄢˊ ㄋㄟˋ ㄗˋ ㄒㄧㄥˊ ㄧㄣˊ ㄩˋ ㄏㄨㄛˋ ㄕㄚ ㄏㄨㄛˋ ㄏㄞˋ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄟˋ ㄉㄤ ㄉㄨㄛˋ ㄨˊ ㄐㄧㄢˋ ㄉㄧˋ ㄩˋ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄐㄧㄝˊ ㄑㄧㄡˊ ㄔㄨ ㄨˊ ㄑㄧˊ ㄖㄨㄛˋ ㄧㄡˇ ㄓㄨㄥˋ ㄕㄥ ㄨㄟˋ ㄗㄨㄛˋ ㄕㄚ ㄇㄣˊ ㄒㄧㄣ ㄈㄟ ㄕㄚ ㄇㄣˊ ㄆㄛˋ ㄩㄥˋ ㄔㄤˊ ㄓㄨˋ ㄑㄧ ㄎㄨㄤˊ ㄅㄞˊ ㄧ ㄨㄟˊ ㄅㄟˋ ㄐㄧㄝˋ ㄌㄩˋ ㄓㄨㄥˇ ㄓㄨㄥˇ ㄗㄠˋ ㄜˋ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄟˋ ㄉㄤ ㄉㄨㄛˋ ㄨˊ ㄐㄧㄢˋ ㄉㄧˋ ㄩˋ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄐㄧㄝˊ ㄑㄧㄡˊ ㄔㄨ ㄨˊ ㄑㄧˊ ㄖㄨㄛˋ ㄧㄡˇ ㄓㄨㄥˋ ㄕㄥ ㄊㄡ ㄑㄧㄝˋ ㄔㄤˊ ㄓㄨˋ ㄘㄞˊ ㄨˋ ㄍㄨˇ ㄇㄧˇ ㄧㄣˇ ㄕˊ ㄧ ㄈㄨˊ ㄋㄞˇ ㄓˋ ㄧ ㄨˋ ㄅㄨˋ ㄩˇ ㄑㄩˇ ㄓㄜˇ ㄉㄤ ㄉㄨㄛˋ ㄨˊ ㄐㄧㄢˋ ㄉㄧˋ ㄩˋ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄐㄧㄝˊ ㄑㄧㄡˊ ㄔㄨ ㄨˊ ㄑㄧˊ"],["地藏白言：「聖母！若有眾生，作如是罪，當墮五無間地獄，求暫停苦，一念不得。」","ㄉㄧˋ ㄗㄤˋ ㄅㄛˊ ㄧㄢˊ ㄕㄥˋ ㄇㄨˇ ㄖㄨㄛˋ ㄧㄡˇ ㄓㄨㄥˋ ㄕㄥ ㄗㄨㄛˋ ㄖㄨˊ ㄕˋ ㄗㄨㄟˋ ㄉㄤ ㄉㄨㄛˋ ㄨˇ ㄨˊ ㄐㄧㄢˋ ㄉㄧˋ ㄩˋ ㄑㄧㄡˊ ㄓㄢˋ ㄊㄧㄥˊ ㄎㄨˇ ㄧ ㄋㄧㄢˋ ㄅㄨˋ ㄉㄜˊ"],["摩耶夫人重白地藏菩薩言：「云何名為無間地獄？」","ㄇㄛˊ ㄧㄝˊ ㄈㄨ ㄖㄣˊ ㄔㄨㄥˊ ㄅㄛˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧㄢˊ ㄩㄣˊ ㄏㄜˊ ㄇㄧㄥˊ ㄨㄟˊ ㄨˊ ㄐㄧㄢˋ ㄉㄧˋ ㄩˋ"],["地藏白言：「聖母！諸有地獄，在大鐵圍山之內。其大地獄，有一十八所。次有五百，名號各別。次有千百，名字亦別。無間獄者，其獄城，周匝八萬餘里，其城純鐵，高一萬里，城上火聚，少有空缺。其獄城中，諸獄相連，名號各別。","ㄉㄧˋ ㄗㄤˋ ㄅㄛˊ ㄧㄢˊ ㄕㄥˋ ㄇㄨˇ ㄓㄨ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄗㄞˋ ㄉㄚˋ ㄊㄧㄝˇ ㄨㄟˊ ㄕㄢ ㄓ ㄋㄟˋ ㄑㄧˊ ㄉㄚˋ ㄉㄧˋ ㄩˋ ㄧㄡˇ ㄧ ㄕˊ ㄅㄚ ㄙㄨㄛˇ ㄘˋ ㄧㄡˇ ㄨˇ ㄅㄞˇ ㄇㄧㄥˊ ㄏㄠˋ ㄍㄜˋ ㄅㄧㄝˊ ㄘˋ ㄧㄡˇ ㄑㄧㄢ ㄅㄞˇ ㄇㄧㄥˊ ㄗˋ ㄧˋ ㄅㄧㄝˊ ㄨˊ ㄐㄧㄢˋ ㄩˋ ㄓㄜˇ ㄑㄧˊ ㄩˋ ㄔㄥˊ ㄓㄡ ㄗㄚ ㄅㄚ ㄨㄢˋ ㄩˊ ㄌㄧˇ ㄑㄧˊ ㄔㄥˊ ㄔㄨㄣˊ ㄊㄧㄝˇ ㄍㄠ ㄧ ㄨㄢˋ ㄌㄧˇ ㄔㄥˊ ㄕㄤˋ ㄏㄨㄛˇ ㄐㄩˋ ㄕㄠˇ ㄧㄡˇ ㄎㄨㄥˋ ㄑㄩㄝ ㄑㄧˊ ㄩˋ ㄔㄥˊ ㄓㄨㄥ ㄓㄨ ㄩˋ ㄒㄧㄤ ㄌㄧㄢˊ ㄇㄧㄥˊ ㄏㄠˋ ㄍㄜˋ ㄅㄧㄝˊ"],["「獨有一獄，名曰無間。其獄周匝萬八千里，獄牆高一千里，悉是鐵圍，上火徹下，下火徹上，鐵蛇鐵狗，吐火馳逐，獄牆之上，東西而走。獄中有床，遍滿萬里。一人受罪，自見其身，遍臥滿床。千萬人受罪，亦各自見，身滿床上。眾業所感，獲報如是。又諸罪人，備受眾苦。千百夜叉，及以惡鬼，口牙如劍，眼如電光，手復銅爪，拖拽罪人。復有夜叉，執大鐵戟，中罪人身，或中口鼻，或中腹背，拋空翻接，或置床上。復有鐵鷹，啗罪人目。復有鐵蛇，絞罪人頸。百肢節內，悉下長釘，拔舌耕犁，抽腸剉斬，烊銅灌口，熱鐵纏身。萬死千生，業感如是。動經億劫，求出無期。此界壞時，寄生他界。他界次壞，轉寄他方。他方壞時，輾轉相寄。此界成後，還復而來。無間罪報，其事如是。","ㄉㄨˊ ㄧㄡˇ ㄧ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄨˊ ㄐㄧㄢˋ ㄑㄧˊ ㄩˋ ㄓㄡ ㄗㄚ ㄨㄢˋ ㄅㄚ ㄑㄧㄢ ㄌㄧˇ ㄩˋ ㄑㄧㄤˊ ㄍㄠ ㄧ ㄑㄧㄢ ㄌㄧˇ ㄒㄧ ㄕˋ ㄊㄧㄝˇ ㄨㄟˊ ㄕㄤˋ ㄏㄨㄛˇ ㄔㄜˋ ㄒㄧㄚˋ ㄒㄧㄚˋ ㄏㄨㄛˇ ㄔㄜˋ ㄕㄤˋ ㄊㄧㄝˇ ㄕㄜˊ ㄊㄧㄝˇ ㄍㄡˇ ㄊㄨˇ ㄏㄨㄛˇ ㄔˊ ㄓㄨˊ ㄩˋ ㄑㄧㄤˊ ㄓ ㄕㄤˋ ㄉㄨㄥ ㄒㄧ ㄦˊ ㄗㄡˇ ㄩˋ ㄓㄨㄥ ㄧㄡˇ ㄔㄨㄤˊ ㄅㄧㄢˋ ㄇㄢˇ ㄨㄢˋ ㄌㄧˇ ㄧ ㄖㄣˊ ㄕㄡˋ ㄗㄨㄟˋ ㄗˋ ㄐㄧㄢˋ ㄑㄧˊ ㄕㄣ ㄅㄧㄢˋ ㄨㄛˋ ㄇㄢˇ ㄔㄨㄤˊ ㄑㄧㄢ ㄨㄢˋ ㄖㄣˊ ㄕㄡˋ ㄗㄨㄟˋ ㄧˋ ㄍㄜˋ ㄗˋ ㄐㄧㄢˋ ㄕㄣ ㄇㄢˇ ㄔㄨㄤˊ ㄕㄤˋ ㄓㄨㄥˋ ㄧㄝˋ ㄙㄨㄛˇ ㄍㄢˇ ㄏㄨㄛˋ ㄅㄠˋ ㄖㄨˊ ㄕˋ ㄧㄡˋ ㄓㄨ ㄗㄨㄟˋ ㄖㄣˊ ㄅㄟˋ ㄕㄡˋ ㄓㄨㄥˋ ㄎㄨˇ ㄑㄧㄢ ㄅㄞˇ ㄧㄝˋ ㄔㄚ ㄐㄧˊ ㄧˇ ㄜˋ ㄍㄨㄟˇ ㄎㄡˇ ㄧㄚˊ ㄖㄨˊ ㄐㄧㄢˋ ㄧㄢˇ ㄖㄨˊ ㄉㄧㄢˋ ㄍㄨㄤ ㄕㄡˇ ㄈㄨˋ ㄊㄨㄥˊ ㄓㄠˇ ㄊㄨㄛ ㄧㄝˋ ㄗㄨㄟˋ ㄖㄣˊ ㄈㄨˋ ㄧㄡˇ ㄧㄝˋ ㄔㄚ ㄓˊ ㄉㄚˋ ㄊㄧㄝˇ ㄐㄧˇ ㄓㄨㄥˋ ㄗㄨㄟˋ ㄖㄣˊ ㄕㄣ ㄏㄨㄛˋ ㄓㄨㄥˋ ㄎㄡˇ ㄅㄧˊ ㄏㄨㄛˋ ㄓㄨㄥˋ ㄈㄨˋ ㄅㄟˋ ㄆㄠ ㄎㄨㄥ ㄈㄢ ㄐㄧㄝ ㄏㄨㄛˋ ㄓˋ ㄔㄨㄤˊ ㄕㄤˋ ㄈㄨˋ ㄧㄡˇ ㄊㄧㄝˇ ㄧㄥ ㄉㄢˋ ㄗㄨㄟˋ ㄖㄣˊ ㄇㄨˋ ㄈㄨˋ ㄧㄡˇ ㄊㄧㄝˇ ㄕㄜˊ ㄐㄧㄠˇ ㄗㄨㄟˋ ㄖㄣˊ ㄐㄧㄥˇ ㄅㄞˇ ㄓ ㄐㄧㄝˊ ㄋㄟˋ ㄒㄧ ㄒㄧㄚˋ ㄔㄤˊ ㄉㄧㄥ ㄅㄚˊ ㄕㄜˊ ㄍㄥ ㄌㄧˊ ㄔㄡ ㄔㄤˊ ㄘㄨㄛˋ ㄓㄢˇ ㄧㄤˊ ㄊㄨㄥˊ ㄍㄨㄢˋ ㄎㄡˇ ㄖㄜˋ ㄊㄧㄝˇ ㄔㄢˊ ㄕㄣ ㄨㄢˋ ㄙˇ ㄑㄧㄢ ㄕㄥ ㄧㄝˋ ㄍㄢˇ ㄖㄨˊ ㄕˋ ㄉㄨㄥˋ ㄐㄧㄥ ㄧˋ ㄐㄧㄝˊ ㄑㄧㄡˊ ㄔㄨ ㄨˊ ㄑㄧˊ ㄘˇ ㄐㄧㄝˋ ㄏㄨㄞˋ ㄕˊ ㄐㄧˋ ㄕㄥ ㄊㄚ ㄐㄧㄝˋ ㄊㄚ ㄐㄧㄝˋ ㄘˋ ㄏㄨㄞˋ ㄓㄨㄢˇ ㄐㄧˋ ㄊㄚ ㄈㄤ ㄊㄚ ㄈㄤ ㄏㄨㄞˋ ㄕˊ ㄓㄢˇ ㄓㄨㄢˇ ㄒㄧㄤ ㄐㄧˋ ㄘˇ ㄐㄧㄝˋ ㄔㄥˊ ㄏㄡˋ ㄏㄨㄢˊ ㄈㄨˋ ㄦˊ ㄌㄞˊ ㄨˊ ㄐㄧㄢˋ ㄗㄨㄟˋ ㄅㄠˋ ㄑㄧˊ ㄕˋ ㄖㄨˊ ㄕˋ"],["「又五事業感，故稱無間。何等為五？一者，日夜受罪，以至劫數，無時間絕，故稱無間。二者，一人亦滿，多人亦滿，故稱無間。三者，罪器叉棒，鷹蛇狼犬，碓磨鋸鑿，剉斫鑊湯，鐵網鐵繩，鐵驢鐵馬，生革絡首，熱鐵澆身，飢吞鐵丸，渴飲鐵汁。從年竟劫，數那由他，苦楚相連，更無間斷，故稱無間。四者，不問男子女人，羌胡夷狄，老幼貴賤，或龍或神，或天或鬼，罪行業感，悉同受之，故稱無間。五者，若墮此獄，從初入時，至百千劫，一日一夜，萬死萬生。求一念間，暫住不得。除非業盡，方得受生。以此連綿，故稱無間。」","ㄧㄡˋ ㄨˇ ㄕˋ ㄧㄝˋ ㄍㄢˇ ㄍㄨˋ ㄔㄥ ㄨˊ ㄐㄧㄢˋ ㄏㄜˊ ㄉㄥˇ ㄨㄟˊ ㄨˇ ㄧ ㄓㄜˇ ㄖˋ ㄧㄝˋ ㄕㄡˋ ㄗㄨㄟˋ ㄧˇ ㄓˋ ㄐㄧㄝˊ ㄕㄨˋ ㄨˊ ㄕˊ ㄐㄧㄢˋ ㄐㄩㄝˊ ㄍㄨˋ ㄔㄥ ㄨˊ ㄐㄧㄢˋ ㄦˋ ㄓㄜˇ ㄧ ㄖㄣˊ ㄧˋ ㄇㄢˇ ㄉㄨㄛ ㄖㄣˊ ㄧˋ ㄇㄢˇ ㄍㄨˋ ㄔㄥ ㄨˊ ㄐㄧㄢˋ ㄙㄢ ㄓㄜˇ ㄗㄨㄟˋ ㄑㄧˋ ㄔㄚ ㄅㄤˋ ㄧㄥ ㄕㄜˊ ㄌㄤˊ ㄑㄩㄢˇ ㄉㄨㄟˋ ㄇㄛˋ ㄐㄩˋ ㄗㄠˊ ㄘㄨㄛˋ ㄓㄨㄛˊ ㄏㄨㄛˋ ㄊㄤ ㄊㄧㄝˇ ㄨㄤˇ ㄊㄧㄝˇ ㄕㄥˊ ㄊㄧㄝˇ ㄌㄩˊ ㄊㄧㄝˇ ㄇㄚˇ ㄕㄥ ㄍㄜˊ ㄌㄨㄛˋ ㄕㄡˇ ㄖㄜˋ ㄊㄧㄝˇ ㄐㄧㄠ ㄕㄣ ㄐㄧ ㄊㄨㄣ ㄊㄧㄝˇ ㄨㄢˊ ㄎㄜˇ ㄧㄣˇ ㄊㄧㄝˇ ㄓ ㄘㄨㄥˊ ㄋㄧㄢˊ ㄐㄧㄥˋ ㄐㄧㄝˊ ㄕㄨˋ ㄋㄚˋ ㄧㄡˊ ㄊㄚ ㄎㄨˇ ㄔㄨˇ ㄒㄧㄤ ㄌㄧㄢˊ ㄍㄥˋ ㄨˊ ㄐㄧㄢˋ ㄉㄨㄢˋ ㄍㄨˋ ㄔㄥ ㄨˊ ㄐㄧㄢˋ ㄙˋ ㄓㄜˇ ㄅㄨˋ ㄨㄣˋ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄑㄧㄤ ㄏㄨˊ ㄧˊ ㄉㄧˊ ㄌㄠˇ ㄧㄡˋ ㄍㄨㄟˋ ㄐㄧㄢˋ ㄏㄨㄛˋ ㄌㄨㄥˊ ㄏㄨㄛˋ ㄕㄣˊ ㄏㄨㄛˋ ㄊㄧㄢ ㄏㄨㄛˋ ㄍㄨㄟˇ ㄗㄨㄟˋ ㄒㄧㄥˋ ㄧㄝˋ ㄍㄢˇ ㄒㄧ ㄊㄨㄥˊ ㄕㄡˋ ㄓ ㄍㄨˋ ㄔㄥ ㄨˊ ㄐㄧㄢˋ ㄨˇ ㄓㄜˇ ㄖㄨㄛˋ ㄉㄨㄛˋ ㄘˇ ㄩˋ ㄘㄨㄥˊ ㄔㄨ ㄖㄨˋ ㄕˊ ㄓˋ ㄅㄞˇ ㄑㄧㄢ ㄐㄧㄝˊ ㄧ ㄖˋ ㄧ ㄧㄝˋ ㄨㄢˋ ㄙˇ ㄨㄢˋ ㄕㄥ ㄑㄧㄡˊ ㄧ ㄋㄧㄢˋ ㄐㄧㄢ ㄓㄢˋ ㄓㄨˋ ㄅㄨˋ ㄉㄜˊ ㄔㄨˊ ㄈㄟ ㄧㄝˋ ㄐㄧㄣˋ ㄈㄤ ㄉㄜˊ ㄕㄡˋ ㄕㄥ ㄧˇ ㄘˇ ㄌㄧㄢˊ ㄇㄧㄢˊ ㄍㄨˋ ㄔㄥ ㄨˊ ㄐㄧㄢˋ"],["地藏菩薩白聖母言：「無間地獄，粗說如是。若廣說地獄罪器等名，及諸苦事，一劫之中，求說不盡。」","ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄅㄛˊ ㄕㄥˋ ㄇㄨˇ ㄧㄢˊ ㄨˊ ㄐㄧㄢˋ ㄉㄧˋ ㄩˋ ㄘㄨ ㄕㄨㄛ ㄖㄨˊ ㄕˋ ㄖㄨㄛˋ ㄍㄨㄤˇ ㄕㄨㄛ ㄉㄧˋ ㄩˋ ㄗㄨㄟˋ ㄑㄧˋ ㄉㄥˇ ㄇㄧㄥˊ ㄐㄧˊ ㄓㄨ ㄎㄨˇ ㄕˋ ㄧ ㄐㄧㄝˊ ㄓ ㄓㄨㄥ ㄑㄧㄡˊ ㄕㄨㄛ ㄅㄨˋ ㄐㄧㄣˋ"],["摩耶夫人聞已，愁憂合掌，頂禮而退。","ㄇㄛˊ ㄧㄝˊ ㄈㄨ ㄖㄣˊ ㄨㄣˊ ㄧˇ ㄔㄡˊ ㄧㄡ ㄏㄜˊ ㄓㄤˇ ㄉㄧㄥˇ ㄌㄧˇ ㄦˊ ㄊㄨㄟˋ"]]},{"t":"閻浮眾生業感品第四","p":[["爾時，地藏菩薩摩訶薩白佛言：「世尊！我承佛如來威神力故，遍百千萬億世界，分是身形，救拔一切業報眾生。若非如來大慈力故，即不能作如是變化。我今又蒙佛付囑，至阿逸多成佛以來，六道眾生，遣令度脫。唯然，世尊，願不有慮。」","ㄦˇ ㄕˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄔㄥˊ ㄈㄛˊ ㄖㄨˊ ㄌㄞˊ ㄨㄟ ㄕㄣˊ ㄌㄧˋ ㄍㄨˋ ㄅㄧㄢˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄕˋ ㄐㄧㄝˋ ㄈㄣ ㄕˋ ㄕㄣ ㄒㄧㄥˊ ㄐㄧㄡˋ ㄅㄚˊ ㄧ ㄑㄧㄝˋ ㄧㄝˋ ㄅㄠˋ ㄓㄨㄥˋ ㄕㄥ ㄖㄨㄛˋ ㄈㄟ ㄖㄨˊ ㄌㄞˊ ㄉㄚˋ ㄘˊ ㄌㄧˋ ㄍㄨˋ ㄐㄧˊ ㄅㄨˋ ㄋㄥˊ ㄗㄨㄛˋ ㄖㄨˊ ㄕˋ ㄅㄧㄢˋ ㄏㄨㄚˋ ㄨㄛˇ ㄐㄧㄣ ㄧㄡˋ ㄇㄥˊ ㄈㄛˊ ㄈㄨˋ ㄓㄨˇ ㄓˋ ㄚ ㄧˋ ㄉㄨㄛ ㄔㄥˊ ㄈㄛˊ ㄧˇ ㄌㄞˊ ㄌㄧㄡˋ ㄉㄠˋ ㄓㄨㄥˋ ㄕㄥ ㄑㄧㄢˇ ㄌㄧㄥˋ ㄉㄨˋ ㄊㄨㄛ ㄨㄟˊ ㄖㄢˊ ㄕˋ ㄗㄨㄣ ㄩㄢˋ ㄅㄨˋ ㄧㄡˇ ㄌㄩˋ"],["爾時，佛告地藏菩薩：「一切眾生，未解脫者，性識無定。惡習結業，善習結果，為善為惡，逐境而生。輪轉五道，暫無休息，動經塵劫，迷惑障難。如魚游網，將是長流，脫入暫出，又復遭網。以是等輩，吾當憂念。汝既畢是往願，累劫重誓，廣度罪輩，吾復何慮？」","ㄦˇ ㄕˊ ㄈㄛˊ ㄍㄠˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄨㄟˋ ㄐㄧㄝˇ ㄊㄨㄛ ㄓㄜˇ ㄒㄧㄥˋ ㄕˋ ㄨˊ ㄉㄧㄥˋ ㄜˋ ㄒㄧˊ ㄐㄧㄝˊ ㄧㄝˋ ㄕㄢˋ ㄒㄧˊ ㄐㄧㄝˊ ㄍㄨㄛˇ ㄨㄟˊ ㄕㄢˋ ㄨㄟˊ ㄜˋ ㄓㄨˊ ㄐㄧㄥˋ ㄦˊ ㄕㄥ ㄌㄨㄣˊ ㄓㄨㄢˇ ㄨˇ ㄉㄠˋ ㄓㄢˋ ㄨˊ ㄒㄧㄡ ㄒㄧˊ ㄉㄨㄥˋ ㄐㄧㄥ ㄔㄣˊ ㄐㄧㄝˊ ㄇㄧˊ ㄏㄨㄛˋ ㄓㄤˋ ㄋㄢˋ ㄖㄨˊ ㄩˊ ㄧㄡˊ ㄨㄤˇ ㄐㄧㄤ ㄕˋ ㄔㄤˊ ㄌㄧㄡˊ ㄊㄨㄛ ㄖㄨˋ ㄓㄢˋ ㄔㄨ ㄧㄡˋ ㄈㄨˋ ㄗㄠ ㄨㄤˇ ㄧˇ ㄕˋ ㄉㄥˇ ㄅㄟˋ ㄨˊ ㄉㄤ ㄧㄡ ㄋㄧㄢˋ ㄖㄨˇ ㄐㄧˋ ㄅㄧˋ ㄕˋ ㄨㄤˇ ㄩㄢˋ ㄌㄟˇ ㄐㄧㄝˊ ㄓㄨㄥˋ ㄕˋ ㄍㄨㄤˇ ㄉㄨˋ ㄗㄨㄟˋ ㄅㄟˋ ㄨˊ ㄈㄨˋ ㄏㄜˊ ㄌㄩˋ"],["說是語時，會中有一菩薩摩訶薩，名定自在王，白佛言：「世尊！地藏菩薩累劫以來，各發何願？今蒙世尊，慇懃讚歎。唯願世尊，略而說之。」","ㄕㄨㄛ ㄕˋ ㄩˇ ㄕˊ ㄏㄨㄟˋ ㄓㄨㄥ ㄧㄡˇ ㄧ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄇㄧㄥˊ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄌㄟˇ ㄐㄧㄝˊ ㄧˇ ㄌㄞˊ ㄍㄜˋ ㄈㄚ ㄏㄜˊ ㄩㄢˋ ㄐㄧㄣ ㄇㄥˊ ㄕˋ ㄗㄨㄣ ㄧㄣ ㄑㄧㄣˊ ㄗㄢˋ ㄊㄢˋ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄌㄩㄝˋ ㄦˊ ㄕㄨㄛ ㄓ"],["爾時，世尊告定自在王菩薩：「諦聽！諦聽！善思念之，吾當為汝，分別解說。乃往過去，無量阿僧祇那由他不可說劫，爾時有佛，號一切智成就如來——應供、正遍知、明行足、善逝、世間解、無上士、調御丈夫、天人師、佛、世尊，其佛壽命六萬劫。未出家時，為小國王，與一鄰國王為友，同行十善，饒益眾生。其鄰國內，所有人民，多造眾惡。二王議計，廣設方便。一王發願，早成佛道，當度是輩，令使無餘。一王發願，若不先度罪苦，令是安樂，得至菩提，我終未願成佛。」","ㄦˇ ㄕˊ ㄕˋ ㄗㄨㄣ ㄍㄠˋ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄆㄨˊ ㄙㄚˋ ㄉㄧˋ ㄊㄧㄥ ㄉㄧˋ ㄊㄧㄥ ㄕㄢˋ ㄙ ㄋㄧㄢˋ ㄓ ㄨˊ ㄉㄤ ㄨㄟˋ ㄖㄨˇ ㄈㄣ ㄅㄧㄝˊ ㄐㄧㄝˇ ㄕㄨㄛ ㄋㄞˇ ㄨㄤˇ ㄍㄨㄛˋ ㄑㄩˋ ㄨˊ ㄌㄧㄤˋ ㄚ ㄙㄥ ㄑㄧˊ ㄋㄚˋ ㄧㄡˊ ㄊㄚ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄐㄧㄝˊ ㄦˇ ㄕˊ ㄧㄡˇ ㄈㄛˊ ㄏㄠˋ ㄧ ㄑㄧㄝˋ ㄓˋ ㄔㄥˊ ㄐㄧㄡˋ ㄖㄨˊ ㄌㄞˊ ㄧㄥˋ ㄍㄨㄥˋ ㄓㄥˋ ㄅㄧㄢˋ ㄓ ㄇㄧㄥˊ ㄒㄧㄥˊ ㄗㄨˊ ㄕㄢˋ ㄕˋ ㄕˋ ㄐㄧㄢ ㄐㄧㄝˇ ㄨˊ ㄕㄤˋ ㄕˋ ㄊㄧㄠˊ ㄩˋ ㄓㄤˋ ㄈㄨ ㄊㄧㄢ ㄖㄣˊ ㄕ ㄈㄛˊ ㄕˋ ㄗㄨㄣ ㄑㄧˊ ㄈㄛˊ ㄕㄡˋ ㄇㄧㄥˋ ㄌㄧㄡˋ ㄨㄢˋ ㄐㄧㄝˊ ㄨㄟˋ ㄔㄨ ㄐㄧㄚ ㄕˊ ㄨㄟˊ ㄒㄧㄠˇ ㄍㄨㄛˊ ㄨㄤˊ ㄩˇ ㄧ ㄌㄧㄣˊ ㄍㄨㄛˊ ㄨㄤˊ ㄨㄟˊ ㄧㄡˇ ㄊㄨㄥˊ ㄒㄧㄥˊ ㄕˊ ㄕㄢˋ ㄖㄠˊ ㄧˋ ㄓㄨㄥˋ ㄕㄥ ㄑㄧˊ ㄌㄧㄣˊ ㄍㄨㄛˊ ㄋㄟˋ ㄙㄨㄛˇ ㄧㄡˇ ㄖㄣˊ ㄇㄧㄣˊ ㄉㄨㄛ ㄗㄠˋ ㄓㄨㄥˋ ㄜˋ ㄦˋ ㄨㄤˊ ㄧˋ ㄐㄧˋ ㄍㄨㄤˇ ㄕㄜˋ ㄈㄤ ㄅㄧㄢˋ ㄧ ㄨㄤˊ ㄈㄚ ㄩㄢˋ ㄗㄠˇ ㄔㄥˊ ㄈㄛˊ ㄉㄠˋ ㄉㄤ ㄉㄨˋ ㄕˋ ㄅㄟˋ ㄌㄧㄥˋ ㄕˇ ㄨˊ ㄩˊ ㄧ ㄨㄤˊ ㄈㄚ ㄩㄢˋ ㄖㄨㄛˋ ㄅㄨˋ ㄒㄧㄢ ㄉㄨˋ ㄗㄨㄟˋ ㄎㄨˇ ㄌㄧㄥˋ ㄕˋ ㄢ ㄌㄜˋ ㄉㄜˊ ㄓˋ ㄆㄨˊ ㄊㄧˊ ㄨㄛˇ ㄓㄨㄥ ㄨㄟˋ ㄩㄢˋ ㄔㄥˊ ㄈㄛˊ"],["佛告定自在王菩薩：「一王發願早成佛者，即一切智成就如來是。一王發願永度罪苦眾生，未願成佛者，即地藏菩薩是。復於過去，無量阿僧祇劫，有佛出世，名清淨蓮華目如來，其佛壽命四十劫。像法之中，有一羅漢，福度眾生。因次教化，遇一女人，字曰光目，設食供養。羅漢問之：『欲願何等？』光目答曰：『我以母亡之日，資福救拔，未知我母生處何趣？』羅漢愍之，為入定觀，見光目女母墮在惡趣，受極大苦。羅漢問光目言：『汝母在生，作何行業？今在惡趣，受極大苦。』光目答言：『我母所習，唯好食噉魚鱉之屬。所食魚鱉多食其子，或炒或煮，恣情食噉。計其命數，千萬復倍。尊者慈愍，如何哀救？』羅漢愍之，為作方便，勸光目言：『汝可志誠念清淨蓮華目如來，兼塑畫形像，存亡獲報。』","ㄈㄛˊ ㄍㄠˋ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄆㄨˊ ㄙㄚˋ ㄧ ㄨㄤˊ ㄈㄚ ㄩㄢˋ ㄗㄠˇ ㄔㄥˊ ㄈㄛˊ ㄓㄜˇ ㄐㄧˊ ㄧ ㄑㄧㄝˋ ㄓˋ ㄔㄥˊ ㄐㄧㄡˋ ㄖㄨˊ ㄌㄞˊ ㄕˋ ㄧ ㄨㄤˊ ㄈㄚ ㄩㄢˋ ㄩㄥˇ ㄉㄨˋ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄨㄟˋ ㄩㄢˋ ㄔㄥˊ ㄈㄛˊ ㄓㄜˇ ㄐㄧˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄕˋ ㄈㄨˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄨˊ ㄌㄧㄤˋ ㄚ ㄙㄥ ㄑㄧˊ ㄐㄧㄝˊ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄇㄧㄥˊ ㄑㄧㄥ ㄐㄧㄥˋ ㄌㄧㄢˊ ㄏㄨㄚ ㄇㄨˋ ㄖㄨˊ ㄌㄞˊ ㄑㄧˊ ㄈㄛˊ ㄕㄡˋ ㄇㄧㄥˋ ㄙˋ ㄕˊ ㄐㄧㄝˊ ㄒㄧㄤˋ ㄈㄚˇ ㄓ ㄓㄨㄥ ㄧㄡˇ ㄧ ㄌㄨㄛˊ ㄏㄢˋ ㄈㄨˊ ㄉㄨˋ ㄓㄨㄥˋ ㄕㄥ ㄧㄣ ㄘˋ ㄐㄧㄠˋ ㄏㄨㄚˋ ㄩˋ ㄧ ㄋㄩˇ ㄖㄣˊ ㄗˋ ㄩㄝ ㄍㄨㄤ ㄇㄨˋ ㄕㄜˋ ㄕˊ ㄍㄨㄥˋ ㄧㄤˋ ㄌㄨㄛˊ ㄏㄢˋ ㄨㄣˋ ㄓ ㄩˋ ㄩㄢˋ ㄏㄜˊ ㄉㄥˇ ㄍㄨㄤ ㄇㄨˋ ㄉㄚˊ ㄩㄝ ㄨㄛˇ ㄧˇ ㄇㄨˇ ㄨㄤˊ ㄓ ㄖˋ ㄗ ㄈㄨˊ ㄐㄧㄡˋ ㄅㄚˊ ㄨㄟˋ ㄓ ㄨㄛˇ ㄇㄨˇ ㄕㄥ ㄔㄨˋ ㄏㄜˊ ㄑㄩˋ ㄌㄨㄛˊ ㄏㄢˋ ㄇㄧㄣˇ ㄓ ㄨㄟˋ ㄖㄨˋ ㄉㄧㄥˋ ㄍㄨㄢ ㄐㄧㄢˋ ㄍㄨㄤ ㄇㄨˋ ㄋㄩˇ ㄇㄨˇ ㄉㄨㄛˋ ㄗㄞˋ ㄜˋ ㄑㄩˋ ㄕㄡˋ ㄐㄧˊ ㄉㄚˋ ㄎㄨˇ ㄌㄨㄛˊ ㄏㄢˋ ㄨㄣˋ ㄍㄨㄤ ㄇㄨˋ ㄧㄢˊ ㄖㄨˇ ㄇㄨˇ ㄗㄞˋ ㄕㄥ ㄗㄨㄛˋ ㄏㄜˊ ㄒㄧㄥˊ ㄧㄝˋ ㄐㄧㄣ ㄗㄞˋ ㄜˋ ㄑㄩˋ ㄕㄡˋ ㄐㄧˊ ㄉㄚˋ ㄎㄨˇ ㄍㄨㄤ ㄇㄨˋ ㄉㄚˊ ㄧㄢˊ ㄨㄛˇ ㄇㄨˇ ㄙㄨㄛˇ ㄒㄧˊ ㄨㄟˊ ㄏㄠˋ ㄕˊ ㄉㄢˋ ㄩˊ ㄅㄧㄝ ㄓ ㄕㄨˇ ㄙㄨㄛˇ ㄕˊ ㄩˊ ㄅㄧㄝ ㄉㄨㄛ ㄕˊ ㄑㄧˊ ㄗˇ ㄏㄨㄛˋ ㄔㄠˇ ㄏㄨㄛˋ ㄓㄨˇ ㄗˋ ㄑㄧㄥˊ ㄕˊ ㄉㄢˋ ㄐㄧˋ ㄑㄧˊ ㄇㄧㄥˋ ㄕㄨˋ ㄑㄧㄢ ㄨㄢˋ ㄈㄨˋ ㄅㄟˋ ㄗㄨㄣ ㄓㄜˇ ㄘˊ ㄇㄧㄣˇ ㄖㄨˊ ㄏㄜˊ ㄞ ㄐㄧㄡˋ ㄌㄨㄛˊ ㄏㄢˋ ㄇㄧㄣˇ ㄓ ㄨㄟˋ ㄗㄨㄛˋ ㄈㄤ ㄅㄧㄢˋ ㄑㄩㄢˋ ㄍㄨㄤ ㄇㄨˋ ㄧㄢˊ ㄖㄨˇ ㄎㄜˇ ㄓˋ ㄔㄥˊ ㄋㄧㄢˋ ㄑㄧㄥ ㄐㄧㄥˋ ㄌㄧㄢˊ ㄏㄨㄚ ㄇㄨˋ ㄖㄨˊ ㄌㄞˊ ㄐㄧㄢ ㄙㄨˋ ㄏㄨㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄘㄨㄣˊ ㄨㄤˊ ㄏㄨㄛˋ ㄅㄠˋ"],["「光目聞已，即捨所愛，尋畫佛像，而供養之。復恭敬心，悲泣瞻禮。忽於夜後，夢見佛身，金色晃耀，如須彌山，放大光明，而告光目：『汝母不久，當生汝家，纔覺飢寒，即當言說。』","ㄍㄨㄤ ㄇㄨˋ ㄨㄣˊ ㄧˇ ㄐㄧˊ ㄕㄜˇ ㄙㄨㄛˇ ㄞˋ ㄒㄩㄣˊ ㄏㄨㄚˋ ㄈㄛˊ ㄒㄧㄤˋ ㄦˊ ㄍㄨㄥˋ ㄧㄤˋ ㄓ ㄈㄨˋ ㄍㄨㄥ ㄐㄧㄥˋ ㄒㄧㄣ ㄅㄟ ㄑㄧˋ ㄓㄢ ㄌㄧˇ ㄏㄨ ㄩˊ ㄧㄝˋ ㄏㄡˋ ㄇㄥˋ ㄐㄧㄢˋ ㄈㄛˊ ㄕㄣ ㄐㄧㄣ ㄙㄜˋ ㄏㄨㄤˇ ㄧㄠˋ ㄖㄨˊ ㄒㄩ ㄇㄧˊ ㄕㄢ ㄈㄤˋ ㄉㄚˋ ㄍㄨㄤ ㄇㄧㄥˊ ㄦˊ ㄍㄠˋ ㄍㄨㄤ ㄇㄨˋ ㄖㄨˇ ㄇㄨˇ ㄅㄨˋ ㄐㄧㄡˇ ㄉㄤ ㄕㄥ ㄖㄨˇ ㄐㄧㄚ ㄘㄞˊ ㄐㄩㄝˊ ㄐㄧ ㄏㄢˊ ㄐㄧˊ ㄉㄤ ㄧㄢˊ ㄕㄨㄛ"],["「其後家內，婢生一子，未滿三日，而乃言說，稽首悲泣，告於光目：『生死業緣，果報自受。吾是汝母，久處暗冥，自別汝來，累墮大地獄。蒙汝福力，方得受生。為下賤人，又復短命，壽年十三，更落惡道。汝有何計，令吾脫免？』光目聞說，知母無疑，哽咽悲啼，而白婢子：『既是我母，合知本罪，作何行業，墮於惡道？』婢子答言：『以殺害毀罵二業受報。若非蒙福，救拔吾難，以是業故，未合解脫。』光目問言：『地獄罪報，其事云何？』婢子答言：『罪苦之事，不忍稱說，百千歲中，卒白難竟。』","ㄑㄧˊ ㄏㄡˋ ㄐㄧㄚ ㄋㄟˋ ㄅㄧˋ ㄕㄥ ㄧ ㄗˇ ㄨㄟˋ ㄇㄢˇ ㄙㄢ ㄖˋ ㄦˊ ㄋㄞˇ ㄧㄢˊ ㄕㄨㄛ ㄑㄧˇ ㄕㄡˇ ㄅㄟ ㄑㄧˋ ㄍㄠˋ ㄩˊ ㄍㄨㄤ ㄇㄨˋ ㄕㄥ ㄙˇ ㄧㄝˋ ㄩㄢˊ ㄍㄨㄛˇ ㄅㄠˋ ㄗˋ ㄕㄡˋ ㄨˊ ㄕˋ ㄖㄨˇ ㄇㄨˇ ㄐㄧㄡˇ ㄔㄨˇ ㄢˋ ㄇㄧㄥˊ ㄗˋ ㄅㄧㄝˊ ㄖㄨˇ ㄌㄞˊ ㄌㄟˇ ㄉㄨㄛˋ ㄉㄚˋ ㄉㄧˋ ㄩˋ ㄇㄥˊ ㄖㄨˇ ㄈㄨˊ ㄌㄧˋ ㄈㄤ ㄉㄜˊ ㄕㄡˋ ㄕㄥ ㄨㄟˊ ㄒㄧㄚˋ ㄐㄧㄢˋ ㄖㄣˊ ㄧㄡˋ ㄈㄨˋ ㄉㄨㄢˇ ㄇㄧㄥˋ ㄕㄡˋ ㄋㄧㄢˊ ㄕˊ ㄙㄢ ㄍㄥˋ ㄌㄨㄛˋ ㄜˋ ㄉㄠˋ ㄖㄨˇ ㄧㄡˇ ㄏㄜˊ ㄐㄧˋ ㄌㄧㄥˋ ㄨˊ ㄊㄨㄛ ㄇㄧㄢˇ ㄍㄨㄤ ㄇㄨˋ ㄨㄣˊ ㄕㄨㄛ ㄓ ㄇㄨˇ ㄨˊ ㄧˊ ㄍㄥˇ ㄧㄝˋ ㄅㄟ ㄊㄧˊ ㄦˊ ㄅㄛˊ ㄅㄧˋ ㄗˇ ㄐㄧˋ ㄕˋ ㄨㄛˇ ㄇㄨˇ ㄏㄜˊ ㄓ ㄅㄣˇ ㄗㄨㄟˋ ㄗㄨㄛˋ ㄏㄜˊ ㄒㄧㄥˊ ㄧㄝˋ ㄉㄨㄛˋ ㄩˊ ㄜˋ ㄉㄠˋ ㄅㄧˋ ㄗˇ ㄉㄚˊ ㄧㄢˊ ㄧˇ ㄕㄚ ㄏㄞˋ ㄏㄨㄟˇ ㄇㄚˋ ㄦˋ ㄧㄝˋ ㄕㄡˋ ㄅㄠˋ ㄖㄨㄛˋ ㄈㄟ ㄇㄥˊ ㄈㄨˊ ㄐㄧㄡˋ ㄅㄚˊ ㄨˊ ㄋㄢˋ ㄧˇ ㄕˋ ㄧㄝˋ ㄍㄨˋ ㄨㄟˋ ㄏㄜˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄍㄨㄤ ㄇㄨˋ ㄨㄣˋ ㄧㄢˊ ㄉㄧˋ ㄩˋ ㄗㄨㄟˋ ㄅㄠˋ ㄑㄧˊ ㄕˋ ㄩㄣˊ ㄏㄜˊ ㄅㄧˋ ㄗˇ ㄉㄚˊ ㄧㄢˊ ㄗㄨㄟˋ ㄎㄨˇ ㄓ ㄕˋ ㄅㄨˋ ㄖㄣˇ ㄔㄥ ㄕㄨㄛ ㄅㄞˇ ㄑㄧㄢ ㄙㄨㄟˋ ㄓㄨㄥ ㄗㄨˊ ㄅㄛˊ ㄋㄢˊ ㄐㄧㄥˋ"],["「光目聞已，啼淚號泣，而白空界：『願我之母，永脫地獄。畢十三歲，更無重罪，及歷惡道。十方諸佛，慈哀愍我，聽我為母所發廣大誓願：若得我母永離三途，及斯下賤，乃至女人之身，永劫不受者，願我自今日後，對清淨蓮華目如來像前，卻後百千萬億劫中，應有世界，所有地獄，及三惡道，諸罪苦眾生，誓願救拔，令離地獄惡趣、畜生、餓鬼等。如是罪報等人，盡成佛竟，我然後方成正等正覺。』","ㄍㄨㄤ ㄇㄨˋ ㄨㄣˊ ㄧˇ ㄊㄧˊ ㄌㄟˋ ㄏㄠˊ ㄑㄧˋ ㄦˊ ㄅㄛˊ ㄎㄨㄥ ㄐㄧㄝˋ ㄩㄢˋ ㄨㄛˇ ㄓ ㄇㄨˇ ㄩㄥˇ ㄊㄨㄛ ㄉㄧˋ ㄩˋ ㄅㄧˋ ㄕˊ ㄙㄢ ㄙㄨㄟˋ ㄍㄥˋ ㄨˊ ㄓㄨㄥˋ ㄗㄨㄟˋ ㄐㄧˊ ㄌㄧˋ ㄜˋ ㄉㄠˋ ㄕˊ ㄈㄤ ㄓㄨ ㄈㄛˊ ㄘˊ ㄞ ㄇㄧㄣˇ ㄨㄛˇ ㄊㄧㄥ ㄨㄛˇ ㄨㄟˋ ㄇㄨˇ ㄙㄨㄛˇ ㄈㄚ ㄍㄨㄤˇ ㄉㄚˋ ㄕˋ ㄩㄢˋ ㄖㄨㄛˋ ㄉㄜˊ ㄨㄛˇ ㄇㄨˇ ㄩㄥˇ ㄌㄧˊ ㄙㄢ ㄊㄨˊ ㄐㄧˊ ㄙ ㄒㄧㄚˋ ㄐㄧㄢˋ ㄋㄞˇ ㄓˋ ㄋㄩˇ ㄖㄣˊ ㄓ ㄕㄣ ㄩㄥˇ ㄐㄧㄝˊ ㄅㄨˋ ㄕㄡˋ ㄓㄜˇ ㄩㄢˋ ㄨㄛˇ ㄗˋ ㄐㄧㄣ ㄖˋ ㄏㄡˋ ㄉㄨㄟˋ ㄑㄧㄥ ㄐㄧㄥˋ ㄌㄧㄢˊ ㄏㄨㄚ ㄇㄨˋ ㄖㄨˊ ㄌㄞˊ ㄒㄧㄤˋ ㄑㄧㄢˊ ㄑㄩㄝˋ ㄏㄡˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄐㄧㄝˊ ㄓㄨㄥ ㄧㄥ ㄧㄡˇ ㄕˋ ㄐㄧㄝˋ ㄙㄨㄛˇ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄐㄧˊ ㄙㄢ ㄜˋ ㄉㄠˋ ㄓㄨ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄕˋ ㄩㄢˋ ㄐㄧㄡˋ ㄅㄚˊ ㄌㄧㄥˋ ㄌㄧˊ ㄉㄧˋ ㄩˋ ㄜˋ ㄑㄩˋ ㄔㄨˋ ㄕㄥ ㄜˋ ㄍㄨㄟˇ ㄉㄥˇ ㄖㄨˊ ㄕˋ ㄗㄨㄟˋ ㄅㄠˋ ㄉㄥˇ ㄖㄣˊ ㄐㄧㄣˋ ㄔㄥˊ ㄈㄛˊ ㄐㄧㄥˋ ㄨㄛˇ ㄖㄢˊ ㄏㄡˋ ㄈㄤ ㄔㄥˊ ㄓㄥˋ ㄉㄥˇ ㄓㄥˋ ㄐㄩㄝˊ"],["「發誓願已，具聞清淨蓮華目如來而告之曰：『光目！汝大慈愍，善能為母發如是大願。吾觀汝母，十三歲畢，捨此報已，生為梵志，壽年百歲。過是報後，當生無憂國土，壽命不可計劫。後成佛果，廣度人天，數如恆河沙。』」","ㄈㄚ ㄕˋ ㄩㄢˋ ㄧˇ ㄐㄩˋ ㄨㄣˊ ㄑㄧㄥ ㄐㄧㄥˋ ㄌㄧㄢˊ ㄏㄨㄚ ㄇㄨˋ ㄖㄨˊ ㄌㄞˊ ㄦˊ ㄍㄠˋ ㄓ ㄩㄝ ㄍㄨㄤ ㄇㄨˋ ㄖㄨˇ ㄉㄚˋ ㄘˊ ㄇㄧㄣˇ ㄕㄢˋ ㄋㄥˊ ㄨㄟˋ ㄇㄨˇ ㄈㄚ ㄖㄨˊ ㄕˋ ㄉㄚˋ ㄩㄢˋ ㄨˊ ㄍㄨㄢ ㄖㄨˇ ㄇㄨˇ ㄕˊ ㄙㄢ ㄙㄨㄟˋ ㄅㄧˋ ㄕㄜˇ ㄘˇ ㄅㄠˋ ㄧˇ ㄕㄥ ㄨㄟˊ ㄈㄢˋ ㄓˋ ㄕㄡˋ ㄋㄧㄢˊ ㄅㄞˇ ㄙㄨㄟˋ ㄍㄨㄛˋ ㄕˋ ㄅㄠˋ ㄏㄡˋ ㄉㄤ ㄕㄥ ㄨˊ ㄧㄡ ㄍㄨㄛˊ ㄊㄨˇ ㄕㄡˋ ㄇㄧㄥˋ ㄅㄨˋ ㄎㄜˇ ㄐㄧˋ ㄐㄧㄝˊ ㄏㄡˋ ㄔㄥˊ ㄈㄛˊ ㄍㄨㄛˇ ㄍㄨㄤˇ ㄉㄨˋ ㄖㄣˊ ㄊㄧㄢ ㄕㄨˋ ㄖㄨˊ ㄏㄥˊ ㄏㄜˊ ㄕㄚ"],["佛告定自在王：「爾時羅漢福度光目者，即無盡意菩薩是。光目母者，即解脫菩薩是。光目女者，即地藏菩薩是。過去久遠劫中，如是慈愍發恆河沙願，廣度眾生。","ㄈㄛˊ ㄍㄠˋ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄦˇ ㄕˊ ㄌㄨㄛˊ ㄏㄢˋ ㄈㄨˊ ㄉㄨˋ ㄍㄨㄤ ㄇㄨˋ ㄓㄜˇ ㄐㄧˊ ㄨˊ ㄐㄧㄣˋ ㄧˋ ㄆㄨˊ ㄙㄚˋ ㄕˋ ㄍㄨㄤ ㄇㄨˋ ㄇㄨˇ ㄓㄜˇ ㄐㄧˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄆㄨˊ ㄙㄚˋ ㄕˋ ㄍㄨㄤ ㄇㄨˋ ㄋㄩˇ ㄓㄜˇ ㄐㄧˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄕˋ ㄍㄨㄛˋ ㄑㄩˋ ㄐㄧㄡˇ ㄩㄢˇ ㄐㄧㄝˊ ㄓㄨㄥ ㄖㄨˊ ㄕˋ ㄘˊ ㄇㄧㄣˇ ㄈㄚ ㄏㄥˊ ㄏㄜˊ ㄕㄚ ㄩㄢˋ ㄍㄨㄤˇ ㄉㄨˋ ㄓㄨㄥˋ ㄕㄥ"],["「未來世中，若有男子女人，不行善者，行惡者，乃至不信因果者，邪婬妄語者，兩舌惡口者，毀謗大乘者，如是諸業眾生，必墮惡趣。若遇善知識，勸令一彈指間歸依地藏菩薩，是諸眾生，即得解脫三惡道報。若能志心歸敬，及瞻禮讚歎，香華衣服，種種珍寶，或復飲食，如是奉事者，未來百千萬億劫中，常在諸天受勝妙樂。若天福盡，下生人間，猶百千劫，常為帝王，能憶宿命因果本末。定自在王，如是地藏菩薩，有如此不可思議大威神力，廣利眾生，汝等諸菩薩，當記是經，廣宣流布。」","ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄅㄨˋ ㄒㄧㄥˊ ㄕㄢˋ ㄓㄜˇ ㄒㄧㄥˊ ㄜˋ ㄓㄜˇ ㄋㄞˇ ㄓˋ ㄅㄨˋ ㄒㄧㄣˋ ㄧㄣ ㄍㄨㄛˇ ㄓㄜˇ ㄒㄧㄝˊ ㄧㄣˊ ㄨㄤˋ ㄩˇ ㄓㄜˇ ㄌㄧㄤˇ ㄕㄜˊ ㄜˋ ㄎㄡˇ ㄓㄜˇ ㄏㄨㄟˇ ㄅㄤˋ ㄉㄚˋ ㄕㄥˋ ㄓㄜˇ ㄖㄨˊ ㄕˋ ㄓㄨ ㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄅㄧˋ ㄉㄨㄛˋ ㄜˋ ㄑㄩˋ ㄖㄨㄛˋ ㄩˋ ㄕㄢˋ ㄓ ㄕˋ ㄑㄩㄢˋ ㄌㄧㄥˋ ㄧ ㄊㄢˊ ㄓˇ ㄐㄧㄢ ㄍㄨㄟ ㄧ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄐㄧˊ ㄉㄜˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄙㄢ ㄜˋ ㄉㄠˋ ㄅㄠˋ ㄖㄨㄛˋ ㄋㄥˊ ㄓˋ ㄒㄧㄣ ㄍㄨㄟ ㄐㄧㄥˋ ㄐㄧˊ ㄓㄢ ㄌㄧˇ ㄗㄢˋ ㄊㄢˋ ㄒㄧㄤ ㄏㄨㄚ ㄧ ㄈㄨˊ ㄓㄨㄥˇ ㄓㄨㄥˇ ㄓㄣ ㄅㄠˇ ㄏㄨㄛˋ ㄈㄨˋ ㄧㄣˇ ㄕˊ ㄖㄨˊ ㄕˋ ㄈㄥˋ ㄕˋ ㄓㄜˇ ㄨㄟˋ ㄌㄞˊ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄐㄧㄝˊ ㄓㄨㄥ ㄔㄤˊ ㄗㄞˋ ㄓㄨ ㄊㄧㄢ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ ㄖㄨㄛˋ ㄊㄧㄢ ㄈㄨˊ ㄐㄧㄣˋ ㄒㄧㄚˋ ㄕㄥ ㄖㄣˊ ㄐㄧㄢ ㄧㄡˊ ㄅㄞˇ ㄑㄧㄢ ㄐㄧㄝˊ ㄔㄤˊ ㄨㄟˊ ㄉㄧˋ ㄨㄤˊ ㄋㄥˊ ㄧˋ ㄙㄨˋ ㄇㄧㄥˋ ㄧㄣ ㄍㄨㄛˇ ㄅㄣˇ ㄇㄛˋ ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄖㄨˊ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧㄡˇ ㄖㄨˊ ㄘˇ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄉㄚˋ ㄨㄟ ㄕㄣˊ ㄌㄧˋ ㄍㄨㄤˇ ㄌㄧˋ ㄓㄨㄥˋ ㄕㄥ ㄖㄨˇ ㄉㄥˇ ㄓㄨ ㄆㄨˊ ㄙㄚˋ ㄉㄤ ㄐㄧˋ ㄕˋ ㄐㄧㄥ ㄍㄨㄤˇ ㄒㄩㄢ ㄌㄧㄡˊ ㄅㄨˋ"],["定自在王白佛言：「世尊！願不有慮。我等千萬億菩薩摩訶薩，必能承佛威神，廣演是經於閻浮提，利益眾生。」","ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄩㄢˋ ㄅㄨˋ ㄧㄡˇ ㄌㄩˋ ㄨㄛˇ ㄉㄥˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄅㄧˋ ㄋㄥˊ ㄔㄥˊ ㄈㄛˊ ㄨㄟ ㄕㄣˊ ㄍㄨㄤˇ ㄧㄢˇ ㄕˋ ㄐㄧㄥ ㄩˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄌㄧˋ ㄧˋ ㄓㄨㄥˋ ㄕㄥ"],["定自在王菩薩白世尊已，合掌恭敬，作禮而退。","ㄉㄧㄥˋ ㄗˋ ㄗㄞˋ ㄨㄤˊ ㄆㄨˊ ㄙㄚˋ ㄅㄛˊ ㄕˋ ㄗㄨㄣ ㄧˇ ㄏㄜˊ ㄓㄤˇ ㄍㄨㄥ ㄐㄧㄥˋ ㄗㄨㄛˋ ㄌㄧˇ ㄦˊ ㄊㄨㄟˋ"],["爾時，四方天王，俱從座起，合掌恭敬，白佛言：「世尊！地藏菩薩於久遠劫來，發如是大願，云何至今，猶度未絕，更發廣大誓言？唯願世尊，為我等說。」","ㄦˇ ㄕˊ ㄙˋ ㄈㄤ ㄊㄧㄢ ㄨㄤˊ ㄐㄩˋ ㄘㄨㄥˊ ㄗㄨㄛˋ ㄑㄧˇ ㄏㄜˊ ㄓㄤˇ ㄍㄨㄥ ㄐㄧㄥˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄩˊ ㄐㄧㄡˇ ㄩㄢˇ ㄐㄧㄝˊ ㄌㄞˊ ㄈㄚ ㄖㄨˊ ㄕˋ ㄉㄚˋ ㄩㄢˋ ㄩㄣˊ ㄏㄜˊ ㄓˋ ㄐㄧㄣ ㄧㄡˊ ㄉㄨˋ ㄨㄟˋ ㄐㄩㄝˊ ㄍㄥˋ ㄈㄚ ㄍㄨㄤˇ ㄉㄚˋ ㄕˋ ㄧㄢˊ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄨㄟˋ ㄨㄛˇ ㄉㄥˇ ㄕㄨㄛ"],["佛告四天王：「善哉！善哉！吾今為汝，及未來現在天人眾等，廣利益故，說地藏菩薩於娑婆世界，閻浮提內，生死道中，慈哀救拔，度脫一切罪苦眾生方便之事。」","ㄈㄛˊ ㄍㄠˋ ㄙˋ ㄊㄧㄢ ㄨㄤˊ ㄕㄢˋ ㄗㄞ ㄕㄢˋ ㄗㄞ ㄨˊ ㄐㄧㄣ ㄨㄟˋ ㄖㄨˇ ㄐㄧˊ ㄨㄟˋ ㄌㄞˊ ㄒㄧㄢˋ ㄗㄞˋ ㄊㄧㄢ ㄖㄣˊ ㄓㄨㄥˋ ㄉㄥˇ ㄍㄨㄤˇ ㄌㄧˋ ㄧˋ ㄍㄨˋ ㄕㄨㄛ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄩˊ ㄙㄨㄛ ㄆㄛˊ ㄕˋ ㄐㄧㄝˋ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄋㄟˋ ㄕㄥ ㄙˇ ㄉㄠˋ ㄓㄨㄥ ㄘˊ ㄞ ㄐㄧㄡˋ ㄅㄚˊ ㄉㄨˋ ㄊㄨㄛ ㄧ ㄑㄧㄝˋ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄈㄤ ㄅㄧㄢˋ ㄓ ㄕˋ"],["四天王言：「唯然，世尊！願樂欲聞。」","ㄙˋ ㄊㄧㄢ ㄨㄤˊ ㄧㄢˊ ㄨㄟˊ ㄖㄢˊ ㄕˋ ㄗㄨㄣ ㄩㄢˋ ㄧㄠˋ ㄩˋ ㄨㄣˊ"],["佛告四天王：「地藏菩薩久遠劫來，迄至於今，度脫眾生，猶未畢願。慈愍此世罪苦眾生，復觀未來無量劫中，因蔓不斷，以是之故，又發重願。如是菩薩，於娑婆世界，閻浮提中，百千萬億方便，而為教化。","ㄈㄛˊ ㄍㄠˋ ㄙˋ ㄊㄧㄢ ㄨㄤˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄐㄧㄡˇ ㄩㄢˇ ㄐㄧㄝˊ ㄌㄞˊ ㄑㄧˋ ㄓˋ ㄩˊ ㄐㄧㄣ ㄉㄨˋ ㄊㄨㄛ ㄓㄨㄥˋ ㄕㄥ ㄧㄡˊ ㄨㄟˋ ㄅㄧˋ ㄩㄢˋ ㄘˊ ㄇㄧㄣˇ ㄘˇ ㄕˋ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄈㄨˋ ㄍㄨㄢ ㄨㄟˋ ㄌㄞˊ ㄨˊ ㄌㄧㄤˋ ㄐㄧㄝˊ ㄓㄨㄥ ㄧㄣ ㄇㄢˋ ㄅㄨˋ ㄉㄨㄢˋ ㄧˇ ㄕˋ ㄓ ㄍㄨˋ ㄧㄡˋ ㄈㄚ ㄓㄨㄥˋ ㄩㄢˋ ㄖㄨˊ ㄕˋ ㄆㄨˊ ㄙㄚˋ ㄩˊ ㄙㄨㄛ ㄆㄛˊ ㄕˋ ㄐㄧㄝˋ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄓㄨㄥ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄈㄤ ㄅㄧㄢˋ ㄦˊ ㄨㄟˊ ㄐㄧㄠˋ ㄏㄨㄚˋ"],["「四天王！地藏菩薩若遇殺生者，說宿殃短命報。若遇竊盜者，說貧窮苦楚報。若遇邪婬者，說雀鴿鴛鴦報。若遇惡口者，說眷屬鬥諍報。若遇毀謗者，說無舌瘡口報。若遇瞋恚者，說醜陋癃殘報。若遇慳吝者，說所求違願報。若遇飲食無度者，說飢渴咽病報。若遇畋獵恣情者，說驚狂喪命報。若遇悖逆父母者，說天地災殺報。若遇燒山林木者，說狂迷取死報。若遇前後父母惡毒者，說返生鞭撻現受報。若遇網捕生雛者，說骨肉分離報。若遇毀謗三寶者，說盲聾瘖啞報。若遇輕法慢教者，說永處惡道報。若遇破用常住者，說億劫輪迴地獄報。若遇污梵誣僧者，說永在畜生報。若遇湯火斬斫傷生者，說輪迴遞償報。若遇破戒犯齋者，說禽獸飢餓報。若遇非理毀用者，說所求闕絕報。若遇吾我貢高者，說卑使下賤報。若遇兩舌鬥亂者，說無舌百舌報。若遇邪見者，說邊地受生報。","ㄙˋ ㄊㄧㄢ ㄨㄤˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄖㄨㄛˋ ㄩˋ ㄕㄚ ㄕㄥ ㄓㄜˇ ㄕㄨㄛ ㄙㄨˋ ㄧㄤ ㄉㄨㄢˇ ㄇㄧㄥˋ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄑㄧㄝˋ ㄉㄠˋ ㄓㄜˇ ㄕㄨㄛ ㄆㄧㄣˊ ㄑㄩㄥˊ ㄎㄨˇ ㄔㄨˇ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄒㄧㄝˊ ㄧㄣˊ ㄓㄜˇ ㄕㄨㄛ ㄑㄩㄝˋ ㄍㄜ ㄩㄢ ㄧㄤ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄜˋ ㄎㄡˇ ㄓㄜˇ ㄕㄨㄛ ㄐㄩㄢˋ ㄕㄨˇ ㄉㄡˋ ㄓㄥ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄏㄨㄟˇ ㄅㄤˋ ㄓㄜˇ ㄕㄨㄛ ㄨˊ ㄕㄜˊ ㄔㄨㄤ ㄎㄡˇ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄔㄣ ㄏㄨㄟˋ ㄓㄜˇ ㄕㄨㄛ ㄔㄡˇ ㄌㄡˋ ㄌㄨㄥˊ ㄘㄢˊ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄑㄧㄢ ㄌㄧㄣˋ ㄓㄜˇ ㄕㄨㄛ ㄙㄨㄛˇ ㄑㄧㄡˊ ㄨㄟˊ ㄩㄢˋ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄧㄣˇ ㄕˊ ㄨˊ ㄉㄨˋ ㄓㄜˇ ㄕㄨㄛ ㄐㄧ ㄎㄜˇ ㄧㄢ ㄅㄧㄥˋ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄊㄧㄢˊ ㄌㄧㄝˋ ㄗˋ ㄑㄧㄥˊ ㄓㄜˇ ㄕㄨㄛ ㄐㄧㄥ ㄎㄨㄤˊ ㄙㄤˋ ㄇㄧㄥˋ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄅㄟˋ ㄋㄧˋ ㄈㄨˋ ㄇㄨˇ ㄓㄜˇ ㄕㄨㄛ ㄊㄧㄢ ㄉㄧˋ ㄗㄞ ㄕㄚ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄕㄠ ㄕㄢ ㄌㄧㄣˊ ㄇㄨˋ ㄓㄜˇ ㄕㄨㄛ ㄎㄨㄤˊ ㄇㄧˊ ㄑㄩˇ ㄙˇ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄑㄧㄢˊ ㄏㄡˋ ㄈㄨˋ ㄇㄨˇ ㄜˋ ㄉㄨˊ ㄓㄜˇ ㄕㄨㄛ ㄈㄢˇ ㄕㄥ ㄅㄧㄢ ㄊㄚˋ ㄒㄧㄢˋ ㄕㄡˋ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄨㄤˇ ㄅㄨˇ ㄕㄥ ㄔㄨˊ ㄓㄜˇ ㄕㄨㄛ ㄍㄨˇ ㄖㄡˋ ㄈㄣ ㄌㄧˊ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄏㄨㄟˇ ㄅㄤˋ ㄙㄢ ㄅㄠˇ ㄓㄜˇ ㄕㄨㄛ ㄇㄤˊ ㄌㄨㄥˊ ㄧㄣ ㄧㄚˇ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄑㄧㄥ ㄈㄚˇ ㄇㄢˋ ㄐㄧㄠˋ ㄓㄜˇ ㄕㄨㄛ ㄩㄥˇ ㄔㄨˇ ㄜˋ ㄉㄠˋ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄆㄛˋ ㄩㄥˋ ㄔㄤˊ ㄓㄨˋ ㄓㄜˇ ㄕㄨㄛ ㄧˋ ㄐㄧㄝˊ ㄌㄨㄣˊ ㄏㄨㄟˊ ㄉㄧˋ ㄩˋ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄨ ㄈㄢˋ ㄨ ㄙㄥ ㄓㄜˇ ㄕㄨㄛ ㄩㄥˇ ㄗㄞˋ ㄔㄨˋ ㄕㄥ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄊㄤ ㄏㄨㄛˇ ㄓㄢˇ ㄓㄨㄛˊ ㄕㄤ ㄕㄥ ㄓㄜˇ ㄕㄨㄛ ㄌㄨㄣˊ ㄏㄨㄟˊ ㄉㄧˋ ㄔㄤˊ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄆㄛˋ ㄐㄧㄝˋ ㄈㄢˋ ㄓㄞ ㄓㄜˇ ㄕㄨㄛ ㄑㄧㄣˊ ㄕㄡˋ ㄐㄧ ㄜˋ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄈㄟ ㄌㄧˇ ㄏㄨㄟˇ ㄩㄥˋ ㄓㄜˇ ㄕㄨㄛ ㄙㄨㄛˇ ㄑㄧㄡˊ ㄑㄩㄝ ㄐㄩㄝˊ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄨˊ ㄨㄛˇ ㄍㄨㄥˋ ㄍㄠ ㄓㄜˇ ㄕㄨㄛ ㄅㄟ ㄕˇ ㄒㄧㄚˋ ㄐㄧㄢˋ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄌㄧㄤˇ ㄕㄜˊ ㄉㄡˋ ㄌㄨㄢˋ ㄓㄜˇ ㄕㄨㄛ ㄨˊ ㄕㄜˊ ㄅㄞˇ ㄕㄜˊ ㄅㄠˋ ㄖㄨㄛˋ ㄩˋ ㄒㄧㄝˊ ㄐㄧㄢˋ ㄓㄜˇ ㄕㄨㄛ ㄅㄧㄢ ㄉㄧˋ ㄕㄡˋ ㄕㄥ ㄅㄠˋ"],["「如是等閻浮提眾生，身口意業，惡習結果，百千報應，今粗略說。如是等閻浮提眾生，業感差別，地藏菩薩百千方便，而教化之。是諸眾生，先受如是等報，後墮地獄，動經劫數，無有出期。是故汝等，護人護國，無令是諸眾業，迷惑眾生。」","ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄓㄨㄥˋ ㄕㄥ ㄕㄣ ㄎㄡˇ ㄧˋ ㄧㄝˋ ㄜˋ ㄒㄧˊ ㄐㄧㄝˊ ㄍㄨㄛˇ ㄅㄞˇ ㄑㄧㄢ ㄅㄠˋ ㄧㄥˋ ㄐㄧㄣ ㄘㄨ ㄌㄩㄝˋ ㄕㄨㄛ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄓㄨㄥˋ ㄕㄥ ㄧㄝˋ ㄍㄢˇ ㄔㄚ ㄅㄧㄝˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄅㄞˇ ㄑㄧㄢ ㄈㄤ ㄅㄧㄢˋ ㄦˊ ㄐㄧㄠˋ ㄏㄨㄚˋ ㄓ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄒㄧㄢ ㄕㄡˋ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄠˋ ㄏㄡˋ ㄉㄨㄛˋ ㄉㄧˋ ㄩˋ ㄉㄨㄥˋ ㄐㄧㄥ ㄐㄧㄝˊ ㄕㄨˋ ㄨˊ ㄧㄡˇ ㄔㄨ ㄑㄧˊ ㄕˋ ㄍㄨˋ ㄖㄨˇ ㄉㄥˇ ㄏㄨˋ ㄖㄣˊ ㄏㄨˋ ㄍㄨㄛˊ ㄨˊ ㄌㄧㄥˋ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄧㄝˋ ㄇㄧˊ ㄏㄨㄛˋ ㄓㄨㄥˋ ㄕㄥ"],["四天王聞已，涕淚悲歎，合掌而退。","ㄙˋ ㄊㄧㄢ ㄨㄤˊ ㄨㄣˊ ㄧˇ ㄊㄧˋ ㄌㄟˋ ㄅㄟ ㄊㄢˋ ㄏㄜˊ ㄓㄤˇ ㄦˊ ㄊㄨㄟˋ"]]},{"t":"地獄名號品第五","p":[["爾時，普賢菩薩摩訶薩白地藏菩薩言：「仁者！願為天龍四眾，及未來現在一切眾生，說娑婆世界及閻浮提罪苦眾生，所受報處地獄名號，及惡報等事，使未來世末法眾生，知是果報。」","ㄦˇ ㄕˊ ㄆㄨˇ ㄒㄧㄢˊ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄅㄛˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧㄢˊ ㄖㄣˊ ㄓㄜˇ ㄩㄢˋ ㄨㄟˋ ㄊㄧㄢ ㄌㄨㄥˊ ㄙˋ ㄓㄨㄥˋ ㄐㄧˊ ㄨㄟˋ ㄌㄞˊ ㄒㄧㄢˋ ㄗㄞˋ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄕㄨㄛ ㄙㄨㄛ ㄆㄛˊ ㄕˋ ㄐㄧㄝˋ ㄐㄧˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄙㄨㄛˇ ㄕㄡˋ ㄅㄠˋ ㄔㄨˋ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄏㄠˋ ㄐㄧˊ ㄜˋ ㄅㄠˋ ㄉㄥˇ ㄕˋ ㄕˇ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄇㄛˋ ㄈㄚˇ ㄓㄨㄥˋ ㄕㄥ ㄓ ㄕˋ ㄍㄨㄛˇ ㄅㄠˋ"],["地藏答言：「仁者！我今承佛威神，及大士之力，略說地獄名號，及罪報惡報之事。仁者，閻浮提東方有山，號曰鐵圍，其山黑邃，無日月光。有大地獄，號極無間。又有地獄，名大阿鼻。復有地獄，名曰四角。復有地獄，名曰飛刀。復有地獄，名曰火箭。復有地獄，名曰夾山。復有地獄，名曰通槍。復有地獄，名曰鐵車。復有地獄，名曰鐵床。復有地獄，名曰鐵牛。復有地獄，名曰鐵衣。復有地獄，名曰千刃。復有地獄，名曰鐵驢。復有地獄，名曰烊銅。復有地獄，名曰抱柱。復有地獄，名曰流火。復有地獄，名曰耕舌。復有地獄，名曰剉首。復有地獄，名曰燒腳。復有地獄，名曰啗眼。復有地獄，名曰鐵丸。復有地獄，名曰諍論。復有地獄，名曰鐵鈇。復有地獄，名曰多瞋。」","ㄉㄧˋ ㄗㄤˋ ㄉㄚˊ ㄧㄢˊ ㄖㄣˊ ㄓㄜˇ ㄨㄛˇ ㄐㄧㄣ ㄔㄥˊ ㄈㄛˊ ㄨㄟ ㄕㄣˊ ㄐㄧˊ ㄉㄚˋ ㄕˋ ㄓ ㄌㄧˋ ㄌㄩㄝˋ ㄕㄨㄛ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄏㄠˋ ㄐㄧˊ ㄗㄨㄟˋ ㄅㄠˋ ㄜˋ ㄅㄠˋ ㄓ ㄕˋ ㄖㄣˊ ㄓㄜˇ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄉㄨㄥ ㄈㄤ ㄧㄡˇ ㄕㄢ ㄏㄠˋ ㄩㄝ ㄊㄧㄝˇ ㄨㄟˊ ㄑㄧˊ ㄕㄢ ㄏㄟ ㄙㄨㄟˋ ㄨˊ ㄖˋ ㄩㄝˋ ㄍㄨㄤ ㄧㄡˇ ㄉㄚˋ ㄉㄧˋ ㄩˋ ㄏㄠˋ ㄐㄧˊ ㄨˊ ㄐㄧㄢˋ ㄧㄡˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄉㄚˋ ㄚ ㄅㄧˊ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄙˋ ㄐㄧㄠˇ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄈㄟ ㄉㄠ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄏㄨㄛˇ ㄐㄧㄢˋ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄐㄧㄚˊ ㄕㄢ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄊㄨㄥ ㄑㄧㄤ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄊㄧㄝˇ ㄔㄜ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄊㄧㄝˇ ㄔㄨㄤˊ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄊㄧㄝˇ ㄋㄧㄡˊ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄊㄧㄝˇ ㄧ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄑㄧㄢ ㄖㄣˋ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄊㄧㄝˇ ㄌㄩˊ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄧㄤˊ ㄊㄨㄥˊ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄅㄠˋ ㄓㄨˋ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄌㄧㄡˊ ㄏㄨㄛˇ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄍㄥ ㄕㄜˊ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄘㄨㄛˋ ㄕㄡˇ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄕㄠ ㄐㄧㄠˇ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄉㄢˋ ㄧㄢˇ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄊㄧㄝˇ ㄨㄢˊ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄓㄥ ㄌㄨㄣˋ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄊㄧㄝˇ ㄈㄨ ㄈㄨˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄇㄧㄥˊ ㄩㄝ ㄉㄨㄛ ㄔㄣ"],["地藏白言：「仁者！鐵圍之內，有如是等地獄，其數無限。更有叫喚地獄、拔舌地獄、糞尿地獄、銅鎖地獄、火象地獄、火狗地獄、火馬地獄、火牛地獄、火山地獄、火石地獄、火床地獄、火梁地獄、火鷹地獄、鋸牙地獄、剝皮地獄、飲血地獄、燒手地獄、燒腳地獄、倒刺地獄、火屋地獄、鐵屋地獄、火狼地獄。如是等地獄，其中各各復有諸小地獄，或一或二，或三或四，乃至百千。其中名號，各各不同。」","ㄉㄧˋ ㄗㄤˋ ㄅㄛˊ ㄧㄢˊ ㄖㄣˊ ㄓㄜˇ ㄊㄧㄝˇ ㄨㄟˊ ㄓ ㄋㄟˋ ㄧㄡˇ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄉㄧˋ ㄩˋ ㄑㄧˊ ㄕㄨˋ ㄨˊ ㄒㄧㄢˋ ㄍㄥˋ ㄧㄡˇ ㄐㄧㄠˋ ㄏㄨㄢˋ ㄉㄧˋ ㄩˋ ㄅㄚˊ ㄕㄜˊ ㄉㄧˋ ㄩˋ ㄈㄣˋ ㄋㄧㄠˋ ㄉㄧˋ ㄩˋ ㄊㄨㄥˊ ㄙㄨㄛˇ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄒㄧㄤˋ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄍㄡˇ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄇㄚˇ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄋㄧㄡˊ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄕㄢ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄕˊ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄔㄨㄤˊ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄌㄧㄤˊ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄧㄥ ㄉㄧˋ ㄩˋ ㄐㄩˋ ㄧㄚˊ ㄉㄧˋ ㄩˋ ㄅㄛ ㄆㄧˊ ㄉㄧˋ ㄩˋ ㄧㄣˇ ㄒㄧㄝˇ ㄉㄧˋ ㄩˋ ㄕㄠ ㄕㄡˇ ㄉㄧˋ ㄩˋ ㄕㄠ ㄐㄧㄠˇ ㄉㄧˋ ㄩˋ ㄉㄠˋ ㄘˋ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄨ ㄉㄧˋ ㄩˋ ㄊㄧㄝˇ ㄨ ㄉㄧˋ ㄩˋ ㄏㄨㄛˇ ㄌㄤˊ ㄉㄧˋ ㄩˋ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄉㄧˋ ㄩˋ ㄑㄧˊ ㄓㄨㄥ ㄍㄜˋ ㄍㄜˋ ㄈㄨˋ ㄧㄡˇ ㄓㄨ ㄒㄧㄠˇ ㄉㄧˋ ㄩˋ ㄏㄨㄛˋ ㄧ ㄏㄨㄛˋ ㄦˋ ㄏㄨㄛˋ ㄙㄢ ㄏㄨㄛˋ ㄙˋ ㄋㄞˇ ㄓˋ ㄅㄞˇ ㄑㄧㄢ ㄑㄧˊ ㄓㄨㄥ ㄇㄧㄥˊ ㄏㄠˋ ㄍㄜˋ ㄍㄜˋ ㄅㄨˋ ㄊㄨㄥˊ"],["地藏菩薩告普賢菩薩言：「仁者！此者皆是南閻浮提行惡眾生，業感如是。業力甚大，能敵須彌，能深巨海，能障聖道。是故眾生莫輕小惡，以為無罪，死後有報，纖毫受之。父子至親，歧路各別，縱然相逢，無肯代受。我今承佛威力，略說地獄罪報之事。唯願仁者，暫聽是言。」","ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄍㄠˋ ㄆㄨˇ ㄒㄧㄢˊ ㄆㄨˊ ㄙㄚˋ ㄧㄢˊ ㄖㄣˊ ㄓㄜˇ ㄘˇ ㄓㄜˇ ㄐㄧㄝ ㄕˋ ㄋㄢˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄒㄧㄥˊ ㄜˋ ㄓㄨㄥˋ ㄕㄥ ㄧㄝˋ ㄍㄢˇ ㄖㄨˊ ㄕˋ ㄧㄝˋ ㄌㄧˋ ㄕㄣˋ ㄉㄚˋ ㄋㄥˊ ㄉㄧˊ ㄒㄩ ㄇㄧˊ ㄋㄥˊ ㄕㄣ ㄐㄩˋ ㄏㄞˇ ㄋㄥˊ ㄓㄤˋ ㄕㄥˋ ㄉㄠˋ ㄕˋ ㄍㄨˋ ㄓㄨㄥˋ ㄕㄥ ㄇㄛˋ ㄑㄧㄥ ㄒㄧㄠˇ ㄜˋ ㄧˇ ㄨㄟˊ ㄨˊ ㄗㄨㄟˋ ㄙˇ ㄏㄡˋ ㄧㄡˇ ㄅㄠˋ ㄒㄧㄢ ㄏㄠˊ ㄕㄡˋ ㄓ ㄈㄨˋ ㄗˇ ㄓˋ ㄑㄧㄣ ㄑㄧˊ ㄌㄨˋ ㄍㄜˋ ㄅㄧㄝˊ ㄗㄨㄥˋ ㄖㄢˊ ㄒㄧㄤ ㄈㄥˊ ㄨˊ ㄎㄣˇ ㄉㄞˋ ㄕㄡˋ ㄨㄛˇ ㄐㄧㄣ ㄔㄥˊ ㄈㄛˊ ㄨㄟ ㄌㄧˋ ㄌㄩㄝˋ ㄕㄨㄛ ㄉㄧˋ ㄩˋ ㄗㄨㄟˋ ㄅㄠˋ ㄓ ㄕˋ ㄨㄟˊ ㄩㄢˋ ㄖㄣˊ ㄓㄜˇ ㄓㄢˋ ㄊㄧㄥ ㄕˋ ㄧㄢˊ"],["普賢答言：「吾已久知三惡道報，望仁者說，令後世末法一切惡行眾生，聞仁者說，使令歸佛。」地藏白言：「仁者！地獄罪報，其事如是：或有地獄，取罪人舌，使牛耕之。或有地獄，取罪人心，夜叉食之。或有地獄，鑊湯盛沸，煮罪人身。或有地獄，赤燒銅柱，使罪人抱。或有地獄，使諸火燒，趁及罪人。或有地獄，一向寒冰。或有地獄，無限糞尿。或有地獄，純飛鈒鑗。或有地獄，多攢火槍。或有地獄，唯撞胸背。或有地獄，但燒手足。或有地獄，盤繳鐵蛇。或有地獄，驅逐鐵狗。或有地獄，盡駕鐵騾。仁者，如是等報，各各獄中，有百千種業道之器，無非是銅，是鐵，是石，是火。此四種物，眾業行感。若廣說地獄罪報等事，一一獄中，更有百千種苦楚，何況多獄。我今承佛威神，及仁者問，略說如是。若廣解說，窮劫不盡。」","ㄆㄨˇ ㄒㄧㄢˊ ㄉㄚˊ ㄧㄢˊ ㄨˊ ㄧˇ ㄐㄧㄡˇ ㄓ ㄙㄢ ㄜˋ ㄉㄠˋ ㄅㄠˋ ㄨㄤˋ ㄖㄣˊ ㄓㄜˇ ㄕㄨㄛ ㄌㄧㄥˋ ㄏㄡˋ ㄕˋ ㄇㄛˋ ㄈㄚˇ ㄧ ㄑㄧㄝˋ ㄜˋ ㄒㄧㄥˊ ㄓㄨㄥˋ ㄕㄥ ㄨㄣˊ ㄖㄣˊ ㄓㄜˇ ㄕㄨㄛ ㄕˇ ㄌㄧㄥˋ ㄍㄨㄟ ㄈㄛˊ ㄉㄧˋ ㄗㄤˋ ㄅㄛˊ ㄧㄢˊ ㄖㄣˊ ㄓㄜˇ ㄉㄧˋ ㄩˋ ㄗㄨㄟˋ ㄅㄠˋ ㄑㄧˊ ㄕˋ ㄖㄨˊ ㄕˋ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄑㄩˇ ㄗㄨㄟˋ ㄖㄣˊ ㄕㄜˊ ㄕˇ ㄋㄧㄡˊ ㄍㄥ ㄓ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄑㄩˇ ㄗㄨㄟˋ ㄖㄣˊ ㄒㄧㄣ ㄧㄝˋ ㄔㄚ ㄕˊ ㄓ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄏㄨㄛˋ ㄊㄤ ㄕㄥˋ ㄈㄟˋ ㄓㄨˇ ㄗㄨㄟˋ ㄖㄣˊ ㄕㄣ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄔˋ ㄕㄠ ㄊㄨㄥˊ ㄓㄨˋ ㄕˇ ㄗㄨㄟˋ ㄖㄣˊ ㄅㄠˋ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄕˇ ㄓㄨ ㄏㄨㄛˇ ㄕㄠ ㄔㄣˋ ㄐㄧˊ ㄗㄨㄟˋ ㄖㄣˊ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄧ ㄒㄧㄤˋ ㄏㄢˊ ㄅㄧㄥ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄨˊ ㄒㄧㄢˋ ㄈㄣˋ ㄋㄧㄠˋ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄔㄨㄣˊ ㄈㄟ ㄐㄧˊ ㄌㄧˊ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄉㄨㄛ ㄘㄨㄢˊ ㄏㄨㄛˇ ㄑㄧㄤ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄨㄟˊ ㄓㄨㄤˋ ㄒㄩㄥ ㄅㄟˋ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄉㄢˋ ㄕㄠ ㄕㄡˇ ㄗㄨˊ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄆㄢˊ ㄐㄧㄠˇ ㄊㄧㄝˇ ㄕㄜˊ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄑㄩ ㄓㄨˊ ㄊㄧㄝˇ ㄍㄡˇ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄧˋ ㄩˋ ㄐㄧㄣˋ ㄐㄧㄚˋ ㄊㄧㄝˇ ㄌㄨㄛˊ ㄖㄣˊ ㄓㄜˇ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄠˋ ㄍㄜˋ ㄍㄜˋ ㄩˋ ㄓㄨㄥ ㄧㄡˇ ㄅㄞˇ ㄑㄧㄢ ㄓㄨㄥˇ ㄧㄝˋ ㄉㄠˋ ㄓ ㄑㄧˋ ㄨˊ ㄈㄟ ㄕˋ ㄊㄨㄥˊ ㄕˋ ㄊㄧㄝˇ ㄕˋ ㄕˊ ㄕˋ ㄏㄨㄛˇ ㄘˇ ㄙˋ ㄓㄨㄥˇ ㄨˋ ㄓㄨㄥˋ ㄧㄝˋ ㄒㄧㄥˊ ㄍㄢˇ ㄖㄨㄛˋ ㄍㄨㄤˇ ㄕㄨㄛ ㄉㄧˋ ㄩˋ ㄗㄨㄟˋ ㄅㄠˋ ㄉㄥˇ ㄕˋ ㄧ ㄧ ㄩˋ ㄓㄨㄥ ㄍㄥˋ ㄧㄡˇ ㄅㄞˇ ㄑㄧㄢ ㄓㄨㄥˇ ㄎㄨˇ ㄔㄨˇ ㄏㄜˊ ㄎㄨㄤˋ ㄉㄨㄛ ㄩˋ ㄨㄛˇ ㄐㄧㄣ ㄔㄥˊ ㄈㄛˊ ㄨㄟ ㄕㄣˊ ㄐㄧˊ ㄖㄣˊ ㄓㄜˇ ㄨㄣˋ ㄌㄩㄝˋ ㄕㄨㄛ ㄖㄨˊ ㄕˋ ㄖㄨㄛˋ ㄍㄨㄤˇ ㄐㄧㄝˇ ㄕㄨㄛ ㄑㄩㄥˊ ㄐㄧㄝˊ ㄅㄨˋ ㄐㄧㄣˋ"]]},{"t":"如來讚歎品第六","p":[["爾時，世尊舉身放大光明，遍照百千萬億恆河沙等諸佛世界，出大音聲，普告諸佛世界一切諸菩薩摩訶薩，及天龍鬼神、人、非人等：「聽吾今日稱揚讚歎地藏菩薩摩訶薩，於十方世界，現大不可思議威神慈悲之力，救護一切罪苦之事。吾滅度後，汝等諸菩薩大士，及天龍鬼神等，廣作方便，衛護是經，令一切眾生，證涅槃樂。」","ㄦˇ ㄕˊ ㄕˋ ㄗㄨㄣ ㄐㄩˇ ㄕㄣ ㄈㄤˋ ㄉㄚˋ ㄍㄨㄤ ㄇㄧㄥˊ ㄅㄧㄢˋ ㄓㄠˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄏㄥˊ ㄏㄜˊ ㄕㄚ ㄉㄥˇ ㄓㄨ ㄈㄛˊ ㄕˋ ㄐㄧㄝˋ ㄔㄨ ㄉㄚˋ ㄧㄣ ㄕㄥ ㄆㄨˇ ㄍㄠˋ ㄓㄨ ㄈㄛˊ ㄕˋ ㄐㄧㄝˋ ㄧ ㄑㄧㄝˋ ㄓㄨ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄐㄧˊ ㄊㄧㄢ ㄌㄨㄥˊ ㄍㄨㄟˇ ㄕㄣˊ ㄖㄣˊ ㄈㄟ ㄖㄣˊ ㄉㄥˇ ㄊㄧㄥ ㄨˊ ㄐㄧㄣ ㄖˋ ㄔㄥ ㄧㄤˊ ㄗㄢˋ ㄊㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄩˊ ㄕˊ ㄈㄤ ㄕˋ ㄐㄧㄝˋ ㄒㄧㄢˋ ㄉㄚˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄨㄟ ㄕㄣˊ ㄘˊ ㄅㄟ ㄓ ㄌㄧˋ ㄐㄧㄡˋ ㄏㄨˋ ㄧ ㄑㄧㄝˋ ㄗㄨㄟˋ ㄎㄨˇ ㄓ ㄕˋ ㄨˊ ㄇㄧㄝˋ ㄉㄨˋ ㄏㄡˋ ㄖㄨˇ ㄉㄥˇ ㄓㄨ ㄆㄨˊ ㄙㄚˋ ㄉㄚˋ ㄕˋ ㄐㄧˊ ㄊㄧㄢ ㄌㄨㄥˊ ㄍㄨㄟˇ ㄕㄣˊ ㄉㄥˇ ㄍㄨㄤˇ ㄗㄨㄛˋ ㄈㄤ ㄅㄧㄢˋ ㄨㄟˋ ㄏㄨˋ ㄕˋ ㄐㄧㄥ ㄌㄧㄥˋ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄓㄥˋ ㄋㄧㄝˋ ㄆㄢˊ ㄌㄜˋ"],["說是語已，會中有一菩薩，名曰普廣，合掌恭敬，而白佛言：「今見世尊讚歎地藏菩薩，有如是不可思議大威神德。唯願世尊為未來世末法眾生，宣說地藏菩薩利益人天因果等事，使諸天龍八部，及未來世眾生，頂受佛語。」","ㄕㄨㄛ ㄕˋ ㄩˇ ㄧˇ ㄏㄨㄟˋ ㄓㄨㄥ ㄧㄡˇ ㄧ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄩㄝ ㄆㄨˇ ㄍㄨㄤˇ ㄏㄜˊ ㄓㄤˇ ㄍㄨㄥ ㄐㄧㄥˋ ㄦˊ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄐㄧㄣ ㄐㄧㄢˋ ㄕˋ ㄗㄨㄣ ㄗㄢˋ ㄊㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧㄡˇ ㄖㄨˊ ㄕˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄉㄚˋ ㄨㄟ ㄕㄣˊ ㄉㄜˊ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄨㄟˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄇㄛˋ ㄈㄚˇ ㄓㄨㄥˋ ㄕㄥ ㄒㄩㄢ ㄕㄨㄛ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄌㄧˋ ㄧˋ ㄖㄣˊ ㄊㄧㄢ ㄧㄣ ㄍㄨㄛˇ ㄉㄥˇ ㄕˋ ㄕˇ ㄓㄨ ㄊㄧㄢ ㄌㄨㄥˊ ㄅㄚ ㄅㄨˋ ㄐㄧˊ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥˋ ㄕㄥ ㄉㄧㄥˇ ㄕㄡˋ ㄈㄛˊ ㄩˇ"],["爾時，世尊告普廣菩薩及四眾等：「諦聽！諦聽！吾當為汝略說地藏菩薩利益人天福德之事。」","ㄦˇ ㄕˊ ㄕˋ ㄗㄨㄣ ㄍㄠˋ ㄆㄨˇ ㄍㄨㄤˇ ㄆㄨˊ ㄙㄚˋ ㄐㄧˊ ㄙˋ ㄓㄨㄥˋ ㄉㄥˇ ㄉㄧˋ ㄊㄧㄥ ㄉㄧˋ ㄊㄧㄥ ㄨˊ ㄉㄤ ㄨㄟˋ ㄖㄨˇ ㄌㄩㄝˋ ㄕㄨㄛ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄌㄧˋ ㄧˋ ㄖㄣˊ ㄊㄧㄢ ㄈㄨˊ ㄉㄜˊ ㄓ ㄕˋ"],["普廣白言：「唯然，世尊！願樂欲聞。」","ㄆㄨˇ ㄍㄨㄤˇ ㄅㄛˊ ㄧㄢˊ ㄨㄟˊ ㄖㄢˊ ㄕˋ ㄗㄨㄣ ㄩㄢˋ ㄧㄠˋ ㄩˋ ㄨㄣˊ"],["佛告普廣菩薩：「未來世中，若有善男子、善女人，聞是地藏菩薩摩訶薩名者，或合掌者、讚歎者、作禮者、戀慕者，是人超越三十劫罪。","ㄈㄛˊ ㄍㄠˋ ㄆㄨˇ ㄍㄨㄤˇ ㄆㄨˊ ㄙㄚˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄇㄧㄥˊ ㄓㄜˇ ㄏㄨㄛˋ ㄏㄜˊ ㄓㄤˇ ㄓㄜˇ ㄗㄢˋ ㄊㄢˋ ㄓㄜˇ ㄗㄨㄛˋ ㄌㄧˇ ㄓㄜˇ ㄌㄧㄢˋ ㄇㄨˋ ㄓㄜˇ ㄕˋ ㄖㄣˊ ㄔㄠ ㄩㄝˋ ㄙㄢ ㄕˊ ㄐㄧㄝˊ ㄗㄨㄟˋ"],["「普廣！若有善男子、善女人，或彩畫形像，或土石膠漆，金、銀、銅、鐵，作此菩薩，一瞻一禮者，是人百返生於三十三天，永不墮於惡道。假如天福盡故，下生人間，猶為國王，不失大利。若有女人，厭女人身，盡心供養地藏菩薩畫像，及土石膠漆銅鐵等像，如是日日不退，常以華、香、飲食、衣服、繒綵、幢旛、錢、寶物等供養。是善女人，盡此一報女身，百千萬劫，更不生有女人世界，何況復受？除非慈願力故，要受女身，度脫眾生。承斯供養地藏力故，及功德力，百千萬劫，不受女身。","ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄏㄨㄛˋ ㄘㄞˇ ㄏㄨㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄏㄨㄛˋ ㄊㄨˇ ㄕˊ ㄐㄧㄠ ㄑㄧ ㄐㄧㄣ ㄧㄣˊ ㄊㄨㄥˊ ㄊㄧㄝˇ ㄗㄨㄛˋ ㄘˇ ㄆㄨˊ ㄙㄚˋ ㄧ ㄓㄢ ㄧ ㄌㄧˇ ㄓㄜˇ ㄕˋ ㄖㄣˊ ㄅㄞˇ ㄈㄢˇ ㄕㄥ ㄩˊ ㄙㄢ ㄕˊ ㄙㄢ ㄊㄧㄢ ㄩㄥˇ ㄅㄨˋ ㄉㄨㄛˋ ㄩˊ ㄜˋ ㄉㄠˋ ㄐㄧㄚˇ ㄖㄨˊ ㄊㄧㄢ ㄈㄨˊ ㄐㄧㄣˋ ㄍㄨˋ ㄒㄧㄚˋ ㄕㄥ ㄖㄣˊ ㄐㄧㄢ ㄧㄡˊ ㄨㄟˊ ㄍㄨㄛˊ ㄨㄤˊ ㄅㄨˋ ㄕ ㄉㄚˋ ㄌㄧˋ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄩˇ ㄖㄣˊ ㄧㄢˋ ㄋㄩˇ ㄖㄣˊ ㄕㄣ ㄐㄧㄣˋ ㄒㄧㄣ ㄍㄨㄥˋ ㄧㄤˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄏㄨㄚˋ ㄒㄧㄤˋ ㄐㄧˊ ㄊㄨˇ ㄕˊ ㄐㄧㄠ ㄑㄧ ㄊㄨㄥˊ ㄊㄧㄝˇ ㄉㄥˇ ㄒㄧㄤˋ ㄖㄨˊ ㄕˋ ㄖˋ ㄖˋ ㄅㄨˋ ㄊㄨㄟˋ ㄔㄤˊ ㄧˇ ㄏㄨㄚ ㄒㄧㄤ ㄧㄣˇ ㄕˊ ㄧ ㄈㄨˊ ㄗㄥ ㄘㄞˇ ㄔㄨㄤˊ ㄈㄢ ㄑㄧㄢˊ ㄅㄠˇ ㄨˋ ㄉㄥˇ ㄍㄨㄥˋ ㄧㄤˋ ㄕˋ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄐㄧㄣˋ ㄘˇ ㄧ ㄅㄠˋ ㄋㄩˇ ㄕㄣ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄐㄧㄝˊ ㄍㄥˋ ㄅㄨˋ ㄕㄥ ㄧㄡˇ ㄋㄩˇ ㄖㄣˊ ㄕˋ ㄐㄧㄝˋ ㄏㄜˊ ㄎㄨㄤˋ ㄈㄨˋ ㄕㄡˋ ㄔㄨˊ ㄈㄟ ㄘˊ ㄩㄢˋ ㄌㄧˋ ㄍㄨˋ ㄧㄠˋ ㄕㄡˋ ㄋㄩˇ ㄕㄣ ㄉㄨˋ ㄊㄨㄛ ㄓㄨㄥˋ ㄕㄥ ㄔㄥˊ ㄙ ㄍㄨㄥˋ ㄧㄤˋ ㄉㄧˋ ㄗㄤˋ ㄌㄧˋ ㄍㄨˋ ㄐㄧˊ ㄍㄨㄥ ㄉㄜˊ ㄌㄧˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄐㄧㄝˊ ㄅㄨˋ ㄕㄡˋ ㄋㄩˇ ㄕㄣ"],["「復次，普廣！若有女人，厭是醜陋、多疾病者，但於地藏像前，志心瞻禮，食頃之間，是人千萬劫中，所受生身，相貌圓滿。是醜陋女人，如不厭女身，即百千萬億生中，常為王女，乃及王妃、宰輔大姓、大長者女，端正受生，諸相圓滿。由志心故，瞻禮地藏菩薩，獲福如是。","ㄈㄨˋ ㄘˋ ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄩˇ ㄖㄣˊ ㄧㄢˋ ㄕˋ ㄔㄡˇ ㄌㄡˋ ㄉㄨㄛ ㄐㄧˊ ㄅㄧㄥˋ ㄓㄜˇ ㄉㄢˋ ㄩˊ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄤˋ ㄑㄧㄢˊ ㄓˋ ㄒㄧㄣ ㄓㄢ ㄌㄧˇ ㄕˊ ㄑㄧㄥˇ ㄓ ㄐㄧㄢ ㄕˋ ㄖㄣˊ ㄑㄧㄢ ㄨㄢˋ ㄐㄧㄝˊ ㄓㄨㄥ ㄙㄨㄛˇ ㄕㄡˋ ㄕㄥ ㄕㄣ ㄒㄧㄤˋ ㄇㄠˋ ㄩㄢˊ ㄇㄢˇ ㄕˋ ㄔㄡˇ ㄌㄡˋ ㄋㄩˇ ㄖㄣˊ ㄖㄨˊ ㄅㄨˋ ㄧㄢˋ ㄋㄩˇ ㄕㄣ ㄐㄧˊ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄕㄥ ㄓㄨㄥ ㄔㄤˊ ㄨㄟˊ ㄨㄤˊ ㄋㄩˇ ㄋㄞˇ ㄐㄧˊ ㄨㄤˊ ㄈㄟ ㄗㄞˇ ㄈㄨˇ ㄉㄚˋ ㄒㄧㄥˋ ㄉㄚˋ ㄓㄤˇ ㄓㄜˇ ㄋㄩˇ ㄉㄨㄢ ㄓㄥˋ ㄕㄡˋ ㄕㄥ ㄓㄨ ㄒㄧㄤˋ ㄩㄢˊ ㄇㄢˇ ㄧㄡˊ ㄓˋ ㄒㄧㄣ ㄍㄨˋ ㄓㄢ ㄌㄧˇ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄏㄨㄛˋ ㄈㄨˊ ㄖㄨˊ ㄕˋ"],["「復次，普廣！若有善男子、善女人，能對菩薩像前，作諸伎樂，及歌詠讚歎，香華供養，乃至勸於一人多人，如是等輩，現在世中，及未來世，常得百千鬼神日夜衛護，不令惡事輒聞其耳，何況親受諸橫？","ㄈㄨˋ ㄘˋ ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄋㄥˊ ㄉㄨㄟˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄤˋ ㄑㄧㄢˊ ㄗㄨㄛˋ ㄓㄨ ㄐㄧˋ ㄩㄝˋ ㄐㄧˊ ㄍㄜ ㄩㄥˇ ㄗㄢˋ ㄊㄢˋ ㄒㄧㄤ ㄏㄨㄚ ㄍㄨㄥˋ ㄧㄤˋ ㄋㄞˇ ㄓˋ ㄑㄩㄢˋ ㄩˊ ㄧ ㄖㄣˊ ㄉㄨㄛ ㄖㄣˊ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄟˋ ㄒㄧㄢˋ ㄗㄞˋ ㄕˋ ㄓㄨㄥ ㄐㄧˊ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄔㄤˊ ㄉㄜˊ ㄅㄞˇ ㄑㄧㄢ ㄍㄨㄟˇ ㄕㄣˊ ㄖˋ ㄧㄝˋ ㄨㄟˋ ㄏㄨˋ ㄅㄨˋ ㄌㄧㄥˋ ㄜˋ ㄕˋ ㄓㄜˊ ㄨㄣˊ ㄑㄧˊ ㄦˇ ㄏㄜˊ ㄎㄨㄤˋ ㄑㄧㄣ ㄕㄡˋ ㄓㄨ ㄏㄥˋ"],["「復次，普廣！未來世中，若有惡人，及惡神惡鬼，見有善男子、善女人歸敬供養讚歎瞻禮地藏菩薩形像，或妄生譏毀，謗無功德及利益事，或露齒笑，或背面非，或勸人共非，或一人非，或多人非，乃至一念生譏毀者，如是之人，賢劫千佛滅度，譏毀之報，尚在阿鼻地獄，受極重罪。過是劫已，方受餓鬼。又經千劫，復受畜生。又經千劫，方得人身。縱受人身，貧窮下賤，諸根不具，多被惡業，來結其心，不久之間，復墮惡道。是故，普廣！譏毀他人供養，尚獲此報，何況別生惡見毀滅？","ㄈㄨˋ ㄘˋ ㄆㄨˇ ㄍㄨㄤˇ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄧㄡˇ ㄜˋ ㄖㄣˊ ㄐㄧˊ ㄜˋ ㄕㄣˊ ㄜˋ ㄍㄨㄟˇ ㄐㄧㄢˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄍㄨㄟ ㄐㄧㄥˋ ㄍㄨㄥˋ ㄧㄤˋ ㄗㄢˋ ㄊㄢˋ ㄓㄢ ㄌㄧˇ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄏㄨㄛˋ ㄨㄤˋ ㄕㄥ ㄐㄧ ㄏㄨㄟˇ ㄅㄤˋ ㄨˊ ㄍㄨㄥ ㄉㄜˊ ㄐㄧˊ ㄌㄧˋ ㄧˋ ㄕˋ ㄏㄨㄛˋ ㄌㄡˋ ㄔˇ ㄒㄧㄠˋ ㄏㄨㄛˋ ㄅㄟˋ ㄇㄧㄢˋ ㄈㄟ ㄏㄨㄛˋ ㄑㄩㄢˋ ㄖㄣˊ ㄍㄨㄥˋ ㄈㄟ ㄏㄨㄛˋ ㄧ ㄖㄣˊ ㄈㄟ ㄏㄨㄛˋ ㄉㄨㄛ ㄖㄣˊ ㄈㄟ ㄋㄞˇ ㄓˋ ㄧ ㄋㄧㄢˋ ㄕㄥ ㄐㄧ ㄏㄨㄟˇ ㄓㄜˇ ㄖㄨˊ ㄕˋ ㄓ ㄖㄣˊ ㄒㄧㄢˊ ㄐㄧㄝˊ ㄑㄧㄢ ㄈㄛˊ ㄇㄧㄝˋ ㄉㄨˋ ㄐㄧ ㄏㄨㄟˇ ㄓ ㄅㄠˋ ㄕㄤˋ ㄗㄞˋ ㄚ ㄅㄧˊ ㄉㄧˋ ㄩˋ ㄕㄡˋ ㄐㄧˊ ㄓㄨㄥˋ ㄗㄨㄟˋ ㄍㄨㄛˋ ㄕˋ ㄐㄧㄝˊ ㄧˇ ㄈㄤ ㄕㄡˋ ㄜˋ ㄍㄨㄟˇ ㄧㄡˋ ㄐㄧㄥ ㄑㄧㄢ ㄐㄧㄝˊ ㄈㄨˋ ㄕㄡˋ ㄔㄨˋ ㄕㄥ ㄧㄡˋ ㄐㄧㄥ ㄑㄧㄢ ㄐㄧㄝˊ ㄈㄤ ㄉㄜˊ ㄖㄣˊ ㄕㄣ ㄗㄨㄥˋ ㄕㄡˋ ㄖㄣˊ ㄕㄣ ㄆㄧㄣˊ ㄑㄩㄥˊ ㄒㄧㄚˋ ㄐㄧㄢˋ ㄓㄨ ㄍㄣ ㄅㄨˋ ㄐㄩˋ ㄉㄨㄛ ㄅㄟˋ ㄜˋ ㄧㄝˋ ㄌㄞˊ ㄐㄧㄝˊ ㄑㄧˊ ㄒㄧㄣ ㄅㄨˋ ㄐㄧㄡˇ ㄓ ㄐㄧㄢ ㄈㄨˋ ㄉㄨㄛˋ ㄜˋ ㄉㄠˋ ㄕˋ ㄍㄨˋ ㄆㄨˇ ㄍㄨㄤˇ ㄐㄧ ㄏㄨㄟˇ ㄊㄚ ㄖㄣˊ ㄍㄨㄥˋ ㄧㄤˋ ㄕㄤˋ ㄏㄨㄛˋ ㄘˇ ㄅㄠˋ ㄏㄜˊ ㄎㄨㄤˋ ㄅㄧㄝˊ ㄕㄥ ㄜˋ ㄐㄧㄢˋ ㄏㄨㄟˇ ㄇㄧㄝˋ"],["「復次，普廣！若未來世，有男子女人，久處床枕，求生求死，了不可得，或夜夢惡鬼，乃及家親，或遊險道，或多魘寐，共鬼神遊，日月歲深，轉復尪瘵，眠中叫苦，慘悽不樂者，此皆是業道論對，未定輕重，或難捨壽，或不得癒。男女俗眼，不辨是事。但當對諸佛菩薩像前，高聲轉讀此經一遍。或取病人可愛之物，或衣服寶貝、莊園舍宅，對病人前，高聲唱言：『我某甲等，為是病人，對經像前，捨諸等物，或供養經像，或造佛菩薩形像，或造塔寺，或燃油燈，或施常住。』如是三白病人，遣令聞知。假令諸識分散，至氣盡者，乃至一日、二日、三日、四日，至七日以來，但高聲白，高聲讀經。是人命終之後，宿殃重罪，至於五無間罪，永得解脫。所受生處，常知宿命。何況善男子、善女人，自書此經，或教人書，或自塑畫菩薩形像，乃至教人塑畫，所受果報，必獲大利。","ㄈㄨˋ ㄘˋ ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄐㄧㄡˇ ㄔㄨˇ ㄔㄨㄤˊ ㄓㄣˇ ㄑㄧㄡˊ ㄕㄥ ㄑㄧㄡˊ ㄙˇ ㄌㄧㄠˇ ㄅㄨˋ ㄎㄜˇ ㄉㄜˊ ㄏㄨㄛˋ ㄧㄝˋ ㄇㄥˋ ㄜˋ ㄍㄨㄟˇ ㄋㄞˇ ㄐㄧˊ ㄐㄧㄚ ㄑㄧㄣ ㄏㄨㄛˋ ㄧㄡˊ ㄒㄧㄢˇ ㄉㄠˋ ㄏㄨㄛˋ ㄉㄨㄛ ㄧㄢˇ ㄇㄟˋ ㄍㄨㄥˋ ㄍㄨㄟˇ ㄕㄣˊ ㄧㄡˊ ㄖˋ ㄩㄝˋ ㄙㄨㄟˋ ㄕㄣ ㄓㄨㄢˇ ㄈㄨˋ ㄨㄤ ㄓㄞˋ ㄇㄧㄢˊ ㄓㄨㄥ ㄐㄧㄠˋ ㄎㄨˇ ㄘㄢˇ ㄑㄧ ㄅㄨˋ ㄌㄜˋ ㄓㄜˇ ㄘˇ ㄐㄧㄝ ㄕˋ ㄧㄝˋ ㄉㄠˋ ㄌㄨㄣˋ ㄉㄨㄟˋ ㄨㄟˋ ㄉㄧㄥˋ ㄑㄧㄥ ㄓㄨㄥˋ ㄏㄨㄛˋ ㄋㄢˊ ㄕㄜˇ ㄕㄡˋ ㄏㄨㄛˋ ㄅㄨˋ ㄉㄜˊ ㄩˋ ㄋㄢˊ ㄋㄩˇ ㄙㄨˊ ㄧㄢˇ ㄅㄨˋ ㄅㄧㄢˋ ㄕˋ ㄕˋ ㄉㄢˋ ㄉㄤ ㄉㄨㄟˋ ㄓㄨ ㄈㄛˊ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄤˋ ㄑㄧㄢˊ ㄍㄠ ㄕㄥ ㄓㄨㄢˇ ㄉㄨˊ ㄘˇ ㄐㄧㄥ ㄧ ㄅㄧㄢˋ ㄏㄨㄛˋ ㄑㄩˇ ㄅㄧㄥˋ ㄖㄣˊ ㄎㄜˇ ㄞˋ ㄓ ㄨˋ ㄏㄨㄛˋ ㄧ ㄈㄨˊ ㄅㄠˇ ㄅㄟˋ ㄓㄨㄤ ㄩㄢˊ ㄕㄜˋ ㄓㄞˊ ㄉㄨㄟˋ ㄅㄧㄥˋ ㄖㄣˊ ㄑㄧㄢˊ ㄍㄠ ㄕㄥ ㄔㄤˋ ㄧㄢˊ ㄨㄛˇ ㄇㄡˇ ㄐㄧㄚˇ ㄉㄥˇ ㄨㄟˋ ㄕˋ ㄅㄧㄥˋ ㄖㄣˊ ㄉㄨㄟˋ ㄐㄧㄥ ㄒㄧㄤˋ ㄑㄧㄢˊ ㄕㄜˇ ㄓㄨ ㄉㄥˇ ㄨˋ ㄏㄨㄛˋ ㄍㄨㄥˋ ㄧㄤˋ ㄐㄧㄥ ㄒㄧㄤˋ ㄏㄨㄛˋ ㄗㄠˋ ㄈㄛˊ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄏㄨㄛˋ ㄗㄠˋ ㄊㄚˇ ㄙˋ ㄏㄨㄛˋ ㄖㄢˊ ㄧㄡˊ ㄉㄥ ㄏㄨㄛˋ ㄕ ㄔㄤˊ ㄓㄨˋ ㄖㄨˊ ㄕˋ ㄙㄢ ㄅㄛˊ ㄅㄧㄥˋ ㄖㄣˊ ㄑㄧㄢˇ ㄌㄧㄥˋ ㄨㄣˊ ㄓ ㄐㄧㄚˇ ㄌㄧㄥˋ ㄓㄨ ㄕˋ ㄈㄣ ㄙㄢˋ ㄓˋ ㄑㄧˋ ㄐㄧㄣˋ ㄓㄜˇ ㄋㄞˇ ㄓˋ ㄧ ㄖˋ ㄦˋ ㄖˋ ㄙㄢ ㄖˋ ㄙˋ ㄖˋ ㄓˋ ㄑㄧ ㄖˋ ㄧˇ ㄌㄞˊ ㄉㄢˋ ㄍㄠ ㄕㄥ ㄅㄛˊ ㄍㄠ ㄕㄥ ㄉㄨˊ ㄐㄧㄥ ㄕˋ ㄖㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄓ ㄏㄡˋ ㄙㄨˋ ㄧㄤ ㄓㄨㄥˋ ㄗㄨㄟˋ ㄓˋ ㄩˊ ㄨˇ ㄨˊ ㄐㄧㄢˋ ㄗㄨㄟˋ ㄩㄥˇ ㄉㄜˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄙㄨㄛˇ ㄕㄡˋ ㄕㄥ ㄔㄨˋ ㄔㄤˊ ㄓ ㄙㄨˋ ㄇㄧㄥˋ ㄏㄜˊ ㄎㄨㄤˋ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄗˋ ㄕㄨ ㄘˇ ㄐㄧㄥ ㄏㄨㄛˋ ㄐㄧㄠˋ ㄖㄣˊ ㄕㄨ ㄏㄨㄛˋ ㄗˋ ㄙㄨˋ ㄏㄨㄚˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄋㄞˇ ㄓˋ ㄐㄧㄠˋ ㄖㄣˊ ㄙㄨˋ ㄏㄨㄚˋ ㄙㄨㄛˇ ㄕㄡˋ ㄍㄨㄛˇ ㄅㄠˋ ㄅㄧˋ ㄏㄨㄛˋ ㄉㄚˋ ㄌㄧˋ"],["「是故，普廣！若見有人讀誦是經，乃至一念讚歎是經，或恭敬者，汝須百千方便，勸是等人，勤心莫退，能得未來現在千萬億不可思議功德。","ㄕˋ ㄍㄨˋ ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨㄛˋ ㄐㄧㄢˋ ㄧㄡˇ ㄖㄣˊ ㄉㄨˊ ㄙㄨㄥˋ ㄕˋ ㄐㄧㄥ ㄋㄞˇ ㄓˋ ㄧ ㄋㄧㄢˋ ㄗㄢˋ ㄊㄢˋ ㄕˋ ㄐㄧㄥ ㄏㄨㄛˋ ㄍㄨㄥ ㄐㄧㄥˋ ㄓㄜˇ ㄖㄨˇ ㄒㄩ ㄅㄞˇ ㄑㄧㄢ ㄈㄤ ㄅㄧㄢˋ ㄑㄩㄢˋ ㄕˋ ㄉㄥˇ ㄖㄣˊ ㄑㄧㄣˊ ㄒㄧㄣ ㄇㄛˋ ㄊㄨㄟˋ ㄋㄥˊ ㄉㄜˊ ㄨㄟˋ ㄌㄞˊ ㄒㄧㄢˋ ㄗㄞˋ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄍㄨㄥ ㄉㄜˊ"],["「復次，普廣！若未來世諸眾生等，或夢或寐，見諸鬼神乃及諸形，或悲或啼，或愁或嘆，或恐或怖。此皆是一生十生，百生千生，過去父母、男女弟妹、夫妻眷屬，在於惡趣，未得出離，無處希望福力救拔，當告宿世骨肉，使作方便，願離惡道。普廣！汝以神力，遣是眷屬，令對諸佛菩薩像前，志心自讀此經，或請人讀。其數三遍，或七遍。如是惡道眷屬，經聲畢是遍數，當得解脫。乃至夢寐之中，永不復見。","ㄈㄨˋ ㄘˋ ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄉㄥˇ ㄏㄨㄛˋ ㄇㄥˋ ㄏㄨㄛˋ ㄇㄟˋ ㄐㄧㄢˋ ㄓㄨ ㄍㄨㄟˇ ㄕㄣˊ ㄋㄞˇ ㄐㄧˊ ㄓㄨ ㄒㄧㄥˊ ㄏㄨㄛˋ ㄅㄟ ㄏㄨㄛˋ ㄊㄧˊ ㄏㄨㄛˋ ㄔㄡˊ ㄏㄨㄛˋ ㄊㄢˋ ㄏㄨㄛˋ ㄎㄨㄥˇ ㄏㄨㄛˋ ㄅㄨˋ ㄘˇ ㄐㄧㄝ ㄕˋ ㄧ ㄕㄥ ㄕˊ ㄕㄥ ㄅㄞˇ ㄕㄥ ㄑㄧㄢ ㄕㄥ ㄍㄨㄛˋ ㄑㄩˋ ㄈㄨˋ ㄇㄨˇ ㄋㄢˊ ㄋㄩˇ ㄉㄧˋ ㄇㄟˋ ㄈㄨ ㄑㄧ ㄐㄩㄢˋ ㄕㄨˇ ㄗㄞˋ ㄩˊ ㄜˋ ㄑㄩˋ ㄨㄟˋ ㄉㄜˊ ㄔㄨ ㄌㄧˊ ㄨˊ ㄔㄨˋ ㄒㄧ ㄨㄤˋ ㄈㄨˊ ㄌㄧˋ ㄐㄧㄡˋ ㄅㄚˊ ㄉㄤ ㄍㄠˋ ㄙㄨˋ ㄕˋ ㄍㄨˇ ㄖㄡˋ ㄕˇ ㄗㄨㄛˋ ㄈㄤ ㄅㄧㄢˋ ㄩㄢˋ ㄌㄧˊ ㄜˋ ㄉㄠˋ ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨˇ ㄧˇ ㄕㄣˊ ㄌㄧˋ ㄑㄧㄢˇ ㄕˋ ㄐㄩㄢˋ ㄕㄨˇ ㄌㄧㄥˋ ㄉㄨㄟˋ ㄓㄨ ㄈㄛˊ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄤˋ ㄑㄧㄢˊ ㄓˋ ㄒㄧㄣ ㄗˋ ㄉㄨˊ ㄘˇ ㄐㄧㄥ ㄏㄨㄛˋ ㄑㄧㄥˇ ㄖㄣˊ ㄉㄨˊ ㄑㄧˊ ㄕㄨˋ ㄙㄢ ㄅㄧㄢˋ ㄏㄨㄛˋ ㄑㄧ ㄅㄧㄢˋ ㄖㄨˊ ㄕˋ ㄜˋ ㄉㄠˋ ㄐㄩㄢˋ ㄕㄨˇ ㄐㄧㄥ ㄕㄥ ㄅㄧˋ ㄕˋ ㄅㄧㄢˋ ㄕㄨˋ ㄉㄤ ㄉㄜˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄋㄞˇ ㄓˋ ㄇㄥˋ ㄇㄟˋ ㄓ ㄓㄨㄥ ㄩㄥˇ ㄅㄨˋ ㄈㄨˋ ㄐㄧㄢˋ"],["「復次，普廣！若未來世有諸下賤等人，或奴或婢，乃至諸不自由之人，覺知宿業，要懺悔者，志心瞻禮地藏菩薩形像，乃至一七日中，念菩薩名，可滿萬遍。如是等人，盡此報後，千萬生中，常生尊貴，更不經三惡道苦。","ㄈㄨˋ ㄘˋ ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄓㄨ ㄒㄧㄚˋ ㄐㄧㄢˋ ㄉㄥˇ ㄖㄣˊ ㄏㄨㄛˋ ㄋㄨˊ ㄏㄨㄛˋ ㄅㄧˋ ㄋㄞˇ ㄓˋ ㄓㄨ ㄅㄨˋ ㄗˋ ㄧㄡˊ ㄓ ㄖㄣˊ ㄐㄩㄝˊ ㄓ ㄙㄨˋ ㄧㄝˋ ㄧㄠˋ ㄔㄢˋ ㄏㄨㄟˇ ㄓㄜˇ ㄓˋ ㄒㄧㄣ ㄓㄢ ㄌㄧˇ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄋㄞˇ ㄓˋ ㄧ ㄑㄧ ㄖˋ ㄓㄨㄥ ㄋㄧㄢˋ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄎㄜˇ ㄇㄢˇ ㄨㄢˋ ㄅㄧㄢˋ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄖㄣˊ ㄐㄧㄣˋ ㄘˇ ㄅㄠˋ ㄏㄡˋ ㄑㄧㄢ ㄨㄢˋ ㄕㄥ ㄓㄨㄥ ㄔㄤˊ ㄕㄥ ㄗㄨㄣ ㄍㄨㄟˋ ㄍㄥˋ ㄅㄨˋ ㄐㄧㄥ ㄙㄢ ㄜˋ ㄉㄠˋ ㄎㄨˇ"],["「復次，普廣！若未來世中，閻浮提內，剎利、婆羅門、長者、居士、一切人等，及異姓種族，有新產者，或男或女，七日之中，早與讀誦此不可思議經典，更為念菩薩名，可滿萬遍。是新生子，或男或女，宿有殃報，便得解脫，安樂易養，壽命增長。若是承福生者，轉增安樂，及與壽命。","ㄈㄨˋ ㄘˋ ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄋㄟˋ ㄔㄚˋ ㄌㄧˋ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄓㄤˇ ㄓㄜˇ ㄐㄩ ㄕˋ ㄧ ㄑㄧㄝˋ ㄖㄣˊ ㄉㄥˇ ㄐㄧˊ ㄧˋ ㄒㄧㄥˋ ㄓㄨㄥˇ ㄗㄨˊ ㄧㄡˇ ㄒㄧㄣ ㄔㄢˇ ㄓㄜˇ ㄏㄨㄛˋ ㄋㄢˊ ㄏㄨㄛˋ ㄋㄩˇ ㄑㄧ ㄖˋ ㄓ ㄓㄨㄥ ㄗㄠˇ ㄩˇ ㄉㄨˊ ㄙㄨㄥˋ ㄘˇ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄐㄧㄥ ㄉㄧㄢˇ ㄍㄥˋ ㄨㄟˋ ㄋㄧㄢˋ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄎㄜˇ ㄇㄢˇ ㄨㄢˋ ㄅㄧㄢˋ ㄕˋ ㄒㄧㄣ ㄕㄥ ㄗˇ ㄏㄨㄛˋ ㄋㄢˊ ㄏㄨㄛˋ ㄋㄩˇ ㄙㄨˋ ㄧㄡˇ ㄧㄤ ㄅㄠˋ ㄅㄧㄢˋ ㄉㄜˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄢ ㄌㄜˋ ㄧˋ ㄧㄤˇ ㄕㄡˋ ㄇㄧㄥˋ ㄗㄥ ㄓㄤˇ ㄖㄨㄛˋ ㄕˋ ㄔㄥˊ ㄈㄨˊ ㄕㄥ ㄓㄜˇ ㄓㄨㄢˇ ㄗㄥ ㄢ ㄌㄜˋ ㄐㄧˊ ㄩˇ ㄕㄡˋ ㄇㄧㄥˋ"],["「復次，普廣！若未來世眾生，於月一日、八日、十四日、十五日、十八日、二十三、二十四、二十八、二十九日，乃至三十日，是諸日等，諸罪結集，定其輕重。南閻浮提眾生，舉止動念，無不是業，無不是罪，何況恣情殺害、竊盜、邪婬、妄語，百千罪狀？能於是十齋日，對佛菩薩諸賢聖像前，讀是經一遍，東西南北，百由旬內，無諸災難。當此居家，若長若幼，現在未來百千歲中，永離惡趣。能於十齋日每轉一遍，現世令此居家無諸橫病，衣食豐溢。","ㄈㄨˋ ㄘˋ ㄆㄨˇ ㄍㄨㄤˇ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥˋ ㄕㄥ ㄩˊ ㄩㄝˋ ㄧ ㄖˋ ㄅㄚ ㄖˋ ㄕˊ ㄙˋ ㄖˋ ㄕˊ ㄨˇ ㄖˋ ㄕˊ ㄅㄚ ㄖˋ ㄦˋ ㄕˊ ㄙㄢ ㄦˋ ㄕˊ ㄙˋ ㄦˋ ㄕˊ ㄅㄚ ㄦˋ ㄕˊ ㄐㄧㄡˇ ㄖˋ ㄋㄞˇ ㄓˋ ㄙㄢ ㄕˊ ㄖˋ ㄕˋ ㄓㄨ ㄖˋ ㄉㄥˇ ㄓㄨ ㄗㄨㄟˋ ㄐㄧㄝˊ ㄐㄧˊ ㄉㄧㄥˋ ㄑㄧˊ ㄑㄧㄥ ㄓㄨㄥˋ ㄋㄢˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄓㄨㄥˋ ㄕㄥ ㄐㄩˇ ㄓˇ ㄉㄨㄥˋ ㄋㄧㄢˋ ㄨˊ ㄅㄨˋ ㄕˋ ㄧㄝˋ ㄨˊ ㄅㄨˋ ㄕˋ ㄗㄨㄟˋ ㄏㄜˊ ㄎㄨㄤˋ ㄗˋ ㄑㄧㄥˊ ㄕㄚ ㄏㄞˋ ㄑㄧㄝˋ ㄉㄠˋ ㄒㄧㄝˊ ㄧㄣˊ ㄨㄤˋ ㄩˇ ㄅㄞˇ ㄑㄧㄢ ㄗㄨㄟˋ ㄓㄨㄤˋ ㄋㄥˊ ㄩˊ ㄕˋ ㄕˊ ㄓㄞ ㄖˋ ㄉㄨㄟˋ ㄈㄛˊ ㄆㄨˊ ㄙㄚˋ ㄓㄨ ㄒㄧㄢˊ ㄕㄥˋ ㄒㄧㄤˋ ㄑㄧㄢˊ ㄉㄨˊ ㄕˋ ㄐㄧㄥ ㄧ ㄅㄧㄢˋ ㄉㄨㄥ ㄒㄧ ㄋㄢˊ ㄅㄟˇ ㄅㄞˇ ㄧㄡˊ ㄒㄩㄣˊ ㄋㄟˋ ㄨˊ ㄓㄨ ㄗㄞ ㄋㄢˋ ㄉㄤ ㄘˇ ㄐㄩ ㄐㄧㄚ ㄖㄨㄛˋ ㄓㄤˇ ㄖㄨㄛˋ ㄧㄡˋ ㄒㄧㄢˋ ㄗㄞˋ ㄨㄟˋ ㄌㄞˊ ㄅㄞˇ ㄑㄧㄢ ㄙㄨㄟˋ ㄓㄨㄥ ㄩㄥˇ ㄌㄧˊ ㄜˋ ㄑㄩˋ ㄋㄥˊ ㄩˊ ㄕˊ ㄓㄞ ㄖˋ ㄇㄟˇ ㄓㄨㄢˇ ㄧ ㄅㄧㄢˋ ㄒㄧㄢˋ ㄕˋ ㄌㄧㄥˋ ㄘˇ ㄐㄩ ㄐㄧㄚ ㄨˊ ㄓㄨ ㄏㄥˋ ㄅㄧㄥˋ ㄧ ㄕˊ ㄈㄥ ㄧˋ"],["「是故，普廣！當知地藏菩薩有如是等不可說百千萬億大威神力利益之事。閻浮眾生，於此大士有大因緣。是諸眾生，聞菩薩名，見菩薩像，乃至聞是經，三字五字，或一偈一句者，現在殊妙安樂，未來之世，百千萬生，常得端正，生尊貴家。」","ㄕˋ ㄍㄨˋ ㄆㄨˇ ㄍㄨㄤˇ ㄉㄤ ㄓ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧㄡˇ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄉㄚˋ ㄨㄟ ㄕㄣˊ ㄌㄧˋ ㄌㄧˋ ㄧˋ ㄓ ㄕˋ ㄧㄢˊ ㄈㄨˊ ㄓㄨㄥˋ ㄕㄥ ㄩˊ ㄘˇ ㄉㄚˋ ㄕˋ ㄧㄡˇ ㄉㄚˋ ㄧㄣ ㄩㄢˊ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄨㄣˊ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄐㄧㄢˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄤˋ ㄋㄞˇ ㄓˋ ㄨㄣˊ ㄕˋ ㄐㄧㄥ ㄙㄢ ㄗˋ ㄨˇ ㄗˋ ㄏㄨㄛˋ ㄧ ㄐㄧˋ ㄧ ㄐㄩˋ ㄓㄜˇ ㄒㄧㄢˋ ㄗㄞˋ ㄕㄨ ㄇㄧㄠˋ ㄢ ㄌㄜˋ ㄨㄟˋ ㄌㄞˊ ㄓ ㄕˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄕㄥ ㄔㄤˊ ㄉㄜˊ ㄉㄨㄢ ㄓㄥˋ ㄕㄥ ㄗㄨㄣ ㄍㄨㄟˋ ㄐㄧㄚ"],["爾時，普廣菩薩聞佛如來稱揚讚歎地藏菩薩已，胡跪合掌，復白佛言：「世尊！我久知是大士有如此不可思議神力，及大誓願力。為未來眾生，遣知利益，故問如來，唯然頂受。世尊！當何名此經？使我云何流布？」","ㄦˇ ㄕˊ ㄆㄨˇ ㄍㄨㄤˇ ㄆㄨˊ ㄙㄚˋ ㄨㄣˊ ㄈㄛˊ ㄖㄨˊ ㄌㄞˊ ㄔㄥ ㄧㄤˊ ㄗㄢˋ ㄊㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧˇ ㄏㄨˊ ㄍㄨㄟˋ ㄏㄜˊ ㄓㄤˇ ㄈㄨˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄐㄧㄡˇ ㄓ ㄕˋ ㄉㄚˋ ㄕˋ ㄧㄡˇ ㄖㄨˊ ㄘˇ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄕㄣˊ ㄌㄧˋ ㄐㄧˊ ㄉㄚˋ ㄕˋ ㄩㄢˋ ㄌㄧˋ ㄨㄟˋ ㄨㄟˋ ㄌㄞˊ ㄓㄨㄥˋ ㄕㄥ ㄑㄧㄢˇ ㄓ ㄌㄧˋ ㄧˋ ㄍㄨˋ ㄨㄣˋ ㄖㄨˊ ㄌㄞˊ ㄨㄟˊ ㄖㄢˊ ㄉㄧㄥˇ ㄕㄡˋ ㄕˋ ㄗㄨㄣ ㄉㄤ ㄏㄜˊ ㄇㄧㄥˊ ㄘˇ ㄐㄧㄥ ㄕˇ ㄨㄛˇ ㄩㄣˊ ㄏㄜˊ ㄌㄧㄡˊ ㄅㄨˋ"],["佛告普廣：「此經有三名：一名地藏本願，亦名地藏本行，亦名地藏本誓力經。緣此菩薩，久遠劫來，發大重願，利益眾生，是故汝等，依願流布。」","ㄈㄛˊ ㄍㄠˋ ㄆㄨˇ ㄍㄨㄤˇ ㄘˇ ㄐㄧㄥ ㄧㄡˇ ㄙㄢ ㄇㄧㄥˊ ㄧ ㄇㄧㄥˊ ㄉㄧˋ ㄗㄤˋ ㄅㄣˇ ㄩㄢˋ ㄧˋ ㄇㄧㄥˊ ㄉㄧˋ ㄗㄤˋ ㄅㄣˇ ㄒㄧㄥˋ ㄧˋ ㄇㄧㄥˊ ㄉㄧˋ ㄗㄤˋ ㄅㄣˇ ㄕˋ ㄌㄧˋ ㄐㄧㄥ ㄩㄢˊ ㄘˇ ㄆㄨˊ ㄙㄚˋ ㄐㄧㄡˇ ㄩㄢˇ ㄐㄧㄝˊ ㄌㄞˊ ㄈㄚ ㄉㄚˋ ㄓㄨㄥˋ ㄩㄢˋ ㄌㄧˋ ㄧˋ ㄓㄨㄥˋ ㄕㄥ ㄕˋ ㄍㄨˋ ㄖㄨˇ ㄉㄥˇ ㄧ ㄩㄢˋ ㄌㄧㄡˊ ㄅㄨˋ"],["普廣聞已，合掌恭敬，作禮而退。","ㄆㄨˇ ㄍㄨㄤˇ ㄨㄣˊ ㄧˇ ㄏㄜˊ ㄓㄤˇ ㄍㄨㄥ ㄐㄧㄥˋ ㄗㄨㄛˋ ㄌㄧˇ ㄦˊ ㄊㄨㄟˋ"]]},{"t":"利益存亡品第七","p":[["爾時，地藏菩薩摩訶薩白佛言：「世尊！我觀是閻浮眾生，舉心動念，無非是罪。脫獲善利，多退初心；若遇惡緣，念念增益。是等輩人，如履泥塗，負於重石，漸困漸重，足步深邃。若得遇知識，替與減負，或全與負，是知識有大力故，復相扶助，勸令牢腳，若達平地，須省惡路，無再經歷。","ㄦˇ ㄕˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄍㄨㄢ ㄕˋ ㄧㄢˊ ㄈㄨˊ ㄓㄨㄥˋ ㄕㄥ ㄐㄩˇ ㄒㄧㄣ ㄉㄨㄥˋ ㄋㄧㄢˋ ㄨˊ ㄈㄟ ㄕˋ ㄗㄨㄟˋ ㄊㄨㄛ ㄏㄨㄛˋ ㄕㄢˋ ㄌㄧˋ ㄉㄨㄛ ㄊㄨㄟˋ ㄔㄨ ㄒㄧㄣ ㄖㄨㄛˋ ㄩˋ ㄜˋ ㄩㄢˊ ㄋㄧㄢˋ ㄋㄧㄢˋ ㄗㄥ ㄧˋ ㄕˋ ㄉㄥˇ ㄅㄟˋ ㄖㄣˊ ㄖㄨˊ ㄌㄩˇ ㄋㄧˊ ㄊㄨˊ ㄈㄨˋ ㄩˊ ㄓㄨㄥˋ ㄕˊ ㄐㄧㄢˋ ㄎㄨㄣˋ ㄐㄧㄢˋ ㄓㄨㄥˋ ㄗㄨˊ ㄅㄨˋ ㄕㄣ ㄙㄨㄟˋ ㄖㄨㄛˋ ㄉㄜˊ ㄩˋ ㄓ ㄕˋ ㄊㄧˋ ㄩˇ ㄐㄧㄢˇ ㄈㄨˋ ㄏㄨㄛˋ ㄑㄩㄢˊ ㄩˇ ㄈㄨˋ ㄕˋ ㄓ ㄕˋ ㄧㄡˇ ㄉㄚˋ ㄌㄧˋ ㄍㄨˋ ㄈㄨˋ ㄒㄧㄤ ㄈㄨˊ ㄓㄨˋ ㄑㄩㄢˋ ㄌㄧㄥˋ ㄌㄠˊ ㄐㄧㄠˇ ㄖㄨㄛˋ ㄉㄚˊ ㄆㄧㄥˊ ㄉㄧˋ ㄒㄩ ㄒㄧㄥˇ ㄜˋ ㄌㄨˋ ㄨˊ ㄗㄞˋ ㄐㄧㄥ ㄌㄧˋ"],["「世尊！習惡眾生，從纖毫間，便至無量。是諸眾生，有如此習，臨命終時，父母眷屬宜為設福，以資前路。或懸旛蓋，及燃油燈，或轉讀尊經，或供養佛像及諸聖像。乃至念佛菩薩及辟支佛名字，一名一號，歷臨終人耳根，或聞在本識。是諸眾生所造惡業，計其感果，必墮惡趣，緣是眷屬為臨終人修此聖因，如是眾罪，悉皆消滅。若能更為身死之後，七七日內，廣造眾善，能使是諸眾生，永離惡趣，得生人天，受勝妙樂，現在眷屬，利益無量。","ㄕˋ ㄗㄨㄣ ㄒㄧˊ ㄜˋ ㄓㄨㄥˋ ㄕㄥ ㄘㄨㄥˊ ㄒㄧㄢ ㄏㄠˊ ㄐㄧㄢ ㄅㄧㄢˋ ㄓˋ ㄨˊ ㄌㄧㄤˋ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄧㄡˇ ㄖㄨˊ ㄘˇ ㄒㄧˊ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄕˊ ㄈㄨˋ ㄇㄨˇ ㄐㄩㄢˋ ㄕㄨˇ ㄧˊ ㄨㄟˋ ㄕㄜˋ ㄈㄨˊ ㄧˇ ㄗ ㄑㄧㄢˊ ㄌㄨˋ ㄏㄨㄛˋ ㄒㄩㄢˊ ㄈㄢ ㄍㄞˋ ㄐㄧˊ ㄖㄢˊ ㄧㄡˊ ㄉㄥ ㄏㄨㄛˋ ㄓㄨㄢˇ ㄉㄨˊ ㄗㄨㄣ ㄐㄧㄥ ㄏㄨㄛˋ ㄍㄨㄥˋ ㄧㄤˋ ㄈㄛˊ ㄒㄧㄤˋ ㄐㄧˊ ㄓㄨ ㄕㄥˋ ㄒㄧㄤˋ ㄋㄞˇ ㄓˋ ㄋㄧㄢˋ ㄈㄛˊ ㄆㄨˊ ㄙㄚˋ ㄐㄧˊ ㄆㄧˋ ㄓ ㄈㄛˊ ㄇㄧㄥˊ ㄗˋ ㄧ ㄇㄧㄥˊ ㄧ ㄏㄠˋ ㄌㄧˋ ㄌㄧㄣˊ ㄓㄨㄥ ㄖㄣˊ ㄦˇ ㄍㄣ ㄏㄨㄛˋ ㄨㄣˊ ㄗㄞˋ ㄅㄣˇ ㄕˋ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄙㄨㄛˇ ㄗㄠˋ ㄜˋ ㄧㄝˋ ㄐㄧˋ ㄑㄧˊ ㄍㄢˇ ㄍㄨㄛˇ ㄅㄧˋ ㄉㄨㄛˋ ㄜˋ ㄑㄩˋ ㄩㄢˊ ㄕˋ ㄐㄩㄢˋ ㄕㄨˇ ㄨㄟˋ ㄌㄧㄣˊ ㄓㄨㄥ ㄖㄣˊ ㄒㄧㄡ ㄘˇ ㄕㄥˋ ㄧㄣ ㄖㄨˊ ㄕˋ ㄓㄨㄥˋ ㄗㄨㄟˋ ㄒㄧ ㄐㄧㄝ ㄒㄧㄠ ㄇㄧㄝˋ ㄖㄨㄛˋ ㄋㄥˊ ㄍㄥˋ ㄨㄟˋ ㄕㄣ ㄙˇ ㄓ ㄏㄡˋ ㄑㄧ ㄑㄧ ㄖˋ ㄋㄟˋ ㄍㄨㄤˇ ㄗㄠˋ ㄓㄨㄥˋ ㄕㄢˋ ㄋㄥˊ ㄕˇ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄩㄥˇ ㄌㄧˊ ㄜˋ ㄑㄩˋ ㄉㄜˊ ㄕㄥ ㄖㄣˊ ㄊㄧㄢ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ ㄒㄧㄢˋ ㄗㄞˋ ㄐㄩㄢˋ ㄕㄨˇ ㄌㄧˋ ㄧˋ ㄨˊ ㄌㄧㄤˋ"],["「是故我今對佛世尊，及天龍八部、人、非人等，勸於閻浮提眾生：臨終之日，慎勿殺害，及造惡緣——拜祭鬼神，求諸魍魎。何以故？爾所殺害，乃至拜祭，無纖毫之力利益亡人，但結罪緣，轉增深重。假使來世，或現在生，得獲聖分，生人天中，緣是臨終被諸眷屬造是惡因，亦令是命終人，殃累對辯，晚生善處。何況臨命終人，在生未曾有少善根，各據本業，自受惡趣，何忍眷屬，更為增業？譬如有人，從遠地來，絕糧三日，所負擔物，強過百斤。忽遇鄰人，更附少物，以是之故，轉復困重。世尊！我觀閻浮眾生，但能於諸佛教中，乃至善事，一毛一渧，一沙一塵，如是利益，悉皆自得。」","ㄕˋ ㄍㄨˋ ㄨㄛˇ ㄐㄧㄣ ㄉㄨㄟˋ ㄈㄛˊ ㄕˋ ㄗㄨㄣ ㄐㄧˊ ㄊㄧㄢ ㄌㄨㄥˊ ㄅㄚ ㄅㄨˋ ㄖㄣˊ ㄈㄟ ㄖㄣˊ ㄉㄥˇ ㄑㄩㄢˋ ㄩˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄓㄨㄥˋ ㄕㄥ ㄌㄧㄣˊ ㄓㄨㄥ ㄓ ㄖˋ ㄕㄣˋ ㄨˋ ㄕㄚ ㄏㄞˋ ㄐㄧˊ ㄗㄠˋ ㄜˋ ㄩㄢˊ ㄅㄞˋ ㄐㄧˋ ㄍㄨㄟˇ ㄕㄣˊ ㄑㄧㄡˊ ㄓㄨ ㄨㄤˇ ㄌㄧㄤˇ ㄏㄜˊ ㄧˇ ㄍㄨˋ ㄦˇ ㄙㄨㄛˇ ㄕㄚ ㄏㄞˋ ㄋㄞˇ ㄓˋ ㄅㄞˋ ㄐㄧˋ ㄨˊ ㄒㄧㄢ ㄏㄠˊ ㄓ ㄌㄧˋ ㄌㄧˋ ㄧˋ ㄨㄤˊ ㄖㄣˊ ㄉㄢˋ ㄐㄧㄝˊ ㄗㄨㄟˋ ㄩㄢˊ ㄓㄨㄢˇ ㄗㄥ ㄕㄣ ㄓㄨㄥˋ ㄐㄧㄚˇ ㄕˇ ㄌㄞˊ ㄕˋ ㄏㄨㄛˋ ㄒㄧㄢˋ ㄗㄞˋ ㄕㄥ ㄉㄜˊ ㄏㄨㄛˋ ㄕㄥˋ ㄈㄣˋ ㄕㄥ ㄖㄣˊ ㄊㄧㄢ ㄓㄨㄥ ㄩㄢˊ ㄕˋ ㄌㄧㄣˊ ㄓㄨㄥ ㄅㄟˋ ㄓㄨ ㄐㄩㄢˋ ㄕㄨˇ ㄗㄠˋ ㄕˋ ㄜˋ ㄧㄣ ㄧˋ ㄌㄧㄥˋ ㄕˋ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄧㄤ ㄌㄟˋ ㄉㄨㄟˋ ㄅㄧㄢˋ ㄨㄢˇ ㄕㄥ ㄕㄢˋ ㄔㄨˋ ㄏㄜˊ ㄎㄨㄤˋ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄗㄞˋ ㄕㄥ ㄨㄟˋ ㄘㄥˊ ㄧㄡˇ ㄕㄠˇ ㄕㄢˋ ㄍㄣ ㄍㄜˋ ㄐㄩˋ ㄅㄣˇ ㄧㄝˋ ㄗˋ ㄕㄡˋ ㄜˋ ㄑㄩˋ ㄏㄜˊ ㄖㄣˇ ㄐㄩㄢˋ ㄕㄨˇ ㄍㄥˋ ㄨㄟˋ ㄗㄥ ㄧㄝˋ ㄆㄧˋ ㄖㄨˊ ㄧㄡˇ ㄖㄣˊ ㄘㄨㄥˊ ㄩㄢˇ ㄉㄧˋ ㄌㄞˊ ㄐㄩㄝˊ ㄌㄧㄤˊ ㄙㄢ ㄖˋ ㄙㄨㄛˇ ㄈㄨˋ ㄉㄢ ㄨˋ ㄑㄧㄤˊ ㄍㄨㄛˋ ㄅㄞˇ ㄐㄧㄣ ㄏㄨ ㄩˋ ㄌㄧㄣˊ ㄖㄣˊ ㄍㄥˋ ㄈㄨˋ ㄕㄠˇ ㄨˋ ㄧˇ ㄕˋ ㄓ ㄍㄨˋ ㄓㄨㄢˇ ㄈㄨˋ ㄎㄨㄣˋ ㄓㄨㄥˋ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄍㄨㄢ ㄧㄢˊ ㄈㄨˊ ㄓㄨㄥˋ ㄕㄥ ㄉㄢˋ ㄋㄥˊ ㄩˊ ㄓㄨ ㄈㄛˊ ㄐㄧㄠˋ ㄓㄨㄥ ㄋㄞˇ ㄓˋ ㄕㄢˋ ㄕˋ ㄧ ㄇㄠˊ ㄧ ㄉㄧˋ ㄧ ㄕㄚ ㄧ ㄔㄣˊ ㄖㄨˊ ㄕˋ ㄌㄧˋ ㄧˋ ㄒㄧ ㄐㄧㄝ ㄗˋ ㄉㄜˊ"],["說是語時，會中有一長者，名曰大辯——是長者，久證無生，化度十方，現長者身——，合掌恭敬，問地藏菩薩言：「大士！是南閻浮提眾生，命終之後，小大眷屬，為修功德，乃至設齋，造眾善因，是命終人，得大利益及解脫不？」","ㄕㄨㄛ ㄕˋ ㄩˇ ㄕˊ ㄏㄨㄟˋ ㄓㄨㄥ ㄧㄡˇ ㄧ ㄓㄤˇ ㄓㄜˇ ㄇㄧㄥˊ ㄩㄝ ㄉㄚˋ ㄅㄧㄢˋ ㄕˋ ㄓㄤˇ ㄓㄜˇ ㄐㄧㄡˇ ㄓㄥˋ ㄨˊ ㄕㄥ ㄏㄨㄚˋ ㄉㄨˋ ㄕˊ ㄈㄤ ㄒㄧㄢˋ ㄓㄤˇ ㄓㄜˇ ㄕㄣ ㄏㄜˊ ㄓㄤˇ ㄍㄨㄥ ㄐㄧㄥˋ ㄨㄣˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧㄢˊ ㄉㄚˋ ㄕˋ ㄕˋ ㄋㄢˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄓㄨㄥˋ ㄕㄥ ㄇㄧㄥˋ ㄓㄨㄥ ㄓ ㄏㄡˋ ㄒㄧㄠˇ ㄉㄚˋ ㄐㄩㄢˋ ㄕㄨˇ ㄨㄟˋ ㄒㄧㄡ ㄍㄨㄥ ㄉㄜˊ ㄋㄞˇ ㄓˋ ㄕㄜˋ ㄓㄞ ㄗㄠˋ ㄓㄨㄥˋ ㄕㄢˋ ㄧㄣ ㄕˋ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄉㄜˊ ㄉㄚˋ ㄌㄧˋ ㄧˋ ㄐㄧˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄈㄡˇ"],["地藏答言：「長者！我今為未來現在一切眾生，承佛威力，略說是事。長者，未來現在諸眾生等，臨命終日，得聞一佛名、一菩薩名、一辟支佛名，不問有罪無罪，悉得解脫。","ㄉㄧˋ ㄗㄤˋ ㄉㄚˊ ㄧㄢˊ ㄓㄤˇ ㄓㄜˇ ㄨㄛˇ ㄐㄧㄣ ㄨㄟˋ ㄨㄟˋ ㄌㄞˊ ㄒㄧㄢˋ ㄗㄞˋ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄔㄥˊ ㄈㄛˊ ㄨㄟ ㄌㄧˋ ㄌㄩㄝˋ ㄕㄨㄛ ㄕˋ ㄕˋ ㄓㄤˇ ㄓㄜˇ ㄨㄟˋ ㄌㄞˊ ㄒㄧㄢˋ ㄗㄞˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄉㄥˇ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄖˋ ㄉㄜˊ ㄨㄣˊ ㄧ ㄈㄛˊ ㄇㄧㄥˊ ㄧ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄧ ㄆㄧˋ ㄓ ㄈㄛˊ ㄇㄧㄥˊ ㄅㄨˋ ㄨㄣˋ ㄧㄡˇ ㄗㄨㄟˋ ㄨˊ ㄗㄨㄟˋ ㄒㄧ ㄉㄜˊ ㄐㄧㄝˇ ㄊㄨㄛ"],["「若有男子女人，在生不修善因，多造眾罪，命終之後，眷屬小大為造福利一切聖事，七分之中，而乃獲一，六分功德，生者自利。以是之故，未來現在善男女等，聞健自修，分分己獲。無常大鬼，不期而到，冥冥遊神，未知罪福，七七日內，如癡如聾。或在諸司，辯論業果，審定之後，據業受生。未測之間，千萬愁苦，何況墮於諸惡趣等？是命終人，未得受生，在七七日內，念念之間，望諸骨肉眷屬，與造福力救拔。過是日後，隨業受報，若是罪人，動經千百歲中，無解脫日。若是五無間罪，墮大地獄，千劫萬劫，永受眾苦。","ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄗㄞˋ ㄕㄥ ㄅㄨˋ ㄒㄧㄡ ㄕㄢˋ ㄧㄣ ㄉㄨㄛ ㄗㄠˋ ㄓㄨㄥˋ ㄗㄨㄟˋ ㄇㄧㄥˋ ㄓㄨㄥ ㄓ ㄏㄡˋ ㄐㄩㄢˋ ㄕㄨˇ ㄒㄧㄠˇ ㄉㄚˋ ㄨㄟˋ ㄗㄠˋ ㄈㄨˊ ㄌㄧˋ ㄧ ㄑㄧㄝˋ ㄕㄥˋ ㄕˋ ㄑㄧ ㄈㄣˋ ㄓ ㄓㄨㄥ ㄦˊ ㄋㄞˇ ㄏㄨㄛˋ ㄧ ㄌㄧㄡˋ ㄈㄣˋ ㄍㄨㄥ ㄉㄜˊ ㄕㄥ ㄓㄜˇ ㄗˋ ㄌㄧˋ ㄧˇ ㄕˋ ㄓ ㄍㄨˋ ㄨㄟˋ ㄌㄞˊ ㄒㄧㄢˋ ㄗㄞˋ ㄕㄢˋ ㄋㄢˊ ㄋㄩˇ ㄉㄥˇ ㄨㄣˊ ㄐㄧㄢˋ ㄗˋ ㄒㄧㄡ ㄈㄣˋ ㄈㄣˋ ㄐㄧˇ ㄏㄨㄛˋ ㄨˊ ㄔㄤˊ ㄉㄚˋ ㄍㄨㄟˇ ㄅㄨˋ ㄑㄧˊ ㄦˊ ㄉㄠˋ ㄇㄧㄥˊ ㄇㄧㄥˊ ㄧㄡˊ ㄕㄣˊ ㄨㄟˋ ㄓ ㄗㄨㄟˋ ㄈㄨˊ ㄑㄧ ㄑㄧ ㄖˋ ㄋㄟˋ ㄖㄨˊ ㄔ ㄖㄨˊ ㄌㄨㄥˊ ㄏㄨㄛˋ ㄗㄞˋ ㄓㄨ ㄙ ㄅㄧㄢˋ ㄌㄨㄣˋ ㄧㄝˋ ㄍㄨㄛˇ ㄕㄣˇ ㄉㄧㄥˋ ㄓ ㄏㄡˋ ㄐㄩˋ ㄧㄝˋ ㄕㄡˋ ㄕㄥ ㄨㄟˋ ㄘㄜˋ ㄓ ㄐㄧㄢ ㄑㄧㄢ ㄨㄢˋ ㄔㄡˊ ㄎㄨˇ ㄏㄜˊ ㄎㄨㄤˋ ㄉㄨㄛˋ ㄩˊ ㄓㄨ ㄜˋ ㄑㄩˋ ㄉㄥˇ ㄕˋ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄨㄟˋ ㄉㄜˊ ㄕㄡˋ ㄕㄥ ㄗㄞˋ ㄑㄧ ㄑㄧ ㄖˋ ㄋㄟˋ ㄋㄧㄢˋ ㄋㄧㄢˋ ㄓ ㄐㄧㄢ ㄨㄤˋ ㄓㄨ ㄍㄨˇ ㄖㄡˋ ㄐㄩㄢˋ ㄕㄨˇ ㄩˇ ㄗㄠˋ ㄈㄨˊ ㄌㄧˋ ㄐㄧㄡˋ ㄅㄚˊ ㄍㄨㄛˋ ㄕˋ ㄖˋ ㄏㄡˋ ㄙㄨㄟˊ ㄧㄝˋ ㄕㄡˋ ㄅㄠˋ ㄖㄨㄛˋ ㄕˋ ㄗㄨㄟˋ ㄖㄣˊ ㄉㄨㄥˋ ㄐㄧㄥ ㄑㄧㄢ ㄅㄞˇ ㄙㄨㄟˋ ㄓㄨㄥ ㄨˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄖˋ ㄖㄨㄛˋ ㄕˋ ㄨˇ ㄨˊ ㄐㄧㄢˋ ㄗㄨㄟˋ ㄉㄨㄛˋ ㄉㄚˋ ㄉㄧˋ ㄩˋ ㄑㄧㄢ ㄐㄧㄝˊ ㄨㄢˋ ㄐㄧㄝˊ ㄩㄥˇ ㄕㄡˋ ㄓㄨㄥˋ ㄎㄨˇ"],["「復次，長者！如是罪業眾生，命終之後，眷屬骨肉，為修營齋，資助業道。未齋食竟，及營齋之次，米泔菜葉，不棄於地。乃至諸食未獻佛僧，勿得先食。如有違食及不精勤，是命終人，了不得力。如精勤護淨，奉獻佛僧，是命終人，七分獲一。是故，長者！閻浮眾生，若能為其父母，乃至眷屬，命終之後，設齋供養，志心勤懇，如是之人，存亡獲利。」","ㄈㄨˋ ㄘˋ ㄓㄤˇ ㄓㄜˇ ㄖㄨˊ ㄕˋ ㄗㄨㄟˋ ㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄇㄧㄥˋ ㄓㄨㄥ ㄓ ㄏㄡˋ ㄐㄩㄢˋ ㄕㄨˇ ㄍㄨˇ ㄖㄡˋ ㄨㄟˋ ㄒㄧㄡ ㄧㄥˊ ㄓㄞ ㄗ ㄓㄨˋ ㄧㄝˋ ㄉㄠˋ ㄨㄟˋ ㄓㄞ ㄕˊ ㄐㄧㄥˋ ㄐㄧˊ ㄧㄥˊ ㄓㄞ ㄓ ㄘˋ ㄇㄧˇ ㄍㄢ ㄘㄞˋ ㄧㄝˋ ㄅㄨˋ ㄑㄧˋ ㄩˊ ㄉㄧˋ ㄋㄞˇ ㄓˋ ㄓㄨ ㄕˊ ㄨㄟˋ ㄒㄧㄢˋ ㄈㄛˊ ㄙㄥ ㄨˋ ㄉㄜˊ ㄒㄧㄢ ㄕˊ ㄖㄨˊ ㄧㄡˇ ㄨㄟˊ ㄕˊ ㄐㄧˊ ㄅㄨˋ ㄐㄧㄥ ㄑㄧㄣˊ ㄕˋ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄌㄧㄠˇ ㄅㄨˋ ㄉㄜˊ ㄌㄧˋ ㄖㄨˊ ㄐㄧㄥ ㄑㄧㄣˊ ㄏㄨˋ ㄐㄧㄥˋ ㄈㄥˋ ㄒㄧㄢˋ ㄈㄛˊ ㄙㄥ ㄕˋ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄑㄧ ㄈㄣˋ ㄏㄨㄛˋ ㄧ ㄕˋ ㄍㄨˋ ㄓㄤˇ ㄓㄜˇ ㄧㄢˊ ㄈㄨˊ ㄓㄨㄥˋ ㄕㄥ ㄖㄨㄛˋ ㄋㄥˊ ㄨㄟˋ ㄑㄧˊ ㄈㄨˋ ㄇㄨˇ ㄋㄞˇ ㄓˋ ㄐㄩㄢˋ ㄕㄨˇ ㄇㄧㄥˋ ㄓㄨㄥ ㄓ ㄏㄡˋ ㄕㄜˋ ㄓㄞ ㄍㄨㄥˋ ㄧㄤˋ ㄓˋ ㄒㄧㄣ ㄑㄧㄣˊ ㄎㄣˇ ㄖㄨˊ ㄕˋ ㄓ ㄖㄣˊ ㄘㄨㄣˊ ㄨㄤˊ ㄏㄨㄛˋ ㄌㄧˋ"],["說是語時，忉利天宮有千萬億那由他閻浮鬼神，悉發無量菩提之心。大辯長者，作禮而退。","ㄕㄨㄛ ㄕˋ ㄩˇ ㄕˊ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄍㄨㄥ ㄧㄡˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄋㄚˋ ㄧㄡˊ ㄊㄚ ㄧㄢˊ ㄈㄨˊ ㄍㄨㄟˇ ㄕㄣˊ ㄒㄧ ㄈㄚ ㄨˊ ㄌㄧㄤˋ ㄆㄨˊ ㄊㄧˊ ㄓ ㄒㄧㄣ ㄉㄚˋ ㄅㄧㄢˋ ㄓㄤˇ ㄓㄜˇ ㄗㄨㄛˋ ㄌㄧˇ ㄦˊ ㄊㄨㄟˋ"]]},{"t":"閻羅王眾讚歎品第八","p":[["爾時，鐵圍山內，有無量鬼王，與閻羅天子，俱詣忉利，來到佛所。所謂惡毒鬼王、多惡鬼王、大諍鬼王、白虎鬼王、血虎鬼王、赤虎鬼王、散殃鬼王、飛身鬼王、電光鬼王、狼牙鬼王、千眼鬼王、噉獸鬼王、負石鬼王、主耗鬼王、主禍鬼王、主食鬼王、主財鬼王、主畜鬼王、主禽鬼王、主獸鬼王、主魅鬼王、主產鬼王、主命鬼王、主疾鬼王、主險鬼王、三目鬼王、四目鬼王、五目鬼王、祁利失王、大祁利失王、祁利叉王、大祁利叉王、阿那吒王、大阿那吒王。如是等大鬼王，各各與百千諸小鬼王，盡居閻浮提，各有所執，各有所主。是諸鬼王，與閻羅天子，承佛威神，及地藏菩薩摩訶薩力，俱詣忉利，在一面立。","ㄦˇ ㄕˊ ㄊㄧㄝˇ ㄨㄟˊ ㄕㄢ ㄋㄟˋ ㄧㄡˇ ㄨˊ ㄌㄧㄤˋ ㄍㄨㄟˇ ㄨㄤˊ ㄩˇ ㄧㄢˊ ㄌㄨㄛˊ ㄊㄧㄢ ㄗˇ ㄐㄩˋ ㄧˋ ㄉㄠ ㄌㄧˋ ㄌㄞˊ ㄉㄠˋ ㄈㄛˊ ㄙㄨㄛˇ ㄙㄨㄛˇ ㄨㄟˋ ㄜˋ ㄉㄨˊ ㄍㄨㄟˇ ㄨㄤˊ ㄉㄨㄛ ㄜˋ ㄍㄨㄟˇ ㄨㄤˊ ㄉㄚˋ ㄓㄥ ㄍㄨㄟˇ ㄨㄤˊ ㄅㄞˊ ㄏㄨˇ ㄍㄨㄟˇ ㄨㄤˊ ㄒㄧㄝˇ ㄏㄨˇ ㄍㄨㄟˇ ㄨㄤˊ ㄔˋ ㄏㄨˇ ㄍㄨㄟˇ ㄨㄤˊ ㄙㄢˋ ㄧㄤ ㄍㄨㄟˇ ㄨㄤˊ ㄈㄟ ㄕㄣ ㄍㄨㄟˇ ㄨㄤˊ ㄉㄧㄢˋ ㄍㄨㄤ ㄍㄨㄟˇ ㄨㄤˊ ㄌㄤˊ ㄧㄚˊ ㄍㄨㄟˇ ㄨㄤˊ ㄑㄧㄢ ㄧㄢˇ ㄍㄨㄟˇ ㄨㄤˊ ㄉㄢˋ ㄕㄡˋ ㄍㄨㄟˇ ㄨㄤˊ ㄈㄨˋ ㄕˊ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄏㄠˋ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄏㄨㄛˋ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄕˊ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄘㄞˊ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄔㄨˋ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄑㄧㄣˊ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄕㄡˋ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄇㄟˋ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄔㄢˇ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄇㄧㄥˋ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄐㄧˊ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄒㄧㄢˇ ㄍㄨㄟˇ ㄨㄤˊ ㄙㄢ ㄇㄨˋ ㄍㄨㄟˇ ㄨㄤˊ ㄙˋ ㄇㄨˋ ㄍㄨㄟˇ ㄨㄤˊ ㄨˇ ㄇㄨˋ ㄍㄨㄟˇ ㄨㄤˊ ㄑㄧˊ ㄌㄧˋ ㄕ ㄨㄤˊ ㄉㄚˋ ㄑㄧˊ ㄌㄧˋ ㄕ ㄨㄤˊ ㄑㄧˊ ㄌㄧˋ ㄔㄚ ㄨㄤˊ ㄉㄚˋ ㄑㄧˊ ㄌㄧˋ ㄔㄚ ㄨㄤˊ ㄚ ㄋㄚˋ ㄓㄚˋ ㄨㄤˊ ㄉㄚˋ ㄚ ㄋㄚˋ ㄓㄚˋ ㄨㄤˊ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄉㄚˋ ㄍㄨㄟˇ ㄨㄤˊ ㄍㄜˋ ㄍㄜˋ ㄩˇ ㄅㄞˇ ㄑㄧㄢ ㄓㄨ ㄒㄧㄠˇ ㄍㄨㄟˇ ㄨㄤˊ ㄐㄧㄣˋ ㄐㄩ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄍㄜˋ ㄧㄡˇ ㄙㄨㄛˇ ㄓˊ ㄍㄜˋ ㄧㄡˇ ㄙㄨㄛˇ ㄓㄨˇ ㄕˋ ㄓㄨ ㄍㄨㄟˇ ㄨㄤˊ ㄩˇ ㄧㄢˊ ㄌㄨㄛˊ ㄊㄧㄢ ㄗˇ ㄔㄥˊ ㄈㄛˊ ㄨㄟ ㄕㄣˊ ㄐㄧˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄌㄧˋ ㄐㄩˋ ㄧˋ ㄉㄠ ㄌㄧˋ ㄗㄞˋ ㄧ ㄇㄧㄢˋ ㄌㄧˋ"],["爾時，閻羅天子，胡跪合掌，白佛言：「世尊！我等今者與諸鬼王，承佛威神，及地藏菩薩摩訶薩力，方得詣此忉利大會，亦是我等獲善利故。我今有小疑事，敢問世尊，唯願世尊，慈悲宣說。」","ㄦˇ ㄕˊ ㄧㄢˊ ㄌㄨㄛˊ ㄊㄧㄢ ㄗˇ ㄏㄨˊ ㄍㄨㄟˋ ㄏㄜˊ ㄓㄤˇ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄉㄥˇ ㄐㄧㄣ ㄓㄜˇ ㄩˇ ㄓㄨ ㄍㄨㄟˇ ㄨㄤˊ ㄔㄥˊ ㄈㄛˊ ㄨㄟ ㄕㄣˊ ㄐㄧˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄌㄧˋ ㄈㄤ ㄉㄜˊ ㄧˋ ㄘˇ ㄉㄠ ㄌㄧˋ ㄉㄚˋ ㄏㄨㄟˋ ㄧˋ ㄕˋ ㄨㄛˇ ㄉㄥˇ ㄏㄨㄛˋ ㄕㄢˋ ㄌㄧˋ ㄍㄨˋ ㄨㄛˇ ㄐㄧㄣ ㄧㄡˇ ㄒㄧㄠˇ ㄧˊ ㄕˋ ㄍㄢˇ ㄨㄣˋ ㄕˋ ㄗㄨㄣ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄘˊ ㄅㄟ ㄒㄩㄢ ㄕㄨㄛ"],["佛告閻羅天子：「恣汝所問，吾為汝說。」","ㄈㄛˊ ㄍㄠˋ ㄧㄢˊ ㄌㄨㄛˊ ㄊㄧㄢ ㄗˇ ㄗˋ ㄖㄨˇ ㄙㄨㄛˇ ㄨㄣˋ ㄨˊ ㄨㄟˋ ㄖㄨˇ ㄕㄨㄛ"],["是時，閻羅天子瞻禮世尊，及迴視地藏菩薩，而白佛言：「世尊！我觀地藏菩薩，在六道中，百千方便，而度罪苦眾生，不辭疲倦。是大菩薩，有如是不可思議神通之事。然諸眾生，獲脫罪報，未久之間，又墮惡道。世尊！是地藏菩薩既有如是不可思議神力，云何眾生而不依止善道，永取解脫？唯願世尊，為我解說。」","ㄕˋ ㄕˊ ㄧㄢˊ ㄌㄨㄛˊ ㄊㄧㄢ ㄗˇ ㄓㄢ ㄌㄧˇ ㄕˋ ㄗㄨㄣ ㄐㄧˊ ㄏㄨㄟˊ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄦˊ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄍㄨㄢ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄗㄞˋ ㄌㄧㄡˋ ㄉㄠˋ ㄓㄨㄥ ㄅㄞˇ ㄑㄧㄢ ㄈㄤ ㄅㄧㄢˋ ㄦˊ ㄉㄨˋ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄅㄨˋ ㄘˊ ㄆㄧˊ ㄐㄩㄢˋ ㄕˋ ㄉㄚˋ ㄆㄨˊ ㄙㄚˋ ㄧㄡˇ ㄖㄨˊ ㄕˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄕㄣˊ ㄊㄨㄥ ㄓ ㄕˋ ㄖㄢˊ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄏㄨㄛˋ ㄊㄨㄛ ㄗㄨㄟˋ ㄅㄠˋ ㄨㄟˋ ㄐㄧㄡˇ ㄓ ㄐㄧㄢ ㄧㄡˋ ㄉㄨㄛˋ ㄜˋ ㄉㄠˋ ㄕˋ ㄗㄨㄣ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄐㄧˋ ㄧㄡˇ ㄖㄨˊ ㄕˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄕㄣˊ ㄌㄧˋ ㄩㄣˊ ㄏㄜˊ ㄓㄨㄥˋ ㄕㄥ ㄦˊ ㄅㄨˋ ㄧ ㄓˇ ㄕㄢˋ ㄉㄠˋ ㄩㄥˇ ㄑㄩˇ ㄐㄧㄝˇ ㄊㄨㄛ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄨㄟˋ ㄨㄛˇ ㄐㄧㄝˇ ㄕㄨㄛ"],["佛告閻羅天子：「南閻浮提眾生，其性剛強，難調難伏。是大菩薩，於百千劫，頭頭救拔如是眾生，早令解脫。是罪報人，乃至墮大惡趣。菩薩以方便力，拔出根本業緣，而遣悟宿世之事。自是閻浮提眾生，結惡習重，旋出旋入。勞斯菩薩，久經劫數，而作度脫。","ㄈㄛˊ ㄍㄠˋ ㄧㄢˊ ㄌㄨㄛˊ ㄊㄧㄢ ㄗˇ ㄋㄢˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄓㄨㄥˋ ㄕㄥ ㄑㄧˊ ㄒㄧㄥˋ ㄍㄤ ㄐㄧㄤˋ ㄋㄢˊ ㄊㄧㄠˊ ㄋㄢˊ ㄈㄨˊ ㄕˋ ㄉㄚˋ ㄆㄨˊ ㄙㄚˋ ㄩˊ ㄅㄞˇ ㄑㄧㄢ ㄐㄧㄝˊ ㄊㄡˊ ㄊㄡˊ ㄐㄧㄡˋ ㄅㄚˊ ㄖㄨˊ ㄕˋ ㄓㄨㄥˋ ㄕㄥ ㄗㄠˇ ㄌㄧㄥˋ ㄐㄧㄝˇ ㄊㄨㄛ ㄕˋ ㄗㄨㄟˋ ㄅㄠˋ ㄖㄣˊ ㄋㄞˇ ㄓˋ ㄉㄨㄛˋ ㄉㄚˋ ㄜˋ ㄑㄩˋ ㄆㄨˊ ㄙㄚˋ ㄧˇ ㄈㄤ ㄅㄧㄢˋ ㄌㄧˋ ㄅㄚˊ ㄔㄨ ㄍㄣ ㄅㄣˇ ㄧㄝˋ ㄩㄢˊ ㄦˊ ㄑㄧㄢˇ ㄨˋ ㄙㄨˋ ㄕˋ ㄓ ㄕˋ ㄗˋ ㄕˋ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄓㄨㄥˋ ㄕㄥ ㄐㄧㄝˊ ㄜˋ ㄒㄧˊ ㄓㄨㄥˋ ㄒㄩㄢˊ ㄔㄨ ㄒㄩㄢˊ ㄖㄨˋ ㄌㄠˊ ㄙ ㄆㄨˊ ㄙㄚˋ ㄐㄧㄡˇ ㄐㄧㄥ ㄐㄧㄝˊ ㄕㄨˋ ㄦˊ ㄗㄨㄛˋ ㄉㄨˋ ㄊㄨㄛ"],["「譬如有人，迷失本家，誤入險道。其險道中，多諸夜叉，及虎狼師子、蚖蛇蝮蠍。如是迷人，在險道中，須臾之間，即遭諸毒。有一知識，多解大術，善禁是毒，乃及夜叉諸惡毒等。忽逢迷人，欲進險道，而語之言：『咄哉！男子！為何事故，而入此路？有何異術，能制諸毒？』是迷路人，忽聞是語，方知險道，即便退步，求出此路。是善知識，提攜接手，引出險道，免諸惡毒，至於好道，令得安樂，而語之言：『咄哉！迷人！自今已後，勿履是道。此路入者，卒難得出，復損性命。』是迷路人，亦生感重。臨別之時，知識又言：『若見親知及諸路人，若男若女，言於此路多諸毒惡，喪失性命。無令是眾，自取其死。』","ㄆㄧˋ ㄖㄨˊ ㄧㄡˇ ㄖㄣˊ ㄇㄧˊ ㄕ ㄅㄣˇ ㄐㄧㄚ ㄨˋ ㄖㄨˋ ㄒㄧㄢˇ ㄉㄠˋ ㄑㄧˊ ㄒㄧㄢˇ ㄉㄠˋ ㄓㄨㄥ ㄉㄨㄛ ㄓㄨ ㄧㄝˋ ㄔㄚ ㄐㄧˊ ㄏㄨˇ ㄌㄤˊ ㄕ ˙ㄗ ㄩㄢˊ ㄕㄜˊ ㄈㄨˋ ㄒㄧㄝ ㄖㄨˊ ㄕˋ ㄇㄧˊ ㄖㄣˊ ㄗㄞˋ ㄒㄧㄢˇ ㄉㄠˋ ㄓㄨㄥ ㄒㄩ ㄩˊ ㄓ ㄐㄧㄢ ㄐㄧˊ ㄗㄠ ㄓㄨ ㄉㄨˊ ㄧㄡˇ ㄧ ㄓ ㄕˋ ㄉㄨㄛ ㄐㄧㄝˇ ㄉㄚˋ ㄕㄨˋ ㄕㄢˋ ㄐㄧㄣˋ ㄕˋ ㄉㄨˊ ㄋㄞˇ ㄐㄧˊ ㄧㄝˋ ㄔㄚ ㄓㄨ ㄜˋ ㄉㄨˊ ㄉㄥˇ ㄏㄨ ㄈㄥˊ ㄇㄧˊ ㄖㄣˊ ㄩˋ ㄐㄧㄣˋ ㄒㄧㄢˇ ㄉㄠˋ ㄦˊ ㄩˋ ㄓ ㄧㄢˊ ㄉㄨㄛˋ ㄗㄞ ㄋㄢˊ ㄗˇ ㄨㄟˋ ㄏㄜˊ ㄕˋ ㄍㄨˋ ㄦˊ ㄖㄨˋ ㄘˇ ㄌㄨˋ ㄧㄡˇ ㄏㄜˊ ㄧˋ ㄕㄨˋ ㄋㄥˊ ㄓˋ ㄓㄨ ㄉㄨˊ ㄕˋ ㄇㄧˊ ㄌㄨˋ ㄖㄣˊ ㄏㄨ ㄨㄣˊ ㄕˋ ㄩˇ ㄈㄤ ㄓ ㄒㄧㄢˇ ㄉㄠˋ ㄐㄧˊ ㄅㄧㄢˋ ㄊㄨㄟˋ ㄅㄨˋ ㄑㄧㄡˊ ㄔㄨ ㄘˇ ㄌㄨˋ ㄕˋ ㄕㄢˋ ㄓ ㄕˋ ㄊㄧˊ ㄒㄧ ㄐㄧㄝ ㄕㄡˇ ㄧㄣˇ ㄔㄨ ㄒㄧㄢˇ ㄉㄠˋ ㄇㄧㄢˇ ㄓㄨ ㄜˋ ㄉㄨˊ ㄓˋ ㄩˊ ㄏㄠˇ ㄉㄠˋ ㄌㄧㄥˋ ㄉㄜˊ ㄢ ㄌㄜˋ ㄦˊ ㄩˋ ㄓ ㄧㄢˊ ㄉㄨㄛˋ ㄗㄞ ㄇㄧˊ ㄖㄣˊ ㄗˋ ㄐㄧㄣ ㄧˇ ㄏㄡˋ ㄨˋ ㄌㄩˇ ㄕˋ ㄉㄠˋ ㄘˇ ㄌㄨˋ ㄖㄨˋ ㄓㄜˇ ㄗㄨˊ ㄋㄢˊ ㄉㄜˊ ㄔㄨ ㄈㄨˋ ㄙㄨㄣˇ ㄒㄧㄥˋ ㄇㄧㄥˋ ㄕˋ ㄇㄧˊ ㄌㄨˋ ㄖㄣˊ ㄧˋ ㄕㄥ ㄍㄢˇ ㄓㄨㄥˋ ㄌㄧㄣˊ ㄅㄧㄝˊ ㄓ ㄕˊ ㄓ ㄕˋ ㄧㄡˋ ㄧㄢˊ ㄖㄨㄛˋ ㄐㄧㄢˋ ㄑㄧㄣ ㄓ ㄐㄧˊ ㄓㄨ ㄌㄨˋ ㄖㄣˊ ㄖㄨㄛˋ ㄋㄢˊ ㄖㄨㄛˋ ㄋㄩˇ ㄧㄢˊ ㄩˊ ㄘˇ ㄌㄨˋ ㄉㄨㄛ ㄓㄨ ㄉㄨˊ ㄜˋ ㄙㄤˋ ㄕ ㄒㄧㄥˋ ㄇㄧㄥˋ ㄨˊ ㄌㄧㄥˋ ㄕˋ ㄓㄨㄥˋ ㄗˋ ㄑㄩˇ ㄑㄧˊ ㄙˇ"],["「是故地藏菩薩俱大慈悲，救拔罪苦眾生，生人天中，令受妙樂。是諸罪眾，知業道苦，脫得出離，永不再歷。如迷路人，誤入險道，遇善知識，引接令出，永不復入。逢見他人，復勸莫入，自言：『因是迷故，得解脫竟，更不復入。』若再履踐，猶尚迷誤，不覺舊曾所落險道，或致失命，如墮惡趣。地藏菩薩方便力故，使令解脫，生人天中。旋又再入，若業結重，永處地獄，無解脫時。」","ㄕˋ ㄍㄨˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄐㄩˋ ㄉㄚˋ ㄘˊ ㄅㄟ ㄐㄧㄡˋ ㄅㄚˊ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄕㄥ ㄖㄣˊ ㄊㄧㄢ ㄓㄨㄥ ㄌㄧㄥˋ ㄕㄡˋ ㄇㄧㄠˋ ㄌㄜˋ ㄕˋ ㄓㄨ ㄗㄨㄟˋ ㄓㄨㄥˋ ㄓ ㄧㄝˋ ㄉㄠˋ ㄎㄨˇ ㄊㄨㄛ ㄉㄜˊ ㄔㄨ ㄌㄧˊ ㄩㄥˇ ㄅㄨˋ ㄗㄞˋ ㄌㄧˋ ㄖㄨˊ ㄇㄧˊ ㄌㄨˋ ㄖㄣˊ ㄨˋ ㄖㄨˋ ㄒㄧㄢˇ ㄉㄠˋ ㄩˋ ㄕㄢˋ ㄓ ㄕˋ ㄧㄣˇ ㄐㄧㄝ ㄌㄧㄥˋ ㄔㄨ ㄩㄥˇ ㄅㄨˋ ㄈㄨˋ ㄖㄨˋ ㄈㄥˊ ㄐㄧㄢˋ ㄊㄚ ㄖㄣˊ ㄈㄨˋ ㄑㄩㄢˋ ㄇㄛˋ ㄖㄨˋ ㄗˋ ㄧㄢˊ ㄧㄣ ㄕˋ ㄇㄧˊ ㄍㄨˋ ㄉㄜˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄐㄧㄥˋ ㄍㄥˋ ㄅㄨˋ ㄈㄨˋ ㄖㄨˋ ㄖㄨㄛˋ ㄗㄞˋ ㄌㄩˇ ㄐㄧㄢˋ ㄧㄡˊ ㄕㄤˋ ㄇㄧˊ ㄨˋ ㄅㄨˋ ㄐㄩㄝˊ ㄐㄧㄡˋ ㄘㄥˊ ㄙㄨㄛˇ ㄌㄨㄛˋ ㄒㄧㄢˇ ㄉㄠˋ ㄏㄨㄛˋ ㄓˋ ㄕ ㄇㄧㄥˋ ㄖㄨˊ ㄉㄨㄛˋ ㄜˋ ㄑㄩˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄈㄤ ㄅㄧㄢˋ ㄌㄧˋ ㄍㄨˋ ㄕˇ ㄌㄧㄥˋ ㄐㄧㄝˇ ㄊㄨㄛ ㄕㄥ ㄖㄣˊ ㄊㄧㄢ ㄓㄨㄥ ㄒㄩㄢˊ ㄧㄡˋ ㄗㄞˋ ㄖㄨˋ ㄖㄨㄛˋ ㄧㄝˋ ㄐㄧㄝˊ ㄓㄨㄥˋ ㄩㄥˇ ㄔㄨˇ ㄉㄧˋ ㄩˋ ㄨˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄕˊ"],["爾時，惡毒鬼王合掌恭敬，白佛言：「世尊！我等諸鬼王，其數無量，在閻浮提，或利益人，或損害人，各各不同。然是業報，使我眷屬，遊行世界，多惡少善。過人家庭，或城邑聚落，莊園房舍。或有男子女人，修毛髮善事，乃至懸一旛一蓋，少香少華，供養佛像及菩薩像，或轉讀尊經，燒香供養一句一偈。我等鬼王，敬禮是人，如過去、現在、未來諸佛。敕諸小鬼，各有大力，及土地分，便令衛護。不令惡事橫事、惡病橫病，乃至不如意事，近於此舍等處，何況入門？」佛讚鬼王：「善哉！善哉！汝等及與閻羅，能如是擁護善男女等，吾亦告梵王帝釋，令衛護汝。」","ㄦˇ ㄕˊ ㄜˋ ㄉㄨˊ ㄍㄨㄟˇ ㄨㄤˊ ㄏㄜˊ ㄓㄤˇ ㄍㄨㄥ ㄐㄧㄥˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄉㄥˇ ㄓㄨ ㄍㄨㄟˇ ㄨㄤˊ ㄑㄧˊ ㄕㄨˋ ㄨˊ ㄌㄧㄤˋ ㄗㄞˋ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄏㄨㄛˋ ㄌㄧˋ ㄧˋ ㄖㄣˊ ㄏㄨㄛˋ ㄙㄨㄣˇ ㄏㄞˋ ㄖㄣˊ ㄍㄜˋ ㄍㄜˋ ㄅㄨˋ ㄊㄨㄥˊ ㄖㄢˊ ㄕˋ ㄧㄝˋ ㄅㄠˋ ㄕˇ ㄨㄛˇ ㄐㄩㄢˋ ㄕㄨˇ ㄧㄡˊ ㄒㄧㄥˊ ㄕˋ ㄐㄧㄝˋ ㄉㄨㄛ ㄜˋ ㄕㄠˇ ㄕㄢˋ ㄍㄨㄛˋ ㄖㄣˊ ㄐㄧㄚ ㄊㄧㄥˊ ㄏㄨㄛˋ ㄔㄥˊ ㄧˋ ㄐㄩˋ ㄌㄨㄛˋ ㄓㄨㄤ ㄩㄢˊ ㄈㄤˊ ㄕㄜˋ ㄏㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄒㄧㄡ ㄇㄠˊ ㄈㄚˇ ㄕㄢˋ ㄕˋ ㄋㄞˇ ㄓˋ ㄒㄩㄢˊ ㄧ ㄈㄢ ㄧ ㄍㄞˋ ㄕㄠˇ ㄒㄧㄤ ㄕㄠˇ ㄏㄨㄚ ㄍㄨㄥˋ ㄧㄤˋ ㄈㄛˊ ㄒㄧㄤˋ ㄐㄧˊ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄤˋ ㄏㄨㄛˋ ㄓㄨㄢˇ ㄉㄨˊ ㄗㄨㄣ ㄐㄧㄥ ㄕㄠ ㄒㄧㄤ ㄍㄨㄥˋ ㄧㄤˋ ㄧ ㄐㄩˋ ㄧ ㄐㄧˋ ㄨㄛˇ ㄉㄥˇ ㄍㄨㄟˇ ㄨㄤˊ ㄐㄧㄥˋ ㄌㄧˇ ㄕˋ ㄖㄣˊ ㄖㄨˊ ㄍㄨㄛˋ ㄑㄩˋ ㄒㄧㄢˋ ㄗㄞˋ ㄨㄟˋ ㄌㄞˊ ㄓㄨ ㄈㄛˊ ㄔˋ ㄓㄨ ㄒㄧㄠˇ ㄍㄨㄟˇ ㄍㄜˋ ㄧㄡˇ ㄉㄚˋ ㄌㄧˋ ㄐㄧˊ ㄊㄨˇ ㄉㄧˋ ㄈㄣˋ ㄅㄧㄢˋ ㄌㄧㄥˋ ㄨㄟˋ ㄏㄨˋ ㄅㄨˋ ㄌㄧㄥˋ ㄜˋ ㄕˋ ㄏㄥˋ ㄕˋ ㄜˋ ㄅㄧㄥˋ ㄏㄥˋ ㄅㄧㄥˋ ㄋㄞˇ ㄓˋ ㄅㄨˋ ㄖㄨˊ ㄧˋ ㄕˋ ㄐㄧㄣˋ ㄩˊ ㄘˇ ㄕㄜˋ ㄉㄥˇ ㄔㄨˋ ㄏㄜˊ ㄎㄨㄤˋ ㄖㄨˋ ㄇㄣˊ ㄈㄛˊ ㄗㄢˋ ㄍㄨㄟˇ ㄨㄤˊ ㄕㄢˋ ㄗㄞ ㄕㄢˋ ㄗㄞ ㄖㄨˇ ㄉㄥˇ ㄐㄧˊ ㄩˇ ㄧㄢˊ ㄌㄨㄛˊ ㄋㄥˊ ㄖㄨˊ ㄕˋ ㄩㄥˇ ㄏㄨˋ ㄕㄢˋ ㄋㄢˊ ㄋㄩˇ ㄉㄥˇ ㄨˊ ㄧˋ ㄍㄠˋ ㄈㄢˋ ㄨㄤˊ ㄉㄧˋ ㄕˋ ㄌㄧㄥˋ ㄨㄟˋ ㄏㄨˋ ㄖㄨˇ"],["說是語時，會中有一鬼王，名曰主命，白佛言：「世尊！我本業緣，主閻浮人命，生時死時，我皆主之。在我本願，甚欲利益。自是眾生，不會我意，致令生死，俱不得安。","ㄕㄨㄛ ㄕˋ ㄩˇ ㄕˊ ㄏㄨㄟˋ ㄓㄨㄥ ㄧㄡˇ ㄧ ㄍㄨㄟˇ ㄨㄤˊ ㄇㄧㄥˊ ㄩㄝ ㄓㄨˇ ㄇㄧㄥˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄅㄣˇ ㄧㄝˋ ㄩㄢˊ ㄓㄨˇ ㄧㄢˊ ㄈㄨˊ ㄖㄣˊ ㄇㄧㄥˋ ㄕㄥ ㄕˊ ㄙˇ ㄕˊ ㄨㄛˇ ㄐㄧㄝ ㄓㄨˇ ㄓ ㄗㄞˋ ㄨㄛˇ ㄅㄣˇ ㄩㄢˋ ㄕㄣˋ ㄩˋ ㄌㄧˋ ㄧˋ ㄗˋ ㄕˋ ㄓㄨㄥˋ ㄕㄥ ㄅㄨˋ ㄏㄨㄟˋ ㄨㄛˇ ㄧˋ ㄓˋ ㄌㄧㄥˋ ㄕㄥ ㄙˇ ㄐㄩˋ ㄅㄨˋ ㄉㄜˊ ㄢ"],["「何以故？是閻浮提人，初生之時，不問男女，或欲生時，但作善事，增益宅舍。自令土地無量歡喜，擁護子母，得大安樂，利益眷屬。或已生下，慎勿殺害，取諸鮮味，供給產母。及廣聚眷屬，飲酒食肉，歌樂絃管，能令子母，不得安樂。","ㄏㄜˊ ㄧˇ ㄍㄨˋ ㄕˋ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄖㄣˊ ㄔㄨ ㄕㄥ ㄓ ㄕˊ ㄅㄨˋ ㄨㄣˋ ㄋㄢˊ ㄋㄩˇ ㄏㄨㄛˋ ㄩˋ ㄕㄥ ㄕˊ ㄉㄢˋ ㄗㄨㄛˋ ㄕㄢˋ ㄕˋ ㄗㄥ ㄧˋ ㄓㄞˊ ㄕㄜˋ ㄗˋ ㄌㄧㄥˋ ㄊㄨˇ ㄉㄧˋ ㄨˊ ㄌㄧㄤˋ ㄏㄨㄢ ㄒㄧˇ ㄩㄥˇ ㄏㄨˋ ㄗˇ ㄇㄨˇ ㄉㄜˊ ㄉㄚˋ ㄢ ㄌㄜˋ ㄌㄧˋ ㄧˋ ㄐㄩㄢˋ ㄕㄨˇ ㄏㄨㄛˋ ㄧˇ ㄕㄥ ㄒㄧㄚˋ ㄕㄣˋ ㄨˋ ㄕㄚ ㄏㄞˋ ㄑㄩˇ ㄓㄨ ㄒㄧㄢ ㄨㄟˋ ㄍㄨㄥ ㄐㄧˇ ㄔㄢˇ ㄇㄨˇ ㄐㄧˊ ㄍㄨㄤˇ ㄐㄩˋ ㄐㄩㄢˋ ㄕㄨˇ ㄧㄣˇ ㄐㄧㄡˇ ㄕˊ ㄖㄡˋ ㄍㄜ ㄩㄝˋ ㄒㄧㄢˊ ㄍㄨㄢˇ ㄋㄥˊ ㄌㄧㄥˋ ㄗˇ ㄇㄨˇ ㄅㄨˋ ㄉㄜˊ ㄢ ㄌㄜˋ"],["「何以故？是產難時，有無數惡鬼，及魍魎精魅，欲食腥血。是我早令舍宅土地靈祇，荷護子母，使令安樂，而得利益。如是之人，見安樂故，便合設福，答諸土地。翻為殺害，聚集眷屬，以是之故，犯殃自受，子母俱損。","ㄏㄜˊ ㄧˇ ㄍㄨˋ ㄕˋ ㄔㄢˇ ㄋㄢˋ ㄕˊ ㄧㄡˇ ㄨˊ ㄕㄨˋ ㄜˋ ㄍㄨㄟˇ ㄐㄧˊ ㄨㄤˇ ㄌㄧㄤˇ ㄐㄧㄥ ㄇㄟˋ ㄩˋ ㄕˊ ㄒㄧㄥ ㄒㄧㄝˇ ㄕˋ ㄨㄛˇ ㄗㄠˇ ㄌㄧㄥˋ ㄕㄜˋ ㄓㄞˊ ㄊㄨˇ ㄉㄧˋ ㄌㄧㄥˊ ㄑㄧˊ ㄏㄜˋ ㄏㄨˋ ㄗˇ ㄇㄨˇ ㄕˇ ㄌㄧㄥˋ ㄢ ㄌㄜˋ ㄦˊ ㄉㄜˊ ㄌㄧˋ ㄧˋ ㄖㄨˊ ㄕˋ ㄓ ㄖㄣˊ ㄐㄧㄢˋ ㄢ ㄌㄜˋ ㄍㄨˋ ㄅㄧㄢˋ ㄏㄜˊ ㄕㄜˋ ㄈㄨˊ ㄉㄚˊ ㄓㄨ ㄊㄨˇ ㄉㄧˋ ㄈㄢ ㄨㄟˊ ㄕㄚ ㄏㄞˋ ㄐㄩˋ ㄐㄧˊ ㄐㄩㄢˋ ㄕㄨˇ ㄧˇ ㄕˋ ㄓ ㄍㄨˋ ㄈㄢˋ ㄧㄤ ㄗˋ ㄕㄡˋ ㄗˇ ㄇㄨˇ ㄐㄩˋ ㄙㄨㄣˇ"],["「又閻浮提臨命終人，不問善惡，我欲令是命終之人，不落惡道，何況自修善根，增我力故。是閻浮提行善之人，臨命終時，亦有百千惡道鬼神，或變作父母，乃至諸眷屬，引接亡人，令落惡道，何況本造惡者？","ㄧㄡˋ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄅㄨˋ ㄨㄣˋ ㄕㄢˋ ㄜˋ ㄨㄛˇ ㄩˋ ㄌㄧㄥˋ ㄕˋ ㄇㄧㄥˋ ㄓㄨㄥ ㄓ ㄖㄣˊ ㄅㄨˋ ㄌㄨㄛˋ ㄜˋ ㄉㄠˋ ㄏㄜˊ ㄎㄨㄤˋ ㄗˋ ㄒㄧㄡ ㄕㄢˋ ㄍㄣ ㄗㄥ ㄨㄛˇ ㄌㄧˋ ㄍㄨˋ ㄕˋ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄒㄧㄥˊ ㄕㄢˋ ㄓ ㄖㄣˊ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄕˊ ㄧˋ ㄧㄡˇ ㄅㄞˇ ㄑㄧㄢ ㄜˋ ㄉㄠˋ ㄍㄨㄟˇ ㄕㄣˊ ㄏㄨㄛˋ ㄅㄧㄢˋ ㄗㄨㄛˋ ㄈㄨˋ ㄇㄨˇ ㄋㄞˇ ㄓˋ ㄓㄨ ㄐㄩㄢˋ ㄕㄨˇ ㄧㄣˇ ㄐㄧㄝ ㄨㄤˊ ㄖㄣˊ ㄌㄧㄥˋ ㄌㄨㄛˋ ㄜˋ ㄉㄠˋ ㄏㄜˊ ㄎㄨㄤˋ ㄅㄣˇ ㄗㄠˋ ㄜˋ ㄓㄜˇ"],["「世尊！如是閻浮提男子女人，臨命終時，神識惛昧，不辨善惡，乃至眼耳，更無見聞。是諸眷屬，當須設大供養，轉讀尊經，念佛菩薩名號。如是善緣，能令亡者，離諸惡道，諸魔鬼神，悉皆退散。世尊！一切眾生臨命終時，若得聞一佛名、一菩薩名，或大乘經典一句一偈，我觀如是輩人，除五無間殺害之罪，小小惡業，合墮惡趣者，尋即解脫。」","ㄕˋ ㄗㄨㄣ ㄖㄨˊ ㄕˋ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄕˊ ㄕㄣˊ ㄕˋ ㄏㄨㄣ ㄇㄟˋ ㄅㄨˋ ㄅㄧㄢˋ ㄕㄢˋ ㄜˋ ㄋㄞˇ ㄓˋ ㄧㄢˇ ㄦˇ ㄍㄥˋ ㄨˊ ㄐㄧㄢˋ ㄨㄣˊ ㄕˋ ㄓㄨ ㄐㄩㄢˋ ㄕㄨˇ ㄉㄤ ㄒㄩ ㄕㄜˋ ㄉㄚˋ ㄍㄨㄥˋ ㄧㄤˋ ㄓㄨㄢˇ ㄉㄨˊ ㄗㄨㄣ ㄐㄧㄥ ㄋㄧㄢˋ ㄈㄛˊ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄏㄠˋ ㄖㄨˊ ㄕˋ ㄕㄢˋ ㄩㄢˊ ㄋㄥˊ ㄌㄧㄥˋ ㄨㄤˊ ㄓㄜˇ ㄌㄧˊ ㄓㄨ ㄜˋ ㄉㄠˋ ㄓㄨ ㄇㄛˊ ㄍㄨㄟˇ ㄕㄣˊ ㄒㄧ ㄐㄧㄝ ㄊㄨㄟˋ ㄙㄢˋ ㄕˋ ㄗㄨㄣ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄕˊ ㄖㄨㄛˋ ㄉㄜˊ ㄨㄣˊ ㄧ ㄈㄛˊ ㄇㄧㄥˊ ㄧ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄏㄨㄛˋ ㄉㄚˋ ㄕㄥˋ ㄐㄧㄥ ㄉㄧㄢˇ ㄧ ㄐㄩˋ ㄧ ㄐㄧˋ ㄨㄛˇ ㄍㄨㄢ ㄖㄨˊ ㄕˋ ㄅㄟˋ ㄖㄣˊ ㄔㄨˊ ㄨˇ ㄨˊ ㄐㄧㄢˋ ㄕㄚ ㄏㄞˋ ㄓ ㄗㄨㄟˋ ㄒㄧㄠˇ ㄒㄧㄠˇ ㄜˋ ㄧㄝˋ ㄏㄜˊ ㄉㄨㄛˋ ㄜˋ ㄑㄩˋ ㄓㄜˇ ㄒㄩㄣˊ ㄐㄧˊ ㄐㄧㄝˇ ㄊㄨㄛ"],["佛告主命鬼王：「汝大慈故，能發如是大願，於生死中，護諸眾生。若未來世中，有男子女人，至生死時，汝莫退是願，總令解脫，永得安樂。」","ㄈㄛˊ ㄍㄠˋ ㄓㄨˇ ㄇㄧㄥˋ ㄍㄨㄟˇ ㄨㄤˊ ㄖㄨˇ ㄉㄚˋ ㄘˊ ㄍㄨˋ ㄋㄥˊ ㄈㄚ ㄖㄨˊ ㄕˋ ㄉㄚˋ ㄩㄢˋ ㄩˊ ㄕㄥ ㄙˇ ㄓㄨㄥ ㄏㄨˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄓˋ ㄕㄥ ㄙˇ ㄕˊ ㄖㄨˇ ㄇㄛˋ ㄊㄨㄟˋ ㄕˋ ㄩㄢˋ ㄗㄨㄥˇ ㄌㄧㄥˋ ㄐㄧㄝˇ ㄊㄨㄛ ㄩㄥˇ ㄉㄜˊ ㄢ ㄌㄜˋ"],["鬼王白佛言：「願不有慮，我畢是形，念念擁護閻浮眾生，生時死時，俱得安樂。但願諸眾生，於生死時，信受我語，無不解脫，獲大利益。」","ㄍㄨㄟˇ ㄨㄤˊ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄩㄢˋ ㄅㄨˋ ㄧㄡˇ ㄌㄩˋ ㄨㄛˇ ㄅㄧˋ ㄕˋ ㄒㄧㄥˊ ㄋㄧㄢˋ ㄋㄧㄢˋ ㄩㄥˇ ㄏㄨˋ ㄧㄢˊ ㄈㄨˊ ㄓㄨㄥˋ ㄕㄥ ㄕㄥ ㄕˊ ㄙˇ ㄕˊ ㄐㄩˋ ㄉㄜˊ ㄢ ㄌㄜˋ ㄉㄢˋ ㄩㄢˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄩˊ ㄕㄥ ㄙˇ ㄕˊ ㄒㄧㄣˋ ㄕㄡˋ ㄨㄛˇ ㄩˇ ㄨˊ ㄅㄨˋ ㄐㄧㄝˇ ㄊㄨㄛ ㄏㄨㄛˋ ㄉㄚˋ ㄌㄧˋ ㄧˋ"],["爾時，佛告地藏菩薩：「是大鬼王主命者，已曾經百千生，作大鬼王，於生死中，擁護眾生。是大士，慈悲願故，現大鬼身，實非鬼也。卻後過一百七十劫，當得成佛，號曰無相如來。劫名安樂，世界名淨住。其佛壽命，不可計劫。地藏！是大鬼王，其事如是，不可思議，所度人天，亦不可限量。」","ㄦˇ ㄕˊ ㄈㄛˊ ㄍㄠˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄕˋ ㄉㄚˋ ㄍㄨㄟˇ ㄨㄤˊ ㄓㄨˇ ㄇㄧㄥˋ ㄓㄜˇ ㄧˇ ㄘㄥˊ ㄐㄧㄥ ㄅㄞˇ ㄑㄧㄢ ㄕㄥ ㄗㄨㄛˋ ㄉㄚˋ ㄍㄨㄟˇ ㄨㄤˊ ㄩˊ ㄕㄥ ㄙˇ ㄓㄨㄥ ㄩㄥˇ ㄏㄨˋ ㄓㄨㄥˋ ㄕㄥ ㄕˋ ㄉㄚˋ ㄕˋ ㄘˊ ㄅㄟ ㄩㄢˋ ㄍㄨˋ ㄒㄧㄢˋ ㄉㄚˋ ㄍㄨㄟˇ ㄕㄣ ㄕˊ ㄈㄟ ㄍㄨㄟˇ ㄧㄝˇ ㄑㄩㄝˋ ㄏㄡˋ ㄍㄨㄛˋ ㄧ ㄅㄞˇ ㄑㄧ ㄕˊ ㄐㄧㄝˊ ㄉㄤ ㄉㄜˊ ㄔㄥˊ ㄈㄛˊ ㄏㄠˋ ㄩㄝ ㄨˊ ㄒㄧㄤˋ ㄖㄨˊ ㄌㄞˊ ㄐㄧㄝˊ ㄇㄧㄥˊ ㄢ ㄌㄜˋ ㄕˋ ㄐㄧㄝˋ ㄇㄧㄥˊ ㄐㄧㄥˋ ㄓㄨˋ ㄑㄧˊ ㄈㄛˊ ㄕㄡˋ ㄇㄧㄥˋ ㄅㄨˋ ㄎㄜˇ ㄐㄧˋ ㄐㄧㄝˊ ㄉㄧˋ ㄗㄤˋ ㄕˋ ㄉㄚˋ ㄍㄨㄟˇ ㄨㄤˊ ㄑㄧˊ ㄕˋ ㄖㄨˊ ㄕˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄙㄨㄛˇ ㄉㄨˋ ㄖㄣˊ ㄊㄧㄢ ㄧˋ ㄅㄨˋ ㄎㄜˇ ㄒㄧㄢˋ ㄌㄧㄤˋ"]]},{"t":"稱佛名號品第九","p":[["爾時，地藏菩薩摩訶薩白佛言：「世尊！我今為未來眾生，演利益事，於生死中，得大利益。唯願世尊，聽我說之。」","ㄦˇ ㄕˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄐㄧㄣ ㄨㄟˋ ㄨㄟˋ ㄌㄞˊ ㄓㄨㄥˋ ㄕㄥ ㄧㄢˇ ㄌㄧˋ ㄧˋ ㄕˋ ㄩˊ ㄕㄥ ㄙˇ ㄓㄨㄥ ㄉㄜˊ ㄉㄚˋ ㄌㄧˋ ㄧˋ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄊㄧㄥ ㄨㄛˇ ㄕㄨㄛ ㄓ"],["佛告地藏菩薩：「汝今欲興慈悲，救拔一切罪苦六道眾生，演不思議事，今正是時，唯當速說。吾即涅槃，使汝早畢是願，吾亦無憂現在未來一切眾生。」","ㄈㄛˊ ㄍㄠˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄖㄨˇ ㄐㄧㄣ ㄩˋ ㄒㄧㄥ ㄘˊ ㄅㄟ ㄐㄧㄡˋ ㄅㄚˊ ㄧ ㄑㄧㄝˋ ㄗㄨㄟˋ ㄎㄨˇ ㄌㄧㄡˋ ㄉㄠˋ ㄓㄨㄥˋ ㄕㄥ ㄧㄢˇ ㄅㄨˋ ㄙ ㄧˋ ㄕˋ ㄐㄧㄣ ㄓㄥˋ ㄕˋ ㄕˊ ㄨㄟˊ ㄉㄤ ㄙㄨˋ ㄕㄨㄛ ㄨˊ ㄐㄧˊ ㄋㄧㄝˋ ㄆㄢˊ ㄕˇ ㄖㄨˇ ㄗㄠˇ ㄅㄧˋ ㄕˋ ㄩㄢˋ ㄨˊ ㄧˋ ㄨˊ ㄧㄡ ㄒㄧㄢˋ ㄗㄞˋ ㄨㄟˋ ㄌㄞˊ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ"],["地藏菩薩白佛言：「世尊！過去無量阿僧祇劫，有佛出世，號無邊身如來。若有男子女人，聞是佛名，暫生恭敬，即得超越四十劫生死重罪。何況塑畫形像、供養讚歎？其人獲福，無量無邊。","ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄍㄨㄛˋ ㄑㄩˋ ㄨˊ ㄌㄧㄤˋ ㄚ ㄙㄥ ㄑㄧˊ ㄐㄧㄝˊ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄨˊ ㄅㄧㄢ ㄕㄣ ㄖㄨˊ ㄌㄞˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄓㄢˋ ㄕㄥ ㄍㄨㄥ ㄐㄧㄥˋ ㄐㄧˊ ㄉㄜˊ ㄔㄠ ㄩㄝˋ ㄙˋ ㄕˊ ㄐㄧㄝˊ ㄕㄥ ㄙˇ ㄓㄨㄥˋ ㄗㄨㄟˋ ㄏㄜˊ ㄎㄨㄤˋ ㄙㄨˋ ㄏㄨㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄍㄨㄥˋ ㄧㄤˋ ㄗㄢˋ ㄊㄢˋ ㄑㄧˊ ㄖㄣˊ ㄏㄨㄛˋ ㄈㄨˊ ㄨˊ ㄌㄧㄤˋ ㄨˊ ㄅㄧㄢ"],["「又於過去恆河沙劫，有佛出世，號寶性如來。若有男子女人，聞是佛名，一彈指頃，發心歸依，是人於無上道，永不退轉。又於過去，有佛出世，號波頭摩勝如來。若有男子女人，聞是佛名，歷於耳根，是人當得千返生於六欲天中，何況志心稱念？","ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄏㄥˊ ㄏㄜˊ ㄕㄚ ㄐㄧㄝˊ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄅㄠˇ ㄒㄧㄥˋ ㄖㄨˊ ㄌㄞˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄧ ㄊㄢˊ ㄓˇ ㄑㄧㄥˇ ㄈㄚ ㄒㄧㄣ ㄍㄨㄟ ㄧ ㄕˋ ㄖㄣˊ ㄩˊ ㄨˊ ㄕㄤˋ ㄉㄠˋ ㄩㄥˇ ㄅㄨˋ ㄊㄨㄟˋ ㄓㄨㄢˇ ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄅㄛ ㄊㄡˊ ㄇㄛˊ ㄕㄥˋ ㄖㄨˊ ㄌㄞˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄌㄧˋ ㄩˊ ㄦˇ ㄍㄣ ㄕˋ ㄖㄣˊ ㄉㄤ ㄉㄜˊ ㄑㄧㄢ ㄈㄢˇ ㄕㄥ ㄩˊ ㄌㄧㄡˋ ㄩˋ ㄊㄧㄢ ㄓㄨㄥ ㄏㄜˊ ㄎㄨㄤˋ ㄓˋ ㄒㄧㄣ ㄔㄥ ㄋㄧㄢˋ"],["「又於過去不可說不可說阿僧祇劫，有佛出世，號師子吼如來。若有男子女人，聞是佛名，一念歸依，是人得遇無量諸佛，摩頂授記。又於過去，有佛出世，號拘留孫佛。若有男子女人，聞是佛名，志心瞻禮，或復讚歎，是人於賢劫千佛會中，為大梵王，得授上記。","ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄚ ㄙㄥ ㄑㄧˊ ㄐㄧㄝˊ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄕ ˙ㄗ ㄏㄡˇ ㄖㄨˊ ㄌㄞˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄧ ㄋㄧㄢˋ ㄍㄨㄟ ㄧ ㄕˋ ㄖㄣˊ ㄉㄜˊ ㄩˋ ㄨˊ ㄌㄧㄤˋ ㄓㄨ ㄈㄛˊ ㄇㄛˊ ㄉㄧㄥˇ ㄕㄡˋ ㄐㄧˋ ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄐㄩ ㄌㄧㄡˊ ㄙㄨㄣ ㄈㄛˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄓˋ ㄒㄧㄣ ㄓㄢ ㄌㄧˇ ㄏㄨㄛˋ ㄈㄨˋ ㄗㄢˋ ㄊㄢˋ ㄕˋ ㄖㄣˊ ㄩˊ ㄒㄧㄢˊ ㄐㄧㄝˊ ㄑㄧㄢ ㄈㄛˊ ㄏㄨㄟˋ ㄓㄨㄥ ㄨㄟˊ ㄉㄚˋ ㄈㄢˋ ㄨㄤˊ ㄉㄜˊ ㄕㄡˋ ㄕㄤˋ ㄐㄧˋ"],["「又於過去，有佛出世，號毘婆尸。佛若有男子女人，聞是佛名，永不墮惡道，常生人天，受勝妙樂。","ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄆㄧˊ ㄆㄛˊ ㄕ ㄈㄛˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄩㄥˇ ㄅㄨˋ ㄉㄨㄛˋ ㄜˋ ㄉㄠˋ ㄔㄤˊ ㄕㄥ ㄖㄣˊ ㄊㄧㄢ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ"],["「又於過去無量無數恆河沙劫，有佛出世，號寶勝如來。若有男子女人，聞是佛名，畢竟不墮惡道，常在天上，受勝妙樂。","ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄨˊ ㄌㄧㄤˋ ㄨˊ ㄕㄨˋ ㄏㄥˊ ㄏㄜˊ ㄕㄚ ㄐㄧㄝˊ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄅㄠˇ ㄕㄥˋ ㄖㄨˊ ㄌㄞˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄅㄧˋ ㄐㄧㄥˋ ㄅㄨˋ ㄉㄨㄛˋ ㄜˋ ㄉㄠˋ ㄔㄤˊ ㄗㄞˋ ㄊㄧㄢ ㄕㄤˋ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ"],["「又於過去，有佛出世，號寶相如來。若有男子女人，聞是佛名，生恭敬心，是人不久，得阿羅漢果。","ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄅㄠˇ ㄒㄧㄤˋ ㄖㄨˊ ㄌㄞˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄕㄥ ㄍㄨㄥ ㄐㄧㄥˋ ㄒㄧㄣ ㄕˋ ㄖㄣˊ ㄅㄨˋ ㄐㄧㄡˇ ㄉㄜˊ ㄚ ㄌㄨㄛˊ ㄏㄢˋ ㄍㄨㄛˇ"],["「又於過去，無量阿僧祇劫，有佛出世，號袈裟幢如來。若有男子女人，聞是佛名者，超一百大劫生死之罪。","ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄨˊ ㄌㄧㄤˋ ㄚ ㄙㄥ ㄑㄧˊ ㄐㄧㄝˊ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄐㄧㄚ ㄕㄚ ㄔㄨㄤˊ ㄖㄨˊ ㄌㄞˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄓㄜˇ ㄔㄠ ㄧ ㄅㄞˇ ㄉㄚˋ ㄐㄧㄝˊ ㄕㄥ ㄙˇ ㄓ ㄗㄨㄟˋ"],["「又於過去，有佛出世，號大通山王如來。若有男子女人，聞是佛名者，是人得遇恆河沙佛，廣為說法，必成菩提。又於過去，有淨月佛、山王佛、智勝佛、淨名王佛、智成就佛、無上佛、妙聲佛、滿月佛、月面佛，有如是等不可說佛。","ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄧㄡˇ ㄈㄛˊ ㄔㄨ ㄕˋ ㄏㄠˋ ㄉㄚˋ ㄊㄨㄥ ㄕㄢ ㄨㄤˊ ㄖㄨˊ ㄌㄞˊ ㄖㄨㄛˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄨㄣˊ ㄕˋ ㄈㄛˊ ㄇㄧㄥˊ ㄓㄜˇ ㄕˋ ㄖㄣˊ ㄉㄜˊ ㄩˋ ㄏㄥˊ ㄏㄜˊ ㄕㄚ ㄈㄛˊ ㄍㄨㄤˇ ㄨㄟˋ ㄕㄨㄛ ㄈㄚˇ ㄅㄧˋ ㄔㄥˊ ㄆㄨˊ ㄊㄧˊ ㄧㄡˋ ㄩˊ ㄍㄨㄛˋ ㄑㄩˋ ㄧㄡˇ ㄐㄧㄥˋ ㄩㄝˋ ㄈㄛˊ ㄕㄢ ㄨㄤˊ ㄈㄛˊ ㄓˋ ㄕㄥˋ ㄈㄛˊ ㄐㄧㄥˋ ㄇㄧㄥˊ ㄨㄤˊ ㄈㄛˊ ㄓˋ ㄔㄥˊ ㄐㄧㄡˋ ㄈㄛˊ ㄨˊ ㄕㄤˋ ㄈㄛˊ ㄇㄧㄠˋ ㄕㄥ ㄈㄛˊ ㄇㄢˇ ㄩㄝˋ ㄈㄛˊ ㄩㄝˋ ㄇㄧㄢˋ ㄈㄛˊ ㄧㄡˇ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄈㄛˊ"],["「世尊！現在未來一切眾生，若天若人，若男若女，但念得一佛名號，功德無量，何況多名？是眾生等，生時死時，自得大利，終不墮惡道。若有臨命終人，家中眷屬，乃至一人，為是病人，高聲念一佛名，是命終人，除五無間罪，餘業報等，悉得銷滅。是五無間罪，雖至極重，動經億劫，了不得出，承斯臨命終時，他人為其稱念佛名，於是罪中亦漸銷滅。何況眾生，自稱自念，獲福無量，滅無量罪。」","ㄕˋ ㄗㄨㄣ ㄒㄧㄢˋ ㄗㄞˋ ㄨㄟˋ ㄌㄞˊ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄖㄨㄛˋ ㄊㄧㄢ ㄖㄨㄛˋ ㄖㄣˊ ㄖㄨㄛˋ ㄋㄢˊ ㄖㄨㄛˋ ㄋㄩˇ ㄉㄢˋ ㄋㄧㄢˋ ㄉㄜˊ ㄧ ㄈㄛˊ ㄇㄧㄥˊ ㄏㄠˋ ㄍㄨㄥ ㄉㄜˊ ㄨˊ ㄌㄧㄤˋ ㄏㄜˊ ㄎㄨㄤˋ ㄉㄨㄛ ㄇㄧㄥˊ ㄕˋ ㄓㄨㄥˋ ㄕㄥ ㄉㄥˇ ㄕㄥ ㄕˊ ㄙˇ ㄕˊ ㄗˋ ㄉㄜˊ ㄉㄚˋ ㄌㄧˋ ㄓㄨㄥ ㄅㄨˋ ㄉㄨㄛˋ ㄜˋ ㄉㄠˋ ㄖㄨㄛˋ ㄧㄡˇ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄐㄧㄚ ㄓㄨㄥ ㄐㄩㄢˋ ㄕㄨˇ ㄋㄞˇ ㄓˋ ㄧ ㄖㄣˊ ㄨㄟˋ ㄕˋ ㄅㄧㄥˋ ㄖㄣˊ ㄍㄠ ㄕㄥ ㄋㄧㄢˋ ㄧ ㄈㄛˊ ㄇㄧㄥˊ ㄕˋ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄔㄨˊ ㄨˇ ㄨˊ ㄐㄧㄢˋ ㄗㄨㄟˋ ㄩˊ ㄧㄝˋ ㄅㄠˋ ㄉㄥˇ ㄒㄧ ㄉㄜˊ ㄒㄧㄠ ㄇㄧㄝˋ ㄕˋ ㄨˇ ㄨˊ ㄐㄧㄢˋ ㄗㄨㄟˋ ㄙㄨㄟ ㄓˋ ㄐㄧˊ ㄓㄨㄥˋ ㄉㄨㄥˋ ㄐㄧㄥ ㄧˋ ㄐㄧㄝˊ ㄌㄧㄠˇ ㄅㄨˋ ㄉㄜˊ ㄔㄨ ㄔㄥˊ ㄙ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄕˊ ㄊㄚ ㄖㄣˊ ㄨㄟˋ ㄑㄧˊ ㄔㄥ ㄋㄧㄢˋ ㄈㄛˊ ㄇㄧㄥˊ ㄩˊ ㄕˋ ㄗㄨㄟˋ ㄓㄨㄥ ㄧˋ ㄐㄧㄢˋ ㄒㄧㄠ ㄇㄧㄝˋ ㄏㄜˊ ㄎㄨㄤˋ ㄓㄨㄥˋ ㄕㄥ ㄗˋ ㄔㄥ ㄗˋ ㄋㄧㄢˋ ㄏㄨㄛˋ ㄈㄨˊ ㄨˊ ㄌㄧㄤˋ ㄇㄧㄝˋ ㄨˊ ㄌㄧㄤˋ ㄗㄨㄟˋ"]]},{"t":"校量布施功德緣品第十","p":[["爾時，地藏菩薩摩訶薩承佛威神，從座而起，胡跪合掌，白佛言：「世尊！我觀業道眾生，校量布施，有輕有重：有一生受福，有十生受福，有百生千生受大福利者。是事云何？唯願世尊，為我說之。」","ㄦˇ ㄕˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄔㄥˊ ㄈㄛˊ ㄨㄟ ㄕㄣˊ ㄘㄨㄥˊ ㄗㄨㄛˋ ㄦˊ ㄑㄧˇ ㄏㄨˊ ㄍㄨㄟˋ ㄏㄜˊ ㄓㄤˇ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄍㄨㄢ ㄧㄝˋ ㄉㄠˋ ㄓㄨㄥˋ ㄕㄥ ㄐㄧㄠˋ ㄌㄧㄤˋ ㄅㄨˋ ㄕ ㄧㄡˇ ㄑㄧㄥ ㄧㄡˇ ㄓㄨㄥˋ ㄧㄡˇ ㄧ ㄕㄥ ㄕㄡˋ ㄈㄨˊ ㄧㄡˇ ㄕˊ ㄕㄥ ㄕㄡˋ ㄈㄨˊ ㄧㄡˇ ㄅㄞˇ ㄕㄥ ㄑㄧㄢ ㄕㄥ ㄕㄡˋ ㄉㄚˋ ㄈㄨˊ ㄌㄧˋ ㄓㄜˇ ㄕˋ ㄕˋ ㄩㄣˊ ㄏㄜˊ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄨㄟˋ ㄨㄛˇ ㄕㄨㄛ ㄓ"],["爾時，佛告地藏菩薩：「吾今於忉利天宮，一切眾會，說閻浮提布施，較量功德輕重。汝當諦聽，吾為汝說。」","ㄦˇ ㄕˊ ㄈㄛˊ ㄍㄠˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄨˊ ㄐㄧㄣ ㄩˊ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄍㄨㄥ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄏㄨㄟˋ ㄕㄨㄛ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄅㄨˋ ㄕ ㄐㄧㄠˋ ㄌㄧㄤˋ ㄍㄨㄥ ㄉㄜˊ ㄑㄧㄥ ㄓㄨㄥˋ ㄖㄨˇ ㄉㄤ ㄉㄧˋ ㄊㄧㄥ ㄨˊ ㄨㄟˋ ㄖㄨˇ ㄕㄨㄛ"],["地藏白佛言：「我疑是事，願樂欲聞。」","ㄉㄧˋ ㄗㄤˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄨㄛˇ ㄧˊ ㄕˋ ㄕˋ ㄩㄢˋ ㄧㄠˋ ㄩˋ ㄨㄣˊ"],["佛告地藏菩薩：「南閻浮提，有諸國王、宰輔大臣、大長者、大剎利、大婆羅門等，若遇最下貧窮，乃至癃殘瘖啞，聾癡無目，如是種種不完具者。是大國王等，欲布施時，若能具大慈悲，下心含笑，親手遍布施，或使人施，軟言慰喻。是國王等，所獲福利，如布施百恆河沙佛功德之利。何以故？緣是國王等，於是最貧賤輩，及不完具者，發大慈心，是故福利，有如此報：百千生中，常得七寶具足，何況衣食受用？","ㄈㄛˊ ㄍㄠˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄋㄢˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄧㄡˇ ㄓㄨ ㄍㄨㄛˊ ㄨㄤˊ ㄗㄞˇ ㄈㄨˇ ㄉㄚˋ ㄔㄣˊ ㄉㄚˋ ㄓㄤˇ ㄓㄜˇ ㄉㄚˋ ㄔㄚˋ ㄌㄧˋ ㄉㄚˋ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄉㄥˇ ㄖㄨㄛˋ ㄩˋ ㄗㄨㄟˋ ㄒㄧㄚˋ ㄆㄧㄣˊ ㄑㄩㄥˊ ㄋㄞˇ ㄓˋ ㄌㄨㄥˊ ㄘㄢˊ ㄧㄣ ㄧㄚˇ ㄌㄨㄥˊ ㄔ ㄨˊ ㄇㄨˋ ㄖㄨˊ ㄕˋ ㄓㄨㄥˇ ㄓㄨㄥˇ ㄅㄨˋ ㄨㄢˊ ㄐㄩˋ ㄓㄜˇ ㄕˋ ㄉㄚˋ ㄍㄨㄛˊ ㄨㄤˊ ㄉㄥˇ ㄩˋ ㄅㄨˋ ㄕ ㄕˊ ㄖㄨㄛˋ ㄋㄥˊ ㄐㄩˋ ㄉㄚˋ ㄘˊ ㄅㄟ ㄒㄧㄚˋ ㄒㄧㄣ ㄏㄢˊ ㄒㄧㄠˋ ㄑㄧㄣ ㄕㄡˇ ㄅㄧㄢˋ ㄅㄨˋ ㄕ ㄏㄨㄛˋ ㄕˇ ㄖㄣˊ ㄕ ㄖㄨㄢˇ ㄧㄢˊ ㄨㄟˋ ㄩˋ ㄕˋ ㄍㄨㄛˊ ㄨㄤˊ ㄉㄥˇ ㄙㄨㄛˇ ㄏㄨㄛˋ ㄈㄨˊ ㄌㄧˋ ㄖㄨˊ ㄅㄨˋ ㄕ ㄅㄞˇ ㄏㄥˊ ㄏㄜˊ ㄕㄚ ㄈㄛˊ ㄍㄨㄥ ㄉㄜˊ ㄓ ㄌㄧˋ ㄏㄜˊ ㄧˇ ㄍㄨˋ ㄩㄢˊ ㄕˋ ㄍㄨㄛˊ ㄨㄤˊ ㄉㄥˇ ㄩˊ ㄕˋ ㄗㄨㄟˋ ㄆㄧㄣˊ ㄐㄧㄢˋ ㄅㄟˋ ㄐㄧˊ ㄅㄨˋ ㄨㄢˊ ㄐㄩˋ ㄓㄜˇ ㄈㄚ ㄉㄚˋ ㄘˊ ㄒㄧㄣ ㄕˋ ㄍㄨˋ ㄈㄨˊ ㄌㄧˋ ㄧㄡˇ ㄖㄨˊ ㄘˇ ㄅㄠˋ ㄅㄞˇ ㄑㄧㄢ ㄕㄥ ㄓㄨㄥ ㄔㄤˊ ㄉㄜˊ ㄑㄧ ㄅㄠˇ ㄐㄩˋ ㄗㄨˊ ㄏㄜˊ ㄎㄨㄤˋ ㄧ ㄕˊ ㄕㄡˋ ㄩㄥˋ"],["「復次，地藏！若未來世，有諸國王，至婆羅門等，遇佛塔寺，或佛形像，乃至菩薩、聲聞、辟支佛像，躬自營辦，供養布施。是國王等，當得三劫為帝釋身，受勝妙樂。若能以此布施福利，迴向法界，是大國王等，於十劫中，常為大梵天王。","ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄓㄨ ㄍㄨㄛˊ ㄨㄤˊ ㄓˋ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄉㄥˇ ㄩˋ ㄈㄛˊ ㄊㄚˇ ㄙˋ ㄏㄨㄛˋ ㄈㄛˊ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄋㄞˇ ㄓˋ ㄆㄨˊ ㄙㄚˋ ㄕㄥ ㄨㄣˊ ㄆㄧˋ ㄓ ㄈㄛˊ ㄒㄧㄤˋ ㄍㄨㄥ ㄗˋ ㄧㄥˊ ㄅㄢˋ ㄍㄨㄥˋ ㄧㄤˋ ㄅㄨˋ ㄕ ㄕˋ ㄍㄨㄛˊ ㄨㄤˊ ㄉㄥˇ ㄉㄤ ㄉㄜˊ ㄙㄢ ㄐㄧㄝˊ ㄨㄟˊ ㄉㄧˋ ㄕˋ ㄕㄣ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ ㄖㄨㄛˋ ㄋㄥˊ ㄧˇ ㄘˇ ㄅㄨˋ ㄕ ㄈㄨˊ ㄌㄧˋ ㄏㄨㄟˊ ㄒㄧㄤˋ ㄈㄚˇ ㄐㄧㄝˋ ㄕˋ ㄉㄚˋ ㄍㄨㄛˊ ㄨㄤˊ ㄉㄥˇ ㄩˊ ㄕˊ ㄐㄧㄝˊ ㄓㄨㄥ ㄔㄤˊ ㄨㄟˊ ㄉㄚˋ ㄈㄢˋ ㄊㄧㄢ ㄨㄤˊ"],["「復次，地藏！若未來世，有諸國王，至婆羅門等，遇先佛塔廟，或至經像，毀壞破落，乃能發心修補。是國王等，或自營辦，或勸他人，乃至百千人等，布施結緣。是國王等，百千生中，常為轉輪王身。如是他人同布施者，百千生中，常為小國王身。更能於塔廟前，發迴向心，如是國王，乃及諸人，盡成佛道，以此果報，無量無邊。","ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄓㄨ ㄍㄨㄛˊ ㄨㄤˊ ㄓˋ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄉㄥˇ ㄩˋ ㄒㄧㄢ ㄈㄛˊ ㄊㄚˇ ㄇㄧㄠˋ ㄏㄨㄛˋ ㄓˋ ㄐㄧㄥ ㄒㄧㄤˋ ㄏㄨㄟˇ ㄏㄨㄞˋ ㄆㄛˋ ㄌㄨㄛˋ ㄋㄞˇ ㄋㄥˊ ㄈㄚ ㄒㄧㄣ ㄒㄧㄡ ㄅㄨˇ ㄕˋ ㄍㄨㄛˊ ㄨㄤˊ ㄉㄥˇ ㄏㄨㄛˋ ㄗˋ ㄧㄥˊ ㄅㄢˋ ㄏㄨㄛˋ ㄑㄩㄢˋ ㄊㄚ ㄖㄣˊ ㄋㄞˇ ㄓˋ ㄅㄞˇ ㄑㄧㄢ ㄖㄣˊ ㄉㄥˇ ㄅㄨˋ ㄕ ㄐㄧㄝˊ ㄩㄢˊ ㄕˋ ㄍㄨㄛˊ ㄨㄤˊ ㄉㄥˇ ㄅㄞˇ ㄑㄧㄢ ㄕㄥ ㄓㄨㄥ ㄔㄤˊ ㄨㄟˊ ㄓㄨㄢˇ ㄌㄨㄣˊ ㄨㄤˊ ㄕㄣ ㄖㄨˊ ㄕˋ ㄊㄚ ㄖㄣˊ ㄊㄨㄥˊ ㄅㄨˋ ㄕ ㄓㄜˇ ㄅㄞˇ ㄑㄧㄢ ㄕㄥ ㄓㄨㄥ ㄔㄤˊ ㄨㄟˊ ㄒㄧㄠˇ ㄍㄨㄛˊ ㄨㄤˊ ㄕㄣ ㄍㄥˋ ㄋㄥˊ ㄩˊ ㄊㄚˇ ㄇㄧㄠˋ ㄑㄧㄢˊ ㄈㄚ ㄏㄨㄟˊ ㄒㄧㄤˋ ㄒㄧㄣ ㄖㄨˊ ㄕˋ ㄍㄨㄛˊ ㄨㄤˊ ㄋㄞˇ ㄐㄧˊ ㄓㄨ ㄖㄣˊ ㄐㄧㄣˋ ㄔㄥˊ ㄈㄛˊ ㄉㄠˋ ㄧˇ ㄘˇ ㄍㄨㄛˇ ㄅㄠˋ ㄨˊ ㄌㄧㄤˋ ㄨˊ ㄅㄧㄢ"],["「復次，地藏！未來世中，有諸國王，及婆羅門等，見諸老病，及生產婦女，若一念間，具大慈心，布施醫藥、飲食、臥具，使令安樂。如是福利，最不思議：一百劫中，常為淨居天主；二百劫中，常為六欲天主；畢竟成佛，永不墮惡道，乃至百千生中，耳不聞苦聲。","ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄧㄡˇ ㄓㄨ ㄍㄨㄛˊ ㄨㄤˊ ㄐㄧˊ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄉㄥˇ ㄐㄧㄢˋ ㄓㄨ ㄌㄠˇ ㄅㄧㄥˋ ㄐㄧˊ ㄕㄥ ㄔㄢˇ ㄈㄨˋ ㄋㄩˇ ㄖㄨㄛˋ ㄧ ㄋㄧㄢˋ ㄐㄧㄢ ㄐㄩˋ ㄉㄚˋ ㄘˊ ㄒㄧㄣ ㄅㄨˋ ㄕ ㄧ ㄧㄠˋ ㄧㄣˇ ㄕˊ ㄨㄛˋ ㄐㄩˋ ㄕˇ ㄌㄧㄥˋ ㄢ ㄌㄜˋ ㄖㄨˊ ㄕˋ ㄈㄨˊ ㄌㄧˋ ㄗㄨㄟˋ ㄅㄨˋ ㄙ ㄧˋ ㄧ ㄅㄞˇ ㄐㄧㄝˊ ㄓㄨㄥ ㄔㄤˊ ㄨㄟˊ ㄐㄧㄥˋ ㄐㄩ ㄊㄧㄢ ㄓㄨˇ ㄦˋ ㄅㄞˇ ㄐㄧㄝˊ ㄓㄨㄥ ㄔㄤˊ ㄨㄟˊ ㄌㄧㄡˋ ㄩˋ ㄊㄧㄢ ㄓㄨˇ ㄅㄧˋ ㄐㄧㄥˋ ㄔㄥˊ ㄈㄛˊ ㄩㄥˇ ㄅㄨˋ ㄉㄨㄛˋ ㄜˋ ㄉㄠˋ ㄋㄞˇ ㄓˋ ㄅㄞˇ ㄑㄧㄢ ㄕㄥ ㄓㄨㄥ ㄦˇ ㄅㄨˋ ㄨㄣˊ ㄎㄨˇ ㄕㄥ"],["「復次，地藏！若未來世中，有諸國王，及婆羅門等，能作如是布施，獲福無量，更能迴向，不問多少，畢竟成佛，何況釋梵轉輪之報？是故，地藏！普勸眾生，當如是學。","ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄧㄡˇ ㄓㄨ ㄍㄨㄛˊ ㄨㄤˊ ㄐㄧˊ ㄆㄛˊ ㄌㄨㄛˊ ㄇㄣˊ ㄉㄥˇ ㄋㄥˊ ㄗㄨㄛˋ ㄖㄨˊ ㄕˋ ㄅㄨˋ ㄕ ㄏㄨㄛˋ ㄈㄨˊ ㄨˊ ㄌㄧㄤˋ ㄍㄥˋ ㄋㄥˊ ㄏㄨㄟˊ ㄒㄧㄤˋ ㄅㄨˋ ㄨㄣˋ ㄉㄨㄛ ㄕㄠˇ ㄅㄧˋ ㄐㄧㄥˋ ㄔㄥˊ ㄈㄛˊ ㄏㄜˊ ㄎㄨㄤˋ ㄕˋ ㄈㄢˋ ㄓㄨㄢˇ ㄌㄨㄣˊ ㄓ ㄅㄠˋ ㄕˋ ㄍㄨˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˇ ㄑㄩㄢˋ ㄓㄨㄥˋ ㄕㄥ ㄉㄤ ㄖㄨˊ ㄕˋ ㄒㄩㄝˊ"],["「復次，地藏！未來世中，若善男子、善女人，於佛法中，種少善根，毛髮沙塵等許，所受福利，不可為喻。復次，地藏！未來世中，若有善男子、善女人，遇佛形像、菩薩形像、辟支佛形像、轉輪王形像，布施供養，得無量福，常在人天，受勝妙樂。若能迴向法界，是人福利，不可為喻。","ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˊ ㄈㄛˊ ㄈㄚˇ ㄓㄨㄥ ㄓㄨㄥˋ ㄕㄠˇ ㄕㄢˋ ㄍㄣ ㄇㄠˊ ㄈㄚˇ ㄕㄚ ㄔㄣˊ ㄉㄥˇ ㄒㄩˇ ㄙㄨㄛˇ ㄕㄡˋ ㄈㄨˊ ㄌㄧˋ ㄅㄨˋ ㄎㄜˇ ㄨㄟˊ ㄩˋ ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˋ ㄈㄛˊ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄆㄧˋ ㄓ ㄈㄛˊ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄓㄨㄢˇ ㄌㄨㄣˊ ㄨㄤˊ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄅㄨˋ ㄕ ㄍㄨㄥˋ ㄧㄤˋ ㄉㄜˊ ㄨˊ ㄌㄧㄤˋ ㄈㄨˊ ㄔㄤˊ ㄗㄞˋ ㄖㄣˊ ㄊㄧㄢ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ ㄖㄨㄛˋ ㄋㄥˊ ㄏㄨㄟˊ ㄒㄧㄤˋ ㄈㄚˇ ㄐㄧㄝˋ ㄕˋ ㄖㄣˊ ㄈㄨˊ ㄌㄧˋ ㄅㄨˋ ㄎㄜˇ ㄨㄟˊ ㄩˋ"],["「復次，地藏！未來世中，若有善男子、善女人，遇大乘經典，或聽聞一偈一句，發殷重心，讚歎恭敬，布施供養。是人獲大果報，無量無邊。若能迴向法界，其福不可為喻。","ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˋ ㄉㄚˋ ㄕㄥˋ ㄐㄧㄥ ㄉㄧㄢˇ ㄏㄨㄛˋ ㄊㄧㄥ ㄨㄣˊ ㄧ ㄐㄧˋ ㄧ ㄐㄩˋ ㄈㄚ ㄧㄣ ㄓㄨㄥˋ ㄒㄧㄣ ㄗㄢˋ ㄊㄢˋ ㄍㄨㄥ ㄐㄧㄥˋ ㄅㄨˋ ㄕ ㄍㄨㄥˋ ㄧㄤˋ ㄕˋ ㄖㄣˊ ㄏㄨㄛˋ ㄉㄚˋ ㄍㄨㄛˇ ㄅㄠˋ ㄨˊ ㄌㄧㄤˋ ㄨˊ ㄅㄧㄢ ㄖㄨㄛˋ ㄋㄥˊ ㄏㄨㄟˊ ㄒㄧㄤˋ ㄈㄚˇ ㄐㄧㄝˋ ㄑㄧˊ ㄈㄨˊ ㄅㄨˋ ㄎㄜˇ ㄨㄟˊ ㄩˋ"],["「復次，地藏！若未來世中，有善男子、善女人，遇佛塔寺、大乘經典新者，布施供養，瞻禮讚歎，恭敬合掌；若遇故者或毀壞者，修補營理，或獨發心，或勸多人同共發心。如是等輩，三十生中，常為諸小國王。檀越之人，常為輪王，還以善法，教化諸小國王。","ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˋ ㄈㄛˊ ㄊㄚˇ ㄙˋ ㄉㄚˋ ㄕㄥˋ ㄐㄧㄥ ㄉㄧㄢˇ ㄒㄧㄣ ㄓㄜˇ ㄅㄨˋ ㄕ ㄍㄨㄥˋ ㄧㄤˋ ㄓㄢ ㄌㄧˇ ㄗㄢˋ ㄊㄢˋ ㄍㄨㄥ ㄐㄧㄥˋ ㄏㄜˊ ㄓㄤˇ ㄖㄨㄛˋ ㄩˋ ㄍㄨˋ ㄓㄜˇ ㄏㄨㄛˋ ㄏㄨㄟˇ ㄏㄨㄞˋ ㄓㄜˇ ㄒㄧㄡ ㄅㄨˇ ㄧㄥˊ ㄌㄧˇ ㄏㄨㄛˋ ㄉㄨˊ ㄈㄚ ㄒㄧㄣ ㄏㄨㄛˋ ㄑㄩㄢˋ ㄉㄨㄛ ㄖㄣˊ ㄊㄨㄥˊ ㄍㄨㄥˋ ㄈㄚ ㄒㄧㄣ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄅㄟˋ ㄙㄢ ㄕˊ ㄕㄥ ㄓㄨㄥ ㄔㄤˊ ㄨㄟˊ ㄓㄨ ㄒㄧㄠˇ ㄍㄨㄛˊ ㄨㄤˊ ㄊㄢˊ ㄩㄝˋ ㄓ ㄖㄣˊ ㄔㄤˊ ㄨㄟˊ ㄌㄨㄣˊ ㄨㄤˊ ㄏㄨㄢˊ ㄧˇ ㄕㄢˋ ㄈㄚˇ ㄐㄧㄠˋ ㄏㄨㄚˋ ㄓㄨ ㄒㄧㄠˇ ㄍㄨㄛˊ ㄨㄤˊ"],["「復次，地藏！未來世中，若有善男子、善女人，於佛法中，所種善根，或布施供養，或修補塔寺，或裝理經典，乃至一毛一塵，一沙一渧。如是善事，但能迴向法界，是人功德，百千生中，受上妙樂。如但迴向自家眷屬，或自身利益，如是之果，即三生受樂，捨一得萬報。是故，地藏！布施因緣，其事如是。」","ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˊ ㄈㄛˊ ㄈㄚˇ ㄓㄨㄥ ㄙㄨㄛˇ ㄓㄨㄥˋ ㄕㄢˋ ㄍㄣ ㄏㄨㄛˋ ㄅㄨˋ ㄕ ㄍㄨㄥˋ ㄧㄤˋ ㄏㄨㄛˋ ㄒㄧㄡ ㄅㄨˇ ㄊㄚˇ ㄙˋ ㄏㄨㄛˋ ㄓㄨㄤ ㄌㄧˇ ㄐㄧㄥ ㄉㄧㄢˇ ㄋㄞˇ ㄓˋ ㄧ ㄇㄠˊ ㄧ ㄔㄣˊ ㄧ ㄕㄚ ㄧ ㄉㄧˋ ㄖㄨˊ ㄕˋ ㄕㄢˋ ㄕˋ ㄉㄢˋ ㄋㄥˊ ㄏㄨㄟˊ ㄒㄧㄤˋ ㄈㄚˇ ㄐㄧㄝˋ ㄕˋ ㄖㄣˊ ㄍㄨㄥ ㄉㄜˊ ㄅㄞˇ ㄑㄧㄢ ㄕㄥ ㄓㄨㄥ ㄕㄡˋ ㄕㄤˋ ㄇㄧㄠˋ ㄌㄜˋ ㄖㄨˊ ㄉㄢˋ ㄏㄨㄟˊ ㄒㄧㄤˋ ㄗˋ ㄐㄧㄚ ㄐㄩㄢˋ ㄕㄨˇ ㄏㄨㄛˋ ㄗˋ ㄕㄣ ㄌㄧˋ ㄧˋ ㄖㄨˊ ㄕˋ ㄓ ㄍㄨㄛˇ ㄐㄧˊ ㄙㄢ ㄕㄥ ㄕㄡˋ ㄌㄜˋ ㄕㄜˇ ㄧ ㄉㄜˊ ㄨㄢˋ ㄅㄠˋ ㄕˋ ㄍㄨˋ ㄉㄧˋ ㄗㄤˋ ㄅㄨˋ ㄕ ㄧㄣ ㄩㄢˊ ㄑㄧˊ ㄕˋ ㄖㄨˊ ㄕˋ"]]},{"t":"地神護法品第十一","p":[["爾時，堅牢地神白佛言：「世尊！我從昔來，瞻視頂禮無量菩薩摩訶薩，皆是大不可思議神通智慧，廣度眾生。是地藏菩薩摩訶薩，於諸菩薩，誓願深重。世尊！是地藏菩薩，於閻浮提，有大因緣。如文殊、普賢、觀音、彌勒，亦化百千身形，度於六道，其願尚有畢竟。是地藏菩薩，教化六道一切眾生，所發誓願劫數，如千百億恆河沙。","ㄦˇ ㄕˊ ㄐㄧㄢ ㄌㄠˊ ㄉㄧˋ ㄕㄣˊ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄘㄨㄥˊ ㄒㄧˊ ㄌㄞˊ ㄓㄢ ㄕˋ ㄉㄧㄥˇ ㄌㄧˇ ㄨˊ ㄌㄧㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄐㄧㄝ ㄕˋ ㄉㄚˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄕㄣˊ ㄊㄨㄥ ㄓˋ ㄏㄨㄟˋ ㄍㄨㄤˇ ㄉㄨˋ ㄓㄨㄥˋ ㄕㄥ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄩˊ ㄓㄨ ㄆㄨˊ ㄙㄚˋ ㄕˋ ㄩㄢˋ ㄕㄣ ㄓㄨㄥˋ ㄕˋ ㄗㄨㄣ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄩˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄧㄡˇ ㄉㄚˋ ㄧㄣ ㄩㄢˊ ㄖㄨˊ ㄨㄣˊ ㄕㄨ ㄆㄨˇ ㄒㄧㄢˊ ㄍㄨㄢ ㄧㄣ ㄇㄧˊ ㄌㄜˋ ㄧˋ ㄏㄨㄚˋ ㄅㄞˇ ㄑㄧㄢ ㄕㄣ ㄒㄧㄥˊ ㄉㄨˋ ㄩˊ ㄌㄧㄡˋ ㄉㄠˋ ㄑㄧˊ ㄩㄢˋ ㄕㄤˋ ㄧㄡˇ ㄅㄧˋ ㄐㄧㄥˋ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄐㄧㄠˋ ㄏㄨㄚˋ ㄌㄧㄡˋ ㄉㄠˋ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄙㄨㄛˇ ㄈㄚ ㄕˋ ㄩㄢˋ ㄐㄧㄝˊ ㄕㄨˋ ㄖㄨˊ ㄑㄧㄢ ㄅㄞˇ ㄧˋ ㄏㄥˊ ㄏㄜˊ ㄕㄚ"],["「世尊！我觀未來及現在眾生，於所住處，於南方清潔之地，以土石竹木，作其龕室。是中能塑畫，乃至金銀銅鐵，作地藏形像，燒香供養，瞻禮讚歎。是人居處，即得十種利益。何等為十？一者，土地豐壤。二者，家宅永安。三者，先亡生天。四者，現存益壽。五者，所求遂意。六者，無水火災。七者，虛耗辟除。八者，杜絕惡夢。九者，出入神護。十者，多遇聖因。","ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄍㄨㄢ ㄨㄟˋ ㄌㄞˊ ㄐㄧˊ ㄒㄧㄢˋ ㄗㄞˋ ㄓㄨㄥˋ ㄕㄥ ㄩˊ ㄙㄨㄛˇ ㄓㄨˋ ㄔㄨˋ ㄩˊ ㄋㄢˊ ㄈㄤ ㄑㄧㄥ ㄐㄧㄝˊ ㄓ ㄉㄧˋ ㄧˇ ㄊㄨˇ ㄕˊ ㄓㄨˊ ㄇㄨˋ ㄗㄨㄛˋ ㄑㄧˊ ㄎㄢ ㄕˋ ㄕˋ ㄓㄨㄥ ㄋㄥˊ ㄙㄨˋ ㄏㄨㄚˋ ㄋㄞˇ ㄓˋ ㄐㄧㄣ ㄧㄣˊ ㄊㄨㄥˊ ㄊㄧㄝˇ ㄗㄨㄛˋ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄕㄠ ㄒㄧㄤ ㄍㄨㄥˋ ㄧㄤˋ ㄓㄢ ㄌㄧˇ ㄗㄢˋ ㄊㄢˋ ㄕˋ ㄖㄣˊ ㄐㄩ ㄔㄨˋ ㄐㄧˊ ㄉㄜˊ ㄕˊ ㄓㄨㄥˇ ㄌㄧˋ ㄧˋ ㄏㄜˊ ㄉㄥˇ ㄨㄟˊ ㄕˊ ㄧ ㄓㄜˇ ㄊㄨˇ ㄉㄧˋ ㄈㄥ ㄖㄤˇ ㄦˋ ㄓㄜˇ ㄐㄧㄚ ㄓㄞˊ ㄩㄥˇ ㄢ ㄙㄢ ㄓㄜˇ ㄒㄧㄢ ㄨㄤˊ ㄕㄥ ㄊㄧㄢ ㄙˋ ㄓㄜˇ ㄒㄧㄢˋ ㄘㄨㄣˊ ㄧˋ ㄕㄡˋ ㄨˇ ㄓㄜˇ ㄙㄨㄛˇ ㄑㄧㄡˊ ㄙㄨㄟˋ ㄧˋ ㄌㄧㄡˋ ㄓㄜˇ ㄨˊ ㄕㄨㄟˇ ㄏㄨㄛˇ ㄗㄞ ㄑㄧ ㄓㄜˇ ㄒㄩ ㄏㄠˋ ㄆㄧˋ ㄔㄨˊ ㄅㄚ ㄓㄜˇ ㄉㄨˋ ㄐㄩㄝˊ ㄜˋ ㄇㄥˋ ㄐㄧㄡˇ ㄓㄜˇ ㄔㄨ ㄖㄨˋ ㄕㄣˊ ㄏㄨˋ ㄕˊ ㄓㄜˇ ㄉㄨㄛ ㄩˋ ㄕㄥˋ ㄧㄣ"],["「世尊！未來世中，及現在眾生，若能於所住處方面，作如是供養，得如是利益。」","ㄕˋ ㄗㄨㄣ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄐㄧˊ ㄒㄧㄢˋ ㄗㄞˋ ㄓㄨㄥˋ ㄕㄥ ㄖㄨㄛˋ ㄋㄥˊ ㄩˊ ㄙㄨㄛˇ ㄓㄨˋ ㄔㄨˋ ㄈㄤ ㄇㄧㄢˋ ㄗㄨㄛˋ ㄖㄨˊ ㄕˋ ㄍㄨㄥˋ ㄧㄤˋ ㄉㄜˊ ㄖㄨˊ ㄕˋ ㄌㄧˋ ㄧˋ"],["復白佛言：「世尊！未來世中，若有善男子、善女人，於所住處，有此經典及菩薩像，是人更能轉讀經典，供養菩薩。我常日夜，以本神力，衛護是人，乃至水火盜賊，大橫小橫，一切惡事，悉皆消滅。」","ㄈㄨˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˊ ㄙㄨㄛˇ ㄓㄨˋ ㄔㄨˋ ㄧㄡˇ ㄘˇ ㄐㄧㄥ ㄉㄧㄢˇ ㄐㄧˊ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄤˋ ㄕˋ ㄖㄣˊ ㄍㄥˋ ㄋㄥˊ ㄓㄨㄢˇ ㄉㄨˊ ㄐㄧㄥ ㄉㄧㄢˇ ㄍㄨㄥˋ ㄧㄤˋ ㄆㄨˊ ㄙㄚˋ ㄨㄛˇ ㄔㄤˊ ㄖˋ ㄧㄝˋ ㄧˇ ㄅㄣˇ ㄕㄣˊ ㄌㄧˋ ㄨㄟˋ ㄏㄨˋ ㄕˋ ㄖㄣˊ ㄋㄞˇ ㄓˋ ㄕㄨㄟˇ ㄏㄨㄛˇ ㄉㄠˋ ㄗㄟˊ ㄉㄚˋ ㄏㄥˋ ㄒㄧㄠˇ ㄏㄥˋ ㄧ ㄑㄧㄝˋ ㄜˋ ㄕˋ ㄒㄧ ㄐㄧㄝ ㄒㄧㄠ ㄇㄧㄝˋ"],["佛告堅牢地神：「汝大神力，諸神少及。何以故？閻浮土地，悉蒙汝護。乃至草木沙石，稻麻竹葦，穀米寶貝，從地而有，皆因汝力。又常稱揚地藏菩薩利益之事，汝之功德，及以神通，百千倍於常分地神。若未來世中，有善男子、善女人，供養菩薩，及轉讀是經，但依地藏本願經一事修行者，汝以本神力，而擁護之。勿令一切災害，及不如意事，輒聞於耳，何況令受？非但汝獨護是人故，亦有釋梵眷屬、諸天眷屬，擁護是人。何故得如是聖賢擁護？皆由瞻禮地藏形像，及轉讀是本願經故。自然畢竟出離苦海，證涅槃樂。以是之故，得大擁護。」","ㄈㄛˊ ㄍㄠˋ ㄐㄧㄢ ㄌㄠˊ ㄉㄧˋ ㄕㄣˊ ㄖㄨˇ ㄉㄚˋ ㄕㄣˊ ㄌㄧˋ ㄓㄨ ㄕㄣˊ ㄕㄠˇ ㄐㄧˊ ㄏㄜˊ ㄧˇ ㄍㄨˋ ㄧㄢˊ ㄈㄨˊ ㄊㄨˇ ㄉㄧˋ ㄒㄧ ㄇㄥˊ ㄖㄨˇ ㄏㄨˋ ㄋㄞˇ ㄓˋ ㄘㄠˇ ㄇㄨˋ ㄕㄚ ㄕˊ ㄉㄠˋ ㄇㄚˊ ㄓㄨˊ ㄨㄟˇ ㄍㄨˇ ㄇㄧˇ ㄅㄠˇ ㄅㄟˋ ㄘㄨㄥˊ ㄉㄧˋ ㄦˊ ㄧㄡˇ ㄐㄧㄝ ㄧㄣ ㄖㄨˇ ㄌㄧˋ ㄧㄡˋ ㄔㄤˊ ㄔㄥ ㄧㄤˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄌㄧˋ ㄧˋ ㄓ ㄕˋ ㄖㄨˇ ㄓ ㄍㄨㄥ ㄉㄜˊ ㄐㄧˊ ㄧˇ ㄕㄣˊ ㄊㄨㄥ ㄅㄞˇ ㄑㄧㄢ ㄅㄟˋ ㄩˊ ㄔㄤˊ ㄈㄣˋ ㄉㄧˋ ㄕㄣˊ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄍㄨㄥˋ ㄧㄤˋ ㄆㄨˊ ㄙㄚˋ ㄐㄧˊ ㄓㄨㄢˇ ㄉㄨˊ ㄕˋ ㄐㄧㄥ ㄉㄢˋ ㄧ ㄉㄧˋ ㄗㄤˋ ㄅㄣˇ ㄩㄢˋ ㄐㄧㄥ ㄧ ㄕˋ ㄒㄧㄡ ㄒㄧㄥˊ ㄓㄜˇ ㄖㄨˇ ㄧˇ ㄅㄣˇ ㄕㄣˊ ㄌㄧˋ ㄦˊ ㄩㄥˇ ㄏㄨˋ ㄓ ㄨˋ ㄌㄧㄥˋ ㄧ ㄑㄧㄝˋ ㄗㄞ ㄏㄞˋ ㄐㄧˊ ㄅㄨˋ ㄖㄨˊ ㄧˋ ㄕˋ ㄓㄜˊ ㄨㄣˊ ㄩˊ ㄦˇ ㄏㄜˊ ㄎㄨㄤˋ ㄌㄧㄥˋ ㄕㄡˋ ㄈㄟ ㄉㄢˋ ㄖㄨˇ ㄉㄨˊ ㄏㄨˋ ㄕˋ ㄖㄣˊ ㄍㄨˋ ㄧˋ ㄧㄡˇ ㄕˋ ㄈㄢˋ ㄐㄩㄢˋ ㄕㄨˇ ㄓㄨ ㄊㄧㄢ ㄐㄩㄢˋ ㄕㄨˇ ㄩㄥˇ ㄏㄨˋ ㄕˋ ㄖㄣˊ ㄏㄜˊ ㄍㄨˋ ㄉㄜˊ ㄖㄨˊ ㄕˋ ㄕㄥˋ ㄒㄧㄢˊ ㄩㄥˇ ㄏㄨˋ ㄐㄧㄝ ㄧㄡˊ ㄓㄢ ㄌㄧˇ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄐㄧˊ ㄓㄨㄢˇ ㄉㄨˊ ㄕˋ ㄅㄣˇ ㄩㄢˋ ㄐㄧㄥ ㄍㄨˋ ㄗˋ ㄖㄢˊ ㄅㄧˋ ㄐㄧㄥˋ ㄔㄨ ㄌㄧˊ ㄎㄨˇ ㄏㄞˇ ㄓㄥˋ ㄋㄧㄝˋ ㄆㄢˊ ㄌㄜˋ ㄧˇ ㄕˋ ㄓ ㄍㄨˋ ㄉㄜˊ ㄉㄚˋ ㄩㄥˇ ㄏㄨˋ"]]},{"t":"見聞利益品第十二","p":[["爾時，世尊從頂門上，放百千萬億大毫相光——所謂白毫相光、大白毫相光、瑞毫相光、大瑞毫相光、玉毫相光、大玉毫相光、紫毫相光、大紫毫相光、青毫相光、大青毫相光、碧毫相光、大碧毫相光、紅毫相光、大紅毫相光、綠毫相光、大綠毫相光、金毫相光、大金毫相光、慶雲毫相光、大慶雲毫相光、千輪毫光、大千輪毫光、寶輪毫光、大寶輪毫光、日輪毫光、大日輪毫光、月輪毫光、大月輪毫光、宮殿毫光、大宮殿毫光、海雲毫光、大海雲毫光。於頂門上，放如是等毫相光已，出微妙音，告諸大眾、天龍八部、人、非人等：「聽吾今日於忉利天宮稱揚讚歎地藏菩薩於人天中利益等事、不思議事、超聖因事、證十地事、畢竟不退阿耨多羅三藐三菩提事。」","ㄦˇ ㄕˊ ㄕˋ ㄗㄨㄣ ㄘㄨㄥˊ ㄉㄧㄥˇ ㄇㄣˊ ㄕㄤˋ ㄈㄤˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄉㄚˋ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄙㄨㄛˇ ㄨㄟˋ ㄅㄞˊ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄅㄞˊ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄖㄨㄟˋ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄖㄨㄟˋ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄩˋ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄩˋ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄗˇ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄗˇ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄑㄧㄥ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄑㄧㄥ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄅㄧˋ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄅㄧˋ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄏㄨㄥˊ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄏㄨㄥˊ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄌㄩˋ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄌㄩˋ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄐㄧㄣ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄐㄧㄣ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄑㄧㄥˋ ㄩㄣˊ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄉㄚˋ ㄑㄧㄥˋ ㄩㄣˊ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄑㄧㄢ ㄌㄨㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄉㄚˋ ㄑㄧㄢ ㄌㄨㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄅㄠˇ ㄌㄨㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄉㄚˋ ㄅㄠˇ ㄌㄨㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄖˋ ㄌㄨㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄉㄚˋ ㄖˋ ㄌㄨㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄩㄝˋ ㄌㄨㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄉㄚˋ ㄩㄝˋ ㄌㄨㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄍㄨㄥ ㄉㄧㄢˋ ㄏㄠˊ ㄍㄨㄤ ㄉㄚˋ ㄍㄨㄥ ㄉㄧㄢˋ ㄏㄠˊ ㄍㄨㄤ ㄏㄞˇ ㄩㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄉㄚˋ ㄏㄞˇ ㄩㄣˊ ㄏㄠˊ ㄍㄨㄤ ㄩˊ ㄉㄧㄥˇ ㄇㄣˊ ㄕㄤˋ ㄈㄤˋ ㄖㄨˊ ㄕˋ ㄉㄥˇ ㄏㄠˊ ㄒㄧㄤˋ ㄍㄨㄤ ㄧˇ ㄔㄨ ㄨㄟˊ ㄇㄧㄠˋ ㄧㄣ ㄍㄠˋ ㄓㄨ ㄉㄚˋ ㄓㄨㄥˋ ㄊㄧㄢ ㄌㄨㄥˊ ㄅㄚ ㄅㄨˋ ㄖㄣˊ ㄈㄟ ㄖㄣˊ ㄉㄥˇ ㄊㄧㄥ ㄨˊ ㄐㄧㄣ ㄖˋ ㄩˊ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄍㄨㄥ ㄔㄥ ㄧㄤˊ ㄗㄢˋ ㄊㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄩˊ ㄖㄣˊ ㄊㄧㄢ ㄓㄨㄥ ㄌㄧˋ ㄧˋ ㄉㄥˇ ㄕˋ ㄅㄨˋ ㄙ ㄧˋ ㄕˋ ㄔㄠ ㄕㄥˋ ㄧㄣ ㄕˋ ㄓㄥˋ ㄕˊ ㄉㄧˋ ㄕˋ ㄅㄧˋ ㄐㄧㄥˋ ㄅㄨˋ ㄊㄨㄟˋ ㄚ ㄋㄡˋ ㄉㄨㄛ ㄌㄨㄛˊ ㄙㄢ ㄇㄧㄠˇ ㄙㄢ ㄆㄨˊ ㄊㄧˊ ㄕˋ"],["說是語時，會中有一菩薩摩訶薩，名觀世音，從座而起，胡跪合掌，白佛言：「世尊！是地藏菩薩摩訶薩，具大慈悲，憐愍罪苦眾生，於千萬億世界，化千萬億身。所有功德，及不思議威神之力，我聞世尊與十方無量諸佛，異口同音，讚歎地藏菩薩云：正使過去現在未來諸佛，說其功德，猶不能盡。向者，又蒙世尊普告大眾，欲稱揚地藏利益等事。唯願世尊，為現在未來一切眾生，稱揚地藏不思議事，令天龍八部，瞻禮獲福。」","ㄕㄨㄛ ㄕˋ ㄩˇ ㄕˊ ㄏㄨㄟˋ ㄓㄨㄥ ㄧㄡˇ ㄧ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄇㄧㄥˊ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄘㄨㄥˊ ㄗㄨㄛˋ ㄦˊ ㄑㄧˇ ㄏㄨˊ ㄍㄨㄟˋ ㄏㄜˊ ㄓㄤˇ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄐㄩˋ ㄉㄚˋ ㄘˊ ㄅㄟ ㄌㄧㄢˊ ㄇㄧㄣˇ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄩˊ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄕˋ ㄐㄧㄝˋ ㄏㄨㄚˋ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄕㄣ ㄙㄨㄛˇ ㄧㄡˇ ㄍㄨㄥ ㄉㄜˊ ㄐㄧˊ ㄅㄨˋ ㄙ ㄧˋ ㄨㄟ ㄕㄣˊ ㄓ ㄌㄧˋ ㄨㄛˇ ㄨㄣˊ ㄕˋ ㄗㄨㄣ ㄩˇ ㄕˊ ㄈㄤ ㄨˊ ㄌㄧㄤˋ ㄓㄨ ㄈㄛˊ ㄧˋ ㄎㄡˇ ㄊㄨㄥˊ ㄧㄣ ㄗㄢˋ ㄊㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄩㄣˊ ㄓㄥˋ ㄕˇ ㄍㄨㄛˋ ㄑㄩˋ ㄒㄧㄢˋ ㄗㄞˋ ㄨㄟˋ ㄌㄞˊ ㄓㄨ ㄈㄛˊ ㄕㄨㄛ ㄑㄧˊ ㄍㄨㄥ ㄉㄜˊ ㄧㄡˊ ㄅㄨˋ ㄋㄥˊ ㄐㄧㄣˋ ㄒㄧㄤˋ ㄓㄜˇ ㄧㄡˋ ㄇㄥˊ ㄕˋ ㄗㄨㄣ ㄆㄨˇ ㄍㄠˋ ㄉㄚˋ ㄓㄨㄥˋ ㄩˋ ㄔㄥ ㄧㄤˊ ㄉㄧˋ ㄗㄤˋ ㄌㄧˋ ㄧˋ ㄉㄥˇ ㄕˋ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄨㄟˋ ㄒㄧㄢˋ ㄗㄞˋ ㄨㄟˋ ㄌㄞˊ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄔㄥ ㄧㄤˊ ㄉㄧˋ ㄗㄤˋ ㄅㄨˋ ㄙ ㄧˋ ㄕˋ ㄌㄧㄥˋ ㄊㄧㄢ ㄌㄨㄥˊ ㄅㄚ ㄅㄨˋ ㄓㄢ ㄌㄧˇ ㄏㄨㄛˋ ㄈㄨˊ"],["佛告觀世音菩薩：「汝於娑婆世界，有大因緣。若天若龍、若男若女、若神若鬼，乃至六道罪苦眾生，聞汝名者、見汝形者、戀慕汝者、讚歎汝者，是諸眾生，於無上道，必不退轉，常生人天，具受妙樂，因果將熟，遇佛受記。汝今具大慈悲，憐愍眾生，及天龍八部，聽吾宣說地藏菩薩不思議利益之事。汝當諦聽，吾今說之。」","ㄈㄛˊ ㄍㄠˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄆㄨˊ ㄙㄚˋ ㄖㄨˇ ㄩˊ ㄙㄨㄛ ㄆㄛˊ ㄕˋ ㄐㄧㄝˋ ㄧㄡˇ ㄉㄚˋ ㄧㄣ ㄩㄢˊ ㄖㄨㄛˋ ㄊㄧㄢ ㄖㄨㄛˋ ㄌㄨㄥˊ ㄖㄨㄛˋ ㄋㄢˊ ㄖㄨㄛˋ ㄋㄩˇ ㄖㄨㄛˋ ㄕㄣˊ ㄖㄨㄛˋ ㄍㄨㄟˇ ㄋㄞˇ ㄓˋ ㄌㄧㄡˋ ㄉㄠˋ ㄗㄨㄟˋ ㄎㄨˇ ㄓㄨㄥˋ ㄕㄥ ㄨㄣˊ ㄖㄨˇ ㄇㄧㄥˊ ㄓㄜˇ ㄐㄧㄢˋ ㄖㄨˇ ㄒㄧㄥˊ ㄓㄜˇ ㄌㄧㄢˋ ㄇㄨˋ ㄖㄨˇ ㄓㄜˇ ㄗㄢˋ ㄊㄢˋ ㄖㄨˇ ㄓㄜˇ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄩˊ ㄨˊ ㄕㄤˋ ㄉㄠˋ ㄅㄧˋ ㄅㄨˋ ㄊㄨㄟˋ ㄓㄨㄢˇ ㄔㄤˊ ㄕㄥ ㄖㄣˊ ㄊㄧㄢ ㄐㄩˋ ㄕㄡˋ ㄇㄧㄠˋ ㄌㄜˋ ㄧㄣ ㄍㄨㄛˇ ㄐㄧㄤ ㄕㄡˊ ㄩˋ ㄈㄛˊ ㄕㄡˋ ㄐㄧˋ ㄖㄨˇ ㄐㄧㄣ ㄐㄩˋ ㄉㄚˋ ㄘˊ ㄅㄟ ㄌㄧㄢˊ ㄇㄧㄣˇ ㄓㄨㄥˋ ㄕㄥ ㄐㄧˊ ㄊㄧㄢ ㄌㄨㄥˊ ㄅㄚ ㄅㄨˋ ㄊㄧㄥ ㄨˊ ㄒㄩㄢ ㄕㄨㄛ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄅㄨˋ ㄙ ㄧˋ ㄌㄧˋ ㄧˋ ㄓ ㄕˋ ㄖㄨˇ ㄉㄤ ㄉㄧˋ ㄊㄧㄥ ㄨˊ ㄐㄧㄣ ㄕㄨㄛ ㄓ"],["觀世音言：「唯然，世尊！願樂欲聞。」","ㄍㄨㄢ ㄕˋ ㄧㄣ ㄧㄢˊ ㄨㄟˊ ㄖㄢˊ ㄕˋ ㄗㄨㄣ ㄩㄢˋ ㄧㄠˋ ㄩˋ ㄨㄣˊ"],["佛告觀世音菩薩：「未來現在諸世界中，有天人受天福盡，有五衰相現，或有墮於惡道之者。如是天人，若男若女，當現相時，或見地藏菩薩形像，或聞地藏菩薩名，一瞻一禮，是諸天人，轉增天福，受大快樂，永不墮三惡道報。何況見聞菩薩，以諸香、華、衣服、飲食、寶貝、瓔珞，布施供養，所獲功德福利，無量無邊。","ㄈㄛˊ ㄍㄠˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄆㄨˊ ㄙㄚˋ ㄨㄟˋ ㄌㄞˊ ㄒㄧㄢˋ ㄗㄞˋ ㄓㄨ ㄕˋ ㄐㄧㄝˋ ㄓㄨㄥ ㄧㄡˇ ㄊㄧㄢ ㄖㄣˊ ㄕㄡˋ ㄊㄧㄢ ㄈㄨˊ ㄐㄧㄣˋ ㄧㄡˇ ㄨˇ ㄕㄨㄞ ㄒㄧㄤˋ ㄒㄧㄢˋ ㄏㄨㄛˋ ㄧㄡˇ ㄉㄨㄛˋ ㄩˊ ㄜˋ ㄉㄠˋ ㄓ ㄓㄜˇ ㄖㄨˊ ㄕˋ ㄊㄧㄢ ㄖㄣˊ ㄖㄨㄛˋ ㄋㄢˊ ㄖㄨㄛˋ ㄋㄩˇ ㄉㄤ ㄒㄧㄢˋ ㄒㄧㄤˋ ㄕˊ ㄏㄨㄛˋ ㄐㄧㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄏㄨㄛˋ ㄨㄣˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄧ ㄓㄢ ㄧ ㄌㄧˇ ㄕˋ ㄓㄨ ㄊㄧㄢ ㄖㄣˊ ㄓㄨㄢˇ ㄗㄥ ㄊㄧㄢ ㄈㄨˊ ㄕㄡˋ ㄉㄚˋ ㄎㄨㄞˋ ㄌㄜˋ ㄩㄥˇ ㄅㄨˋ ㄉㄨㄛˋ ㄙㄢ ㄜˋ ㄉㄠˋ ㄅㄠˋ ㄏㄜˊ ㄎㄨㄤˋ ㄐㄧㄢˋ ㄨㄣˊ ㄆㄨˊ ㄙㄚˋ ㄧˇ ㄓㄨ ㄒㄧㄤ ㄏㄨㄚ ㄧ ㄈㄨˊ ㄧㄣˇ ㄕˊ ㄅㄠˇ ㄅㄟˋ ㄧㄥ ㄌㄨㄛˋ ㄅㄨˋ ㄕ ㄍㄨㄥˋ ㄧㄤˋ ㄙㄨㄛˇ ㄏㄨㄛˋ ㄍㄨㄥ ㄉㄜˊ ㄈㄨˊ ㄌㄧˋ ㄨˊ ㄌㄧㄤˋ ㄨˊ ㄅㄧㄢ"],["「復次，觀世音！若未來現在諸世界中，六道眾生，臨命終時，得聞地藏菩薩名，一聲歷耳根者，是諸眾生，永不歷三惡道苦。何況臨命終時，父母眷屬，將是命終人舍宅、財物、寶貝、衣服，塑畫地藏形像。或使病人未終之時，眼耳見聞，知道眷屬將舍宅寶貝等，為其自身，塑畫地藏菩薩形像。是人若是業報合受重病者，承斯功德，尋即除愈，壽命增益。是人若是業報命盡，應有一切罪障業障，合墮惡趣者，承斯功德，命終之後，即生人天，受勝妙樂，一切罪障，皆悉消滅。","ㄈㄨˋ ㄘˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄒㄧㄢˋ ㄗㄞˋ ㄓㄨ ㄕˋ ㄐㄧㄝˋ ㄓㄨㄥ ㄌㄧㄡˋ ㄉㄠˋ ㄓㄨㄥˋ ㄕㄥ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄕˊ ㄉㄜˊ ㄨㄣˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄧ ㄕㄥ ㄌㄧˋ ㄦˇ ㄍㄣ ㄓㄜˇ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄩㄥˇ ㄅㄨˋ ㄌㄧˋ ㄙㄢ ㄜˋ ㄉㄠˋ ㄎㄨˇ ㄏㄜˊ ㄎㄨㄤˋ ㄌㄧㄣˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄕˊ ㄈㄨˋ ㄇㄨˇ ㄐㄩㄢˋ ㄕㄨˇ ㄐㄧㄤ ㄕˋ ㄇㄧㄥˋ ㄓㄨㄥ ㄖㄣˊ ㄕㄜˋ ㄓㄞˊ ㄘㄞˊ ㄨˋ ㄅㄠˇ ㄅㄟˋ ㄧ ㄈㄨˊ ㄙㄨˋ ㄏㄨㄚˋ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄏㄨㄛˋ ㄕˇ ㄅㄧㄥˋ ㄖㄣˊ ㄨㄟˋ ㄓㄨㄥ ㄓ ㄕˊ ㄧㄢˇ ㄦˇ ㄐㄧㄢˋ ㄨㄣˊ ㄓ ㄉㄠˋ ㄐㄩㄢˋ ㄕㄨˇ ㄐㄧㄤ ㄕㄜˋ ㄓㄞˊ ㄅㄠˇ ㄅㄟˋ ㄉㄥˇ ㄨㄟˋ ㄑㄧˊ ㄗˋ ㄕㄣ ㄙㄨˋ ㄏㄨㄚˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄕˋ ㄖㄣˊ ㄖㄨㄛˋ ㄕˋ ㄧㄝˋ ㄅㄠˋ ㄏㄜˊ ㄕㄡˋ ㄓㄨㄥˋ ㄅㄧㄥˋ ㄓㄜˇ ㄔㄥˊ ㄙ ㄍㄨㄥ ㄉㄜˊ ㄒㄩㄣˊ ㄐㄧˊ ㄔㄨˊ ㄩˋ ㄕㄡˋ ㄇㄧㄥˋ ㄗㄥ ㄧˋ ㄕˋ ㄖㄣˊ ㄖㄨㄛˋ ㄕˋ ㄧㄝˋ ㄅㄠˋ ㄇㄧㄥˋ ㄐㄧㄣˋ ㄧㄥ ㄧㄡˇ ㄧ ㄑㄧㄝˋ ㄗㄨㄟˋ ㄓㄤˋ ㄧㄝˋ ㄓㄤˋ ㄏㄜˊ ㄉㄨㄛˋ ㄜˋ ㄑㄩˋ ㄓㄜˇ ㄔㄥˊ ㄙ ㄍㄨㄥ ㄉㄜˊ ㄇㄧㄥˋ ㄓㄨㄥ ㄓ ㄏㄡˋ ㄐㄧˊ ㄕㄥ ㄖㄣˊ ㄊㄧㄢ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ ㄧ ㄑㄧㄝˋ ㄗㄨㄟˋ ㄓㄤˋ ㄐㄧㄝ ㄒㄧ ㄒㄧㄠ ㄇㄧㄝˋ"],["「復次，觀世音菩薩！若未來世，有男子女人，或乳哺時，或三歲、五歲、十歲以下，亡失父母，乃及亡失兄弟姐妹。是人年既長大，思憶父母，及諸眷屬，不知落在何趣？生何世界？生何天中？是人若能塑畫地藏菩薩形像，乃至聞名，一瞻一禮，一日至七日，莫退初心，聞名見形，瞻禮供養。是人眷屬，假因業故，墮惡趣者，計當劫數，承斯男女兄弟姊妹塑畫地藏形像、瞻禮功德，尋即解脫，生人天中；受勝妙樂是人眷屬如有福力已生人天受勝妙樂者，即承斯功德，轉增聖因，受無量樂。是人更能三七日中，一心瞻禮地藏形像，念其名字，滿於萬遍。當得菩薩現無邊身，具告是人眷屬生界；或於夢中，菩薩現大神力，親領是人於諸世界，見諸眷屬。更能每日，念菩薩名千遍，至於千日。是人當得菩薩遣所在土地鬼神，終身衛護，現世衣食豐溢，無諸疾苦，乃至橫事不入其門，何況及身？是人畢竟得菩薩摩頂授記。","ㄈㄨˋ ㄘˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄆㄨˊ ㄙㄚˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄋㄢˊ ㄗˇ ㄋㄩˇ ㄖㄣˊ ㄏㄨㄛˋ ㄖㄨˇ ㄅㄨˇ ㄕˊ ㄏㄨㄛˋ ㄙㄢ ㄙㄨㄟˋ ㄨˇ ㄙㄨㄟˋ ㄕˊ ㄙㄨㄟˋ ㄧˇ ㄒㄧㄚˋ ㄨㄤˊ ㄕ ㄈㄨˋ ㄇㄨˇ ㄋㄞˇ ㄐㄧˊ ㄨㄤˊ ㄕ ㄒㄩㄥ ㄉㄧˋ ㄐㄧㄝˇ ㄇㄟˋ ㄕˋ ㄖㄣˊ ㄋㄧㄢˊ ㄐㄧˋ ㄓㄤˇ ㄉㄚˋ ㄙ ㄧˋ ㄈㄨˋ ㄇㄨˇ ㄐㄧˊ ㄓㄨ ㄐㄩㄢˋ ㄕㄨˇ ㄅㄨˋ ㄓ ㄌㄨㄛˋ ㄗㄞˋ ㄏㄜˊ ㄑㄩˋ ㄕㄥ ㄏㄜˊ ㄕˋ ㄐㄧㄝˋ ㄕㄥ ㄏㄜˊ ㄊㄧㄢ ㄓㄨㄥ ㄕˋ ㄖㄣˊ ㄖㄨㄛˋ ㄋㄥˊ ㄙㄨˋ ㄏㄨㄚˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄋㄞˇ ㄓˋ ㄨㄣˊ ㄇㄧㄥˊ ㄧ ㄓㄢ ㄧ ㄌㄧˇ ㄧ ㄖˋ ㄓˋ ㄑㄧ ㄖˋ ㄇㄛˋ ㄊㄨㄟˋ ㄔㄨ ㄒㄧㄣ ㄨㄣˊ ㄇㄧㄥˊ ㄐㄧㄢˋ ㄒㄧㄥˊ ㄓㄢ ㄌㄧˇ ㄍㄨㄥˋ ㄧㄤˋ ㄕˋ ㄖㄣˊ ㄐㄩㄢˋ ㄕㄨˇ ㄐㄧㄚˇ ㄧㄣ ㄧㄝˋ ㄍㄨˋ ㄉㄨㄛˋ ㄜˋ ㄑㄩˋ ㄓㄜˇ ㄐㄧˋ ㄉㄤ ㄐㄧㄝˊ ㄕㄨˋ ㄔㄥˊ ㄙ ㄋㄢˊ ㄋㄩˇ ㄒㄩㄥ ㄉㄧˋ ㄗˇ ㄇㄟˋ ㄙㄨˋ ㄏㄨㄚˋ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄓㄢ ㄌㄧˇ ㄍㄨㄥ ㄉㄜˊ ㄒㄩㄣˊ ㄐㄧˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄕㄥ ㄖㄣˊ ㄊㄧㄢ ㄓㄨㄥ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ ㄕˋ ㄖㄣˊ ㄐㄩㄢˋ ㄕㄨˇ ㄖㄨˊ ㄧㄡˇ ㄈㄨˊ ㄌㄧˋ ㄧˇ ㄕㄥ ㄖㄣˊ ㄊㄧㄢ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ ㄓㄜˇ ㄐㄧˊ ㄔㄥˊ ㄙ ㄍㄨㄥ ㄉㄜˊ ㄓㄨㄢˇ ㄗㄥ ㄕㄥˋ ㄧㄣ ㄕㄡˋ ㄨˊ ㄌㄧㄤˋ ㄌㄜˋ ㄕˋ ㄖㄣˊ ㄍㄥˋ ㄋㄥˊ ㄙㄢ ㄑㄧ ㄖˋ ㄓㄨㄥ ㄧ ㄒㄧㄣ ㄓㄢ ㄌㄧˇ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄋㄧㄢˋ ㄑㄧˊ ㄇㄧㄥˊ ㄗˋ ㄇㄢˇ ㄩˊ ㄨㄢˋ ㄅㄧㄢˋ ㄉㄤ ㄉㄜˊ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄢˋ ㄨˊ ㄅㄧㄢ ㄕㄣ ㄐㄩˋ ㄍㄠˋ ㄕˋ ㄖㄣˊ ㄐㄩㄢˋ ㄕㄨˇ ㄕㄥ ㄐㄧㄝˋ ㄏㄨㄛˋ ㄩˊ ㄇㄥˋ ㄓㄨㄥ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄢˋ ㄉㄚˋ ㄕㄣˊ ㄌㄧˋ ㄑㄧㄣ ㄌㄧㄥˇ ㄕˋ ㄖㄣˊ ㄩˊ ㄓㄨ ㄕˋ ㄐㄧㄝˋ ㄐㄧㄢˋ ㄓㄨ ㄐㄩㄢˋ ㄕㄨˇ ㄍㄥˋ ㄋㄥˊ ㄇㄟˇ ㄖˋ ㄋㄧㄢˋ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄑㄧㄢ ㄅㄧㄢˋ ㄓˋ ㄩˊ ㄑㄧㄢ ㄖˋ ㄕˋ ㄖㄣˊ ㄉㄤ ㄉㄜˊ ㄆㄨˊ ㄙㄚˋ ㄑㄧㄢˇ ㄙㄨㄛˇ ㄗㄞˋ ㄊㄨˇ ㄉㄧˋ ㄍㄨㄟˇ ㄕㄣˊ ㄓㄨㄥ ㄕㄣ ㄨㄟˋ ㄏㄨˋ ㄒㄧㄢˋ ㄕˋ ㄧ ㄕˊ ㄈㄥ ㄧˋ ㄨˊ ㄓㄨ ㄐㄧˊ ㄎㄨˇ ㄋㄞˇ ㄓˋ ㄏㄥˋ ㄕˋ ㄅㄨˋ ㄖㄨˋ ㄑㄧˊ ㄇㄣˊ ㄏㄜˊ ㄎㄨㄤˋ ㄐㄧˊ ㄕㄣ ㄕˋ ㄖㄣˊ ㄅㄧˋ ㄐㄧㄥˋ ㄉㄜˊ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄉㄧㄥˇ ㄕㄡˋ ㄐㄧˋ"],["「復次，觀世音菩薩！若未來世，有善男子、善女人，欲發廣大慈心，救度一切眾生者，欲修無上菩提者，欲出離三界者。是諸人等，見地藏形像及聞名者，至心歸依，或以香華衣服、寶貝飲食，供養瞻禮。是善男女等，所願速成，永無障礙。","ㄈㄨˋ ㄘˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄆㄨˊ ㄙㄚˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˋ ㄈㄚ ㄍㄨㄤˇ ㄉㄚˋ ㄘˊ ㄒㄧㄣ ㄐㄧㄡˋ ㄉㄨˋ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄓㄜˇ ㄩˋ ㄒㄧㄡ ㄨˊ ㄕㄤˋ ㄆㄨˊ ㄊㄧˊ ㄓㄜˇ ㄩˋ ㄔㄨ ㄌㄧˊ ㄙㄢ ㄐㄧㄝˋ ㄓㄜˇ ㄕˋ ㄓㄨ ㄖㄣˊ ㄉㄥˇ ㄐㄧㄢˋ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄐㄧˊ ㄨㄣˊ ㄇㄧㄥˊ ㄓㄜˇ ㄓˋ ㄒㄧㄣ ㄍㄨㄟ ㄧ ㄏㄨㄛˋ ㄧˇ ㄒㄧㄤ ㄏㄨㄚ ㄧ ㄈㄨˊ ㄅㄠˇ ㄅㄟˋ ㄧㄣˇ ㄕˊ ㄍㄨㄥˋ ㄧㄤˋ ㄓㄢ ㄌㄧˇ ㄕˋ ㄕㄢˋ ㄋㄢˊ ㄋㄩˇ ㄉㄥˇ ㄙㄨㄛˇ ㄩㄢˋ ㄙㄨˋ ㄔㄥˊ ㄩㄥˇ ㄨˊ ㄓㄤˋ ㄞˋ"],["「復次，觀世音！若未來世，有善男子、善女人，欲求現在未來百千萬億等願、百千萬億等事，但當歸依、瞻禮、供養、讚歎地藏菩薩形像，如是所願所求，悉皆成就。復願地藏菩薩，具大慈悲，永擁護我，是人於睡夢中，即得菩薩摩頂授記。","ㄈㄨˋ ㄘˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˋ ㄑㄧㄡˊ ㄒㄧㄢˋ ㄗㄞˋ ㄨㄟˋ ㄌㄞˊ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄉㄥˇ ㄩㄢˋ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄉㄥˇ ㄕˋ ㄉㄢˋ ㄉㄤ ㄍㄨㄟ ㄧ ㄓㄢ ㄌㄧˇ ㄍㄨㄥˋ ㄧㄤˋ ㄗㄢˋ ㄊㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄖㄨˊ ㄕˋ ㄙㄨㄛˇ ㄩㄢˋ ㄙㄨㄛˇ ㄑㄧㄡˊ ㄒㄧ ㄐㄧㄝ ㄔㄥˊ ㄐㄧㄡˋ ㄈㄨˋ ㄩㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄐㄩˋ ㄉㄚˋ ㄘˊ ㄅㄟ ㄩㄥˇ ㄩㄥˇ ㄏㄨˋ ㄨㄛˇ ㄕˋ ㄖㄣˊ ㄩˊ ㄕㄨㄟˋ ㄇㄥˋ ㄓㄨㄥ ㄐㄧˊ ㄉㄜˊ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄉㄧㄥˇ ㄕㄡˋ ㄐㄧˋ"],["「復次，觀世音菩薩！若未來世，善男子、善女人，於大乘經典，深生珍重，發不思議心，欲讀欲誦。縱遇明師，教視令熟，旋得旋忘，動經年月，不能讀誦。是善男子等，有宿業障，未得消除，故於大乘經典，無讀誦性。如是之人，聞地藏菩薩名，見地藏菩薩像，具以本心恭敬陳白，更以香、華、衣服、飲食、一切玩具，供養菩薩。以淨水一盞，經一日一夜，安菩薩前，然後合掌請服，回首向南，臨入口時，至心鄭重。服水既畢，慎五辛、酒肉、邪婬、妄語，及諸殺害，一七日，或三七日。是善男子、善女人，於睡夢中，具見地藏菩薩現無邊身，於是人處授灌頂水。其人夢覺，即獲聰明，應是經典，一歷耳根，即當永記，更不忘失一句一偈。","ㄈㄨˋ ㄘˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄆㄨˊ ㄙㄚˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˊ ㄉㄚˋ ㄕㄥˋ ㄐㄧㄥ ㄉㄧㄢˇ ㄕㄣ ㄕㄥ ㄓㄣ ㄓㄨㄥˋ ㄈㄚ ㄅㄨˋ ㄙ ㄧˋ ㄒㄧㄣ ㄩˋ ㄉㄨˊ ㄩˋ ㄙㄨㄥˋ ㄗㄨㄥˋ ㄩˋ ㄇㄧㄥˊ ㄕ ㄐㄧㄠˋ ㄕˋ ㄌㄧㄥˋ ㄕㄡˊ ㄒㄩㄢˊ ㄉㄜˊ ㄒㄩㄢˊ ㄨㄤˋ ㄉㄨㄥˋ ㄐㄧㄥ ㄋㄧㄢˊ ㄩㄝˋ ㄅㄨˋ ㄋㄥˊ ㄉㄨˊ ㄙㄨㄥˋ ㄕˋ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄉㄥˇ ㄧㄡˇ ㄙㄨˋ ㄧㄝˋ ㄓㄤˋ ㄨㄟˋ ㄉㄜˊ ㄒㄧㄠ ㄔㄨˊ ㄍㄨˋ ㄩˊ ㄉㄚˋ ㄕㄥˋ ㄐㄧㄥ ㄉㄧㄢˇ ㄨˊ ㄉㄨˊ ㄙㄨㄥˋ ㄒㄧㄥˋ ㄖㄨˊ ㄕˋ ㄓ ㄖㄣˊ ㄨㄣˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄐㄧㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄤˋ ㄐㄩˋ ㄧˇ ㄅㄣˇ ㄒㄧㄣ ㄍㄨㄥ ㄐㄧㄥˋ ㄔㄣˊ ㄅㄛˊ ㄍㄥˋ ㄧˇ ㄒㄧㄤ ㄏㄨㄚ ㄧ ㄈㄨˊ ㄧㄣˇ ㄕˊ ㄧ ㄑㄧㄝˋ ㄨㄢˊ ㄐㄩˋ ㄍㄨㄥˋ ㄧㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧˇ ㄐㄧㄥˋ ㄕㄨㄟˇ ㄧ ㄓㄢˇ ㄐㄧㄥ ㄧ ㄖˋ ㄧ ㄧㄝˋ ㄢ ㄆㄨˊ ㄙㄚˋ ㄑㄧㄢˊ ㄖㄢˊ ㄏㄡˋ ㄏㄜˊ ㄓㄤˇ ㄑㄧㄥˇ ㄈㄨˊ ㄏㄨㄟˊ ㄕㄡˇ ㄒㄧㄤˋ ㄋㄢˊ ㄌㄧㄣˊ ㄖㄨˋ ㄎㄡˇ ㄕˊ ㄓˋ ㄒㄧㄣ ㄓㄥˋ ㄓㄨㄥˋ ㄈㄨˊ ㄕㄨㄟˇ ㄐㄧˋ ㄅㄧˋ ㄕㄣˋ ㄨˇ ㄒㄧㄣ ㄐㄧㄡˇ ㄖㄡˋ ㄒㄧㄝˊ ㄧㄣˊ ㄨㄤˋ ㄩˇ ㄐㄧˊ ㄓㄨ ㄕㄚ ㄏㄞˋ ㄧ ㄑㄧ ㄖˋ ㄏㄨㄛˋ ㄙㄢ ㄑㄧ ㄖˋ ㄕˋ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˊ ㄕㄨㄟˋ ㄇㄥˋ ㄓㄨㄥ ㄐㄩˋ ㄐㄧㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄒㄧㄢˋ ㄨˊ ㄅㄧㄢ ㄕㄣ ㄩˊ ㄕˋ ㄖㄣˊ ㄔㄨˋ ㄕㄡˋ ㄍㄨㄢˋ ㄉㄧㄥˇ ㄕㄨㄟˇ ㄑㄧˊ ㄖㄣˊ ㄇㄥˋ ㄐㄩㄝˊ ㄐㄧˊ ㄏㄨㄛˋ ㄘㄨㄥ ㄇㄧㄥˊ ㄧㄥ ㄕˋ ㄐㄧㄥ ㄉㄧㄢˇ ㄧ ㄌㄧˋ ㄦˇ ㄍㄣ ㄐㄧˊ ㄉㄤ ㄩㄥˇ ㄐㄧˋ ㄍㄥˋ ㄅㄨˋ ㄨㄤˋ ㄕ ㄧ ㄐㄩˋ ㄧ ㄐㄧˋ"],["「復次，觀世音菩薩！若未來世，有諸人等：衣食不足，求者乖願；或多病疾，或多凶衰；家宅不安，眷屬分散；或諸橫事，多來忤身；睡夢之間，多有驚怖。如是人等，聞地藏名，見地藏形，至心恭敬，念滿萬遍。是諸不如意事，漸漸消滅，即得安樂，衣食豐益，乃至於睡夢中，悉皆安樂。","ㄈㄨˋ ㄘˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄆㄨˊ ㄙㄚˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄓㄨ ㄖㄣˊ ㄉㄥˇ ㄧ ㄕˊ ㄅㄨˋ ㄗㄨˊ ㄑㄧㄡˊ ㄓㄜˇ ㄍㄨㄞ ㄩㄢˋ ㄏㄨㄛˋ ㄉㄨㄛ ㄅㄧㄥˋ ㄐㄧˊ ㄏㄨㄛˋ ㄉㄨㄛ ㄒㄩㄥ ㄕㄨㄞ ㄐㄧㄚ ㄓㄞˊ ㄅㄨˋ ㄢ ㄐㄩㄢˋ ㄕㄨˇ ㄈㄣ ㄙㄢˋ ㄏㄨㄛˋ ㄓㄨ ㄏㄥˋ ㄕˋ ㄉㄨㄛ ㄌㄞˊ ㄨˇ ㄕㄣ ㄕㄨㄟˋ ㄇㄥˋ ㄓ ㄐㄧㄢ ㄉㄨㄛ ㄧㄡˇ ㄐㄧㄥ ㄅㄨˋ ㄖㄨˊ ㄕˋ ㄖㄣˊ ㄉㄥˇ ㄨㄣˊ ㄉㄧˋ ㄗㄤˋ ㄇㄧㄥˊ ㄐㄧㄢˋ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄥˊ ㄓˋ ㄒㄧㄣ ㄍㄨㄥ ㄐㄧㄥˋ ㄋㄧㄢˋ ㄇㄢˇ ㄨㄢˋ ㄅㄧㄢˋ ㄕˋ ㄓㄨ ㄅㄨˋ ㄖㄨˊ ㄧˋ ㄕˋ ㄐㄧㄢˋ ㄐㄧㄢˋ ㄒㄧㄠ ㄇㄧㄝˋ ㄐㄧˊ ㄉㄜˊ ㄢ ㄌㄜˋ ㄧ ㄕˊ ㄈㄥ ㄧˋ ㄋㄞˇ ㄓˋ ㄩˊ ㄕㄨㄟˋ ㄇㄥˋ ㄓㄨㄥ ㄒㄧ ㄐㄧㄝ ㄢ ㄌㄜˋ"],["「復次，觀世音菩薩！若未來世，有善男子、善女人，或因治生，或因公私，或因生死，或因急事，入山林中，過渡河海，乃及大水，或經險道。是人先當念地藏菩薩名萬遍，所過土地，鬼神衛護，行住坐臥，永保安樂。乃至逢於虎狼師子、一切毒害，不能損之。」","ㄈㄨˋ ㄘˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄆㄨˊ ㄙㄚˋ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄏㄨㄛˋ ㄧㄣ ㄓˋ ㄕㄥ ㄏㄨㄛˋ ㄧㄣ ㄍㄨㄥ ㄙ ㄏㄨㄛˋ ㄧㄣ ㄕㄥ ㄙˇ ㄏㄨㄛˋ ㄧㄣ ㄐㄧˊ ㄕˋ ㄖㄨˋ ㄕㄢ ㄌㄧㄣˊ ㄓㄨㄥ ㄍㄨㄛˋ ㄉㄨˋ ㄏㄜˊ ㄏㄞˇ ㄋㄞˇ ㄐㄧˊ ㄉㄚˋ ㄕㄨㄟˇ ㄏㄨㄛˋ ㄐㄧㄥ ㄒㄧㄢˇ ㄉㄠˋ ㄕˋ ㄖㄣˊ ㄒㄧㄢ ㄉㄤ ㄋㄧㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄨㄢˋ ㄅㄧㄢˋ ㄙㄨㄛˇ ㄍㄨㄛˋ ㄊㄨˇ ㄉㄧˋ ㄍㄨㄟˇ ㄕㄣˊ ㄨㄟˋ ㄏㄨˋ ㄒㄧㄥˊ ㄓㄨˋ ㄗㄨㄛˋ ㄨㄛˋ ㄩㄥˇ ㄅㄠˇ ㄢ ㄌㄜˋ ㄋㄞˇ ㄓˋ ㄈㄥˊ ㄩˊ ㄏㄨˇ ㄌㄤˊ ㄕ ˙ㄗ ㄧ ㄑㄧㄝˋ ㄉㄨˊ ㄏㄞˋ ㄅㄨˋ ㄋㄥˊ ㄙㄨㄣˇ ㄓ"],["佛告觀世音菩薩：「是地藏菩薩，於閻浮提，有大因緣。若說於諸眾生見聞利益等事，百千劫中，說不能盡。是故，觀世音！汝以神力，流布是經，令娑婆世界眾生，百千萬劫，永受安樂。」","ㄈㄛˊ ㄍㄠˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄆㄨˊ ㄙㄚˋ ㄕˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄩˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄧㄡˇ ㄉㄚˋ ㄧㄣ ㄩㄢˊ ㄖㄨㄛˋ ㄕㄨㄛ ㄩˊ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄐㄧㄢˋ ㄨㄣˊ ㄌㄧˋ ㄧˋ ㄉㄥˇ ㄕˋ ㄅㄞˇ ㄑㄧㄢ ㄐㄧㄝˊ ㄓㄨㄥ ㄕㄨㄛ ㄅㄨˋ ㄋㄥˊ ㄐㄧㄣˋ ㄕˋ ㄍㄨˋ ㄍㄨㄢ ㄕˋ ㄧㄣ ㄖㄨˇ ㄧˇ ㄕㄣˊ ㄌㄧˋ ㄌㄧㄡˊ ㄅㄨˋ ㄕˋ ㄐㄧㄥ ㄌㄧㄥˋ ㄙㄨㄛ ㄆㄛˊ ㄕˋ ㄐㄧㄝˋ ㄓㄨㄥˋ ㄕㄥ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄐㄧㄝˊ ㄩㄥˇ ㄕㄡˋ ㄢ ㄌㄜˋ"],["爾時，世尊而說偈言：","ㄦˇ ㄕˊ ㄕˋ ㄗㄨㄣ ㄦˊ ㄕㄨㄛ ㄐㄧˋ ㄧㄢˊ"],["「吾觀地藏威神力，恆河沙劫說難盡，","ㄨˊ ㄍㄨㄢ ㄉㄧˋ ㄗㄤˋ ㄨㄟ ㄕㄣˊ ㄌㄧˋ ㄏㄥˊ ㄏㄜˊ ㄕㄚ ㄐㄧㄝˊ ㄕㄨㄛ ㄋㄢˊ ㄐㄧㄣˋ"],["見聞瞻禮一念間，利益人天無量事。","ㄐㄧㄢˋ ㄨㄣˊ ㄓㄢ ㄌㄧˇ ㄧ ㄋㄧㄢˋ ㄐㄧㄢ ㄌㄧˋ ㄧˋ ㄖㄣˊ ㄊㄧㄢ ㄨˊ ㄌㄧㄤˋ ㄕˋ"],["若男若女若龍神，報盡應當墮惡道，","ㄖㄨㄛˋ ㄋㄢˊ ㄖㄨㄛˋ ㄋㄩˇ ㄖㄨㄛˋ ㄌㄨㄥˊ ㄕㄣˊ ㄅㄠˋ ㄐㄧㄣˋ ㄧㄥ ㄉㄤ ㄉㄨㄛˋ ㄜˋ ㄉㄠˋ"],["至心歸依大士身，壽命轉增除罪障。","ㄓˋ ㄒㄧㄣ ㄍㄨㄟ ㄧ ㄉㄚˋ ㄕˋ ㄕㄣ ㄕㄡˋ ㄇㄧㄥˋ ㄓㄨㄢˇ ㄗㄥ ㄔㄨˊ ㄗㄨㄟˋ ㄓㄤˋ"],["少失父母恩愛者，未知魂神在何趣？","ㄕㄠˋ ㄕ ㄈㄨˋ ㄇㄨˇ ㄣ ㄞˋ ㄓㄜˇ ㄨㄟˋ ㄓ ㄏㄨㄣˊ ㄕㄣˊ ㄗㄞˋ ㄏㄜˊ ㄑㄩˋ"],["兄弟姊妹及諸親，生長以來皆不識。","ㄒㄩㄥ ㄉㄧˋ ㄗˇ ㄇㄟˋ ㄐㄧˊ ㄓㄨ ㄑㄧㄣ ㄕㄥ ㄓㄤˇ ㄧˇ ㄌㄞˊ ㄐㄧㄝ ㄅㄨˋ ㄕˋ"],["或塑或畫大士身，悲戀瞻禮不暫捨，","ㄏㄨㄛˋ ㄙㄨˋ ㄏㄨㄛˋ ㄏㄨㄚˋ ㄉㄚˋ ㄕˋ ㄕㄣ ㄅㄟ ㄌㄧㄢˋ ㄓㄢ ㄌㄧˇ ㄅㄨˋ ㄓㄢˋ ㄕㄜˇ"],["三七日中念其名。菩薩當現無邊體，","ㄙㄢ ㄑㄧ ㄖˋ ㄓㄨㄥ ㄋㄧㄢˋ ㄑㄧˊ ㄇㄧㄥˊ ㄆㄨˊ ㄙㄚˋ ㄉㄤ ㄒㄧㄢˋ ㄨˊ ㄅㄧㄢ ㄊㄧˇ"],["示其眷屬所生界，縱墮惡趣尋出離。","ㄕˋ ㄑㄧˊ ㄐㄩㄢˋ ㄕㄨˇ ㄙㄨㄛˇ ㄕㄥ ㄐㄧㄝˋ ㄗㄨㄥˋ ㄉㄨㄛˋ ㄜˋ ㄑㄩˋ ㄒㄩㄣˊ ㄔㄨ ㄌㄧˊ"],["若能不退是初心，即獲摩頂受聖記。","ㄖㄨㄛˋ ㄋㄥˊ ㄅㄨˋ ㄊㄨㄟˋ ㄕˋ ㄔㄨ ㄒㄧㄣ ㄐㄧˊ ㄏㄨㄛˋ ㄇㄛˊ ㄉㄧㄥˇ ㄕㄡˋ ㄕㄥˋ ㄐㄧˋ"],["欲修無上菩提者，乃至出離三界苦，","ㄩˋ ㄒㄧㄡ ㄨˊ ㄕㄤˋ ㄆㄨˊ ㄊㄧˊ ㄓㄜˇ ㄋㄞˇ ㄓˋ ㄔㄨ ㄌㄧˊ ㄙㄢ ㄐㄧㄝˋ ㄎㄨˇ"],["是人既發大悲心，先當瞻禮大士像，","ㄕˋ ㄖㄣˊ ㄐㄧˋ ㄈㄚ ㄉㄚˋ ㄅㄟ ㄒㄧㄣ ㄒㄧㄢ ㄉㄤ ㄓㄢ ㄌㄧˇ ㄉㄚˋ ㄕˋ ㄒㄧㄤˋ"],["一切諸願速成就，永無業障能遮止。","ㄧ ㄑㄧㄝˋ ㄓㄨ ㄩㄢˋ ㄙㄨˋ ㄔㄥˊ ㄐㄧㄡˋ ㄩㄥˇ ㄨˊ ㄧㄝˋ ㄓㄤˋ ㄋㄥˊ ㄓㄜ ㄓˇ"],["有人發心念經典，欲度群迷超彼岸，","ㄧㄡˇ ㄖㄣˊ ㄈㄚ ㄒㄧㄣ ㄋㄧㄢˋ ㄐㄧㄥ ㄉㄧㄢˇ ㄩˋ ㄉㄨˋ ㄑㄩㄣˊ ㄇㄧˊ ㄔㄠ ㄅㄧˇ ㄢˋ"],["雖立是願不思議，旋讀旋忘多廢失。","ㄙㄨㄟ ㄌㄧˋ ㄕˋ ㄩㄢˋ ㄅㄨˋ ㄙ ㄧˋ ㄒㄩㄢˊ ㄉㄨˊ ㄒㄩㄢˊ ㄨㄤˋ ㄉㄨㄛ ㄈㄟˋ ㄕ"],["斯人有業障惑故，於大乘經不能記。","ㄙ ㄖㄣˊ ㄧㄡˇ ㄧㄝˋ ㄓㄤˋ ㄏㄨㄛˋ ㄍㄨˋ ㄩˊ ㄉㄚˋ ㄕㄥˋ ㄐㄧㄥ ㄅㄨˋ ㄋㄥˊ ㄐㄧˋ"],["供養地藏以香華，衣服飲食諸玩具，","ㄍㄨㄥˋ ㄧㄤˋ ㄉㄧˋ ㄗㄤˋ ㄧˇ ㄒㄧㄤ ㄏㄨㄚ ㄧ ㄈㄨˊ ㄧㄣˇ ㄕˊ ㄓㄨ ㄨㄢˊ ㄐㄩˋ"],["以淨水安大士前，一日一夜求服之，","ㄧˇ ㄐㄧㄥˋ ㄕㄨㄟˇ ㄢ ㄉㄚˋ ㄕˋ ㄑㄧㄢˊ ㄧ ㄖˋ ㄧ ㄧㄝˋ ㄑㄧㄡˊ ㄈㄨˊ ㄓ"],["發殷重心慎五辛，酒肉邪婬及妄語，","ㄈㄚ ㄧㄣ ㄓㄨㄥˋ ㄒㄧㄣ ㄕㄣˋ ㄨˇ ㄒㄧㄣ ㄐㄧㄡˇ ㄖㄡˋ ㄒㄧㄝˊ ㄧㄣˊ ㄐㄧˊ ㄨㄤˋ ㄩˇ"],["三七日內勿殺害，至心思念大士名。","ㄙㄢ ㄑㄧ ㄖˋ ㄋㄟˋ ㄨˋ ㄕㄚ ㄏㄞˋ ㄓˋ ㄒㄧㄣ ㄙ ㄋㄧㄢˋ ㄉㄚˋ ㄕˋ ㄇㄧㄥˊ"],["即於夢中見無邊，覺來便得利根耳，","ㄐㄧˊ ㄩˊ ㄇㄥˋ ㄓㄨㄥ ㄐㄧㄢˋ ㄨˊ ㄅㄧㄢ ㄐㄩㄝˊ ㄌㄞˊ ㄅㄧㄢˋ ㄉㄜˊ ㄌㄧˋ ㄍㄣ ㄦˇ"],["應是經教歷耳聞，千萬生中永不忘。","ㄧㄥ ㄕˋ ㄐㄧㄥ ㄐㄧㄠˋ ㄌㄧˋ ㄦˇ ㄨㄣˊ ㄑㄧㄢ ㄨㄢˋ ㄕㄥ ㄓㄨㄥ ㄩㄥˇ ㄅㄨˋ ㄨㄤˋ"],["以是大士不思議，能使斯人獲此慧。","ㄧˇ ㄕˋ ㄉㄚˋ ㄕˋ ㄅㄨˋ ㄙ ㄧˋ ㄋㄥˊ ㄕˇ ㄙ ㄖㄣˊ ㄏㄨㄛˋ ㄘˇ ㄏㄨㄟˋ"],["貧窮眾生及疾病，家宅凶衰眷屬離，","ㄆㄧㄣˊ ㄑㄩㄥˊ ㄓㄨㄥˋ ㄕㄥ ㄐㄧˊ ㄐㄧˊ ㄅㄧㄥˋ ㄐㄧㄚ ㄓㄞˊ ㄒㄩㄥ ㄕㄨㄞ ㄐㄩㄢˋ ㄕㄨˇ ㄌㄧˊ"],["睡夢之中悉不安，求者乖違無稱遂。","ㄕㄨㄟˋ ㄇㄥˋ ㄓ ㄓㄨㄥ ㄒㄧ ㄅㄨˋ ㄢ ㄑㄧㄡˊ ㄓㄜˇ ㄍㄨㄞ ㄨㄟˊ ㄨˊ ㄔㄣˋ ㄙㄨㄟˋ"],["至心瞻禮地藏像，一切惡事皆消滅，","ㄓˋ ㄒㄧㄣ ㄓㄢ ㄌㄧˇ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄤˋ ㄧ ㄑㄧㄝˋ ㄜˋ ㄕˋ ㄐㄧㄝ ㄒㄧㄠ ㄇㄧㄝˋ"],["至於夢中盡得安，衣食豐饒神鬼護。","ㄓˋ ㄩˊ ㄇㄥˋ ㄓㄨㄥ ㄐㄧㄣˋ ㄉㄜˊ ㄢ ㄧ ㄕˊ ㄈㄥ ㄖㄠˊ ㄕㄣˊ ㄍㄨㄟˇ ㄏㄨˋ"],["欲入山林及渡海，毒惡禽獸及惡人，","ㄩˋ ㄖㄨˋ ㄕㄢ ㄌㄧㄣˊ ㄐㄧˊ ㄉㄨˋ ㄏㄞˇ ㄉㄨˊ ㄜˋ ㄑㄧㄣˊ ㄕㄡˋ ㄐㄧˊ ㄜˋ ㄖㄣˊ"],["惡神惡鬼并惡風，一切諸難諸苦惱。","ㄜˋ ㄕㄣˊ ㄜˋ ㄍㄨㄟˇ ㄅㄧㄥˋ ㄜˋ ㄈㄥ ㄧ ㄑㄧㄝˋ ㄓㄨ ㄋㄢˋ ㄓㄨ ㄎㄨˇ ㄋㄠˇ"],["但當瞻禮及供養，地藏菩薩大士像，","ㄉㄢˋ ㄉㄤ ㄓㄢ ㄌㄧˇ ㄐㄧˊ ㄍㄨㄥˋ ㄧㄤˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄉㄚˋ ㄕˋ ㄒㄧㄤˋ"],["如是山林大海中，應是諸惡皆消滅。","ㄖㄨˊ ㄕˋ ㄕㄢ ㄌㄧㄣˊ ㄉㄚˋ ㄏㄞˇ ㄓㄨㄥ ㄧㄥ ㄕˋ ㄓㄨ ㄜˋ ㄐㄧㄝ ㄒㄧㄠ ㄇㄧㄝˋ"],["觀音至心聽吾說，地藏無盡不思議，","ㄍㄨㄢ ㄧㄣ ㄓˋ ㄒㄧㄣ ㄊㄧㄥ ㄨˊ ㄕㄨㄛ ㄉㄧˋ ㄗㄤˋ ㄨˊ ㄐㄧㄣˋ ㄅㄨˋ ㄙ ㄧˋ"],["百千萬劫說不周，廣宣大士如是力。","ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄐㄧㄝˊ ㄕㄨㄛ ㄅㄨˋ ㄓㄡ ㄍㄨㄤˇ ㄒㄩㄢ ㄉㄚˋ ㄕˋ ㄖㄨˊ ㄕˋ ㄌㄧˋ"],["地藏名字人若聞，乃至見像瞻禮者，","ㄉㄧˋ ㄗㄤˋ ㄇㄧㄥˊ ㄗˋ ㄖㄣˊ ㄖㄨㄛˋ ㄨㄣˊ ㄋㄞˇ ㄓˋ ㄐㄧㄢˋ ㄒㄧㄤˋ ㄓㄢ ㄌㄧˇ ㄓㄜˇ"],["香華衣服飲食奉，供養百千受妙樂，","ㄒㄧㄤ ㄏㄨㄚ ㄧ ㄈㄨˊ ㄧㄣˇ ㄕˊ ㄈㄥˋ ㄍㄨㄥˋ ㄧㄤˋ ㄅㄞˇ ㄑㄧㄢ ㄕㄡˋ ㄇㄧㄠˋ ㄌㄜˋ"],["若能以此迴法界，畢竟成佛超生死。","ㄖㄨㄛˋ ㄋㄥˊ ㄧˇ ㄘˇ ㄏㄨㄟˊ ㄈㄚˇ ㄐㄧㄝˋ ㄅㄧˋ ㄐㄧㄥˋ ㄔㄥˊ ㄈㄛˊ ㄔㄠ ㄕㄥ ㄙˇ"],["是故觀音汝當知，普告恆沙諸國土。」","ㄕˋ ㄍㄨˋ ㄍㄨㄢ ㄧㄣ ㄖㄨˇ ㄉㄤ ㄓ ㄆㄨˇ ㄍㄠˋ ㄏㄥˊ ㄕㄚ ㄓㄨ ㄍㄨㄛˊ ㄊㄨˇ"]]},{"t":"囑累人天品第十三","p":[["爾時，世尊舉金色臂，又摩地藏菩薩摩訶薩頂，而作是言：「地藏！地藏！汝之神力，不可思議；汝之慈悲，不可思議；汝之智慧，不可思議；汝之辯才，不可思議。正使十方諸佛，讚歎宣說汝之不思議事，千萬劫中，不能得盡。地藏！地藏！記吾今日在忉利天中，於百千萬億不可說不可說一切諸佛菩薩、天龍八部大會之中，再以人天諸眾生等，未出三界，在火宅中者，付囑於汝。無令是諸眾生，墮惡趣中一日一夜，何況更落五無間及阿鼻地獄，動經千萬億劫，無有出期？","ㄦˇ ㄕˊ ㄕˋ ㄗㄨㄣ ㄐㄩˇ ㄐㄧㄣ ㄙㄜˋ ㄅㄧˋ ㄧㄡˋ ㄇㄛˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄉㄧㄥˇ ㄦˊ ㄗㄨㄛˋ ㄕˋ ㄧㄢˊ ㄉㄧˋ ㄗㄤˋ ㄉㄧˋ ㄗㄤˋ ㄖㄨˇ ㄓ ㄕㄣˊ ㄌㄧˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄖㄨˇ ㄓ ㄘˊ ㄅㄟ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄖㄨˇ ㄓ ㄓˋ ㄏㄨㄟˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄖㄨˇ ㄓ ㄅㄧㄢˋ ㄘㄞˊ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄓㄥˋ ㄕˇ ㄕˊ ㄈㄤ ㄓㄨ ㄈㄛˊ ㄗㄢˋ ㄊㄢˋ ㄒㄩㄢ ㄕㄨㄛ ㄖㄨˇ ㄓ ㄅㄨˋ ㄙ ㄧˋ ㄕˋ ㄑㄧㄢ ㄨㄢˋ ㄐㄧㄝˊ ㄓㄨㄥ ㄅㄨˋ ㄋㄥˊ ㄉㄜˊ ㄐㄧㄣˋ ㄉㄧˋ ㄗㄤˋ ㄉㄧˋ ㄗㄤˋ ㄐㄧˋ ㄨˊ ㄐㄧㄣ ㄖˋ ㄗㄞˋ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄓㄨㄥ ㄩˊ ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄧ ㄑㄧㄝˋ ㄓㄨ ㄈㄛˊ ㄆㄨˊ ㄙㄚˋ ㄊㄧㄢ ㄌㄨㄥˊ ㄅㄚ ㄅㄨˋ ㄉㄚˋ ㄏㄨㄟˋ ㄓ ㄓㄨㄥ ㄗㄞˋ ㄧˇ ㄖㄣˊ ㄊㄧㄢ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄉㄥˇ ㄨㄟˋ ㄔㄨ ㄙㄢ ㄐㄧㄝˋ ㄗㄞˋ ㄏㄨㄛˇ ㄓㄞˊ ㄓㄨㄥ ㄓㄜˇ ㄈㄨˋ ㄓㄨˇ ㄩˊ ㄖㄨˇ ㄨˊ ㄌㄧㄥˋ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄉㄨㄛˋ ㄜˋ ㄑㄩˋ ㄓㄨㄥ ㄧ ㄖˋ ㄧ ㄧㄝˋ ㄏㄜˊ ㄎㄨㄤˋ ㄍㄥˋ ㄌㄨㄛˋ ㄨˇ ㄨˊ ㄐㄧㄢˋ ㄐㄧˊ ㄚ ㄅㄧˊ ㄉㄧˋ ㄩˋ ㄉㄨㄥˋ ㄐㄧㄥ ㄑㄧㄢ ㄨㄢˋ ㄧˋ ㄐㄧㄝˊ ㄨˊ ㄧㄡˇ ㄔㄨ ㄑㄧˊ"],["「地藏！是南閻浮提眾生，志性無定，習惡者多，縱發善心，須臾即退，若遇惡緣，念念增長。以是之故，吾分是形，百千億化度，隨其根性而度脫之。地藏！吾今殷勤以天人眾，付囑於汝。未來之世，若有天人，及善男子、善女人，於佛法中，種少善根，一毛一塵，一沙一渧。汝以道力，擁護是人，漸修無上，勿令退失。復次，地藏！未來世中，若天若人，隨業報應，落在惡趣。臨墮趣中，或至門首，是諸眾生，若能念得一佛名、一菩薩名、一句一偈大乘經典。是諸眾生，汝以神力，方便救拔。於是人所，現無邊身，為碎地獄，遣令生天，受勝妙樂。」","ㄉㄧˋ ㄗㄤˋ ㄕˋ ㄋㄢˊ ㄧㄢˊ ㄈㄨˊ ㄊㄧˊ ㄓㄨㄥˋ ㄕㄥ ㄓˋ ㄒㄧㄥˋ ㄨˊ ㄉㄧㄥˋ ㄒㄧˊ ㄜˋ ㄓㄜˇ ㄉㄨㄛ ㄗㄨㄥˋ ㄈㄚ ㄕㄢˋ ㄒㄧㄣ ㄒㄩ ㄩˊ ㄐㄧˊ ㄊㄨㄟˋ ㄖㄨㄛˋ ㄩˋ ㄜˋ ㄩㄢˊ ㄋㄧㄢˋ ㄋㄧㄢˋ ㄗㄥ ㄓㄤˇ ㄧˇ ㄕˋ ㄓ ㄍㄨˋ ㄨˊ ㄈㄣ ㄕˋ ㄒㄧㄥˊ ㄅㄞˇ ㄑㄧㄢ ㄧˋ ㄏㄨㄚˋ ㄉㄨˋ ㄙㄨㄟˊ ㄑㄧˊ ㄍㄣ ㄒㄧㄥˋ ㄦˊ ㄉㄨˋ ㄊㄨㄛ ㄓ ㄉㄧˋ ㄗㄤˋ ㄨˊ ㄐㄧㄣ ㄧㄣ ㄑㄧㄣˊ ㄧˇ ㄊㄧㄢ ㄖㄣˊ ㄓㄨㄥˋ ㄈㄨˋ ㄓㄨˇ ㄩˊ ㄖㄨˇ ㄨㄟˋ ㄌㄞˊ ㄓ ㄕˋ ㄖㄨㄛˋ ㄧㄡˇ ㄊㄧㄢ ㄖㄣˊ ㄐㄧˊ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˊ ㄈㄛˊ ㄈㄚˇ ㄓㄨㄥ ㄓㄨㄥˋ ㄕㄠˇ ㄕㄢˋ ㄍㄣ ㄧ ㄇㄠˊ ㄧ ㄔㄣˊ ㄧ ㄕㄚ ㄧ ㄉㄧˋ ㄖㄨˇ ㄧˇ ㄉㄠˋ ㄌㄧˋ ㄩㄥˇ ㄏㄨˋ ㄕˋ ㄖㄣˊ ㄐㄧㄢˋ ㄒㄧㄡ ㄨˊ ㄕㄤˋ ㄨˋ ㄌㄧㄥˋ ㄊㄨㄟˋ ㄕ ㄈㄨˋ ㄘˋ ㄉㄧˋ ㄗㄤˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄊㄧㄢ ㄖㄨㄛˋ ㄖㄣˊ ㄙㄨㄟˊ ㄧㄝˋ ㄅㄠˋ ㄧㄥˋ ㄌㄨㄛˋ ㄗㄞˋ ㄜˋ ㄑㄩˋ ㄌㄧㄣˊ ㄉㄨㄛˋ ㄑㄩˋ ㄓㄨㄥ ㄏㄨㄛˋ ㄓˋ ㄇㄣˊ ㄕㄡˇ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄖㄨㄛˋ ㄋㄥˊ ㄋㄧㄢˋ ㄉㄜˊ ㄧ ㄈㄛˊ ㄇㄧㄥˊ ㄧ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄧ ㄐㄩˋ ㄧ ㄐㄧˋ ㄉㄚˋ ㄕㄥˋ ㄐㄧㄥ ㄉㄧㄢˇ ㄕˋ ㄓㄨ ㄓㄨㄥˋ ㄕㄥ ㄖㄨˇ ㄧˇ ㄕㄣˊ ㄌㄧˋ ㄈㄤ ㄅㄧㄢˋ ㄐㄧㄡˋ ㄅㄚˊ ㄩˊ ㄕˋ ㄖㄣˊ ㄙㄨㄛˇ ㄒㄧㄢˋ ㄨˊ ㄅㄧㄢ ㄕㄣ ㄨㄟˋ ㄙㄨㄟˋ ㄉㄧˋ ㄩˋ ㄑㄧㄢˇ ㄌㄧㄥˋ ㄕㄥ ㄊㄧㄢ ㄕㄡˋ ㄕㄥˋ ㄇㄧㄠˋ ㄌㄜˋ"],["爾時，世尊而說偈言：","ㄦˇ ㄕˊ ㄕˋ ㄗㄨㄣ ㄦˊ ㄕㄨㄛ ㄐㄧˋ ㄧㄢˊ"],["「現在未來天人眾，吾今慇懃付囑汝，","ㄒㄧㄢˋ ㄗㄞˋ ㄨㄟˋ ㄌㄞˊ ㄊㄧㄢ ㄖㄣˊ ㄓㄨㄥˋ ㄨˊ ㄐㄧㄣ ㄧㄣ ㄑㄧㄣˊ ㄈㄨˋ ㄓㄨˇ ㄖㄨˇ"],["以大神通方便度，勿令墮在諸惡趣。」","ㄧˇ ㄉㄚˋ ㄕㄣˊ ㄊㄨㄥ ㄈㄤ ㄅㄧㄢˋ ㄉㄨˋ ㄨˋ ㄌㄧㄥˋ ㄉㄨㄛˋ ㄗㄞˋ ㄓㄨ ㄜˋ ㄑㄩˋ"],["爾時，地藏菩薩摩訶薩胡跪合掌，白佛言：「世尊！唯願世尊，不以為慮。未來世中，若有善男子、善女人，於佛法中，一念恭敬，我亦百千方便，度脫是人，於生死中，速得解脫。何況聞諸善事，念念修行？自然於無上道，永不退轉。」","ㄦˇ ㄕˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄇㄛˊ ㄏㄜ ㄙㄚˋ ㄏㄨˊ ㄍㄨㄟˋ ㄏㄜˊ ㄓㄤˇ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄅㄨˋ ㄧˇ ㄨㄟˊ ㄌㄩˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄩˊ ㄈㄛˊ ㄈㄚˇ ㄓㄨㄥ ㄧ ㄋㄧㄢˋ ㄍㄨㄥ ㄐㄧㄥˋ ㄨㄛˇ ㄧˋ ㄅㄞˇ ㄑㄧㄢ ㄈㄤ ㄅㄧㄢˋ ㄉㄨˋ ㄊㄨㄛ ㄕˋ ㄖㄣˊ ㄩˊ ㄕㄥ ㄙˇ ㄓㄨㄥ ㄙㄨˋ ㄉㄜˊ ㄐㄧㄝˇ ㄊㄨㄛ ㄏㄜˊ ㄎㄨㄤˋ ㄨㄣˊ ㄓㄨ ㄕㄢˋ ㄕˋ ㄋㄧㄢˋ ㄋㄧㄢˋ ㄒㄧㄡ ㄒㄧㄥˊ ㄗˋ ㄖㄢˊ ㄩˊ ㄨˊ ㄕㄤˋ ㄉㄠˋ ㄩㄥˇ ㄅㄨˋ ㄊㄨㄟˋ ㄓㄨㄢˇ"],["說是語時，會中有一菩薩，名虛空藏，白佛言：「世尊！我自至忉利，聞於如來讚歎地藏菩薩威神勢力，不可思議。未來世中，若有善男子、善女人，乃及一切天龍，聞此經典，及地藏名字，或瞻禮形像，得幾種福利？唯願世尊，為未來現在一切眾等，略而說之。」","ㄕㄨㄛ ㄕˋ ㄩˇ ㄕˊ ㄏㄨㄟˋ ㄓㄨㄥ ㄧㄡˇ ㄧ ㄆㄨˊ ㄙㄚˋ ㄇㄧㄥˊ ㄒㄩ ㄎㄨㄥ ㄗㄤˋ ㄅㄛˊ ㄈㄛˊ ㄧㄢˊ ㄕˋ ㄗㄨㄣ ㄨㄛˇ ㄗˋ ㄓˋ ㄉㄠ ㄌㄧˋ ㄨㄣˊ ㄩˊ ㄖㄨˊ ㄌㄞˊ ㄗㄢˋ ㄊㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄨㄟ ㄕㄣˊ ㄕˋ ㄌㄧˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄓㄨㄥ ㄖㄨㄛˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄋㄞˇ ㄐㄧˊ ㄧ ㄑㄧㄝˋ ㄊㄧㄢ ㄌㄨㄥˊ ㄨㄣˊ ㄘˇ ㄐㄧㄥ ㄉㄧㄢˇ ㄐㄧˊ ㄉㄧˋ ㄗㄤˋ ㄇㄧㄥˊ ㄗˋ ㄏㄨㄛˋ ㄓㄢ ㄌㄧˇ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄉㄜˊ ㄐㄧˇ ㄓㄨㄥˇ ㄈㄨˊ ㄌㄧˋ ㄨㄟˊ ㄩㄢˋ ㄕˋ ㄗㄨㄣ ㄨㄟˋ ㄨㄟˋ ㄌㄞˊ ㄒㄧㄢˋ ㄗㄞˋ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄉㄥˇ ㄌㄩㄝˋ ㄦˊ ㄕㄨㄛ ㄓ"],["佛告虛空藏菩薩：「諦聽！諦聽！吾當為汝分別說之。若未來世，有善男子、善女人，見地藏形像，及聞此經，乃至讀誦，香華飲食、衣服珍寶，布施供養，讚歎瞻禮，得二十八種利益：一者天龍護念，二者善果日增，三者集聖上因，四者菩提不退，五者衣食豐足，六者疾疫不臨，七者離水火災，八者無盜賊厄，九者人見欽敬，十者神鬼助持，十一者女轉男身，十二者為王臣女，十三者端正相好，十四者多生天上，十五者或為帝王，十六者宿智命通，十七者有求皆從，十八者眷屬歡樂，十九者諸橫消滅，二十者業道永除，二十一者去處盡通，二十二者夜夢安樂，二十三者先亡離苦，二十四者宿福受生，二十五者諸聖讚歎，二十六者聰明利根，二十七者饒慈愍心，二十八者畢竟成佛。","ㄈㄛˊ ㄍㄠˋ ㄒㄩ ㄎㄨㄥ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄉㄧˋ ㄊㄧㄥ ㄉㄧˋ ㄊㄧㄥ ㄨˊ ㄉㄤ ㄨㄟˋ ㄖㄨˇ ㄈㄣ ㄅㄧㄝˊ ㄕㄨㄛ ㄓ ㄖㄨㄛˋ ㄨㄟˋ ㄌㄞˊ ㄕˋ ㄧㄡˇ ㄕㄢˋ ㄋㄢˊ ㄗˇ ㄕㄢˋ ㄋㄩˇ ㄖㄣˊ ㄐㄧㄢˋ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄥˊ ㄒㄧㄤˋ ㄐㄧˊ ㄨㄣˊ ㄘˇ ㄐㄧㄥ ㄋㄞˇ ㄓˋ ㄉㄨˊ ㄙㄨㄥˋ ㄒㄧㄤ ㄏㄨㄚ ㄧㄣˇ ㄕˊ ㄧ ㄈㄨˊ ㄓㄣ ㄅㄠˇ ㄅㄨˋ ㄕ ㄍㄨㄥˋ ㄧㄤˋ ㄗㄢˋ ㄊㄢˋ ㄓㄢ ㄌㄧˇ ㄉㄜˊ ㄦˋ ㄕˊ ㄅㄚ ㄓㄨㄥˇ ㄌㄧˋ ㄧˋ ㄧ ㄓㄜˇ ㄊㄧㄢ ㄌㄨㄥˊ ㄏㄨˋ ㄋㄧㄢˋ ㄦˋ ㄓㄜˇ ㄕㄢˋ ㄍㄨㄛˇ ㄖˋ ㄗㄥ ㄙㄢ ㄓㄜˇ ㄐㄧˊ ㄕㄥˋ ㄕㄤˋ ㄧㄣ ㄙˋ ㄓㄜˇ ㄆㄨˊ ㄊㄧˊ ㄅㄨˋ ㄊㄨㄟˋ ㄨˇ ㄓㄜˇ ㄧ ㄕˊ ㄈㄥ ㄗㄨˊ ㄌㄧㄡˋ ㄓㄜˇ ㄐㄧˊ ㄧˋ ㄅㄨˋ ㄌㄧㄣˊ ㄑㄧ ㄓㄜˇ ㄌㄧˊ ㄕㄨㄟˇ ㄏㄨㄛˇ ㄗㄞ ㄅㄚ ㄓㄜˇ ㄨˊ ㄉㄠˋ ㄗㄟˊ ㄜˋ ㄐㄧㄡˇ ㄓㄜˇ ㄖㄣˊ ㄐㄧㄢˋ ㄑㄧㄣ ㄐㄧㄥˋ ㄕˊ ㄓㄜˇ ㄕㄣˊ ㄍㄨㄟˇ ㄓㄨˋ ㄔˊ ㄕˊ ㄧ ㄓㄜˇ ㄋㄩˇ ㄓㄨㄢˇ ㄋㄢˊ ㄕㄣ ㄕˊ ㄦˋ ㄓㄜˇ ㄨㄟˊ ㄨㄤˊ ㄔㄣˊ ㄋㄩˇ ㄕˊ ㄙㄢ ㄓㄜˇ ㄉㄨㄢ ㄓㄥˋ ㄒㄧㄤˋ ㄏㄠˇ ㄕˊ ㄙˋ ㄓㄜˇ ㄉㄨㄛ ㄕㄥ ㄊㄧㄢ ㄕㄤˋ ㄕˊ ㄨˇ ㄓㄜˇ ㄏㄨㄛˋ ㄨㄟˊ ㄉㄧˋ ㄨㄤˊ ㄕˊ ㄌㄧㄡˋ ㄓㄜˇ ㄙㄨˋ ㄓˋ ㄇㄧㄥˋ ㄊㄨㄥ ㄕˊ ㄑㄧ ㄓㄜˇ ㄧㄡˇ ㄑㄧㄡˊ ㄐㄧㄝ ㄘㄨㄥˊ ㄕˊ ㄅㄚ ㄓㄜˇ ㄐㄩㄢˋ ㄕㄨˇ ㄏㄨㄢ ㄌㄜˋ ㄕˊ ㄐㄧㄡˇ ㄓㄜˇ ㄓㄨ ㄏㄥˋ ㄒㄧㄠ ㄇㄧㄝˋ ㄦˋ ㄕˊ ㄓㄜˇ ㄧㄝˋ ㄉㄠˋ ㄩㄥˇ ㄔㄨˊ ㄦˋ ㄕˊ ㄧ ㄓㄜˇ ㄑㄩˋ ㄔㄨˋ ㄐㄧㄣˋ ㄊㄨㄥ ㄦˋ ㄕˊ ㄦˋ ㄓㄜˇ ㄧㄝˋ ㄇㄥˋ ㄢ ㄌㄜˋ ㄦˋ ㄕˊ ㄙㄢ ㄓㄜˇ ㄒㄧㄢ ㄨㄤˊ ㄌㄧˊ ㄎㄨˇ ㄦˋ ㄕˊ ㄙˋ ㄓㄜˇ ㄙㄨˋ ㄈㄨˊ ㄕㄡˋ ㄕㄥ ㄦˋ ㄕˊ ㄨˇ ㄓㄜˇ ㄓㄨ ㄕㄥˋ ㄗㄢˋ ㄊㄢˋ ㄦˋ ㄕˊ ㄌㄧㄡˋ ㄓㄜˇ ㄘㄨㄥ ㄇㄧㄥˊ ㄌㄧˋ ㄍㄣ ㄦˋ ㄕˊ ㄑㄧ ㄓㄜˇ ㄖㄠˊ ㄘˊ ㄇㄧㄣˇ ㄒㄧㄣ ㄦˋ ㄕˊ ㄅㄚ ㄓㄜˇ ㄅㄧˋ ㄐㄧㄥˋ ㄔㄥˊ ㄈㄛˊ"],["「復次，虛空藏菩薩！若現在未來，天龍鬼神，聞地藏名，禮地藏形，或聞地藏本願事行，讚歎瞻禮，得七種利益：一者速超聖地，二者惡業消滅，三者諸佛護臨，四者菩提不退，五者增長本力，六者宿命皆通，七者畢竟成佛。」","ㄈㄨˋ ㄘˋ ㄒㄩ ㄎㄨㄥ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄖㄨㄛˋ ㄒㄧㄢˋ ㄗㄞˋ ㄨㄟˋ ㄌㄞˊ ㄊㄧㄢ ㄌㄨㄥˊ ㄍㄨㄟˇ ㄕㄣˊ ㄨㄣˊ ㄉㄧˋ ㄗㄤˋ ㄇㄧㄥˊ ㄌㄧˇ ㄉㄧˋ ㄗㄤˋ ㄒㄧㄥˊ ㄏㄨㄛˋ ㄨㄣˊ ㄉㄧˋ ㄗㄤˋ ㄅㄣˇ ㄩㄢˋ ㄕˋ ㄒㄧㄥˋ ㄗㄢˋ ㄊㄢˋ ㄓㄢ ㄌㄧˇ ㄉㄜˊ ㄑㄧ ㄓㄨㄥˇ ㄌㄧˋ ㄧˋ ㄧ ㄓㄜˇ ㄙㄨˋ ㄔㄠ ㄕㄥˋ ㄉㄧˋ ㄦˋ ㄓㄜˇ ㄜˋ ㄧㄝˋ ㄒㄧㄠ ㄇㄧㄝˋ ㄙㄢ ㄓㄜˇ ㄓㄨ ㄈㄛˊ ㄏㄨˋ ㄌㄧㄣˊ ㄙˋ ㄓㄜˇ ㄆㄨˊ ㄊㄧˊ ㄅㄨˋ ㄊㄨㄟˋ ㄨˇ ㄓㄜˇ ㄗㄥ ㄓㄤˇ ㄅㄣˇ ㄌㄧˋ ㄌㄧㄡˋ ㄓㄜˇ ㄙㄨˋ ㄇㄧㄥˋ ㄐㄧㄝ ㄊㄨㄥ ㄑㄧ ㄓㄜˇ ㄅㄧˋ ㄐㄧㄥˋ ㄔㄥˊ ㄈㄛˊ"],["爾時，十方一切諸來不可說不可說諸佛如來，及大菩薩、天龍八部，聞釋迦牟尼佛，稱揚讚歎地藏菩薩，大威神力，不可思議，歎未曾有。是時忉利天，雨無量香華，天衣珠瓔，供養釋迦牟尼佛，及地藏菩薩已。一切眾會，俱復瞻禮，合掌而退。","ㄦˇ ㄕˊ ㄕˊ ㄈㄤ ㄧ ㄑㄧㄝˋ ㄓㄨ ㄌㄞˊ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄅㄨˋ ㄎㄜˇ ㄕㄨㄛ ㄓㄨ ㄈㄛˊ ㄖㄨˊ ㄌㄞˊ ㄐㄧˊ ㄉㄚˋ ㄆㄨˊ ㄙㄚˋ ㄊㄧㄢ ㄌㄨㄥˊ ㄅㄚ ㄅㄨˋ ㄨㄣˊ ㄕˋ ㄐㄧㄚ ㄇㄡˊ ㄋㄧˊ ㄈㄛˊ ㄔㄥ ㄧㄤˊ ㄗㄢˋ ㄊㄢˋ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄉㄚˋ ㄨㄟ ㄕㄣˊ ㄌㄧˋ ㄅㄨˋ ㄎㄜˇ ㄙ ㄧˋ ㄊㄢˋ ㄨㄟˋ ㄘㄥˊ ㄧㄡˇ ㄕˋ ㄕˊ ㄉㄠ ㄌㄧˋ ㄊㄧㄢ ㄩˋ ㄨˊ ㄌㄧㄤˋ ㄒㄧㄤ ㄏㄨㄚ ㄊㄧㄢ ㄧ ㄓㄨ ㄧㄥ ㄍㄨㄥˋ ㄧㄤˋ ㄕˋ ㄐㄧㄚ ㄇㄡˊ ㄋㄧˊ ㄈㄛˊ ㄐㄧˊ ㄉㄧˋ ㄗㄤˋ ㄆㄨˊ ㄙㄚˋ ㄧˇ ㄧ ㄑㄧㄝˋ ㄓㄨㄥˋ ㄏㄨㄟˋ ㄐㄩˋ ㄈㄨˋ ㄓㄢ ㄌㄧˇ ㄏㄜˊ ㄓㄤˇ ㄦˊ ㄊㄨㄟˋ"]]}];
+var KAIJING={t:"開經偈",p:[["無上甚深微妙法，","ㄨˊ ㄕㄤˋ ㄕㄣˋ ㄕㄣ ㄨㄟˊ ㄇㄧㄠˋ ㄈㄚˇ"],["百千萬劫難遭遇，","ㄅㄞˇ ㄑㄧㄢ ㄨㄢˋ ㄐㄧㄝˊ ㄋㄢˊ ㄗㄠ ㄩˋ"],["我今見聞得受持，","ㄨㄛˇ ㄐㄧㄣ ㄐㄧㄢˋ ㄨㄣˊ ㄉㄜˊ ㄕㄡˋ ㄔˊ"],["願解如來真實義。","ㄩㄢˋ ㄐㄧㄝˇ ㄖㄨˊ ㄌㄞˊ ㄓㄣ ㄕˊ ㄧˋ"]]};
+var HUIXIANG={t:"回向偈",p:[["願以此功德，莊嚴佛淨土。","ㄩㄢˋ ㄧˇ ㄘˇ ㄍㄨㄥ ㄉㄜˊ ㄓㄨㄤ ㄧㄢˊ ㄈㄛˊ ㄐㄧㄥˋ ㄊㄨˇ"],["上報四重恩，下濟三途苦。","ㄕㄤˋ ㄅㄠˋ ㄙˋ ㄓㄨㄥˋ ㄣ ㄒㄧㄚˋ ㄐㄧˋ ㄙㄢ ㄊㄨˊ ㄎㄨˇ"],["若有見聞者，悉發菩提心。","ㄖㄨㄛˋ ㄧㄡˇ ㄐㄧㄢˋ ㄨㄣˊ ㄓㄜˇ ㄒㄧ ㄈㄚ ㄆㄨˊ ㄊㄧˊ ㄒㄧㄣ"],["盡此一報身，同生極樂國。","ㄐㄧㄣˋ ㄘˇ ㄧ ㄅㄠˋ ㄕㄣ ㄊㄨㄥˊ ㄕㄥ ㄐㄧˊ ㄌㄜˋ ㄍㄨㄛˊ"]]};
+/* sections: 0封面 1開經偈 2..14十三品 15回向偈 */
+var SECTIONS=[{cover:true,t:"封面"},{data:KAIJING,t:"開經偈"}]
+.concat(CHAPTERS.map(function(c){return{data:c,t:c.t};}))
+.concat([{data:HUIXIANG,t:"回向偈"}]);
+var PUNCT="，。、；：「」『』！？…·・（）《》〈〉【】—";
+var CLOSE_PUNCT="，。、；：！？」』）》〉】…—";
+var OPEN_PUNCT="「『（《〈【";
+/* 顯示層直式標點：底層經文維持原字元，搜尋/注音不受影響。
+   ，。 、；：？！直立置中不換形；其餘換直式呈現形，位置偏移見 CSS */
+var VERT_FORM={"「":"﹁","」":"﹂","『":"﹃","』":"﹄","（":"︵","）":"︶","【":"︻","】":"︼","《":"︽","》":"︾","〈":"︿","〉":"﹀","—":"︱","…":"︙","·":"・"};
+var PUNCT_CLASS={"，":"p-comma","。":"p-period","、":"p-dun","：":"p-colon","；":"p-semi","！":"p-excl","？":"p-quest","「":"p-open","『":"p-open","（":"p-open","【":"p-open","」":"p-close","』":"p-close","）":"p-close","】":"p-close","《":"p-open-b","〈":"p-open-b","》":"p-close-b","〉":"p-close-b","—":"p-dash","…":"p-ellipsis","・":"p-mid","·":"p-mid"};
+
+function tokensOf(sec){
+if(sec._tok)return sec._tok;
+var toks=[],idx=0;
+sec.data.p.forEach(function(para,pi){
+var text=para[0],zys=para[1].split(" "),zi=0;
+if(pi>0)toks.push({br:true});
+for(var i=0;i<text.length;i++){
+var c=text[i];
+if(PUNCT.indexOf(c)>=0){toks.push({c:c,punct:true,idx:idx++});}
+else if(c==="—"){toks.push({c:"—",punct:true,idx:idx++});}
+else{toks.push({c:c,zy:zys[zi++]||"",idx:idx++});}
+}
+});
+sec._tok=toks;return toks;
+}
+function plainOf(sec){
+if(sec._plain)return sec._plain;
+var s="",map=[];
+tokensOf(sec).forEach(function(t){if(!t.br&&!t.punct){s+=t.c;map.push(t.idx);}});
+sec._plain={s:s,map:map};return sec._plain;
+}
+
+/* ===== 狀態 ===== */
+var FONT_STEPS=[20,23,26,30,34];
+var state={sec:0,page:0,font:2,zyAll:false,hl:null,fontFamily:"kai"};
+var FF_KEY="puti-dizang-fontfamily";
+function loadFontFamily(){try{var v=localStorage.getItem(FF_KEY);if(v==="serif"||v==="kai")state.fontFamily=v;}catch(e){}}
+function applyFontFamily(){document.body.dataset.font=state.fontFamily;
+var bk=document.getElementById("fontKai"),bs=document.getElementById("fontSerif");
+if(bk){bk.classList.toggle("on",state.fontFamily==="kai");bk.setAttribute("aria-pressed",state.fontFamily==="kai"?"true":"false");}
+if(bs){bs.classList.toggle("on",state.fontFamily==="serif");bs.setAttribute("aria-pressed",state.fontFamily==="serif"?"true":"false");}}
+var layoutCache={};
+/* ===== 跨次記住上次位置（只存本機，不上傳；被封鎖時安靜降級） ===== */
+var SAVE_KEY="puti-dizang-reader-v1";
+var suppressSave=false;
+function saveState(){
+if(suppressSave)return;
+try{
+localStorage.setItem(SAVE_KEY,JSON.stringify({
+sec:state.sec,page:state.page,anchor:firstIdxOfPage(),font:state.font
+}));
+}catch(e){}
+}
+function loadState(){
+try{
+var raw=localStorage.getItem(SAVE_KEY);
+if(!raw)return null;
+var d=JSON.parse(raw);
+if(!d||typeof d!=="object")return null;
+if(!(d.sec>=0&&d.sec<SECTIONS.length))return null;
+if(!(d.font>=0&&d.font<FONT_STEPS.length))d.font=2;
+if(!(d.page>=0))d.page=0;
+if(!(d.anchor>=0))d.anchor=0;
+return d;
+}catch(e){return null;}
+}
+function clearSaved(){
+try{localStorage.removeItem(SAVE_KEY);}catch(e){}
+}
+function pageForAnchor(secIdx,anchor){
+var pages=paginate(secIdx);
+for(var p=0;p<pages.length;p++)
+for(var i=0;i<pages[p].length;i++)
+for(var j=0;j<pages[p][i].length;j++)
+if(pages[p][i][j].idx>=anchor)return p;
+return pages.length-1;
+}
+var pageEl=document.getElementById('page'),wrapEl=document.getElementById('pageWrap');
+
+function metrics(){
+/* 楷體字面較小：同級放大約14%，易讀度不輸宋體 */
+var fs=Math.round(FONT_STEPS[state.font]*(state.fontFamily==="kai"?1.14:1));
+var pitch=fs*1.42;
+var W=Math.max(60,wrapEl.clientWidth-12),H=Math.max(80,wrapEl.clientHeight-22);
+/* 每欄字數依書頁實際高度計算，欄高恰填滿可用高度（約九成以上），欄底不切字 */
+var perCol=Math.max(4,Math.round(H/pitch));
+var cellH=H/perCol;
+/* 開注音欄寬：單元＝國字1fs＋間隙.26fs＋注音欄.59fs＝1.85fs，欄寬2.32fs
+   使單元置中後左右各留約.24fs，注音與右鄰欄國字之間也有呼吸空間；欄數減少重新分頁 */
+var targetColW=fs*(state.zyAll?2.32:1.82);
+var perPage=Math.max(1,Math.floor(W/targetColW));
+var colW=Math.min(W/perPage,targetColW*1.18);
+return{fs:fs,cellH:cellH,colW:colW,perCol:perCol,perPage:perPage,availH:H};
+}
+function paginate(secIdx){
+var m=metrics(),key=secIdx+"|"+state.fontFamily+"|"+m.fs+"|"+m.perCol+"|"+m.perPage+"|"+(state.zyAll?1:0);
+if(layoutCache[key])return layoutCache[key];
+var sec=SECTIONS[secIdx];
+if(sec.cover){layoutCache[key]=[[[]]];return layoutCache[key];}
+var toks=tokensOf(sec);
+var cols=[],col=[];
+/* 品名欄 */
+var titleCols=[];
+var titleToks=sec.t.split("").map(function(c){return{c:c,ttl:true,idx:-1};});
+for(var ti=0;ti<titleToks.length;ti+=m.perCol)titleCols.push(titleToks.slice(ti,ti+m.perCol));
+function pushCol(){if(col.length){cols.push(col);col=[];}}
+var afterBr=true;
+for(var i=0;i<toks.length;i++){
+var t=toks[i];
+if(t.br){pushCol();afterBr=true;continue;}
+if(col.length>=m.perCol)pushCol();
+/* 禁則：收尾標點（，。、；：？！」』）不可落欄首——把前欄最後一字（連同其前的前引號）拉到本欄 */
+if(col.length===0&&!afterBr&&t.punct&&CLOSE_PUNCT.indexOf(t.c)>=0&&cols.length&&cols[cols.length-1].length>1){
+var prev=cols[cols.length-1];
+/* 連同前欄尾端已有的收尾標點（如「道。』」）一起拉，避免「。」」落欄首 */
+var si=prev.length-1;
+while(si>0&&prev[si].punct&&CLOSE_PUNCT.indexOf(prev[si].c)>=0)si--;
+if(si>0&&prev[si-1].punct&&OPEN_PUNCT.indexOf(prev[si-1].c)>=0)si--;
+if(si>0)col=prev.splice(si);
+}
+afterBr=false;
+/* 禁則：前引號﹁﹃不可落欄尾 */
+if(col.length===m.perCol-1&&t.punct&&OPEN_PUNCT.indexOf(t.c)>=0)pushCol();
+col.push(t);
+}
+pushCol();
+var allCols=titleCols.concat(cols);
+var pages=[];
+for(var j=0;j<allCols.length;j+=m.perPage)pages.push(allCols.slice(j,j+m.perPage));
+if(!pages.length)pages=[[[]]];
+layoutCache[key]=pages;return pages;
+}
+function totalPages(){var n=0;for(var i=0;i<SECTIONS.length;i++)n+=paginate(i).length;return n;}
+function pagesBefore(secIdx){var n=0;for(var i=0;i<secIdx;i++)n+=paginate(i).length;return n;}
+
+/* 注音直式排版：符號由上而下對齊同一垂直線、整組對國字置中；
+   聲調小字標在最後符號右上角，一聲不標，輕聲˙標在符號上方 */
+function buildZy(zyStr){
+var z=document.createElement('span');z.className='zy';
+var tone='',syms=zyStr,light=false;
+if(zyStr&&zyStr[0]==='˙'){light=true;syms=zyStr.slice(1);}
+else if(zyStr&&"ˊˇˋ".indexOf(zyStr[zyStr.length-1])>=0){tone=zyStr[zyStr.length-1];syms=zyStr.slice(0,-1);}
+if(light){var li=document.createElement('i');li.className='light';li.textContent='˙';z.appendChild(li);}
+syms.split("").forEach(function(zc,i){
+var zi=document.createElement('i');zi.textContent=zc;
+if(tone&&i===syms.length-1){var tn=document.createElement('span');tn.className='tone';tn.textContent=tone;zi.appendChild(tn);}
+z.appendChild(zi);});
+return z;
+}
+function render(anim){
+var sec=SECTIONS[state.sec],pages=paginate(state.sec),m=metrics();
+if(state.page>=pages.length)state.page=pages.length-1;
+if(state.page<0)state.page=0;
+pageEl.className=anim?("anim-"+anim):"";
+pageEl.innerHTML="";
+/* 書籤條字級依框高縮放，九字完整不切 */
+var frameH=document.getElementById('frame').clientHeight;
+document.getElementById('bookmark').style.fontSize=
+Math.max(11,Math.min(16,Math.floor((frameH-16)/(9*1.5))))+'px';
+if(sec.cover){
+var d=document.createElement('div');d.className='cover';
+function vcol(cls,text){return '<div class="vcol '+cls+'">'+text.split("").map(function(c){return "<span>"+c+"</span>";}).join("")+"</div>";}
+d.innerHTML='<div class="coverCols">'+vcol("big","地藏菩薩本願經")+vcol("sub","唐于闐國三藏沙門實叉難陀譯")+vcol("seal","南無地藏王菩薩")+'</div><div class="coverFoot">Puti-AI 翻頁誦讀版</div>';
+pageEl.appendChild(d);
+/* 封面字級依書頁實際可用高度計算：欄高＝字數×字級×行高，必須留上下邊距 */
+var availH=Math.max(150,wrapEl.clientHeight-64);
+d.querySelector('.big').style.fontSize=Math.max(24,Math.min(56,Math.floor(availH/(7*1.18))))+'px';
+d.querySelector('.sub').style.fontSize=Math.max(11,Math.min(18,Math.floor(availH/(13*1.35))))+'px';
+d.querySelector('.seal').style.fontSize=Math.max(11,Math.min(16,Math.floor((availH-20)/(7*1.5))))+'px';
+}else{
+pages[state.page].forEach(function(colToks){
+var col=document.createElement('div');col.className='col';col.style.width=m.colW+'px';
+colToks.forEach(function(t){
+var cell=document.createElement('div');
+cell.className='cell'+(t.ttl?' ttl':'');
+if(state.hl&&state.hl.sec===state.sec&&t.idx>=state.hl.a&&t.idx<=state.hl.b)cell.classList.add('hl');
+cell.style.height=m.cellH+'px';cell.style.width=m.colW+'px';
+cell.style.fontSize=(t.ttl?Math.round(m.fs*1.05):m.fs)+'px';
+var sp=document.createElement('span');
+if(t.punct){sp.className='ch punct'+(PUNCT_CLASS[t.c]?' '+PUNCT_CLASS[t.c]:'');sp.textContent=VERT_FORM[t.c]||t.c;}
+else{sp.className='ch';sp.textContent=t.c;}
+if(t.zy){cell.dataset.c=t.c;cell.dataset.zy=t.zy;}
+if(state.zyAll){
+sp.style.width=m.fs+'px';
+var unit=document.createElement('span');unit.className='unit';
+unit.appendChild(sp);
+if(t.zy)unit.appendChild(buildZy(t.zy));
+else{var pad=document.createElement('span');pad.className='zy';pad.style.visibility='hidden';pad.innerHTML='<i>ㄧ</i>';unit.appendChild(pad);}
+cell.appendChild(unit);
+}else cell.appendChild(sp);
+col.appendChild(cell);
+});
+pageEl.appendChild(col);
+});
+}
+/* 標題與進度 */
+document.getElementById('chapName').textContent=
+state.sec===0?"封面":sec.t;
+var label;
+if(state.sec===0)label="封面";
+else if(state.sec>=2&&state.sec<=14)label="第"+(state.sec-1)+"品・"+(state.page+1)+"/"+pages.length+"頁";
+else label=sec.t+"・"+(state.page+1)+"/"+pages.length+"頁";
+document.getElementById('progText').textContent=label;
+var tot=totalPages(),done=pagesBefore(state.sec)+state.page+1;
+document.querySelector('#bar i').style.width=Math.round(done/tot*100)+'%';
+saveState();
+}
+function go(sec,page,anim){
+state.sec=Math.max(0,Math.min(SECTIONS.length-1,sec));
+state.page=page||0;
+render(anim);
+}
+function nextPage(){
+hideZy();
+var pages=paginate(state.sec);
+if(state.page<pages.length-1){state.page++;render('next');}
+else if(state.sec<SECTIONS.length-1){state.sec++;state.page=0;render('next');}
+}
+function prevPage(){
+hideZy();
+if(state.page>0){state.page--;render('prev');}
+else if(state.sec>0){state.sec--;state.page=paginate(state.sec).length-1;render('prev');}
+}
+function firstIdxOfPage(){
+var pages=paginate(state.sec),cols=pages[state.page]||[];
+for(var i=0;i<cols.length;i++)for(var j=0;j<cols[i].length;j++)
+if(cols[i][j].idx>=0)return cols[i][j].idx;
+return 0;
+}
+function repaginateKeepPlace(anchor){
+if(anchor===undefined)anchor=firstIdxOfPage();
+var sec=state.sec;
+layoutCache={};
+var pages=paginate(sec),found=0;
+outer:for(var p=0;p<pages.length;p++)
+for(var i=0;i<pages[p].length;i++)
+for(var j=0;j<pages[p][i].length;j++)
+if(pages[p][i][j].idx>=anchor){found=p;break outer;}
+state.page=found;render();
+}
+
+/* ===== 語音朗讀（手機內建語音 speechSynthesis，試聽版：開經偈＋第一品） =====
+   逐句送出（一句 onend 才送下一句，避開 Android 長佇列問題），逐句高亮、跨頁自動翻頁。
+   暫停＝cancel＋從目前句重讀（Android pause/resume 不可靠）。 */
+var READ_LAST_SEC=2; /* 開放到第一品（section 2）；開經偈讀完自動接第一品 */
+var RATE_KEY="puti-dizang-rate";
+var readRate=0.85;
+try{var rv=parseFloat(localStorage.getItem(RATE_KEY));if(rv===0.75||rv===0.85||rv===1)readRate=rv;}catch(e){}
+/* 讀音修正表：只改送進語音引擎的文字，畫面經文不變。
+   依開經偈＋第一品逐字注音核對：多音字取經文讀音、罕字換同音常用字，避免引擎讀錯或跳字。
+   表尾數條（南無、伽藍、願樂、伎樂、校量、知識、尪瘵、渧、累劫、稱讚、稱念、瞿）第一品未出現，先備妥供擴到全經。 */
+var READ_FIX=[
+["南無","拿摩"],["般若","波惹"],["摩訶","摩呵"],["閻浮","言浮"],["忉利","刀利"],
+["娑婆","梭婆"],["伽藍","茄藍"],["願樂","願要"],["伎樂","技月"],["校量","教量"],
+["知識","知是"],["剛強","剛將"],["尪瘵","汪債"],["羼提","懺提"],["累劫","磊劫"],
+["稱讚","撐讚"],["稱念","撐念"],["稱名","撐名"],["白佛言","薄佛言"],["白佛","薄佛"],
+["白空","薄空"],["白聖","薄聖"],["萬行","萬幸"],["作何行","作何幸"],["行業","行葉"],
+["調伏","條伏"],["相好","像好"],["此相","此像"],["香華","香花"],["覺華","覺花"],
+["應有","英有"],["應是","英是"],["為母","餵母"],["為是","餵是"],["為作","餵作"],
+["知數不","知數否"],["測度","測墮"],["稽首","啟首"],["阿僧祇","阿僧奇"],["辟支","闢支"],
+["須燄摩","須焰摩"],["摩醯","摩西"],["慈愍","慈憫"],["搏攫","搏決"],["刻鏤","刻漏"],["儻來","倘來"],
+["訶","呵"],["羼","懺"],["噉","淡"],["毗","皮"],["瞿","渠"],["渧","帝"]
+];
+function fixReadText(s){
+s=s.replace(/——/g,"，").replace(/…/g,"，")
+.replace(/[「」『』《》〈〉【】（）]/g,"");
+for(var i=0;i<READ_FIX.length;i++)s=s.split(READ_FIX[i][0]).join(READ_FIX[i][1]);
+return s;
+}
+/* 切句：以。！？；為界（句尾引號併入本句），段落結束亦切；長句再以，、切段，每段約不超過60字 */
+var segCache={};
+function segmentsOf(secIdx){
+if(segCache[secIdx])return segCache[secIdx];
+var toks=tokensOf(SECTIONS[secIdx]);
+var segs=[],cur=[],pendingEnd=false;
+function pushSeg(list,paraEnd){
+var has=false;
+for(var i=0;i<list.length;i++)if(!list[i].punct)has=true;
+if(!has||!list.length)return;
+var raw=list.map(function(t){return t.c;}).join("");
+segs.push({a:list[0].idx,b:list[list.length-1].idx,paraEnd:!!paraEnd,
+text:fixReadText(raw),orig:raw});
+}
+function flush(paraEnd){
+if(!cur.length)return;
+if(cur.length<=60){pushSeg(cur,paraEnd);cur=[];return;}
+var chunk=[];
+for(var i=0;i<cur.length;i++){
+chunk.push(cur[i]);
+var last=i===cur.length-1;
+if(!last&&chunk.length>=45&&(cur[i].c==="，"||cur[i].c==="、")){
+pushSeg(chunk,false);chunk=[];
+}else if(!last&&chunk.length>=60){
+pushSeg(chunk,false);chunk=[];
+}
+}
+if(chunk.length)pushSeg(chunk,paraEnd);
+cur=[];
+}
+toks.forEach(function(t){
+if(t.br){flush(true);pendingEnd=false;return;}
+if(pendingEnd&&!(t.punct&&"」』）》〉】".indexOf(t.c)>=0)){flush(false);pendingEnd=false;}
+cur.push(t);
+if(t.punct&&"。！？；".indexOf(t.c)>=0)pendingEnd=true;
+});
+flush(true);
+segCache[secIdx]=segs;return segs;
+}
+var rd={active:false,paused:false,sec:1,segs:[],i:0,gen:0,timer:0,watch:0,voice:null};
+var toastTimer=0;
+function showToast(msg){
+var el=document.getElementById('toast');
+el.textContent=msg;el.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer=setTimeout(function(){el.classList.remove('show');},3000);
+}
+function synth(){return window.speechSynthesis;}
+/* 語音挑選：優先 zh-TW（台灣國語），其次其他中文語音；回傳 {voice,total} */
+function pickVoice(){
+var vs=[];
+try{vs=synth().getVoices()||[];}catch(e){}
+var zh=vs.filter(function(v){return /^zh/i.test((v.lang||"").replace("_","-"));});
+zh.sort(function(a,b){
+function score(v){
+var s=0,lang=(v.lang||"").replace("_","-").toLowerCase(),name=v.name||"";
+if(lang==="zh-tw")s+=4;
+if(/台灣|臺灣|taiwan|國語/i.test(name))s+=2;
+if(v.default)s+=1;
+return s;
+}
+return score(b)-score(a);
+});
+return{voice:zh[0]||null,total:vs.length};
+}
+/* 語音清單非同步載入：清單還空著就等 voiceschanged（最多等0.8秒）；
+   清單有語音但全無中文 → 友善提示不硬讀；清單始終空 → 交給引擎以 zh-TW 試讀 */
+function ensureVoice(cb){
+var p=pickVoice();
+if(p.voice){rd.voice=p.voice;cb(true);return;}
+if(p.total>0){showToast("這支手機找不到中文語音，無法朗讀。請到手機設定安裝或啟用中文（台灣）語音後再試。");cb(false);return;}
+var done=false;
+function finish(){
+if(done)return;done=true;
+var p2=pickVoice();
+if(p2.voice){rd.voice=p2.voice;cb(true);}
+else if(p2.total>0){showToast("這支手機找不到中文語音，無法朗讀。請到手機設定安裝或啟用中文（台灣）語音後再試。");cb(false);}
+else{rd.voice=null;cb(true);}
+}
+if(synth().addEventListener)synth().addEventListener('voiceschanged',finish);
+setTimeout(finish,800);
+}
+function updateReadUI(){
+document.getElementById('readbar').classList.toggle('open',rd.active);
+var b=document.getElementById('btnRead');
+b.classList.toggle('on',rd.active);
+b.setAttribute('aria-pressed',rd.active?'true':'false');
+document.getElementById('btnPause').textContent=rd.paused?"繼續":"暫停";
+document.querySelectorAll('.speedbtn').forEach(function(el){
+el.classList.toggle('on',parseFloat(el.dataset.rate)===readRate);
+});
+}
+function speakCurrent(){
+clearTimeout(rd.timer);clearTimeout(rd.watch);
+var seg=rd.segs[rd.i];
+if(!seg){finishReading();return;}
+state.hl={sec:rd.sec,a:seg.a,b:seg.b};
+var pg=pageForAnchor(rd.sec,seg.a);
+if(state.sec!==rd.sec||state.page!==pg){state.sec=rd.sec;state.page=pg;render('next');}
+else render();
+var u=new window.SpeechSynthesisUtterance(seg.text);
+u.lang='zh-TW';
+if(rd.voice)u.voice=rd.voice;
+u.rate=readRate;u.pitch=0.95;
+var gen=++rd.gen;
+u.onend=function(){if(gen===rd.gen&&rd.active&&!rd.paused)advanceReading();};
+u.onerror=function(e){
+if(gen!==rd.gen||!rd.active||rd.paused)return;
+if(e&&(e.error==='canceled'||e.error==='interrupted'))return;
+advanceReading();
+};
+synth().speak(u);
+/* 保險絲：少數 Android 機型 onend 不回來，逾時就推進下一句，不讓朗讀卡死 */
+rd.watch=setTimeout(function(){
+if(gen===rd.gen&&rd.active&&!rd.paused)advanceReading();
+},seg.text.length/(3.0*readRate)*1000+5000);
+}
+function advanceReading(){
+clearTimeout(rd.watch);
+var prev=rd.segs[rd.i];
+rd.i++;
+if(rd.i>=rd.segs.length){
+if(rd.sec<READ_LAST_SEC){
+rd.sec++;rd.segs=segmentsOf(rd.sec);rd.i=0;
+rd.timer=setTimeout(speakCurrent,900);
+}else finishReading();
+return;
+}
+/* 句間短停頓：偈頌每句停久一點，段落結束也稍停 */
+var delay=rd.sec===1?750:(prev&&prev.paraEnd?650:380);
+rd.timer=setTimeout(speakCurrent,delay);
+}
+function beginReading(sec,startIdx){
+rd.active=true;rd.paused=false;rd.sec=sec;
+rd.segs=segmentsOf(sec);rd.i=startIdx;
+updateReadUI();
+speakCurrent();
+}
+function startReading(){
+if(rd.active){stopReading();return;}
+if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){
+showToast("這個瀏覽器不支援語音朗讀，請換 Chrome 或 Safari 試試。");return;
+}
+if(state.sec>READ_LAST_SEC){
+showToast("試聽版先開放開經偈與第一品，其他品之後再開放。");return;
+}
+var sec=state.sec===0?1:state.sec;
+var startIdx=0;
+if(state.sec!==0){
+var anchor=firstIdxOfPage(),segs=segmentsOf(sec);
+startIdx=segs.length-1;
+for(var i=0;i<segs.length;i++)if(segs[i].b>=anchor){startIdx=i;break;}
+}
+ensureVoice(function(ok){if(ok)beginReading(sec,startIdx);});
+}
+function pauseReading(){
+if(!rd.active||rd.paused)return;
+rd.paused=true;rd.gen++;
+clearTimeout(rd.timer);clearTimeout(rd.watch);
+try{synth().cancel();}catch(e){}
+updateReadUI();
+}
+function resumeReading(){
+if(!rd.active||!rd.paused)return;
+rd.paused=false;
+updateReadUI();
+speakCurrent();
+}
+function stopReading(){
+if(!rd.active)return;
+rd.gen++;clearTimeout(rd.timer);clearTimeout(rd.watch);
+try{synth().cancel();}catch(e){}
+var seg=rd.segs[rd.i],anchor=seg?seg.a:firstIdxOfPage(),sameSec=state.sec===rd.sec;
+rd.active=false;rd.paused=false;state.hl=null;
+updateReadUI();
+if(sameSec)repaginateKeepPlace(anchor);else render();
+}
+function finishReading(){
+stopReading();
+showToast("朗讀完畢，阿彌陀佛。");
+}
+document.getElementById('btnRead').addEventListener('click',startReading);
+document.getElementById('btnPause').addEventListener('click',function(){
+if(rd.paused)resumeReading();else pauseReading();
+});
+document.getElementById('btnStop').addEventListener('click',stopReading);
+document.querySelectorAll('.speedbtn').forEach(function(el){
+el.addEventListener('click',function(){
+readRate=parseFloat(el.dataset.rate);
+try{localStorage.setItem(RATE_KEY,String(readRate));}catch(e){}
+updateReadUI();
+/* 朗讀中換語速：目前句立刻以新語速重讀，不必等下一句 */
+if(rd.active&&!rd.paused){
+rd.gen++;clearTimeout(rd.timer);clearTimeout(rd.watch);
+try{synth().cancel();}catch(e){}
+speakCurrent();
+}
+});
+});
+updateReadUI();
+
+/* ===== 目錄 ===== */
+var tocList=document.getElementById('tocList');
+SECTIONS.forEach(function(sec,i){
+var b=document.createElement('button');b.className='tocitem';
+var num=i===0?"封面":i===1?"偈":i===15?"偈":(i-1<10?"0":"")+(i-1);
+b.innerHTML='<b>'+num+'</b><span>'+(i===0?"封面":sec.t)+'</span>';
+b.addEventListener('click',function(){
+document.getElementById('tocOverlay').classList.remove('open');
+stopReading();
+state.hl=null;go(i,0,'next');
+});
+tocList.appendChild(b);
+});
+document.getElementById('btnToc').addEventListener('click',function(){
+document.querySelectorAll('#tocList.tocitem').forEach(function(el,i){
+el.classList.toggle('on',i===state.sec);});
+document.getElementById('tocOverlay').classList.add('open');
+});
+document.getElementById('btnRestart').addEventListener('click',function(){
+document.getElementById('tocOverlay').classList.remove('open');
+stopReading();
+state.hl=null;state.font=2;
+suppressSave=true;go(0,0,'prev');suppressSave=false;
+clearSaved();
+});
+document.querySelectorAll('[data-close]').forEach(function(b){
+b.addEventListener('click',function(){b.closest('.overlay').classList.remove('open');});
+});
+document.querySelectorAll('.overlay').forEach(function(o){
+o.addEventListener('click',function(e){if(e.target===o)o.classList.remove('open');});
+});
+/* ===== 搜尋 ===== */
+var searchInput=document.getElementById('searchInput'),searchResults=document.getElementById('searchResults');
+document.getElementById('btnSearch').addEventListener('click',function(){
+document.getElementById('searchOverlay').classList.add('open');
+setTimeout(function(){searchInput.focus();},60);
+});
+searchInput.addEventListener('input',function(){
+var q=searchInput.value.replace(/[，。、；：「」『』！？﹁﹂﹃﹄︐︑︒︓︔︕︖︙（）︵︶《》〈〉【】︻︼︽︾︿﹀—︱…·・\s]/g,"");
+searchResults.innerHTML="";
+if(q.length<2){
+searchResults.innerHTML='<p class="hint">請輸入至少兩個字。</p>';return;
+}
+var found=0;
+for(var s=1;s<SECTIONS.length&&found<50;s++){
+var pl=plainOf(SECTIONS[s]),pos=0;
+while(found<50){
+var at=pl.s.indexOf(q,pos);if(at<0)break;
+(function(secIdx,at,pl){
+var b=document.createElement('button');b.className='sres';
+var from=Math.max(0,at-8),to=Math.min(pl.s.length,at+q.length+8);
+b.innerHTML='<b>'+SECTIONS[secIdx].t+'</b><br>'
++pl.s.slice(from,at)+'<mark>'+q+'</mark>'+pl.s.slice(at+q.length,to);
+b.addEventListener('click',function(){
+document.getElementById('searchOverlay').classList.remove('open');
+stopReading();
+state.hl={sec:secIdx,a:pl.map[at],b:pl.map[at+q.length-1]};
+var pages=paginate(secIdx),target=0;
+outer:for(var p=0;p<pages.length;p++)
+for(var i2=0;i2<pages[p].length;i2++)
+for(var j=0;j<pages[p][i2].length;j++)
+if(pages[p][i2][j].idx>=state.hl.a){target=p;break outer;}
+go(secIdx,target,'next');
+});
+searchResults.appendChild(b);
+})(s,at,pl);
+found++;pos=at+q.length;
+}
+}
+if(!found)searchResults.innerHTML='<p class="hint">找不到「'+q+'」，換個關鍵字試試。</p>';
+});
+/* ===== 字級 / 注音開關 ===== */
+document.getElementById('btnFontPlus').addEventListener('click',function(){
+if(state.font<FONT_STEPS.length-1){var a=firstIdxOfPage();state.font++;repaginateKeepPlace(a);}
+});
+document.getElementById('btnFontMinus').addEventListener('click',function(){
+if(state.font>0){var a=firstIdxOfPage();state.font--;repaginateKeepPlace(a);}
+});
+/* 字體切換（目錄面板）：標楷體預設／宋體，選擇存本機 */
+function setFontFamily(ff){
+if(state.fontFamily===ff)return;
+var a=firstIdxOfPage();
+state.fontFamily=ff;
+try{localStorage.setItem(FF_KEY,ff);}catch(e){}
+applyFontFamily();
+repaginateKeepPlace(a);
+}
+document.getElementById('fontKai').addEventListener('click',function(){setFontFamily("kai");});
+document.getElementById('fontSerif').addEventListener('click',function(){setFontFamily("serif");});
+var btnZy=document.getElementById('btnZy');
+btnZy.addEventListener('click',function(){
+var azy=firstIdxOfPage();state.zyAll=!state.zyAll;
+btnZy.classList.toggle('on',state.zyAll);
+btnZy.setAttribute('aria-pressed',state.zyAll?'true':'false');
+repaginateKeepPlace(azy);
+});
+document.getElementById('btnNext').addEventListener('click',nextPage);
+document.getElementById('btnPrev').addEventListener('click',prevPage);
+document.addEventListener('keydown',function(e){
+if(document.querySelector('.overlay.open'))return;
+if(e.key==='ArrowLeft'||e.key==='PageDown'||e.key===' '){e.preventDefault();nextPage();}
+if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();prevPage();}
+});
+/* ===== 長按注音 + 滑動/點按翻頁 ===== */
+var zyCard=document.getElementById('zyCard');
+function hideZy(){zyCard.style.display='none';
+document.querySelectorAll('.cell.press').forEach(function(c){c.classList.remove('press');});}
+var pressTimer=null,pressCell=null,startX=0,startY=0,startT=0,longPressed=false,swiped=false;
+var book=document.getElementById('book');
+book.addEventListener('contextmenu',function(e){e.preventDefault();});
+book.addEventListener('pointerdown',function(e){
+startX=e.clientX;startY=e.clientY;startT=Date.now();longPressed=false;swiped=false;
+hideZy();
+var cell=e.target.closest?e.target.closest('.cell'):null;
+if(cell&&cell.dataset.zy){
+pressCell=cell;
+pressTimer=setTimeout(function(){
+longPressed=true;
+cell.classList.add('press');
+zyCard.querySelector('.c').textContent=cell.dataset.c;
+var zslot=zyCard.querySelector('.z');zslot.innerHTML='';zslot.appendChild(buildZy(cell.dataset.zy));
+var r=cell.getBoundingClientRect();
+zyCard.style.left=Math.max(70,Math.min(window.innerWidth-70,r.left+r.width/2))+'px';
+zyCard.style.top=Math.max(120,r.top)+'px';
+zyCard.style.display='flex';
+if(navigator.vibrate)navigator.vibrate(12);
+},450);
+}
+});
+book.addEventListener('pointermove',function(e){
+if(Math.abs(e.clientX-startX)>12||Math.abs(e.clientY-startY)>12){
+if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
+}
+});
+function endPointer(e){
+if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
+var dx=e.clientX-startX,dy=e.clientY-startY,dt=Date.now()-startT;
+if(longPressed){setTimeout(hideZy,900);return;}
+if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.4){
+swiped=true;
+if(dx>0)nextPage();else prevPage();
+return;
+}
+if(dt<400&&Math.abs(dx)<14&&Math.abs(dy)<14){
+var r=book.getBoundingClientRect(),x=e.clientX-r.left;
+if(x<r.width*0.3)nextPage();
+else if(x>r.width*0.7)prevPage();
+}
+}
+book.addEventListener('pointerup',endPointer);
+book.addEventListener('pointercancel',function(){
+if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
+});
+var resizeTimer=null;
+window.addEventListener('resize',function(){
+clearTimeout(resizeTimer);
+resizeTimer=setTimeout(repaginateKeepPlace,180);
+});
+window.addEventListener('pagehide',function(){
+saveState();
+if(rd.active){rd.gen++;try{synth().cancel();}catch(e){}}
+});
+document.addEventListener('visibilitychange',function(){
+if(document.visibilityState==='hidden'){saveState();pauseReading();}
+});
+/* 開啟時回到上次讀到的位置（無保存或被封鎖就從封面開始） */
+loadFontFamily();applyFontFamily();
+(function(){
+var saved=loadState();
+if(saved){
+state.font=saved.font;
+state.sec=saved.sec;
+state.page=saved.sec===0?0:pageForAnchor(saved.sec,saved.anchor);
+}
+})();
+render();
+</script>
+<style>
+#pwa-install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9999;display:none;align-items:center;gap:10px;background:#fff8e7;border:1.5px solid #c9a24d;border-radius:14px;box-shadow:0 6px 24px rgba(90,60,10,.28);padding:10px 12px;font-family:"Noto Sans TC",sans-serif;color:#4a3510}
+#pwa-install.show{display:flex}
+#pwa-install .t{flex:1;font-size:14px;line-height:1.45}
+#pwa-install .t b{display:block;font-size:15px}
+#pwa-install button{border:0;border-radius:10px;padding:9px 14px;font-size:14px;cursor:pointer}
+#pwa-install .go{background:#b8862f;color:#fff;font-weight:700;white-space:nowrap}
+#pwa-install .x{background:transparent;color:#8a6d2f;padding:6px 8px;font-size:16px}
+</style>
+<div id="pwa-install" role="dialog" aria-label="安裝到主畫面">
+  <div class="t"><b>把地藏經放上手機桌面</b><span id="pwa-install-msg">安裝後點圖示就能誦，離線也能開。</span></div>
+  <button class="go" id="pwa-install-go" type="button">安裝</button>
+  <button class="x" id="pwa-install-x" type="button" aria-label="關閉">✕</button>
+</div>
+<script>
+(function(){
+  if('serviceWorker' in navigator){
+    window.addEventListener('load',function(){
+      navigator.serviceWorker.register('sw.js').catch(function(){});
+    });
+  }
+  var KEY='dizang-install-dismissed';
+  var box=document.getElementById('pwa-install');
+  var msg=document.getElementById('pwa-install-msg');
+  var go=document.getElementById('pwa-install-go');
+  var standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+  var dismissed=false;
+  try{dismissed=localStorage.getItem(KEY)==='1';}catch(e){}
+  if(standalone||dismissed)return;
+  var deferred=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    setTimeout(function(){box.classList.add('show');},1200);
+  });
+  go.addEventListener('click',function(){
+    if(!deferred)return;
+    deferred.prompt();
+    deferred.userChoice.then(function(c){
+      if(c.outcome==='accepted'){box.classList.remove('show');}
+      deferred=null;
+    });
+  });
+  document.getElementById('pwa-install-x').addEventListener('click',function(){
+    box.classList.remove('show');
+    try{localStorage.setItem(KEY,'1');}catch(e){}
+  });
+  window.addEventListener('appinstalled',function(){box.classList.remove('show');});
+  var ua=navigator.userAgent;
+  var isIOS=/iPhone|iPad|iPod/.test(ua);
+  var isSafari=/Safari/.test(ua)&&!/CriOS|FxiOS|EdgiOS/.test(ua);
+  if(isIOS&&isSafari){
+    msg.textContent='點下方「分享」按鈕 →「加入主畫面」，桌面就會有地藏經圖示，離線也能誦。';
+    go.style.display='none';
+    setTimeout(function(){box.classList.add('show');},1200);
+  }
+})();
+</script>
+</body>
+</html>

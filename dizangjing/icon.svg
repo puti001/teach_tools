@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" fill="#f7ecd2"/>
+<rect x="24" y="24" width="464" height="464" rx="36" fill="none" stroke="#b0842f" stroke-width="6"/>
+<rect x="40" y="40" width="432" height="432" rx="28" fill="none" stroke="#c9a24d" stroke-width="2.5"/>
+<text x="256" y="168" text-anchor="middle" font-family="'Noto Serif TC','Songti TC',serif" font-weight="900" font-size="118" fill="#4a3510">地</text>
+<text x="256" y="302" text-anchor="middle" font-family="'Noto Serif TC','Songti TC',serif" font-weight="900" font-size="118" fill="#4a3510">藏</text>
+<text x="256" y="436" text-anchor="middle" font-family="'Noto Serif TC','Songti TC',serif" font-weight="900" font-size="118" fill="#4a3510">經</text>
+<rect x="392" y="392" width="58" height="58" rx="8" fill="#a82c20"/>
+<text x="421" y="435" text-anchor="middle" font-family="'Noto Serif TC',serif" font-weight="700" font-size="40" fill="#fcf4e0">經</text>
+</svg>
