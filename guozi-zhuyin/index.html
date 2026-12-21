@@ -121,8 +121,11 @@ width:calc(var(--cell) * .19);text-align:center;font-size:calc(var(--cell) * .20
 .prow .cell.blank-cell:first-child{margin-left:0}
 .cell.unknown .zy{background:#fff7e0}
 .cell.unknown .zy::after{content:"？";width:calc(var(--cell)*.32);text-align:center;color:var(--amber);font-size:calc(var(--cell)*.22);font-weight:700}
-.cell.clickable{cursor:pointer}
-.cell.clickable:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.cell.clickable .main,.cell.clickable .zy{cursor:pointer}
+.cell.clickable .main:hover,.cell.clickable .zy:hover{
+box-shadow:inset 0 0 0 2px var(--teal);background:rgba(21,101,192,.09)}
+.cell.clickable .main:focus-visible,.cell.clickable .zy:focus-visible{
+outline:2px solid var(--teal);outline-offset:-2px}
 .cell .ch.punctch{font-size:calc(var(--cell) * .58)}
 .cell .ch.punctdraw{display:flex;align-items:center;justify-content:center;color:inherit}
 .cell .ch.punctdraw svg{display:block}
@@ -208,7 +211,7 @@ body{background:#fff;padding:0}
 <section class="sec">
 <h2><span class="no">1</span>輸入考題文字</h2>
 <textarea id="inputText" aria-label="考題文字" placeholder="貼上整段課文或考題文字，每按一次 Enter 就是新的一段……"></textarea>
-<p class="hint">標記空格：<code>[圖畫書]</code>＝挖國字（給注音、寫國字）；<code>{白}</code>＝挖注音（給國字、寫注音）。也可以直接點預覽的字，依序切換 一般字→寫國字空格→寫注音空格→一般字。多音字可寫 <code>行(ㄒㄧㄥˊ)走</code> 指定注音。</p>
+<p class="hint">最簡單：輸入全文後，直接點右側預覽——<b>點國字，國字挖空</b>（給注音、寫國字）；<b>點注音，注音挖空</b>（給國字、寫注音）；再點一次就復原。也可以在文字裡標記：<code>[圖畫書]</code>＝挖國字、<code>{白}</code>＝挖注音。若預覽看不到注音，先勾下方「一般內文注音」。多音字可寫 <code>行(ㄒㄧㄥˊ)走</code> 指定注音。</p>
 <div class="btnrow">
 <button class="btn" id="btnSample" type="button">載入範例</button>
 <button class="btn warn" id="btnClear" type="button">清空</button>
@@ -227,7 +230,7 @@ body{background:#fff;padding:0}
 <div class="field" style="margin-top:14px">
 <label class="lab">點預覽字的功能</label>
 <div class="modes" id="clickModes" role="group" aria-label="點字功能">
-<button class="mode" type="button" data-click="blank" aria-pressed="true">挖空格<small>循環切換空格種類</small></button>
+<button class="mode" type="button" data-click="blank" aria-pressed="true">挖空格<small>點國字／注音挖空，再點復原</small></button>
 <button class="mode" type="button" data-click="zy" aria-pressed="false">改注音<small>點字修正注音</small></button>
 </div>
 </div>
@@ -358,7 +361,7 @@ body{background:#fff;padding:0}
 <span class="stat"><span id="statBlanksLab">空格</span> <b id="statBlanks">0</b> <span id="statBlanksUnit">個</span></span>
 <span class="stat">共 <b id="statRows">0</b> <span id="statRowsLab">欄</span></span>
 <span class="stat" id="statMode">學生卷・直書</span>
-<span class="stat" id="statHint">點字挖空格</span>
+<span class="stat" id="statHint">點國字挖國字・點注音挖注音，再點復原</span>
 
 </div>
 <div class="printbar" role="status">
@@ -920,17 +923,33 @@ return ch2 + "</div>";
 }
 var rule = displayRule(cell), zy = cellZy(cell), unk = isUnknown(cell);
 var clickable =!cell.instr;
-var kindLabel = cell.kind === "charBlank"? "寫國字空格": cell.kind === "zyBlank"? "寫注音空格": "一般字";
+/* 國字區與注音區是兩個獨立的點選區：點哪裡就挖哪裡，再點一次復原 */
+var mainLabel, zyLabel;
+if(state.clickMode === "zy"){
+mainLabel = zyLabel = cell.ch + "，點按修正注音";
+}else{
+mainLabel = cell.kind === "charBlank"
+? cell.ch + "的國字已挖空，點按復原"
+: "點按挖空「" + cell.ch + "」的國字";
+zyLabel = cell.kind === "zyBlank"
+? cell.ch + "的注音已挖空，點按復原"
+: "點按挖空「" + cell.ch + "」的注音" + (zy? " " + zy: "");
+}
+function zoneAttrs(zone, label){
+return clickable? ' data-zone="' + zone + '" role="button" tabindex="0" aria-label="' +
+escapeAttr(label) + '"': "";
+}
 var h = '<div class="cell' + (isBlank(cell)? " blank-cell": "") + (cell.instr? " instr": "") +
 (clickable? " clickable": "") +
 (unk && rule.showZy? " unknown": "") + '"' +
-(clickable? ' data-index="' + cell.index + '" data-ch="' + escapeAttr(cell.ch) +
-'" role="button" tabindex="0" aria-label="' + escapeAttr(cell.ch) + "，" + kindLabel + '，點按切換"': "") + ">";
-h += '<div class="main">' + (isBlank(cell)? gridSVG(state.gridStyle): "");
+(clickable? ' data-index="' + cell.index + '" data-ch="' + escapeAttr(cell.ch) + '"': "") + ">";
+h += '<div class="main"' + zoneAttrs("char", mainLabel) + ">" +
+(isBlank(cell)? gridSVG(state.gridStyle): "");
 if(rule.showChar)
 h += '<span class="ch' + (rule.charRed? " ans": "") + '">' + escapeHTML(cell.ch) + "</span>";
 h += "</div>";
-h += '<div class="zy' + (rule.zyRed && rule.showZy? " ans": "") + '">' +
+h += '<div class="zy' + (rule.zyRed && rule.showZy? " ans": "") + '"' +
+zoneAttrs("zy", zyLabel) + ">" +
 (rule.showZy? zyHTML(zy): "") + "</div>";
 return h + "</div>";
 }
@@ -1046,7 +1065,7 @@ html += "</div>";
 }
 $("rows").innerHTML = html;
 $("emptyNote").hidden = totalChars > 0;
-$("emptyNote").innerHTML = "左邊貼上考題文字，<br>用 [] 和 {} 標記空格，這裡就會排成考卷。";
+$("emptyNote").innerHTML = "左邊貼上全文，這裡就會自動排好；<br>再點國字或注音，就能挖空出題。";
 $("statCharsLab").textContent = "字";
 $("statBlanksLab").textContent = "空格";
 $("statBlanksUnit").textContent = "個";
@@ -1055,7 +1074,8 @@ $("statBlanks").textContent = totalBlanks;
 $("statRows").textContent = totalUnits;
 $("statRowsLab").textContent = isVertical()? "欄": "行";
 $("statMode").textContent = (state.answer? "答案卷": "學生卷") + "・" + (isVertical()? "直書": "橫書");
-$("statHint").textContent = state.clickMode === "zy"? "點字改注音": "點字挖空格（循環切換）";
+$("statHint").textContent = state.clickMode === "zy"? "點字改注音"
+: "點國字挖國字・點注音挖注音，再點復原";
 $("printBarText").innerHTML = "<b>列印預覽（A4 直式・" +
 (isVertical()? "直書由右而左": "橫書由左而右") + "・" + (state.answer? "答案卷": "學生卷") +
 "）</b>　用瀏覽器選單的「列印」，或按 Ctrl／⌘ + P，即可列印或另存 PDF；控制面板不會印出來。";
@@ -1073,20 +1093,22 @@ document.documentElement.style.setProperty("--cell", effectiveCell() + "px");
 saveState();
 }
 
-/* ---------- 點字循環切換空格 ---------- */
+/* ---------- 點選挖空：點國字挖國字、點注音挖注音，再點一次復原 ----------
+   zone="char" 只開關國字空格（[字]），zone="zy" 只開關注音空格（{字}）；
+   若另一邊已挖空，點這一邊就改挖這一邊（兩邊同時挖空沒有意義，不提供）。 */
 function wrapKind(kind, s){
 if(kind === "charBlank") return "[" + s + "]";
 if(kind === "zyBlank") return "{" + s + "}";
 return s;
 }
-function cycleBlank(index){
+function toggleBlank(index, zone){
 var parsed = parseText(state.text), target = null;
 parsed.paras.forEach(function(cells){
 cells.forEach(function(c){ if(c.index === index) target = c;});
 });
 if(!target) return;
-var next = target.kind === "normal"? "charBlank"
-: target.kind === "charBlank"? "zyBlank": "normal";
+var want = zone === "zy"? "zyBlank": "charBlank";
+var next = target.kind === want? "normal": want;
 var text = state.text, replacement, from, to;
 if(target.groupId < 0){
 from = target.srcStart; to = target.srcEnd;
@@ -1107,9 +1129,9 @@ replacement = segs.map(function(s){ return wrapKind(s.kind, s.raw);}).join("");
 state.text = text.slice(0, from) + replacement + text.slice(to);
 $("inputText").value = state.text;
 render();
-toast(next === "charBlank"? "「" + target.ch + "」改為寫國字空格"
-: next === "zyBlank"? "「" + target.ch + "」改為寫注音空格"
-: "「" + target.ch + "」恢復一般字");
+toast(next === "charBlank"? "「" + target.ch + "」國字挖空了，再點一次復原"
+: next === "zyBlank"? "「" + target.ch + "」注音挖空了，再點一次復原"
+: "「" + target.ch + "」已復原");
 }
 
 /* ---------- AI 出題提示詞 ---------- */
@@ -1311,7 +1333,7 @@ clearTimeout(resizeTimer);
 resizeTimer = setTimeout(render, 150);
 });
 
-/* ---------- 點字：挖空格循環／改注音 ---------- */
+/* ---------- 點選：挖空格（分國字／注音區）／改注音 ---------- */
 function openCbEditor(ch){
 editingCbChar = ch; editingIndex = -1;
 $("editorChar").textContent = ch;
@@ -1342,20 +1364,20 @@ $("scrim").classList.add("show");
 setTimeout(function(){ $("editorInput").focus(); $("editorInput").select();}, 60);
 }
 function closeEditor(){ $("scrim").classList.remove("show"); editingIndex = -1; editingCbChar = "";}
-function activateCell(cellEl){
+function activateCell(cellEl, zoneEl){
 if(cellEl.dataset.cb){ openCbEditor(cellEl.dataset.ch); return;}
 var index = +cellEl.dataset.index;
 if(state.clickMode === "zy") openEditor(index, cellEl.dataset.ch);
-else cycleBlank(index);
+else toggleBlank(index, zoneEl && zoneEl.dataset.zone === "zy"? "zy": "char");
 }
 $("rows").addEventListener("click", function(ev){
 var cell = ev.target.closest(".cell.clickable");
-if(cell) activateCell(cell);
+if(cell) activateCell(cell, ev.target.closest("[data-zone]"));
 });
 $("rows").addEventListener("keydown", function(ev){
 if(ev.key!== "Enter" && ev.key!== " ") return;
 var cell = ev.target.closest(".cell.clickable");
-if(cell){ ev.preventDefault(); activateCell(cell);}
+if(cell){ ev.preventDefault(); activateCell(cell, ev.target.closest("[data-zone]"));}
 });
 document.querySelectorAll(".tones button").forEach(function(b){
 b.addEventListener("click", function(){
