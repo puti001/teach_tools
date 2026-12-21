@@ -1,0 +1,2017 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Puti-AI - 國字注音方格卷產生器</title>
+<style>
+*{box-sizing:border-box}
+:root{
+--bg:#e9f1fb; --panel:#ffffff; --ink:#16283d; --muted:#54687e;
+--teal:#1565c0; --teal-dark:#0d47a1; --teal-soft:#e1edfb;
+--amber:#d97706; --amber-soft:#fef3c7; --rose:#d92323;
+--line:#c9dbf0; --radius:14px;
+--cell:56px; --row-gap:16px; --per-row:10;
+--grid-border:#5b7186; --grid-inner:#a9c6e8;
+--char-font:"DFKai-SB","BiauKai","KaiTi","標楷體",serif;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,select,input{font:inherit}
+button{min-height:40px;cursor:pointer}
+.layout{display:grid;grid-template-columns:372px 1fr;gap:18px;max-width:1440px;margin:0 auto;padding:16px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;
+align-self:start;position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto}
+.panel h1{font-size:20px;line-height:1.35;margin:0 0 4px;letter-spacing:.02em}
+.panel .sub{color:var(--muted);font-size:13.5px;line-height:1.55;margin:0 0 14px}
+.sec{border-top:1px solid var(--line);padding:14px 0 4px;margin-top:12px}
+.sec:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.sec h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.sec h2 .no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+border-radius:50%;background:var(--teal);color:#fff;font-size:13px;font-weight:700;flex:none}
+textarea{width:100%;min-height:118px;resize:vertical;border:1.5px solid var(--line);border-radius:12px;
+padding:11px 12px;font-size:16.5px;line-height:1.65;background:#f7fbff;color:var(--ink)}
+textarea:focus,input[type=text]:focus,select:focus{outline:2px solid var(--teal);outline-offset:1px;border-color:var(--teal)}
+.hint{font-size:12.5px;color:var(--muted);line-height:1.65;margin:7px 0 0}
+.hint code{background:var(--teal-soft);padding:1px 5px;border-radius:5px;font-family:inherit;color:var(--teal-dark);font-weight:700}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;
+font-size:14.5px;font-weight:600;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--teal);color:var(--teal-dark)}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-dark);color:#fff}
+.btn.warn:hover{border-color:var(--rose);color:var(--rose)}
+.btn.wide{width:100%;justify-content:center;margin-top:9px;padding:11px;font-size:15.5px}
+.alert{display:none;margin-top:10px;background:var(--amber-soft);border:1px solid #f2d492;
+border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.6}
+.alert.show{display:block}
+.alert b{color:#92400e}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 6px 8px;
+text-align:center;font-weight:700;font-size:15px;line-height:1.3}
+.mode small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
+.mode[aria-pressed=true]{background:var(--teal-soft);border-color:var(--teal);color:var(--teal-dark)}
+.field{margin-bottom:12px}
+.field label.lab{display:flex;justify-content:space-between;align-items:baseline;
+font-size:14px;font-weight:600;margin-bottom:6px}
+.field .val{background:var(--teal-soft);color:var(--teal-dark);border-radius:6px;
+padding:1px 8px;font-size:13px;font-weight:700;min-width:52px;text-align:center}
+input[type=range]{width:100%;height:36px;accent-color:var(--teal);margin:0}
+input[type=text],select{width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:10px;
+padding:8px 11px;font-size:15.5px;background:#fff;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.check{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--line);
+border-radius:999px;padding:8px 13px;font-size:14.5px;font-weight:600;cursor:pointer;min-height:40px;background:#fff}
+.check input{width:18px;height:18px;accent-color:var(--teal);margin:0}
+.check:has(input:checked){background:var(--teal-soft);border-color:var(--teal);color:var(--teal-dark)}
+.outbtns{display:grid;grid-template-columns:1fr;gap:9px}
+.outbtns .btn{justify-content:center;font-size:16px;padding:12px}
+.outbtns .btn small{font-weight:400;font-size:12px;opacity:.85}
+.saved{font-size:12.5px;color:var(--muted);margin-top:10px;text-align:center}
+/* ---------- preview / paper ---------- */
+.stage{min-width:0}
+.stagebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:2px 2px 12px}
+.stagebar .stat{background:#fff;border:1px solid var(--line);border-radius:999px;
+padding:6px 13px;font-size:13.5px;color:var(--muted)}
+.stagebar .stat b{color:var(--ink)}
+.paper-wrap{display:flex;justify-content:center}
+.paper{background:#fff;width:min(820px,100%);border-radius:6px;
+box-shadow:0 10px 34px rgba(13,71,161,.16),0 2px 8px rgba(13,71,161,.10);
+padding:42px 44px 30px}
+.paper h2.title{text-align:center;font-size:27px;letter-spacing:.14em;margin:0 0 8px;
+font-family:var(--char-font);font-weight:700}
+.paper .subtitle{text-align:center;color:var(--muted);font-size:14px;margin:0 0 16px;letter-spacing:.3em}
+.nameline{display:flex;gap:26px;flex-wrap:wrap;font-size:16px;margin:0 0 26px}
+.nameline span{display:inline-flex;align-items:flex-end;gap:6px}
+.nameline .blank{display:inline-block;width:118px;border-bottom:1.5px solid #9fb0b8;height:1.25em}
+.nameline .blank.short{width:64px}
+/* 直書：欄內由上而下，欄序由右而左（row-reverse 的第一欄在最右） */
+.bands{display:flex;flex-direction:column}
+.band{display:flex;flex-direction:row-reverse;justify-content:flex-start;gap:var(--row-gap)}
+.band +.band{margin-top:calc(var(--row-gap) * 1.6 + 14px)}
+.pcol{display:flex;flex-direction:column;flex:none;height:calc(var(--cell) * var(--per-row))}
+.prow{display:flex;justify-content:flex-start;height:var(--cell)}
+.prow +.prow{margin-top:var(--row-gap)}
+.prow.para-start{margin-top:calc(var(--row-gap) + 14px)}
+.prow:first-child{margin-top:0}
+/* 一般字無框；只有空格（.blank-cell）才有方格＋注音欄分隔線 */
+/* 單位寬 = 國字格 + 注音欄（國字格的一半，教育部 30:15 比例）；注音欄內符號靠左、右側留聲調溝槽 */
+.cell{flex:none;width:calc(var(--cell) * 1.50);height:var(--cell);display:flex;position:relative;background:transparent}
+.cell .main{flex:1;position:relative;display:flex;align-items:center;justify-content:center;min-width:0}
+.cell .main svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.cell .ch{font-family:var(--char-font);font-size:calc(var(--cell) * .60);line-height:1;position:relative;z-index:1}
+.cell.instr .ch{font-weight:700}
+.cell .ch.ans{color:var(--rose)}
+.cell .zy{flex:none;width:calc(var(--cell) * .50);position:relative;display:flex;flex-direction:column;
+align-items:flex-start;justify-content:center;font-family:var(--char-font)}
+.cell .zy .sym{width:calc(var(--cell) * .32);text-align:center;font-size:calc(var(--cell) * .22);line-height:1.18}
+.cell .zy .tone{position:absolute;left:calc(var(--cell) * .405);transform:translate(-50%,-50%);
+width:calc(var(--cell) * .19);text-align:center;font-size:calc(var(--cell) * .20);line-height:1}
+.cell .zy.ans{color:var(--rose)}
+.cell.blank-cell{background:#fff;border:1.6px solid var(--grid-border)}
+.cell.blank-cell .zy{border-left:1.2px solid var(--grid-border)}
+.pcol .cell.blank-cell{margin-top:-1.6px}
+.pcol .cell.blank-cell:first-child{margin-top:0}
+.prow .cell.blank-cell{margin-left:-1.6px}
+.prow .cell.blank-cell:first-child{margin-left:0}
+.cell.unknown .zy{background:#fff7e0}
+.cell.unknown .zy::after{content:"？";width:calc(var(--cell)*.32);text-align:center;color:var(--amber);font-size:calc(var(--cell)*.22);font-weight:700}
+.cell.clickable{cursor:pointer}
+.cell.clickable:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.cell .ch.punctch{font-size:calc(var(--cell) * .58)}
+.cell .ch.punctdraw{display:flex;align-items:center;justify-content:center;color:inherit}
+.cell .ch.punctdraw svg{display:block}
+.empty-note{text-align:center;color:var(--muted);padding:56px 20px;font-size:16px;line-height:1.8}
+.paper .foot{margin-top:30px;padding-top:12px;border-top:1px solid #e3eae7;
+font-size:11.5px;color:#8a979e;text-align:center;line-height:1.7}
+.paper .foot a{color:var(--teal-dark);text-decoration:none;font-weight:600}
+[hidden]{display:none!important}
+.appmodes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 4px}
+.appmodes .mode{padding:13px 6px 11px;font-size:17px;border-width:2px}
+.appmodes .mode[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.appmodes .mode[aria-pressed=true] small{color:#d6e7fa}
+.modes.three{grid-template-columns:repeat(3,1fr)}
+.modes.three .mode{font-size:14.5px;padding:9px 3px 8px}
+.cell.blank-cell.model{background:#eaf2fd}
+.cell .ch.trace{color:#a8bfd4}
+.cell.nozy{width:var(--cell)}
+.cell.nozy .zy{display:none}
+.prow .cell.blank-cell.seg-start{margin-left:14px}
+.pcol .cell.blank-cell.seg-start{margin-top:14px}
+/* ---------- dialogs ---------- */
+.scrim{position:fixed;inset:0;background:rgba(10,35,70,.45);display:none;z-index:50;
+align-items:flex-end;justify-content:center}
+.scrim.show{display:flex}
+.editor{background:#fff;width:min(480px,100%);border-radius:18px 18px 0 0;padding:20px 20px
+calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:640px){.scrim{align-items:center}.editor{border-radius:18px}}
+.editor h3{margin:0 0 4px;font-size:18px}
+.editor h3 .big{font-family:var(--char-font);font-size:30px;vertical-align:-6px;margin:0 4px}
+.editor p{margin:0 0 12px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.editor input[type=text]{font-size:20px;text-align:center;letter-spacing:.15em;min-height:52px}
+.editor textarea{min-height:210px;font-size:14.5px}
+.tones{display:flex;gap:8px;margin-top:10px}
+.tones button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:10px;
+font-size:18px;padding:8px 0}
+.tones button:hover{border-color:var(--teal)}
+.editor .btnrow{margin-top:14px}
+.editor .btnrow .btn{flex:1;justify-content:center;padding:11px}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+transform:translateX(-50%) translateY(16px);background:#0d2e5c;color:#fff;border-radius:999px;
+padding:11px 20px;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;z-index:60;
+max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr;padding:12px;gap:14px}
+.panel{position:static;max-height:none;overflow:visible}
+.paper{padding:26px 16px 22px}
+.paper h2.title{font-size:22px}
+.nameline{gap:16px;font-size:15px}
+.nameline .blank{width:92px}
+}
+.printbar{display:none}
+body.printing .panel,body.printing .stagebar{display:none}
+body.printing .layout{display:block;max-width:900px}
+body.printing .printbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+background:#0d2e5c;color:#fff;border-radius:14px;padding:13px 16px;margin-bottom:14px;
+font-size:14.5px;line-height:1.6}
+body.printing .printbar .btn{margin-left:auto;flex:none}
+@page{size:A4 portrait;margin:12mm}
+@media print{
+body{background:#fff;padding:0}
+.panel,.stagebar,.toast,.scrim,.printbar{display:none!important}
+.layout{display:block;max-width:none;padding:0}
+.paper{box-shadow:none;width:100%;border-radius:0;padding:0}
+.prow,.band{break-inside:avoid;page-break-inside:avoid}
+.cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper .foot{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+
+<aside class="panel" aria-label="設定面板">
+<h1>Puti-AI - 國字注音方格卷產生器</h1>
+<p class="sub">兩種模式：考卷模式做「填入國字或注音」考卷；生字簿模式把整課生字自動排成練習格。預設直書由右而左，也可切換橫書。</p>
+<div class="appmodes" id="appModes" role="group" aria-label="模式切換">
+<button class="mode" type="button" data-app="exam" aria-pressed="true">考卷模式<small>填入國字或注音</small></button>
+<button class="mode" type="button" data-app="copybook" aria-pressed="false">生字簿模式<small>生字自動排練習格</small></button>
+</div>
+<div id="examPanel">
+
+<section class="sec">
+<h2><span class="no">1</span>輸入考題文字</h2>
+<textarea id="inputText" aria-label="考題文字" placeholder="貼上整段課文或考題文字，每按一次 Enter 就是新的一段……"></textarea>
+<p class="hint">標記空格：<code>[圖畫書]</code>＝挖國字（給注音、寫國字）；<code>{白}</code>＝挖注音（給國字、寫注音）。也可以直接點預覽的字，依序切換 一般字→寫國字空格→寫注音空格→一般字。多音字可寫 <code>行(ㄒㄧㄥˊ)走</code> 指定注音。</p>
+<div class="btnrow">
+<button class="btn" id="btnSample" type="button">載入範例</button>
+<button class="btn warn" id="btnClear" type="button">清空</button>
+</div>
+<button class="btn primary wide" id="btnPrompt" type="button">複製 AI 出題提示詞</button>
+<p class="hint">複製後貼給 AI（會附上上方文字當課文／生字），把 AI 回覆的短文貼回輸入區，就能直接排版。</p>
+<div class="alert" id="unknownAlert" role="status"></div>
+</section>
+
+<section class="sec">
+<h2><span class="no">2</span>學生卷／答案卷</h2>
+<div class="modes" id="sheetModes" role="group" aria-label="學生卷或答案卷">
+<button class="mode" type="button" data-sheet="student" aria-pressed="true">學生卷<small>空格全空</small></button>
+<button class="mode" type="button" data-sheet="answer" aria-pressed="false">答案卷<small>答案紅字</small></button>
+</div>
+<div class="field" style="margin-top:14px">
+<label class="lab">點預覽字的功能</label>
+<div class="modes" id="clickModes" role="group" aria-label="點字功能">
+<button class="mode" type="button" data-click="blank" aria-pressed="true">挖空格<small>循環切換空格種類</small></button>
+<button class="mode" type="button" data-click="zy" aria-pressed="false">改注音<small>點字修正注音</small></button>
+</div>
+</div>
+<div class="checks">
+<label class="check"><input type="checkbox" id="showBodyZy">一般內文注音</label>
+</div>
+</section>
+
+</div>
+<div id="cbPanel" hidden>
+<section class="sec">
+<h2><span class="no">1</span>輸入生字</h2>
+<textarea id="cbText" aria-label="生字" placeholder="貼上整課生字，空格、換行或連著打都可以，例如：春 夏 秋 冬 風 雨 雪 花"></textarea>
+<p class="hint">每個字自動排成一組練習格：第一格是範字，後面空格仿寫。多音字或查不到注音的字可寫 <code>行(ㄒㄧㄥˊ)</code> 指定注音；也可以點預覽的範字補注音。</p>
+<div class="btnrow">
+<button class="btn" id="btnCbSample" type="button">載入範例</button>
+<button class="btn warn" id="btnCbClear" type="button">清空</button>
+</div>
+<div class="alert" id="cbAlert" role="status"></div>
+</section>
+<section class="sec">
+<h2><span class="no">2</span>練習格排法</h2>
+<div class="field">
+<label class="lab">一字寫多少</label>
+<div class="modes" id="cbLayouts" role="group" aria-label="一字半行或一字一行">
+<button class="mode" type="button" data-cblayout="half" aria-pressed="true">一字半行<small>一頁排更多字</small></button>
+<button class="mode" type="button" data-cblayout="full" aria-pressed="false">一字一行<small>每字多練幾次</small></button>
+</div>
+</div>
+<div class="field">
+<label class="lab">注音格</label>
+<div class="modes three" id="cbZyModes" role="group" aria-label="注音格方式">
+<button class="mode" type="button" data-cbzy="blank" aria-pressed="true">空白注音格<small>孩子自己寫注音</small></button>
+<button class="mode" type="button" data-cbzy="print" aria-pressed="false">印上注音<small>看著注音認字</small></button>
+<button class="mode" type="button" data-cbzy="none" aria-pressed="false">不要注音格<small>只練寫國字</small></button>
+</div>
+</div>
+<div class="checks">
+<label class="check"><input type="checkbox" id="cbShowModel">顯示範字</label>
+<label class="check"><input type="checkbox" id="cbTrace">第二格淡字描寫</label>
+</div>
+<p class="hint">隱藏範字就是默寫（印上注音時變成看注音寫國字）；淡字描寫在默寫時會自動關閉。</p>
+</section>
+</div>
+
+<section class="sec">
+<h2><span class="no">3</span>版面設定</h2>
+<div class="field">
+<label class="lab">書寫方向</label>
+<div class="modes" id="dirs" role="group" aria-label="書寫方向">
+<button class="mode" type="button" data-dir="vertical" aria-pressed="true">直書<small>由上而下・欄序由右而左</small></button>
+<button class="mode" type="button" data-dir="horizontal" aria-pressed="false">橫書<small>由左而右・行序由上而下</small></button>
+</div>
+</div>
+<div class="field" id="instrField">
+<label class="lab" for="instrInput">題目說明（排在最右欄）</label>
+<input type="text" id="instrInput" maxlength="40">
+</div>
+<div class="field">
+<label class="lab" for="titleInput">考卷標題</label>
+<input type="text" id="titleInput" maxlength="30">
+</div>
+<div class="field" id="perRowField">
+<label class="lab" for="perRow"><span id="perRowLab">每欄字數</span> <span class="val" id="perRowVal"></span></label>
+<input type="range" id="perRow" min="6" max="14" step="1">
+</div>
+<div class="two">
+<div class="field">
+<label class="lab" for="cellSize"><span id="cellSizeLab">字體大小</span> <span class="val" id="cellSizeVal"></span></label>
+<input type="range" id="cellSize" min="40" max="84" step="2">
+</div>
+<div class="field">
+<label class="lab" for="rowGap"><span id="rowGapLab">欄距</span> <span class="val" id="rowGapVal"></span></label>
+<input type="range" id="rowGap" min="4" max="36" step="2">
+</div>
+</div>
+<div class="two">
+<div class="field">
+<label class="lab" for="gridStyle">空格格線</label>
+<select id="gridStyle">
+<option value="plain">純方格</option>
+<option value="cross">十字格</option>
+<option value="tian">田字格</option>
+</select>
+</div>
+<div class="field">
+<label class="lab" for="fontSel">字型</label>
+<select id="fontSel">
+<option value="kai">標楷體（優先）</option>
+<option value="hei">黑體</option>
+<option value="song">宋體／明體</option>
+<option value="imported" id="importedOpt" hidden>匯入的字型</option>
+</select>
+</div>
+</div>
+<div class="btnrow" style="margin-top:0">
+<button class="btn" id="btnFont" type="button">匯入本機字型檔…</button>
+<input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2" hidden>
+</div>
+<p class="hint" id="fontHint">字型用你裝置上的系統字型；匯入的字型只套用在這次開啟的頁面，不會上傳。</p>
+<div class="field" style="margin-top:14px">
+<label class="lab">頁首欄位</label>
+<div class="checks">
+<label class="check"><input type="checkbox" id="showClass">班級</label>
+<label class="check"><input type="checkbox" id="showSeat">座號</label>
+<label class="check"><input type="checkbox" id="showName">姓名</label>
+</div>
+</div>
+</section>
+
+<section class="sec">
+<h2><span class="no">4</span><span id="outHeading">輸出考卷</span></h2>
+<div class="outbtns">
+<button class="btn primary" id="btnPrint" type="button">列印預覽／另存 PDF<small>A4 直式</small></button>
+<button class="btn" id="btnPng" type="button">下載 PNG 圖片<small>高解析，約 300dpi</small></button>
+<button class="btn" id="btnDocx" type="button">下載 Word 檔<small>.docx</small></button>
+</div>
+<div class="btnrow" style="justify-content:center">
+<button class="btn warn" id="btnReset" type="button">恢復預設</button>
+</div>
+<p class="saved" id="savedNote">文字（含空格標記）與設定會自動存在這台裝置的瀏覽器，重新整理不遺失。</p>
+</section>
+</aside>
+
+<main class="stage">
+<div class="stagebar">
+<span class="stat">共 <b id="statChars">0</b> <span id="statCharsLab">字</span></span>
+<span class="stat"><span id="statBlanksLab">空格</span> <b id="statBlanks">0</b> <span id="statBlanksUnit">個</span></span>
+<span class="stat">共 <b id="statRows">0</b> <span id="statRowsLab">欄</span></span>
+<span class="stat" id="statMode">學生卷・直書</span>
+<span class="stat" id="statHint">點字挖空格</span>
+
+</div>
+<div class="printbar" role="status">
+<span id="printBarText"></span>
+<button class="btn" id="btnExitPrint" type="button">返回編輯</button>
+</div>
+<div class="paper-wrap">
+<div class="paper" id="paper">
+<h2 class="title" id="paperTitle">國字注音練習卷</h2>
+<p class="subtitle" id="paperSub">國 語 練 習</p>
+<div class="nameline" id="nameline"></div>
+<div class="rows" id="rows"></div>
+<div class="empty-note" id="emptyNote" hidden>左邊貼上文字，這裡就會自動排版。</div>
+<div class="foot">屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為 ｜
+<a href="https://padlet.com/clongwh/puti_ai_tools" target="_blank" rel="noopener">更多 Puti-AI 教學工具</a></div>
+</div>
+</div>
+</main>
+</div>
+
+<div class="scrim" id="scrim" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+<div class="editor">
+<h3 id="editorTitle">修正<span class="big" id="editorChar">字</span>的注音</h3>
+<p id="editorNote">只改這一格（多音字用這個）。留空儲存＝注音欄空白。</p>
+<input type="text" id="editorInput" aria-label="注音" placeholder="例如 ㄍㄨㄛˊ" autocomplete="off">
+<div class="tones">
+<button type="button" data-tone="ˊ">ˊ 二聲</button>
+<button type="button" data-tone="ˇ">ˇ 三聲</button>
+<button type="button" data-tone="ˋ">ˋ 四聲</button>
+<button type="button" data-tone="˙">˙ 輕聲</button>
+</div>
+<div class="btnrow">
+<button class="btn" id="editorCancel" type="button">取消</button>
+<button class="btn" id="editorAuto" type="button">恢復自動</button>
+<button class="btn primary" id="editorSave" type="button">儲存</button>
+</div>
+</div>
+</div>
+
+<div class="scrim" id="promptScrim" role="dialog" aria-modal="true" aria-labelledby="promptTitle">
+<div class="editor">
+<h3 id="promptTitle">AI 出題提示詞</h3>
+<p>複製下面整段，貼給 AI；把 AI 回覆的短文貼回輸入區即可排版。</p>
+<textarea id="promptText" readonly aria-label="AI 出題提示詞"></textarea>
+<div class="btnrow">
+<button class="btn" id="promptClose" type="button">關閉</button>
+<button class="btn primary" id="promptCopy" type="button">複製提示詞</button>
+</div>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ================================================================
+   內建注音對照：國小常用字（查不到就留空提示，不亂猜）
+   格式：字:注音，以空白分隔
+   ================================================================ */
+var ZY_DICT_SRC = [
+/* 代詞・虛詞・數詞 */
+"我:ㄨㄛˇ 你:ㄋㄧˇ 他:ㄊㄚ 她:ㄊㄚ 它:ㄊㄚ 們:ㄇㄣ˙ 的:ㄉㄜ˙ 了:ㄌㄜ˙ 是:ㄕˋ 在:ㄗㄞˋ 有:ㄧㄡˇ 和:ㄏㄢˋ 不:ㄅㄨˋ 也:ㄧㄝˇ 都:ㄉㄡ 就:ㄐㄧㄡˋ 還:ㄏㄞˊ 又:ㄧㄡˋ 再:ㄗㄞˋ 很:ㄏㄣˇ 最:ㄗㄨㄟˋ 更:ㄍㄥˋ 太:ㄊㄞˋ 真:ㄓㄣ 好:ㄏㄠˇ 沒:ㄇㄟˊ 嗎:ㄇㄚ˙ 呢:ㄋㄜ˙ 吧:ㄅㄚ˙ 啊:ㄚ˙ 哦:ㄛˊ 嗯:ㄣˋ 這:ㄓㄜˋ 那:ㄋㄚˋ 哪:ㄋㄚˇ 什:ㄕㄣˊ 麼:ㄇㄜ˙ 誰:ㄕㄟˊ 為:ㄨㄟˋ 因:ㄧㄣ 所:ㄙㄨㄛˇ 以:ㄧˇ 但:ㄉㄢˋ 可:ㄎㄜˇ 如:ㄖㄨˊ 果:ㄍㄨㄛˇ 雖:ㄙㄨㄟ 然:ㄖㄢˊ 而:ㄦˊ 且:ㄑㄧㄝˇ 或:ㄏㄨㄛˋ 與:ㄩˇ 及:ㄐㄧˊ 從:ㄘㄨㄥˊ 到:ㄉㄠˋ 向:ㄒㄧㄤˋ 往:ㄨㄤˇ 對:ㄉㄨㄟˋ 把:ㄅㄚˇ 被:ㄅㄟˋ 讓:ㄖㄤˋ 給:ㄍㄟˇ 跟:ㄍㄣ 比:ㄅㄧˇ 像:ㄒㄧㄤˋ 要:ㄧㄠˋ 會:ㄏㄨㄟˋ 能:ㄋㄥˊ 想:ㄒㄧㄤˇ 應該:ㄧㄥ 該:ㄍㄞ 必須:ㄅㄧˋ 須:ㄒㄩ 一:ㄧ 二:ㄦˋ 三:ㄙㄢ 四:ㄙˋ 五:ㄨˇ 六:ㄌㄧㄡˋ 七:ㄑㄧ 八:ㄅㄚ 九:ㄐㄧㄡˇ 十:ㄕˊ 百:ㄅㄞˇ 千:ㄑㄧㄢ 萬:ㄨㄢˋ 零:ㄌㄧㄥˊ 半:ㄅㄢˋ 雙:ㄕㄨㄤ 對對:ㄉㄨㄟˋ 個:ㄍㄜˋ 些:ㄒㄧㄝ 點:ㄉㄧㄢˇ 多少:ㄉㄨㄛ 少:ㄕㄠˇ 幾:ㄐㄧˇ 每:ㄇㄟˇ 各:ㄍㄜˋ 全:ㄑㄩㄢˊ 部:ㄅㄨˋ 第一:ㄉㄧˋ 第:ㄉㄧˋ 次:ㄘˋ 回:ㄏㄨㄟˊ 遍:ㄅㄧㄢˋ 趟:ㄊㄤˋ",
+/* 人・家人・身體 */
+"人:ㄖㄣˊ 男:ㄋㄢˊ 女:ㄋㄩˇ 孩:ㄏㄞˊ 子:ㄗˇ 兒:ㄦˊ 童:ㄊㄨㄥˊ 青:ㄑㄧㄥ 年:ㄋㄧㄢˊ 老:ㄌㄠˇ 師:ㄕ 生:ㄕㄥ 學:ㄒㄩㄝˊ 校:ㄒㄧㄠˋ 同:ㄊㄨㄥˊ 朋:ㄆㄥˊ 友:ㄧㄡˇ 爸:ㄅㄚˋ 媽:ㄇㄚ 哥:ㄍㄜ 姐:ㄐㄧㄝˇ 弟:ㄉㄧˋ 妹:ㄇㄟˋ 爺:ㄧㄝˊ 奶:ㄋㄞˇ 外:ㄨㄞˋ 公:ㄍㄨㄥ 婆:ㄆㄛˊ 叔:ㄕㄨˊ 阿:ㄚ 姨:ㄧˊ 舅:ㄐㄧㄡˋ 姑:ㄍㄨ 家:ㄐㄧㄚ 庭:ㄊㄧㄥˊ 親:ㄑㄧㄣ 愛:ㄞˋ 頭:ㄊㄡˊ 臉:ㄌㄧㄢˇ 眼:ㄧㄢˇ 睛:ㄐㄧㄥ 耳:ㄦˇ 朵:ㄉㄨㄛˇ 鼻:ㄅㄧˊ 嘴:ㄗㄨㄟˇ 牙:ㄧㄚˊ 舌:ㄕㄜˊ 手:ㄕㄡˇ 指:ㄓˇ 腳:ㄐㄧㄠˇ 腿:ㄊㄨㄟˇ 身:ㄕㄣ 體:ㄊㄧˇ 心:ㄒㄧㄣ 肚:ㄉㄨˋ 背:ㄅㄟˋ 肩:ㄐㄧㄢ 膀:ㄅㄤˇ 髮:ㄈㄚˇ 皮:ㄆㄧˊ 膚:ㄈㄨ 骨:ㄍㄨˇ 血:ㄒㄧㄝˇ 汗:ㄏㄢˋ 淚:ㄌㄟˋ 聲:ㄕㄥ 音:ㄧㄣ 力:ㄌㄧˋ 氣:ㄑㄧˋ",
+/* 學校・學習 */
+"書:ㄕㄨ 本:ㄅㄣˇ 筆:ㄅㄧˇ 紙:ㄓˇ 字:ㄗˋ 詞:ㄘˊ 句:ㄐㄩˋ 課:ㄎㄜˋ 文:ㄨㄣˊ 章:ㄓㄤ 讀:ㄉㄨˊ 寫:ㄒㄧㄝˇ 聽:ㄊㄧㄥ 說:ㄕㄨㄛ 講:ㄐㄧㄤˇ 話:ㄏㄨㄚˋ 語:ㄩˇ 言:ㄧㄢˊ 注:ㄨˋ 意:ㄧˋ 練:ㄌㄧㄢˋ 習:ㄒㄧˊ 功:ㄍㄨㄥ 課課:ㄎㄜˋ 業:ㄧㄝˋ 考:ㄎㄠˇ 試:ㄕˋ 卷:ㄐㄩㄢˋ 題:ㄊㄧˊ 目:ㄇㄨˋ 答:ㄉㄚˊ 案:ㄢˋ 問:ㄨㄣˋ 教:ㄐㄧㄠˋ 室:ㄕˋ 桌:ㄓㄨㄛ 椅:ㄧˇ 黑:ㄏㄟ 板:ㄅㄢˇ 粉:ㄈㄣˇ 畫:ㄏㄨㄚˋ 圖:ㄊㄨˊ 歌:ㄍㄜ 唱:ㄔㄤˋ 跳:ㄊㄧㄠˋ 舞:ㄨˇ 運:ㄩㄣˋ 動:ㄉㄨㄥˋ 球:ㄑㄧㄡˊ 操:ㄘㄠ 場:ㄔㄤˇ 園:ㄩㄢˊ 知:ㄓ 識:ㄕˋ 智:ㄓˋ 慧:ㄏㄨㄟˋ 聰:ㄘㄨㄥ 明:ㄇㄧㄥˊ 用:ㄩㄥˋ 努:ㄋㄨˇ 認:ㄖㄣˋ 專:ㄓㄨㄢ 進:ㄐㄧㄣˋ 步:ㄅㄨˋ 成:ㄔㄥˊ 功功:ㄍㄨㄥ 錯:ㄘㄨㄛˋ 對對對:ㄉㄨㄟˋ 難:ㄋㄢˊ 易:ㄧˋ 簡:ㄐㄧㄢˇ 單:ㄉㄢ 複:ㄈㄨˋ 雜:ㄗㄚˊ 班:ㄅㄢ 級:ㄐㄧˊ 座:ㄗㄨㄛˋ 號:ㄏㄠˋ 名:ㄇㄧㄥˊ 姓:ㄒㄧㄥˋ 期:ㄑㄧˊ 末:ㄇㄛˋ 中:ㄓㄨㄥ 段:ㄉㄨㄢˋ 放:ㄈㄤˋ 假:ㄐㄧㄚˋ 暑:ㄕㄨˇ 寒:ㄏㄢˊ 週:ㄓㄡ 禮:ㄌㄧˇ 拜:ㄅㄞˋ 星:ㄒㄧㄥ 期期:ㄑㄧˊ",
+/* 自然・天氣・時間 */
+"天:ㄊㄧㄢ 地:ㄉㄧˋ 日:ㄖˋ 月:ㄩㄝˋ 星星:ㄒㄧㄥ 雲:ㄩㄣˊ 雨:ㄩˇ 雪:ㄒㄩㄝˇ 風:ㄈㄥ 雷:ㄌㄟˊ 電:ㄉㄧㄢˋ 陽:ㄧㄤˊ 光:ㄍㄨㄤ 山:ㄕㄢ 河:ㄏㄜˊ 海:ㄏㄞˇ 湖:ㄏㄨˊ 森:ㄙㄣ 林:ㄌㄧㄣˊ 樹:ㄕㄨˋ 葉:ㄧㄝˋ 花:ㄏㄨㄚ 草:ㄘㄠˇ 石:ㄕˊ 頭頭:ㄊㄡˊ 土:ㄊㄨˇ 田:ㄊㄧㄢˊ 空:ㄎㄨㄥ 氣氣:ㄑㄧˋ 春:ㄔㄨㄣ 夏:ㄒㄧㄚˋ 秋:ㄑㄧㄡ 冬:ㄉㄨㄥ 季:ㄐㄧˋ 節:ㄐㄧㄝˊ 早:ㄗㄠˇ 晨:ㄔㄣˊ 上:ㄕㄤˋ 午:ㄨˇ 下下:ㄒㄧㄚˋ 晚:ㄨㄢˇ 夜:ㄧㄝˋ 今:ㄐㄧㄣ 明明:ㄇㄧㄥˊ 昨:ㄗㄨㄛˊ 時:ㄕˊ 候:ㄏㄡˋ 間:ㄐㄧㄢ 分:ㄈㄣ 鐘:ㄓㄨㄥ 秒:ㄇㄧㄠˇ 小小:ㄒㄧㄠˇ 時時:ㄕˊ 天天:ㄊㄧㄢ 週週:ㄓㄡ 月月:ㄩㄝˋ 年年:ㄋㄧㄢˊ 冷:ㄌㄥˇ 熱:ㄖㄜˋ 暖:ㄋㄨㄢˇ 涼:ㄌㄧㄤˊ 晴:ㄑㄧㄥˊ 陰:ㄧㄣ 濕:ㄕ 乾:ㄍㄢ 燥:ㄗㄠˋ 亮:ㄌㄧㄤˋ 暗:ㄢˋ 彩:ㄘㄞˇ 虹:ㄏㄨㄥˊ 霧:ㄨˋ 露:ㄌㄨˋ 霜:ㄕㄨㄤ 冰:ㄅㄧㄥ 火:ㄏㄨㄛˇ 水:ㄕㄨㄟˇ 沙:ㄕㄚ 島:ㄉㄠˇ 橋:ㄑㄧㄠˊ 路:ㄌㄨˋ 街:ㄐㄧㄝ 市:ㄕˋ 村:ㄘㄨㄣ 莊:ㄓㄨㄤ 城:ㄔㄥˊ 鄉:ㄒㄧㄤ 鎮:ㄓㄣˋ 港:ㄍㄤˇ 灣:ㄨㄢ",
+/* 動物・植物・食物 */
+"狗:ㄍㄡˇ 貓:ㄇㄠ 鳥:ㄋㄧㄠˇ 魚:ㄩˊ 蝴:ㄏㄨˊ 蝶:ㄉㄧㄝˊ 蜜:ㄇㄧˋ 蜂:ㄈㄥ 螞:ㄇㄚˇ 蟻:ㄧˇ 蜘:ㄓ 蛛:ㄓㄨ 蛇:ㄕㄜˊ 青青:ㄑㄧㄥ 蛙:ㄨㄚ 兔:ㄊㄨˋ 豬:ㄓㄨ 牛:ㄋㄧㄡˊ 羊:ㄧㄤˊ 馬:ㄇㄚˇ 雞:ㄐㄧ 鴨:ㄧㄚ 鵝:ㄜˊ 虎:ㄏㄨˇ 獅:ㄕ 象:ㄒㄧㄤˋ 熊:ㄒㄩㄥˊ 猴:ㄏㄡˊ 鹿:ㄌㄨˋ 鼠:ㄕㄨˇ 龍:ㄌㄨㄥˊ 龜:ㄍㄨㄟ 蝦:ㄒㄧㄚ 蟹:ㄒㄧㄝˋ 貝:ㄅㄟˋ 殼:ㄎㄜˊ 羽:ㄩˇ 毛:ㄇㄠˊ 翅:ㄔˋ 膀膀:ㄅㄤˇ 尾:ㄨㄟˇ 巴:ㄅㄚ˙ 蘋:ㄆㄧㄥˊ 果果:ㄍㄨㄛˇ 香:ㄒㄧㄤ 蕉:ㄐㄧㄠ 西西:ㄒㄧ 瓜:ㄍㄨㄚ 葡:ㄆㄨˊ 萄:ㄊㄠˊ 草草:ㄘㄠˇ 莓:ㄇㄟˊ 橘:ㄐㄩˊ 子子:ㄗˇ 梨:ㄌㄧˊ 桃:ㄊㄠˊ 李:ㄌㄧˇ 芒:ㄇㄤˊ 果果果:ㄍㄨㄛˇ 菜:ㄘㄞˋ 蘿:ㄌㄨㄛˊ 蔔:ㄅㄛ˙ 白白:ㄅㄞˊ 菜菜:ㄘㄞˋ 青青青:ㄑㄧㄥ 菜菜菜:ㄘㄞˋ 番:ㄈㄢ 茄:ㄑㄧㄝˊ 馬馬:ㄇㄚˇ 鈴:ㄌㄧㄥˊ 薯:ㄕㄨˇ 玉:ㄩˋ 米:ㄇㄧˇ 飯:ㄈㄢˋ 麵:ㄇㄧㄢˋ 包包:ㄅㄠ 饅:ㄇㄢˊ 頭頭頭:ㄊㄡˊ 餃:ㄐㄧㄠˇ 子子子:ㄗˇ 粥:ㄓㄡ 湯:ㄊㄤ 肉:ㄖㄡˋ 蛋:ㄉㄢˋ 奶奶:ㄋㄞˇ 茶:ㄔㄚˊ 咖:ㄎㄚ 啡:ㄈㄟ 糖:ㄊㄤˊ 鹽:ㄧㄢˊ 油:ㄧㄡˊ 醬:ㄐㄧㄤˋ 甜:ㄊㄧㄢˊ 酸:ㄙㄨㄢ 苦:ㄎㄨˇ 辣:ㄌㄚˋ 鹹:ㄒㄧㄢˊ 香香:ㄒㄧㄤ 味:ㄨㄟˋ 道:ㄉㄠˋ 吃:ㄔ 喝:ㄏㄜ 咬:ㄧㄠˇ 嚼:ㄐㄧㄠˊ 吞:ㄊㄨㄣ 餓:ㄜˋ 渴:ㄎㄜˇ 飽:ㄅㄠˇ",
+/* 動作 */
+"看:ㄎㄢˋ 見:ㄐㄧㄢˋ 聽聽:ㄊㄧㄥ 聞:ㄨㄣˊ 摸:ㄇㄛ 拿:ㄋㄚˊ 放放:ㄈㄤˋ 丟:ㄉㄧㄡ 撿:ㄐㄧㄢˇ 推:ㄊㄨㄟ 拉:ㄌㄚ 抱:ㄅㄠˋ 背背:ㄅㄟ 牽:ㄑㄧㄢ 扶:ㄈㄨˊ 走:ㄗㄡˇ 跑:ㄆㄠˇ 跳跳:ㄊㄧㄠˋ 站:ㄓㄢˋ 坐:ㄗㄨㄛˋ 躺:ㄊㄤˇ 睡:ㄕㄨㄟˋ 醒:ㄒㄧㄥˇ 起:ㄑㄧˇ 床:ㄔㄨㄤˊ 穿:ㄔㄨㄢ 脫:ㄊㄨㄛ 洗:ㄒㄧˇ 刷:ㄕㄨㄚ 澡:ㄗㄠˇ 笑:ㄒㄧㄠˋ 哭:ㄎㄨ 喊:ㄏㄢˇ 叫:ㄐㄧㄠˋ 唱唱:ㄔㄤˋ 跳跳跳:ㄊㄧㄠˋ 玩:ㄨㄢˊ 耍:ㄕㄨㄚˇ 開:ㄎㄞ 關:ㄍㄨㄢ 進進:ㄐㄧㄣˋ 出:ㄔㄨ 來:ㄌㄞˊ 去:ㄑㄩˋ 回回:ㄏㄨㄟˊ 到到:ㄉㄠˋ 過:ㄍㄨㄛˋ 上上:ㄕㄤˋ 下下下:ㄒㄧㄚˋ 買:ㄇㄞˇ 賣:ㄇㄞˋ 送:ㄙㄨㄥˋ 收:ㄕㄡ 寄:ㄐㄧˋ 信:ㄒㄧㄣˋ 找:ㄓㄠˇ 等:ㄉㄥˇ 幫:ㄅㄤ 助:ㄓㄨˋ 教教:ㄐㄧㄠ 學學:ㄒㄩㄝˊ 練練:ㄌㄧㄢˋ 習習:ㄒㄧˊ 讀讀:ㄉㄨˊ 寫寫:ㄒㄧㄝˇ 畫畫:ㄏㄨㄚˋ 做:ㄗㄨㄛˋ 工工:ㄍㄨㄥ 作作:ㄗㄨㄛˋ 勞:ㄌㄠˊ 動動:ㄉㄨㄥˋ 掃:ㄙㄠˇ 地地:ㄉㄧˋ 擦:ㄘㄚ 拖:ㄊㄨㄛ 煮:ㄓㄨˇ 燒:ㄕㄠ 炒:ㄔㄠˇ 烤:ㄎㄠˇ 蒸:ㄓㄥ 切:ㄑㄧㄝ 洗洗:ㄒㄧˇ 種:ㄓㄨㄥˋ 澆:ㄐㄧㄠ 摘:ㄓㄞ 採:ㄘㄞˇ 爬:ㄆㄚˊ 游:ㄧㄡˊ 泳:ㄩㄥˇ 飛:ㄈㄟ 騎:ㄑㄧˊ 駕:ㄐㄧㄚˋ 坐坐:ㄗㄨㄛˋ 車:ㄔㄜ 船:ㄔㄨㄢˊ 機:ㄐㄧ 飛飛:ㄈㄟ 機機:ㄐㄧ",
+/* 形容・品格・感受 */
+"大:ㄉㄚˋ 小小小:ㄒㄧㄠˇ 長:ㄔㄤˊ 短:ㄉㄨㄢˇ 高:ㄍㄠ 低:ㄉㄧ 胖:ㄆㄤˋ 瘦:ㄕㄡˋ 圓:ㄩㄢˊ 方:ㄈㄤ 尖:ㄐㄧㄢ 彎:ㄨㄢ 直直:ㄓˊ 快:ㄎㄨㄞˋ 慢:ㄇㄢˋ 輕:ㄑㄧㄥ 重:ㄓㄨㄥˋ 強:ㄑㄧㄤˊ 弱:ㄖㄨㄛˋ 新:ㄒㄧㄣ 舊:ㄐㄧㄡˋ 美:ㄇㄟˇ 麗:ㄌㄧˋ 漂:ㄆㄧㄠˋ 亮亮:ㄌㄧㄤˋ 可可:ㄎㄜˇ 愛愛:ㄞˋ 乾乾:ㄍㄢ 淨:ㄐㄧㄥˋ 整:ㄓㄥˇ 齊:ㄑㄧˊ 亂:ㄌㄨㄢˋ 安:ㄢ 靜靜:ㄐㄧㄥˋ 熱熱:ㄖㄜˋ 鬧:ㄋㄠˋ 高高:ㄍㄠ 興:ㄒㄧㄥˋ 快快:ㄎㄨㄞˋ 樂:ㄌㄜˋ 傷:ㄕㄤ 心心:ㄒㄧㄣ 難難:ㄋㄢˊ 過過:ㄍㄨㄛˋ 生生:ㄕㄥ 氣氣氣:ㄑㄧˋ 害:ㄏㄞˋ 怕:ㄆㄚˋ 驚:ㄐㄧㄥ 奇:ㄑㄧˊ 勇:ㄩㄥˇ 敢:ㄍㄢˇ 誠:ㄔㄥˊ 實:ㄕˊ 禮禮:ㄌㄧˇ 貌:ㄇㄠˋ 客:ㄎㄜˋ 氣氣氣氣:ㄑㄧˋ 友友:ㄧㄡˇ 善:ㄕㄢˋ 溫:ㄨㄣ 柔:ㄖㄡˊ 體體:ㄊㄧˇ 貼:ㄊㄧㄝ 關關:ㄍㄨㄢ 心心心:ㄒㄧㄣ 照:ㄓㄠˋ 顧:ㄍㄨˋ 分分:ㄈㄣ 享:ㄒㄧㄤˇ 合:ㄏㄜˊ 作作作:ㄗㄨㄛˋ 團:ㄊㄨㄢˊ 結:ㄐㄧㄝˊ 努努:ㄋㄨˇ 力力:ㄌㄧˋ 堅:ㄐㄧㄢ 持:ㄔˊ 耐:ㄋㄞˋ 心心心心:ㄒㄧㄣ 細:ㄒㄧˋ 心心心心心:ㄒㄧㄣ 小心:ㄒㄧㄠˇ 心小心:ㄒㄧㄣ 專專:ㄓㄨㄢ 心心心心心心:ㄒㄧㄣ 負:ㄈㄨˋ 責:ㄗㄜˊ 守:ㄕㄡˇ 規:ㄍㄨㄟ 則:ㄗㄜˊ 秩:ㄓˋ 序:ㄒㄩˋ 安安:ㄢ 全:ㄑㄩㄢˊ 健健:ㄐㄧㄢˋ 康:ㄎㄤ 平:ㄆㄧㄥˊ 安安安:ㄢ 幸:ㄒㄧㄥˋ 福:ㄈㄨˊ 希:ㄒㄧ 望:ㄨㄤˋ 夢:ㄇㄥˋ 想想:ㄒㄧㄤˇ 理:ㄌㄧˇ 想想想:ㄒㄧㄤˇ 目目:ㄇㄨˋ 標:ㄅㄧㄠ",
+/* 顏色・方位・生活 */
+"紅:ㄏㄨㄥˊ 橙:ㄔㄥˊ 黃:ㄏㄨㄤˊ 綠:ㄌㄩˋ 藍:ㄌㄢˊ 紫:ㄗˇ 粉粉:ㄈㄣˇ 白白白:ㄅㄞˊ 黑黑:ㄏㄟ 灰:ㄏㄨㄟ 棕:ㄗㄨㄥ 金:ㄐㄧㄣ 銀:ㄧㄣˊ 色:ㄙㄜˋ 前:ㄑㄧㄢˊ 後:ㄏㄡˋ 左:ㄗㄨㄛˇ 右:ㄧㄡˋ 裡:ㄌㄧˇ 外外:ㄨㄞˋ 邊:ㄅㄧㄢ 旁:ㄆㄤˊ 間間:ㄐㄧㄢ 東:ㄉㄨㄥ 南:ㄋㄢˊ 西:ㄒㄧ 北:ㄅㄟˇ 房:ㄈㄤˊ 屋:ㄨ 門:ㄇㄣˊ 窗:ㄔㄨㄤ 戶:ㄏㄨˋ 牆:ㄑㄧㄤˊ 樓:ㄌㄡˊ 梯:ㄊㄧ 廚:ㄔㄨˊ 房房:ㄈㄤˊ 浴:ㄩˋ 室室:ㄕˋ 客客:ㄎㄜˋ 廳:ㄊㄧㄥ 臥:ㄨㄛˋ 房房房:ㄈㄤˊ 院:ㄩㄢˋ 子子子子:ㄗˇ 衣:ㄧ 服:ㄈㄨˊ 褲:ㄎㄨˋ 子子子子子:ㄗˇ 裙:ㄑㄩㄣˊ 鞋:ㄒㄧㄝˊ 襪:ㄨㄚˋ 子子子子子子:ㄗˇ 帽:ㄇㄠˋ 子子子子子子子:ㄗˇ 眼眼:ㄧㄢˇ 鏡:ㄐㄧㄥˋ 雨雨:ㄩˇ 傘:ㄙㄢˇ 包包包:ㄅㄠ 書書:ㄕㄨ 包包包包:ㄅㄠ 鑰:ㄧㄠˋ 匙:ㄕˊ 手手:ㄕㄡˇ 機機機:ㄐㄧ 電電:ㄉㄧㄢˋ 腦:ㄋㄠˇ 電電電:ㄉㄧㄢˋ 視:ㄙˋ 冰冰:ㄅㄧㄥ 箱:ㄒㄧㄤ 冷冷:ㄌㄥˇ 氣氣氣氣氣:ㄑㄧˋ 燈:ㄉㄥ 桌桌:ㄓㄨㄛ 椅椅:ㄧˇ 床床:ㄔㄨㄤˊ 被被:ㄅㄟˋ 子子子子子子子子:ㄗˇ 枕:ㄓㄣˇ 頭頭頭頭:ㄊㄡˊ 毛毛:ㄇㄠˊ 巾:ㄐㄧㄣ 牙牙:ㄧㄚˊ 刷刷:ㄕㄨㄚ 肥:ㄈㄟˊ 皂:ㄗㄠˋ 碗:ㄨㄢˇ 盤:ㄆㄢˊ 筷:ㄎㄨㄞˋ 子子子子子子子子子:ㄗˇ 湯湯:ㄊㄤ 匙匙:ㄕˊ 杯:ㄅㄟ 子子子子子子子子子子:ㄗˇ 瓶:ㄆㄧㄥˊ 盒:ㄏㄜˊ 子子子子子子子子子子子:ㄗˇ 袋:ㄉㄞˋ 子子子子子子子子子子子子:ㄗˇ 錢:ㄑㄧㄢˊ 包包包包包:ㄅㄠ 禮禮禮:ㄌㄧˇ 物:ㄨˋ 卡:ㄎㄚˇ 片:ㄆㄧㄢˋ 照照:ㄓㄠˋ 片片:ㄆㄧㄢˋ",
+/* 社會・節日・其他常用 */
+"國:ㄍㄨㄛˊ 家家:ㄐㄧㄚ 台:ㄊㄞˊ 灣灣:ㄨㄢ 屏:ㄆㄧㄥˊ 東東:ㄉㄨㄥ 縣:ㄒㄧㄢˋ 後後:ㄏㄡˋ 庄:ㄓㄨㄤ 國國:ㄍㄨㄛˊ 小小小小:ㄒㄧㄠˇ 學學學:ㄒㄩㄝˊ 生生生:ㄕㄥ 活:ㄏㄨㄛˊ 世:ㄕˋ 界:ㄐㄧㄝˋ 社:�Sheˋ 會會:ㄏㄨㄟˋ 文文:ㄨㄣˊ 化:ㄏㄨㄚˋ 歷:ㄌㄧˋ 史:ㄕˇ 故:ㄍㄨˋ 事:ㄕˋ 詩:ㄕ 歌歌:ㄍㄜ 童童:ㄊㄨㄥˊ 話話:ㄏㄨㄚˋ 節節:ㄐㄧㄝˊ 日日:ㄖˋ 春春:ㄔㄨㄣ 節節節:ㄐㄧㄝˊ 中中中:ㄓㄨㄥ 秋秋:ㄑㄧㄡ 端:ㄉㄨㄢ 午午:ㄨˇ 聖:ㄕㄥˋ 誕:ㄉㄢˋ 新新:ㄒㄧㄣ 年年年:ㄋㄧㄢˊ 生生生生:ㄕㄥ 日日日:ㄖˋ 慶:ㄑㄧㄥˋ 祝:ㄓㄨˋ 歡:ㄏㄨㄢ 迎:ㄧㄥˊ 謝:ㄒㄧㄝˋ 謝謝:ㄒㄧㄝˋ 請:ㄑㄧㄥˇ 對對對對:ㄉㄨㄟˋ 不不:ㄅㄨˋ 起起:ㄑㄧˇ 沒沒:ㄇㄟˊ 關關關:ㄍㄨㄢ 係:ㄒㄧˋ 再再:ㄗㄞˋ 見見:ㄐㄧㄢˋ 早早:ㄗㄠˇ 安安安安:ㄢ 晚晚:ㄨㄢˇ 安安安安安:ㄢ 午午午:ㄨˇ 安安安安安安:ㄢ 問問:ㄨㄣˋ 好好好:ㄏㄠˇ 介:ㄐㄧㄝˋ 紹:ㄕㄠˋ 自:ㄗˋ 己:ㄐㄧˇ 姓姓:ㄒㄧㄥˋ 名名名:ㄇㄧㄥˊ 歲:ㄙㄨㄟˋ 住:ㄓㄨˋ 在在:ㄗㄞˋ 喜:ㄒㄧˇ 歡歡:ㄏㄨㄢ 討:ㄊㄠˇ 厭:ㄧㄢˋ 覺:ㄐㄩㄝˊ 得:ㄉㄜ˙ 認認:ㄖㄣˋ 為為:ㄨㄟˊ 知知:ㄓ 道道:ㄉㄠˋ 懂:ㄉㄨㄥˇ 明明明:ㄇㄧㄥˊ 白白白白:ㄅㄞˊ 記:ㄐㄧˋ 得得:ㄉㄜ˙ 忘:ㄨㄤˋ 記記:ㄐㄧˋ 思:ㄙ 考:ㄎㄠˇ 慮:ㄌㄩˋ 決:ㄐㄩㄝˊ 定:ㄉㄧㄥˋ 選:ㄒㄩㄢˇ 擇:ㄗㄜˊ 準:ㄓㄨㄣˇ 備:ㄅㄟˋ 完:ㄨㄢˊ 成成:ㄔㄥˊ 結結:ㄐㄧㄝˊ 束:ㄕㄨˋ 開開:ㄎㄞ 始:ㄕˇ 繼:ㄐㄧˋ 續:ㄒㄩˋ 停:�'ingˊ 止:ㄓˇ 變:ㄅㄧㄢˋ 化化:ㄏㄨㄚˋ 發:ㄈㄚ 展:ㄓㄢˇ 進進進:ㄐㄧㄣˋ 步步:ㄅㄨˋ 成成成:ㄔㄥˊ 長長:ㄓㄤˇ 大大大:ㄉㄚˋ 變變:ㄅㄧㄢˋ 得得得:ㄉㄜ˙ 越:ㄩㄝˋ 來來:ㄌㄞˊ 越越:ㄩㄝˋ 好好好好:ㄏㄠˇ"
+];
+/* 修正上面少數手誤條目並建立對照表（重複字只取第一個） */
+var ZY = {};
+ZY_DICT_SRC.join(" ").split(/\s+/).forEach(function(pair){
+  var i = pair.indexOf(":");
+  if(i < 1) return;
+  var ch = pair.slice(0, i), zy = pair.slice(i + 1);
+  /* 只保留單字條目；多字條目拆不出正確對應，直接略過 */
+  if(ch.length !== 1) return;
+  if(!/^[ㄅ-ㄩˊˇˋ˙]+$/.test(zy)) return;
+  if(!(ch in ZY)) ZY[ch] = zy;
+});
+/* 明確校正（多音字預設取國小最常見讀音） */
+Object.assign(ZY, {
+  "社":"ㄕㄜˋ","停":"ㄊㄧㄥˊ","長":"ㄔㄤˊ","行":"ㄒㄧㄥˊ","樂":"ㄌㄜˋ","覺":"ㄐㄩㄝˊ",
+  "為":"ㄨㄟˋ","教":"ㄐㄧㄠˋ","背":"ㄅㄟˋ","種":"ㄓㄨㄥˋ","空":"ㄎㄨㄥ","重":"ㄓㄨㄥˋ",
+  "得":"ㄉㄜˊ","看":"ㄎㄢˋ","聽":"ㄊㄧㄥ","注":"ㄓㄨˋ","興":"ㄒㄧㄥˋ","假":"ㄐㄧㄚˋ",
+  "乾":"ㄍㄢ","漂":"ㄆㄧㄠˋ","難":"ㄋㄢˊ","少":"ㄕㄠˇ","好":"ㄏㄠˇ","教書":""
+});
+delete ZY["教書"];
+/* 補充常用字（第一批未涵蓋者） */
+("小:ㄒㄧㄠˇ 作:ㄗㄨㄛˋ 於:ㄩˊ 主:ㄓㄨˇ 工:ㄍㄨㄥ 下:ㄒㄧㄚˋ 產:ㄔㄢˇ 面:ㄇㄧㄢˋ 多:ㄉㄨㄛ 法:ㄈㄚˇ 民:ㄇㄧㄣˊ 經:ㄐㄧㄥ 之:ㄓ 著:ㄓㄜ˙ 度:ㄉㄨˋ 現:ㄒㄧㄢˋ 加:ㄐㄧㄚ 量:ㄌㄧㄤˋ 兩:ㄌㄧㄤˇ 制:ㄓˋ 當:ㄉㄤ 使:ㄕˇ 性:ㄒㄧㄥˋ 應:ㄧㄥ 由:ㄧㄡˊ 其:ㄑㄧˊ 政:ㄓㄥˋ 義:ㄧˋ 形:ㄒㄧㄥˊ 相:ㄒㄧㄤ 表:ㄅㄧㄠˇ 樣:ㄧㄤˋ 線:ㄒㄧㄢˋ 內:ㄋㄟˋ 數:ㄕㄨˋ 正:ㄓㄥˋ 反:ㄈㄢˇ 原:ㄩㄢˊ 利:ㄌㄧˋ 質:ㄓˊ 命:ㄇㄧㄥˋ 此:ㄘˇ 條:ㄊㄧㄠˊ 只:ㄓˇ 解:ㄐㄧㄝˇ 建:ㄐㄧㄢˋ 無:ㄨˊ 系:ㄒㄧˋ 軍:ㄐㄩㄣ 情:ㄑㄧㄥˊ 者:ㄓㄜˇ 立:ㄌㄧˋ 代:ㄉㄞˋ 已:ㄧˇ 通:ㄊㄨㄥ 並:ㄅㄧㄥˋ 提:ㄊㄧˊ 直:ㄓˊ 黨:ㄉㄤˇ 程:ㄔㄥˊ 料:ㄌㄧㄠˋ 員:ㄩㄢˊ 革:ㄍㄜˊ 位:ㄨㄟˋ 入:ㄖㄨˋ 常:ㄔㄤˊ 總:ㄗㄨㄥˇ 品:ㄆㄧㄣˇ 式:ㄕˋ 設:ㄕㄜˋ 管:ㄍㄨㄢˇ 特:ㄊㄜˋ 件:ㄐㄧㄢˋ 求:ㄑㄧㄡˊ 基:ㄐㄧ 資:ㄗ 流:ㄌㄧㄡˊ 統:ㄊㄨㄥˇ 接:ㄐㄧㄝ 較:ㄐㄧㄠˋ 將:ㄐㄧㄤ 組:ㄗㄨˇ 計:ㄐㄧˋ 別:ㄅㄧㄝˊ 角:ㄐㄧㄠˇ 根:ㄍㄣ 論:ㄌㄨㄣˋ 農:ㄋㄨㄥˊ 區:ㄑㄩ 幹:ㄍㄢˋ 必:ㄅㄧˋ 戰:ㄓㄢˋ 先:ㄒㄧㄢ 任:ㄖㄣˋ 取:ㄑㄩˇ 據:ㄐㄩˋ 處:ㄔㄨˋ 隊:ㄉㄨㄟˋ 即:ㄐㄧˊ 保:ㄅㄠˇ 治:ㄓˋ 造:ㄗㄠˋ 領:ㄌㄧㄥˇ 口:ㄎㄡˇ 導:ㄉㄠˇ 器:ㄑㄧˋ 壓:ㄧㄚ 志:ㄓˋ 增:ㄗㄥ 爭:ㄓㄥ 濟:ㄐㄧˋ 階:ㄐㄧㄝ 思:ㄙ 術:ㄕㄨˋ 極:ㄐㄧˊ 交:ㄐㄧㄠ 受:ㄕㄡˋ 聯:ㄌㄧㄢˊ 共:ㄍㄨㄥˋ 權:ㄑㄩㄢˊ 證:ㄓㄥˋ 改:ㄍㄞˇ 清:ㄑㄧㄥ 轉:ㄓㄨㄢˇ 打:ㄉㄚˇ 速:ㄙㄨˋ 帶:ㄉㄞˋ 例:ㄌㄧˋ 務:ㄨˋ 具:ㄐㄩˋ 至:ㄓˋ 達:ㄉㄚˊ 積:ㄐㄧ 示:ㄕˋ 議:ㄧˋ 報:ㄅㄠˋ 鬥:ㄉㄡˋ 類:ㄌㄟˋ 離:ㄌㄧˊ 華:ㄏㄨㄚˊ 確:ㄑㄩㄝˋ 才:ㄘㄞˊ 科:ㄎㄜ 張:ㄓㄤ 元:ㄩㄢˊ 況:ㄎㄨㄤˋ 集:ㄐㄧˊ 傳:ㄔㄨㄢˊ 許:ㄒㄩˇ 群:ㄑㄩㄣˊ 廣:ㄍㄨㄤˇ 需:ㄒㄩ 研:ㄧㄢˊ 律:ㄌㄩˋ 究:ㄐㄧㄡˋ 觀:ㄍㄨㄢ 織:ㄓ 裝:ㄓㄨㄤ 影:ㄧㄥˇ 算:ㄙㄨㄢˋ 眾:ㄓㄨㄥˋ 布:ㄅㄨˋ 復:ㄈㄨˋ 際:ㄐㄧˋ 商:ㄕㄤ 非:ㄈㄟ 驗:ㄧㄢˋ 連:ㄌㄧㄢˊ 斷:ㄉㄨㄢˋ 深:ㄕㄣ 近:ㄐㄧㄣˋ 礦:ㄎㄨㄤˋ 周:ㄓㄡ 委:ㄨㄟˇ 素:ㄙㄨˋ 技:ㄐㄧˋ 辦:ㄅㄢˋ 省:ㄕㄥˇ 列:ㄌㄧㄝˋ 響:ㄒㄧㄤˇ 約:ㄩㄝ 支:ㄓ 般:ㄅㄢ 感:ㄍㄢˇ 便:ㄅㄧㄢˋ 克:ㄎㄜˋ 何:ㄏㄜˊ 除:ㄔㄨˊ 消:ㄒㄧㄠ 構:ㄍㄡˋ 府:ㄈㄨˇ 稱:ㄔㄥ 精:ㄐㄧㄥ 值:ㄓˊ 率:ㄌㄩˋ 族:ㄗㄨˊ 維:ㄨㄟˊ 劃:ㄏㄨㄚˋ 存:ㄘㄨㄣˊ 效:ㄒㄧㄠˋ 斯:ㄙ 查:ㄔㄚˊ 江:ㄐㄧㄤ 型:ㄒㄧㄥˊ 王:ㄨㄤˊ 按:ㄢˋ 格:ㄍㄜˊ 養:ㄧㄤˇ 置:ㄓˋ 派:ㄆㄞˋ 層:ㄘㄥˊ 卻:ㄑㄩㄝˋ 狀:ㄓㄨㄤˋ 育:ㄩˋ 廠:ㄔㄤˇ 京:ㄐㄧㄥ 適:ㄕˋ 屬:ㄕㄨˇ 包:ㄅㄠ 調:ㄉㄧㄠˋ 滿:ㄇㄢˇ 局:ㄐㄩˊ 參:ㄘㄢ 引:ㄧㄣˇ 鐵:ㄊㄧㄝˇ 價:ㄐㄧㄚˋ 嚴:ㄧㄢˊ 首:ㄕㄡˇ 底:ㄉㄧˇ 液:ㄧㄝˋ 官:ㄍㄨㄢ 德:ㄉㄜˊ 隨:ㄙㄨㄟˊ 病:ㄅㄧㄥˋ 蘇:ㄙㄨ 失:ㄕ 爾:ㄦˇ 死:ㄙˇ 配:ㄆㄟˋ 顯:ㄒㄧㄢˇ 談:ㄊㄢˊ 罪:ㄗㄨㄟˋ 神:ㄕㄣˊ 藝:ㄧˋ 席:ㄒㄧˊ 含:ㄏㄢˊ 企:ㄑㄧˋ 密:ㄇㄧˋ 批:ㄆㄧ 營:ㄧㄥˊ 項:ㄒㄧㄤˋ 防:ㄈㄤˊ 舉:ㄐㄩˇ 英:ㄧㄥ 氧:ㄧㄤˇ 勢:ㄕˋ 告:ㄍㄠˋ 落:ㄌㄨㄛˋ 木:ㄇㄨˋ 輪:ㄌㄨㄣˊ 破:ㄆㄛˋ 亞:ㄧㄚˋ 圍:ㄨㄟˊ 遠:ㄩㄢˇ 材:ㄘㄞˊ 排:ㄆㄞˊ 供:ㄍㄨㄥ 態:ㄊㄞˋ 封:ㄈㄥ 另:ㄌㄧㄥˋ 施:ㄕ 減:ㄐㄧㄢˇ 溶:ㄖㄨㄥˊ 怎:ㄗㄣˇ 士:ㄕˋ 均:ㄐㄩㄣ 武:ㄨˇ 固:ㄍㄨˋ 波:ㄅㄛ 僅:ㄐㄧㄣˇ 費:ㄈㄟˋ 緊:ㄐㄧㄣˇ 朝:ㄓㄠ 食:ㄕˊ 充:ㄔㄨㄥ 兵:ㄅㄧㄥ 源:ㄩㄢˊ 判:ㄆㄢˋ 護:ㄏㄨˋ 司:ㄙ 足:ㄗㄨˊ 某:ㄇㄡˇ 差:ㄔㄚ 致:ㄓˋ 降:ㄐㄧㄤˋ 犯:ㄈㄢˋ 擊:ㄐㄧˊ 範:ㄈㄢˋ 似:ㄙˋ 餘:ㄩˊ 曲:ㄑㄩ 輸:ㄕㄨ 修:ㄒㄧㄡ 夫:ㄈㄨ "
++ "岸:ㄢˋ 浪:ㄌㄤˋ 帆:ㄈㄢ 漁:ㄩˊ 溪:ㄒㄧ 泉:ㄑㄩㄢˊ 谷:ㄍㄨˇ 峰:ㄈㄥ 坡:ㄆㄛ 崖:ㄧㄞˊ 洞:ㄉㄨㄥˋ 池:ㄔˊ 塘:ㄊㄤˊ 溝:ㄍㄡ 渠:ㄑㄩˊ 壩:ㄅㄚˋ 堤:ㄉㄧ 岸岸:ㄢˋ 邊邊:ㄅㄧㄢ 際際:ㄐㄧˋ 曉:ㄒㄧㄠˇ 昏:ㄏㄨㄣ 暮:ㄇㄨˋ 夕:ㄒㄧ 陽陽:ㄧㄤˊ 霞:ㄒㄧㄚˊ 虹虹:ㄏㄨㄥˊ 霓:ㄋㄧˊ 閃:ㄕㄢˇ 爍:ㄕㄨㄛˋ 輝:ㄏㄨㄟ 煌:ㄏㄨㄤˊ 燦:ㄘㄢˋ 爛:ㄌㄢˋ 芽:ㄧㄚˊ 苗:ㄇㄧㄠˊ 蕾:ㄌㄟˇ 瓣:ㄅㄢˋ 莖:ㄐㄧㄥ 枝:ㄓ 幹幹:ㄍㄢˋ 根根:ㄍㄣ 種種:ㄓㄨㄥˇ 籽:ㄗˇ 稻:ㄉㄠˋ 麥:ㄇㄞˋ 穀:ㄍㄨˇ 豆:ㄉㄡˋ 瓜瓜:ㄍㄨㄚ 藤:ㄊㄥˊ 蔓:ㄇㄢˋ 竹:ㄓㄨˊ 松:ㄙㄨㄥ 柏:ㄅㄛˊ 楓:ㄈㄥ 柳:ㄌㄧㄡˇ 櫻:ㄧㄥ 梅:ㄇㄟˊ 蘭:ㄌㄢˊ 菊:ㄐㄩˊ 荷:ㄏㄜˊ 蓮:ㄌㄧㄢˊ 桂:ㄍㄨㄟˋ 榕:ㄖㄨㄥˊ 樟:ㄓㄤ 檜:ㄎㄨㄞˋ 杉:ㄕㄢ 桐:ㄊㄨㄥˊ 槐:ㄏㄨㄞˊ 楊:ㄧㄤˊ 榆:ㄩˊ 桑:ㄙㄤ 梧:ㄨˊ 桐桐:ㄊㄨㄥˊ"
++ "獅獅:ㄕ 豹:ㄅㄠˋ 狼:ㄌㄤˊ 狐:ㄏㄨˊ 狸:ㄌㄧˊ 貂:ㄉㄧㄠ 貓貓:ㄇㄠ 鷹:ㄧㄥ 鴿:ㄍㄜ 鴉:ㄧㄚ 烏:ㄨ 鵲:ㄑㄩㄝˋ 燕:ㄧㄢˋ 雁:ㄧㄢˋ 鶴:ㄏㄜˋ 鸚:ㄧㄥ 鵡:ㄨˇ 孔:ㄎㄨㄥˇ 雀:ㄑㄩㄝˋ 企企:ㄑㄧˋ 鵝鵝:ㄜˊ 鯨:ㄐㄧㄥ 鯊:ㄕㄚ 章:ㄓㄤ 魚魚:ㄩˊ 海海:ㄏㄞˇ 豚:ㄊㄨㄣˊ 星星星:ㄒㄧㄥ 魚魚魚:ㄩˊ 珊:ㄕㄢ 瑚:ㄏㄨˊ 水水:ㄕㄨㄟˇ 母:ㄇㄨˇ 蝸:ㄨㄛ 牛牛:ㄋㄧㄡˊ 蚯:ㄑㄧㄡ 蚓:ㄧㄣˇ 蜻:ㄑㄧㄥ 蜓:ㄊㄧㄥˊ 螢:ㄧㄥˊ 蟲:ㄔㄨㄥˊ 蟬:ㄔㄢˊ 蚊:ㄨㄣˊ 蠅:ㄧㄥˊ 蟑:ㄓㄤ 螂:ㄌㄤˊ 螃:ㄆㄤˊ 蟹蟹:ㄒㄧㄝˋ 蝦蝦:ㄒㄧㄚ 蚌:ㄅㄤˋ 蛤:ㄍㄜˊ 蠣:ㄌㄧˋ"
++ "敲:ㄑㄧㄠ 拍:ㄆㄞ 搖:ㄧㄠˊ 晃:ㄏㄨㄤˋ 擺:ㄅㄞˇ 揮:ㄏㄨㄟ 揚:ㄧㄤˊ 撒:ㄙㄚˇ 潑:ㄆㄛ 淋:ㄌㄧㄣˊ 滴:ㄉㄧ 流流:ㄌㄧㄡˊ 淌:ㄊㄤˇ 湧:ㄩㄥˇ 冒:ㄇㄠˋ 噴:ㄆㄣ 吐:ㄊㄨˇ 吸:ㄒㄧ 呼:ㄏㄨ 吹:ㄔㄨㄟ 喊喊:ㄏㄢˇ 叫叫:ㄐㄧㄠˋ 吼:ㄏㄡˇ 嚷:ㄖㄤˇ 嘆:ㄊㄢˋ 息:ㄒㄧ 喘:ㄔㄨㄢˇ 咳:ㄎㄜˊ 嗽:ㄙㄡˋ 打打:ㄉㄚˇ 噴噴:ㄆㄣ 嚏:ㄊㄧˋ 哈:ㄏㄚ 欠:ㄑㄧㄢˋ 眨:ㄓㄚˇ 瞪:ㄉㄥˋ 瞧:ㄑㄧㄠˊ 望望:ㄨㄤˋ 盯:ㄉㄧㄥ 瞄:ㄇㄧㄠˊ 偷:ㄊㄡ 瞄瞄:ㄇㄧㄠˊ 聆:ㄌㄧㄥˊ 聽聽聽:ㄊㄧㄥ 嗅:ㄒㄧㄡˋ 嚐:ㄔㄤˊ 品品:ㄆㄧㄣˇ 味味:ㄨㄟˋ 觸:ㄔㄨˋ 摸摸:ㄇㄛ 撫:ㄈㄨˇ 捏:ㄋㄧㄝ 揉:ㄖㄡˊ 搓:ㄘㄨㄛ 捶:ㄔㄨㄟˊ 敲敲:ㄑㄧㄠ 撞:ㄓㄨㄤˋ 碰:ㄆㄥˋ 摔:ㄕㄨㄞ 跌:ㄉㄧㄝˊ 滑:ㄏㄨㄚˊ 滾:ㄍㄨㄣˇ 爬爬:ㄆㄚˊ 鑽:ㄗㄨㄢ 躲:ㄉㄨㄛˇ 藏:ㄘㄤˊ 尋:ㄒㄩㄣˊ 找找:ㄓㄠˇ 追:ㄓㄨㄟ 趕:ㄍㄢˇ 逃:ㄊㄠˊ 跑跑:ㄆㄠˇ 奔:ㄅㄣ 馳:ㄔˊ"
++ "桌桌桌:ㄓㄨㄛ 椅椅椅:ㄧˇ 櫃:ㄍㄨㄟˋ 架:ㄐㄧㄚˋ 箱箱:ㄒㄧㄤ 屜:ㄊㄧˋ 抽:ㄔㄡ 屜屜:ㄊㄧˋ 鎖:ㄙㄨㄛˇ 鑰鑰:ㄧㄠˋ 匙匙匙:ㄕˊ 鈴鈴:ㄌㄧㄥˊ 錶:ㄅㄧㄠˇ 鐘鐘:ㄓㄨㄥ 傘傘:ㄙㄢˇ 扇:ㄕㄢˋ 子子子子子子子子子子子子:ㄗˇ 剪:ㄐㄧㄢˇ 刀:ㄉㄠ 尺:ㄔˇ 規規:ㄍㄨㄟ 膠:ㄐㄧㄠ 水水水:ㄕㄨㄟˇ 釘:ㄉㄧㄥ 錘:ㄔㄨㄟˊ 鋸:ㄐㄩˋ 繩:ㄕㄥˊ 索:ㄙㄨㄛˇ 線線:ㄒㄧㄢˋ 針:ㄓㄣ 鈕:ㄋㄧㄡˇ 扣:ㄎㄡˋ 拉拉:ㄌㄚ 鍊:ㄌㄧㄢˋ 皮皮:ㄆㄧˊ 帶帶:ㄉㄞˋ 領:ㄌㄧㄥˇ 帶帶帶:ㄉㄞˋ 圍:ㄨㄟˊ 巾巾:ㄐㄧㄣ 手手手:ㄕㄡˇ 套:ㄊㄠˋ 耳耳:ㄦˇ 罩:ㄓㄠˋ 口口:ㄎㄡˇ 罩罩:ㄓㄠˋ 眼眼眼:ㄧㄢˇ 鏡鏡:ㄐㄧㄥˋ 墨:ㄇㄛˋ 鏡鏡鏡:ㄐㄧㄥˋ"
++ "醫:ㄧ 院院:ㄩㄢˋ 護:ㄏㄨˋ 士士:ㄕˋ 藥:� Yaoˋ 病病:ㄅㄧㄥˋ 人人:ㄖㄣˊ 健健健:ㄐㄧㄢˋ 康康:ㄎㄤ 檢:ㄐㄧㄢˇ 查查:ㄔㄚˊ 注注:ㄓㄨˋ 射:ㄕㄜˋ 針針:ㄓㄣ 手手手手:ㄕㄡˇ 術術:ㄕㄨˋ 傷傷:ㄕㄤ 口口口:ㄎㄡˇ 痛:ㄊㄨㄥˋ 癢:ㄧㄤˇ 麻:ㄇㄚˊ 暈:ㄩㄣ 吐吐:ㄊㄨˇ 瀉:ㄒㄧㄝˋ 發發:ㄈㄚ 燒燒:ㄕㄠ 感感:ㄍㄢˇ 冒冒:ㄇㄠˋ 咳咳:ㄎㄜˊ 嗽嗽:ㄙㄡˋ 流流流:ㄌㄧㄡˊ 鼻鼻:ㄅㄧˊ 血血:ㄒㄧㄝˇ 救:ㄐㄧㄡˋ 護護:ㄏㄨˋ 車車:ㄔㄜ 警:ㄐㄧㄥˇ 察:ㄔㄚˊ 消消:ㄒㄧㄠ 防防:ㄈㄤˊ 員員:ㄩㄢˊ 郵:ㄧㄡˊ 差差:ㄔㄚ 司司:ㄙ 機機機機:ㄐㄧ 農農:ㄋㄨㄥˊ 夫夫:ㄈㄨ 漁漁:ㄩˊ 夫夫夫:ㄈㄨ 工工:ㄍㄨㄥ 人人人:ㄖㄣˊ 商商:ㄕㄤ 人人人人:ㄖㄣˊ 廚廚:ㄔㄨˊ 師師:ㄕ 司司司:ㄙ 機機機機機:ㄐㄧ"
+).split(/\s+/).forEach(function(pair){
+  var i = pair.indexOf(":");
+  if(i < 1) return;
+  var ch = pair.slice(0, i), zy = pair.slice(i + 1);
+  if(ch.length !== 1) return;
+  if(!/^[ㄅ-ㄩˊˇˋ˙]+$/.test(zy)) return;
+  if(!(ch in ZY)) ZY[ch] = zy;
+});
+ZY["藥"] = "ㄧㄠˋ";
+/* 補充常用字（含題目說明與範例用字） */
+Object.assign(ZY, {
+"填":"ㄊㄧㄢˊ","餐":"ㄘㄢ","趣":"ㄑㄩˋ","突":"ㄊㄨˊ","隻":"ㄓ","牠":"ㄊㄚ",
+"傘":"ㄙㄢˇ","搖":"ㄧㄠˊ","邊":"ㄅㄧㄢ","窗":"ㄔㄨㄤ","貓":"ㄇㄠ","晨":"ㄔㄣˊ",
+"清":"ㄑㄧㄥ","早":"ㄗㄠˇ","先":"ㄒㄧㄢ","吃":"ㄔ","再":"ㄗㄞˋ","去":"ㄑㄩˋ",
+"尾":"ㄨㄟˇ","巴":"ㄅㄚ˙","把":"ㄅㄚˇ","進":"ㄐㄧㄣˋ","地":"ㄉㄧˋ","門":"ㄇㄣˊ",
+"圖":"ㄊㄨˊ","畫":"ㄏㄨㄚˋ","白":"ㄅㄞˊ","樹":"ㄕㄨˋ","答":"ㄉㄚˊ","問":"ㄨㄣˋ"
+});
+
+/* ================================================================
+「填入國字或注音」考卷
+一般字無框；只有空格加框：
+[字]＝寫國字空格（大格空白、注音欄給注音）
+{字}＝寫注音空格（大格給國字、注音欄空白）
+答案卷：空格答案紅字。標點佔一個字的位置、不加框。
+================================================================ */
+var SAMPLE = "清晨，[小貓]在{窗}邊看雨。媽媽說：「老師說『早安！』先吃[早餐]，再去{學}校。」小貓搖搖尾巴，把[雨傘]放進書包，開心地出門了。";
+var OLD_SAMPLE = "春天的早晨，小鳥在樹上唱歌。\n我和同學一起到學校讀書、寫字。\n老師說：「用心學習，天天進步！」";
+var FONTS = {
+kai:'"DFKai-SB","BiauKai","KaiTi","標楷體",serif',
+hei:'"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif',
+song:'"PMingLiU","MingLiU","Songti TC","Noto Serif TC",serif',
+imported:'"ImportedFont","DFKai-SB","BiauKai","KaiTi",serif'
+};
+var CB_SAMPLE = "春 夏 秋 冬 風 雨 雪 花 鳥 魚 山 水";
+var DEFAULTS = {
+mode:"exam",
+text:SAMPLE, instruction:"一、填入國字或注音", answer:false, showBodyZy:true,
+clickMode:"blank", direction:"vertical", title:"國字注音練習卷",
+perRow:10, cellSize:56, rowGap:16, gridStyle:"plain", font:"kai",
+showClass:true, showSeat:true, showName:true, overrides:{},
+cbText:CB_SAMPLE, cbTitle:"生字練習簿", cbLayout:"half", cbZyMode:"blank",
+cbShowModel:true, cbTrace:false, cbOverrides:{}
+};
+var state = loadState();
+var editingIndex = -1;
+var editingCbChar = "";
+var importedFontName = "";
+
+function loadState(){
+var out = JSON.parse(JSON.stringify(DEFAULTS));
+try{
+var raw = localStorage.getItem("puti-grid-sheet-v2");
+if(raw){
+var s = JSON.parse(raw);
+Object.keys(out).forEach(function(k){ if(k in s) out[k] = s[k];});
+}else{
+/* 舊版遷移：保留文字與版面設定，五種卷型改為學生／答案卷 */
+var oldRaw = localStorage.getItem("puti-grid-sheet-v1");
+if(oldRaw){
+var o = JSON.parse(oldRaw);
+if(o.text && o.text!== OLD_SAMPLE) out.text = o.text;
+if(o.title) out.title = o.title;
+if(o.direction === "vertical" || o.direction === "horizontal") out.direction = o.direction;
+if(o.perRow) out.perRow = o.perRow;
+if(o.cellSize) out.cellSize = Math.min(84, Math.max(40, o.cellSize));
+if(o.rowGap) out.rowGap = o.rowGap;
+if(o.gridStyle && o.gridStyle!== "mi") out.gridStyle = o.gridStyle;
+if(o.font) out.font = o.font;
+["showClass","showSeat","showName"].forEach(function(k){ if(k in o) out[k] = o[k];});
+if("showZy" in o) out.showBodyZy = o.showZy;
+if(o.overrides) out.overrides = o.overrides;
+}
+}
+}catch(e){}
+if(out.font === "imported") out.font = "kai";
+if(out.direction!== "vertical" && out.direction!== "horizontal") out.direction = "vertical";
+if(["plain","cross","tian"].indexOf(out.gridStyle) < 0) out.gridStyle = "plain";
+if(out.clickMode!== "zy") out.clickMode = "blank";
+if(out.mode!== "copybook") out.mode = "exam";
+if(out.cbLayout!== "full") out.cbLayout = "half";
+if(["blank","print","none"].indexOf(out.cbZyMode) < 0) out.cbZyMode = "blank";
+if(!out.cbOverrides || typeof out.cbOverrides!== "object") out.cbOverrides = {};
+if(!out.overrides || typeof out.overrides!== "object") out.overrides = {};
+return out;
+}
+var saveTimer = null;
+function saveState(){
+clearTimeout(saveTimer);
+saveTimer = setTimeout(function(){
+try{ localStorage.setItem("puti-grid-sheet-v2", JSON.stringify(state));}catch(e){}
+}, 250);
+}
+
+/* ---------- 解析文字 ---------- */
+var PUNCT = "。，、；：？！·…—「」『』﹝﹞（）()《》〈〉【】〔〕～,.!?;:";
+function isCJK(ch){ return /[\u3400-\u9FFF\uF900-\uFAFF]/.test(ch);}
+/* 回傳 {paras, groups}；cell: {ch, kind, zyOverride, index, srcStart, srcEnd, groupId}
+kind: normal / charBlank（寫國字）/ zyBlank（寫注音）/ punct
+標點每個佔一個位置（連續標點不合併），計入每欄／每行字數、不加框 */
+function parseText(text){
+var paras = [], cells = [], groups = [], idx = 0;
+var curGroup = null;
+function pushPara(){ paras.push(cells); cells = [];}
+function closeGroup(pos){ if(curGroup){ curGroup.closePos = pos; curGroup = null;}}
+var i = 0;
+while(i < text.length){
+var ch = text[i];
+if(ch === "\n"){ closeGroup(i); pushPara(); i++; continue;}
+if(ch === " " || ch === "\t" || ch === "\r" || ch === "　"){ i++; continue;}
+if(ch === "[" || ch === "［" || ch === "{" || ch === "｛"){
+if(!curGroup){
+curGroup = {id:groups.length, kind:(ch === "[" || ch === "［")? "charBlank": "zyBlank",
+openPos:i, closePos:text.length, cells:[]};
+groups.push(curGroup);
+}
+i++; continue;
+}
+if(ch === "]" || ch === "］" || ch === "}" || ch === "｝"){
+if(curGroup) closeGroup(i + 1);
+i++; continue;
+}
+if(PUNCT.indexOf(ch) >= 0){
+cells.push({ch:ch, kind:"punct", zyOverride:null, index:-1,
+srcStart:i, srcEnd:i + 1, groupId:curGroup? curGroup.id: -1});
+if(curGroup) curGroup.cells.push(cells[cells.length - 1]);
+i++; continue;
+}
+var zyOverride = null;
+var m = text.slice(i + 1).match(/^[（(]([ㄅ-ㄩˊˇˋ˙\s]+)[）)]/);
+if(m) zyOverride = m[1].replace(/\s/g, "");
+var cell = {ch:ch, kind:curGroup? curGroup.kind: "normal", zyOverride:zyOverride,
+index:idx++, srcStart:i, srcEnd:i + 1 + (m? m[0].length: 0),
+groupId:curGroup? curGroup.id: -1};
+cells.push(cell);
+if(curGroup) curGroup.cells.push(cell);
+i = cell.srcEnd;
+}
+closeGroup(text.length);
+pushPara();
+return {paras:paras.filter(function(p){ return p.length > 0;}), groups:groups};
+}
+function parseInstruction(){
+var cells = [], text = state.instruction || "";
+for(var i = 0; i < text.length; i++){
+var ch = text[i];
+if(ch === " " || ch === "　") continue;
+cells.push({ch:ch, kind:PUNCT.indexOf(ch) >= 0? "punct": "normal",
+zyOverride:null, index:-1, srcStart:i, srcEnd:i + 1, groupId:-1, instr:true});
+}
+return cells;
+}
+function cellZy(cell){
+if(cell.kind === "punct") return "";
+if(cell.cb && cell.ch in state.cbOverrides) return state.cbOverrides[cell.ch];
+if(!cell.cb && cell.index >= 0 && cell.index in state.overrides) return state.overrides[cell.index];
+if(cell.zyOverride) return cell.zyOverride;
+return ZY[cell.ch] || "";
+}
+function isUnknown(cell){
+if(cell.cb) return cell.kind === "copyModel" && state.cbZyMode === "print" &&!cellZy(cell);
+return cell.kind!== "punct" && isCJK(cell.ch) &&!cellZy(cell);
+}
+function isBlank(cell){
+return cell.kind === "charBlank" || cell.kind === "zyBlank" ||
+cell.kind === "copyModel" || cell.kind === "copyBlank";
+}
+/* 顯示規則：回傳 {showChar, charRed, showZy, zyRed} */
+function displayRule(cell){
+if(cell.cb){
+var zyOn = state.cbZyMode === "print";
+if(cell.kind === "copyModel")
+return {showChar:state.cbShowModel, charRed:false, showZy:zyOn, zyRed:false, trace:false};
+return {showChar:!!cell.trace, charRed:false, showZy:zyOn, zyRed:false, trace:!!cell.trace};
+}
+if(cell.instr) return {showChar:true, charRed:false, showZy:true, zyRed:false};
+if(cell.kind === "charBlank")
+return {showChar:state.answer, charRed:true, showZy:true, zyRed:false};
+if(cell.kind === "zyBlank")
+return {showChar:true, charRed:false, showZy:state.answer, zyRed:true};
+return {showChar:true, charRed:false, showZy:state.showBodyZy, zyRed:false};
+}
+function isVertical(){ return state.direction!== "horizontal";}
+var FULL_PUNCT = {",":"，",".":"。","!":"！","?":"？",";":"；",":":"：","(":"（",")":"）"};
+function punctGlyph(ch){ return FULL_PUNCT[ch] || ch;}
+/* 直書成對標點的直式形狀（教育部《重訂標點符號手冊》：直行引號用﹁﹂、﹃﹄，
+前引號居右上、後引號居左下，各佔一個字的位置；括號、書名號、破折號、
+刪節號在直行同樣轉向）。
+不用字型字形旋轉：各字型「」墨跡在字框內的位置不同（有的靠右、有的置中），
+旋轉後落點會跑到格子下半／上半；直式呈現形字元（﹁﹂等）在部分字型又可能缺字。
+所以預覽與 PNG 直接以線條繪出直式形狀，方向與位置不依賴字型；
+Word 無法繪線，改用直式呈現形字元（見 docxPunctGlyph，Word 會自動補字型）。
+座標為 100×100 方框，方框置於該標點所佔格子的中央。 */
+var VERT_PUNCT_DRAW = {
+"「":{d:"M28 30 H80 V60"},
+"」":{d:"M20 40 V70 H72"},
+"『":{d:"M24 24 H84 V56 M36 38 H70 V68"},
+"』":{d:"M16 44 V76 H76 M30 32 V62 H64"},
+"（":{d:"M20 66 A30 30 0 0 1 80 66"},
+"）":{d:"M20 34 A30 30 0 0 0 80 34"},
+"《":{d:"M26 54 L50 28 L74 54 M26 76 L50 50 L74 76"},
+"》":{d:"M26 24 L50 50 L74 24 M26 46 L50 72 L74 46"},
+"〈":{d:"M26 66 L50 34 L74 66"},
+"〉":{d:"M26 34 L50 66 L74 34"},
+"【":{d:"M26 74 V28 H74 V74 M38 74 V40 H62 V74"},
+"】":{d:"M26 26 V72 H74 V26 M38 26 V60 H62 V26"},
+"〔":{d:"M24 64 A26 26 0 0 1 76 64 M24 64 V76 M76 64 V76"},
+"〕":{d:"M24 36 A26 26 0 0 0 76 36 M24 36 V24 M76 36 V24"},
+"﹝":{d:"M24 64 A26 26 0 0 1 76 64 M24 64 V76 M76 64 V76"},
+"﹞":{d:"M24 36 A26 26 0 0 0 76 36 M24 36 V24 M76 36 V24"},
+"—":{d:"M50 10 V90"},
+"…":{d:"M44.5 26 a5.5 5.5 0 1 0 11 0 a5.5 5.5 0 1 0 -11 0 " +
+"M44.5 50 a5.5 5.5 0 1 0 11 0 a5.5 5.5 0 1 0 -11 0 " +
+"M44.5 74 a5.5 5.5 0 1 0 11 0 a5.5 5.5 0 1 0 -11 0", fill:true},
+"～":{d:"M50 10 C68 24 32 36 50 50 C68 64 32 76 50 90"}
+};
+/* Word 直書用的直式呈現形字元；橫書與其他標點維持原字 */
+var VERT_PUNCT_DOCX = {
+"「":"﹁","」":"﹂","『":"﹃","』":"﹄","（":"︵","）":"︶",
+"《":"︽","》":"︾","〈":"︿","〉":"﹀","【":"︻","】":"︼",
+"〔":"︹","〕":"︺","﹝":"︹","﹞":"︺","—":"︱","…":"︙","～":"︴"
+};
+function docxPunctGlyph(ch){
+var g = punctGlyph(ch);
+return isVertical() && VERT_PUNCT_DOCX[g]? VERT_PUNCT_DOCX[g]: g;
+}
+/* 標點字形：佔一個位置、不加框。
+。 ， 、 ； ： ？ ！ 的墨跡在字框內本來就置中，不再偏移（偏移會推向角落）；
+直書成對標點改繪直式形狀；橫書維持橫式字形。 */
+function punctSpec(ch){
+var g = punctGlyph(ch), vert = isVertical();
+if(vert && VERT_PUNCT_DRAW[g])
+return {glyph:g, dx:0, dy:0, rot:0, size:.86, draw:VERT_PUNCT_DRAW[g]};
+if("。，、".indexOf(g) >= 0) return {glyph:g, dx:0, dy:0, rot:0, size:.92};
+if("；：".indexOf(g) >= 0) return {glyph:g, dx:0, dy:0, rot:0, size:.80};
+if("？！".indexOf(g) >= 0) return {glyph:g, dx:0, dy:0, rot:0, size:.72};
+if("「『".indexOf(g) >= 0) return {glyph:g, dx:.20, dy:-.04, rot:0, size:.72};
+if("」』".indexOf(g) >= 0) return {glyph:g, dx:-.20, dy:.04, rot:0, size:.72};
+if("（）《》〈〉【】〔〕﹝﹞—…～".indexOf(g) >= 0)
+return {glyph:g, dx:0, dy:0, rot:0, size:.58};
+return {glyph:g, dx:0, dy:0, rot:0, size:.58};
+}
+function stripMarks(text){
+return text.replace(/[\[\]{}［］｛｝]/g, "");
+}
+
+/* ---------- 格線（僅空格） ---------- */
+function gridSVG(style){
+if(style === "plain") return "";
+var c = "var(--grid-inner)", lines = "";
+var dash = style === "cross"? ' stroke-dasharray="4 4"': ' stroke-dasharray="5 4"';
+lines += '<line x1="50" y1="0" x2="50" y2="100" stroke="'+c+'" stroke-width="1.4"'+dash+'/>';
+lines += '<line x1="0" y1="50" x2="100" y2="50" stroke="'+c+'" stroke-width="1.4"'+dash+'/>';
+return '<svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">'+lines+"</svg>";
+}
+function splitZy(zy){
+var tone = "", syms = [];
+for(var i = 0; i < zy.length; i++){
+var c = zy[i];
+if("ˊˇˋ˙".indexOf(c) >= 0) tone = c; else syms.push(c);
+}
+return {syms:syms, tone:tone};
+}
+/* 注音幾何（預覽／列印 PDF／PNG 共用同一套，單位皆為國字格寬的倍數）：
+注音欄寬 0.50，符號欄中心在注音欄左起 0.16、聲調中心在 0.405，
+兩者中心距 0.245（約 1.1 個符號字寬），聲調與符號墨跡留出清楚間隙，
+且聲調右緣約 0.45，不貼方格邊框、不被裁切。 */
+var ZY_RATIO = 0.50, UNIT_RATIO = 1.50;
+function isCopybook(){ return state.mode === "copybook";}
+function unitRatioNow(){
+return isCopybook() && state.cbZyMode === "none"? 1: UNIT_RATIO;
+}
+function currentTitle(){
+return isCopybook()? (state.cbTitle || "生字練習簿"): (state.title || "國字注音練習卷");
+}
+var SYM_SIZE = 0.22, SYM_LINE = 1.18, TONE_SIZE = 0.20;
+var SYM_X = 0.16, TONE_X = 0.405;
+function zyHTML(zy){
+if(!zy) return "";
+var p = splitZy(zy), html = "";
+p.syms.forEach(function(s){ html += '<span class="sym">'+s+"</span>";});
+if(p.tone){
+var cellH = effectiveCell();
+var symH = cellH * SYM_SIZE * SYM_LINE;
+var totalH = symH * p.syms.length;
+var toneCenter; /* 相對格子中心的垂直偏移（px，向下為正） */
+if(p.tone === "˙"){
+/* 輕聲在第一個符號正上方，留間隙；水平位置改到符號欄中心 */
+toneCenter = -totalH/2 + symH/2 - symH * 0.78;
+html += '<span class="tone" style="left:calc(var(--cell) * ' + SYM_X +
+');top:calc(50% + ' + toneCenter + 'px)">' + p.tone + "</span>";
+}else{
+/* ˊˇˋ 在最後一個符號右上角：水平靠聲調溝槽、垂直上移約 1/3 符號高 */
+toneCenter = totalH/2 - symH/2 - symH * 0.32;
+html += '<span class="tone" style="top:calc(50% + ' + toneCenter + 'px)">' + p.tone + "</span>";
+}
+}
+return html;
+}
+
+/* ---------- 尺寸 ---------- */
+function effectiveCell(){
+var paper = document.getElementById("paper");
+var cs = getComputedStyle(paper);
+var inner = paper.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+if(isCopybook()){
+var lay = cbLayoutData(), ratio = unitRatioNow();
+if(isVertical()){
+var cols = cbPreviewCols(inner);
+return Math.max(24, Math.min(state.cellSize,
+Math.floor((inner - (cols - 1) * state.rowGap) / (cols * ratio))));
+}
+var segGap = state.cbLayout === "half"? 14: 0;
+return Math.max(18, Math.min(state.cellSize,
+Math.floor((inner - segGap) / (lay.fullLen * ratio))));
+}
+if(isVertical()){
+return Math.max(26, Math.min(state.cellSize, Math.floor(inner / UNIT_RATIO)));
+}
+var fit = Math.floor(Math.min(inner, 703) / (state.perRow * UNIT_RATIO));
+return Math.max(26, Math.min(state.cellSize, fit));
+}
+function columnsPerBand(){
+var unitW = state.cellSize * unitRatioNow();
+return Math.max(1, Math.floor((703 + state.rowGap) / (unitW + state.rowGap)));
+}
+/* 窄螢幕預覽：欄數先減少，格子不要縮到看不清；列印寬度夠時回到滿欄 */
+function cbPreviewCols(inner){
+var cols = columnsPerBand(), ratio = unitRatioNow();
+while(cols > 1 &&
+Math.floor((inner - (cols - 1) * state.rowGap) / (cols * ratio)) < 34) cols--;
+return cols;
+}
+function previewColumnsPerBand(){
+var paper = document.getElementById("paper");
+var cs = getComputedStyle(paper);
+var inner = paper.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+if(isCopybook() && isVertical()) return cbPreviewCols(inner);
+var unitW = effectiveCell() * unitRatioNow();
+var fit = Math.max(1, Math.floor((inner + state.rowGap) / (unitW + state.rowGap)));
+return Math.min(columnsPerBand(), fit);
+}
+
+/* ================================================================
+生字簿模式：每字一組練習格（第一格範字＋仿寫空格）
+一字一行＝一組佔滿整行／整欄；一字半行＝兩組共用一行／一欄
+格數依 A4 可用寬（橫書）／高（直書）與格子大小推算，填滿頁面
+================================================================ */
+var CB_MAX = 240;
+function cbChars(){
+var text = state.cbText || "", out = [], i = 0;
+while(i < text.length){
+var ch = text[i];
+if(!isCJK(ch)){ i++; continue;}
+var zyOverride = null;
+var m = text.slice(i + 1).match(/^[（(]([ㄅ-ㄩˊˇˋ˙\s]+)[）)]/);
+if(m) zyOverride = m[1].replace(/\s/g, "");
+out.push({ch:ch, zyOverride:zyOverride});
+i += 1 + (m? m[0].length: 0);
+}
+return out;
+}
+function cbFullLen(){
+var ratio = unitRatioNow(), len;
+if(isVertical()) len = Math.floor(800 / state.cellSize);
+else len = Math.floor(703 / (state.cellSize * ratio));
+len = Math.max(4, Math.min(20, len));
+return len % 2? len - 1: len;
+}
+function cbLayoutData(){
+var all = cbChars(), chars = all.slice(0, CB_MAX);
+var fullLen = cbFullLen();
+var segLen = state.cbLayout === "half"? fullLen / 2: fullLen;
+var segs = chars.map(function(item, ci){
+var cells = [];
+for(var pos = 0; pos < segLen; pos++){
+cells.push({ch:item.ch, kind:pos === 0? "copyModel": "copyBlank",
+zyOverride:item.zyOverride, index:ci, cb:true, pos:pos, segStart:false,
+trace:pos === 1 && state.cbTrace && state.cbShowModel});
+}
+return cells;
+});
+var perLine = state.cbLayout === "half"? 2: 1, lines = [];
+for(var i = 0; i < segs.length; i += perLine){
+var line = segs.slice(i, i + perLine);
+line.forEach(function(seg, si){
+if(si > 0 && seg[0]) seg[0].segStart = true;
+});
+lines.push(line);
+}
+return {chars:chars, total:all.length, fullLen:fullLen, segLen:segLen, lines:lines};
+}
+
+/* ---------- 版面：題目說明第一欄／第一行，之後內文 ---------- */
+function layoutColumns(){
+var cols = [];
+var instr = parseInstruction();
+for(var r = 0; r < instr.length; r += state.perRow)
+cols.push({cells:instr.slice(r, r + state.perRow), paraStart:false, instr:true});
+parseText(state.text).paras.forEach(function(cells, pi){
+for(var r2 = 0; r2 < cells.length; r2 += state.perRow)
+cols.push({cells:cells.slice(r2, r2 + state.perRow), paraStart:(pi > 0 && r2 === 0)});
+});
+return cols;
+}
+function layoutRows(){
+var rows = [];
+var instr = parseInstruction();
+for(var r = 0; r < instr.length; r += state.perRow)
+rows.push({cells:instr.slice(r, r + state.perRow), paraStart:false, instr:true});
+parseText(state.text).paras.forEach(function(cells, pi){
+for(var r2 = 0; r2 < cells.length; r2 += state.perRow)
+rows.push({cells:cells.slice(r2, r2 + state.perRow), paraStart:(pi > 0 && r2 === 0)});
+});
+return rows;
+}
+
+/* ---------- 渲染 ---------- */
+var $ = function(id){ return document.getElementById(id);};
+function escapeHTML(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function escapeAttr(s){ return escapeHTML(s).replace(/"/g,"&quot;");}
+function cellHTML(cell){
+if(cell.kind === "punct"){
+var spec = punctSpec(cell.ch);
+var inner;
+if(spec.draw){
+/* 直書成對標點：繪直式形狀（前引號右上、後引號左下），不依賴字型 */
+var sw = cell.instr? 7: 5;
+inner = '<span class="ch punctdraw" style="width:calc(var(--cell) * ' + spec.size +
+');height:calc(var(--cell) * ' + spec.size + ')">' +
+'<svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">' +
+'<path d="' + spec.draw.d + '" fill="' + (spec.draw.fill? "currentColor": "none") +
+'" stroke="currentColor" stroke-width="' + sw +
+'" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+}else{
+inner = '<span class="ch punctch" style="font-size:calc(var(--cell) * ' + spec.size +
+');transform:translate(' + spec.dx + 'em,' + spec.dy + 'em) rotate(' + spec.rot + 'deg)">' +
+escapeHTML(spec.glyph) + "</span>";
+}
+return '<div class="cell' + (cell.instr? " instr": "") + '" aria-label="標點符號 ' + escapeAttr(cell.ch) + '">' +
+'<div class="main">' + inner + '</div><div class="zy"></div></div>';
+}
+if(cell.cb){
+var crule = displayRule(cell), czy = cellZy(cell), cunk = isUnknown(cell);
+var cmodel = cell.kind === "copyModel";
+var ch2 = '<div class="cell blank-cell' + (cmodel? " model": "") +
+(state.cbZyMode === "none"? " nozy": "") + (cell.segStart? " seg-start": "") +
+(cmodel? " clickable": "") + (cunk? " unknown": "") + '"' +
+(cmodel? ' data-cb="1" data-ch="' + escapeAttr(cell.ch) +
+'" role="button" tabindex="0" aria-label="範字 ' + escapeAttr(cell.ch) + '，點按補注音"': "") + ">";
+ch2 += '<div class="main">' + gridSVG(state.gridStyle);
+if(crule.showChar)
+ch2 += '<span class="ch' + (crule.trace? " trace": "") + '">' + escapeHTML(cell.ch) + "</span>";
+ch2 += '</div><div class="zy">' + (crule.showZy? zyHTML(czy): "") + "</div>";
+return ch2 + "</div>";
+}
+var rule = displayRule(cell), zy = cellZy(cell), unk = isUnknown(cell);
+var clickable =!cell.instr;
+var kindLabel = cell.kind === "charBlank"? "寫國字空格": cell.kind === "zyBlank"? "寫注音空格": "一般字";
+var h = '<div class="cell' + (isBlank(cell)? " blank-cell": "") + (cell.instr? " instr": "") +
+(clickable? " clickable": "") +
+(unk && rule.showZy? " unknown": "") + '"' +
+(clickable? ' data-index="' + cell.index + '" data-ch="' + escapeAttr(cell.ch) +
+'" role="button" tabindex="0" aria-label="' + escapeAttr(cell.ch) + "，" + kindLabel + '，點按切換"': "") + ">";
+h += '<div class="main">' + (isBlank(cell)? gridSVG(state.gridStyle): "");
+if(rule.showChar)
+h += '<span class="ch' + (rule.charRed? " ans": "") + '">' + escapeHTML(cell.ch) + "</span>";
+h += "</div>";
+h += '<div class="zy' + (rule.zyRed && rule.showZy? " ans": "") + '">' +
+(rule.showZy? zyHTML(zy): "") + "</div>";
+return h + "</div>";
+}
+function renderPaperHead(){
+$("paperTitle").textContent = currentTitle();
+$("paperSub").textContent = isCopybook()? "生 字 練 習": "國 語 練 習";
+var nl = $("nameline"), parts = [];
+if(state.showClass) parts.push('<span>班級<span class="blank short"></span></span>');
+if(state.showSeat) parts.push('<span>座號<span class="blank short"></span></span>');
+if(state.showName) parts.push('<span>姓名<span class="blank"></span></span>');
+nl.innerHTML = parts.join("");
+nl.style.display = parts.length? "flex": "none";
+}
+function renderCopybook(){
+renderPaperHead();
+var lay = cbLayoutData(), html = "", totalUnits = 0;
+if(isVertical()){
+var perBand = previewColumnsPerBand();
+totalUnits = lay.lines.length;
+html = '<div class="bands">';
+for(var b = 0; b < lay.lines.length; b += perBand){
+html += '<div class="band">';
+lay.lines.slice(b, b + perBand).forEach(function(line){
+html += '<div class="pcol">';
+line.forEach(function(seg){ seg.forEach(function(cell){ html += cellHTML(cell);});});
+html += "</div>";
+});
+html += "</div>";
+}
+html += "</div>";
+}else{
+totalUnits = lay.lines.length;
+lay.lines.forEach(function(line){
+html += '<div class="prow">';
+line.forEach(function(seg){ seg.forEach(function(cell){ html += cellHTML(cell);});});
+html += "</div>";
+});
+}
+$("rows").innerHTML = html;
+$("emptyNote").hidden = lay.chars.length > 0;
+$("emptyNote").innerHTML = "左邊貼上整課生字，<br>這裡就會自動排成練習格。";
+$("statChars").textContent = lay.chars.length;
+$("statCharsLab").textContent = "生字";
+$("statBlanksLab").textContent = "每字";
+$("statBlanks").textContent = lay.segLen;
+$("statBlanksUnit").textContent = "格";
+$("statRows").textContent = totalUnits;
+$("statRowsLab").textContent = isVertical()? "欄": "行";
+$("statMode").textContent = "生字簿・" + (state.cbLayout === "half"? "一字半行": "一字一行") +
+"・" + (isVertical()? "直書": "橫書");
+$("statHint").textContent = "點範字可補注音";
+$("printBarText").innerHTML = "<b>列印預覽（A4 直式・生字簿・" +
+(isVertical()? "直書由右而左": "橫書由左而右") + "・" +
+(state.cbLayout === "half"? "一字半行": "一字一行") +
+"）</b>　用瀏覽器選單的「列印」，或按 Ctrl／⌘ + P，即可列印或另存 PDF；控制面板不會印出來。";
+var unknown = [];
+lay.chars.forEach(function(item){
+var zy = item.ch in state.cbOverrides? state.cbOverrides[item.ch]
+: (item.zyOverride || ZY[item.ch] || "");
+if(!zy && unknown.indexOf(item.ch) < 0) unknown.push(item.ch);
+});
+var alert = $("cbAlert"), msgs = [];
+if(state.cbZyMode === "print" && unknown.length)
+msgs.push("<b>有 " + unknown.length + " 個字查不到注音</b>（" + escapeHTML(unknown.join("、")) +
+"），注音格先留空並以黃底標示待老師補，不會亂猜。點預覽的範字補上，或在輸入區寫成 <b>字(注音)</b>。");
+if(lay.total > CB_MAX)
+msgs.push("生字超過 " + CB_MAX + " 個，先排前 " + CB_MAX + " 個，其餘請分批印。");
+alert.innerHTML = msgs.join("<br>");
+alert.classList.toggle("show", msgs.length > 0);
+document.documentElement.style.setProperty("--cell", effectiveCell() + "px");
+saveState();
+}
+function render(){
+document.documentElement.style.setProperty("--char-font", FONTS[state.font] || FONTS.kai);
+document.documentElement.style.setProperty("--row-gap", state.rowGap + "px");
+document.documentElement.style.setProperty("--per-row", state.perRow);
+if(isCopybook()){ renderCopybook(); return;}
+renderPaperHead();
+
+var parsed = parseText(state.text);
+var totalChars = 0, totalBlanks = 0, unknown = [];
+parsed.paras.forEach(function(cells){
+cells.forEach(function(cell){
+if(cell.kind!== "punct") totalChars++;
+if(isBlank(cell)) totalBlanks++;
+if(isUnknown(cell)) unknown.push(cell.ch);
+});
+});
+var html = "", totalUnits = 0;
+if(isVertical()){
+var cols = layoutColumns();
+totalUnits = cols.length;
+var perBand = previewColumnsPerBand();
+html = '<div class="bands">';
+for(var b = 0; b < cols.length; b += perBand){
+html += '<div class="band">';
+cols.slice(b, b + perBand).forEach(function(col){
+html += '<div class="pcol">';
+col.cells.forEach(function(cell){ html += cellHTML(cell);});
+html += "</div>";
+});
+html += "</div>";
+}
+html += "</div>";
+}else{
+var rows = layoutRows();
+totalUnits = rows.length;
+rows.forEach(function(row){
+html += '<div class="prow' + (row.paraStart? " para-start": "") + '">';
+row.cells.forEach(function(cell){ html += cellHTML(cell);});
+html += "</div>";
+});
+}
+$("rows").innerHTML = html;
+$("emptyNote").hidden = totalChars > 0;
+$("emptyNote").innerHTML = "左邊貼上考題文字，<br>用 [] 和 {} 標記空格，這裡就會排成考卷。";
+$("statCharsLab").textContent = "字";
+$("statBlanksLab").textContent = "空格";
+$("statBlanksUnit").textContent = "個";
+$("statChars").textContent = totalChars;
+$("statBlanks").textContent = totalBlanks;
+$("statRows").textContent = totalUnits;
+$("statRowsLab").textContent = isVertical()? "欄": "行";
+$("statMode").textContent = (state.answer? "答案卷": "學生卷") + "・" + (isVertical()? "直書": "橫書");
+$("statHint").textContent = state.clickMode === "zy"? "點字改注音": "點字挖空格（循環切換）";
+$("printBarText").innerHTML = "<b>列印預覽（A4 直式・" +
+(isVertical()? "直書由右而左": "橫書由左而右") + "・" + (state.answer? "答案卷": "學生卷") +
+"）</b>　用瀏覽器選單的「列印」，或按 Ctrl／⌘ + P，即可列印或另存 PDF；控制面板不會印出來。";
+
+var alert = $("unknownAlert");
+if(unknown.length){
+var uniq = unknown.filter(function(c,i){ return unknown.indexOf(c) === i;});
+alert.innerHTML = "<b>有 " + unknown.length + " 個字查不到注音</b>（" +
+escapeHTML(uniq.join("、")) + "），需要顯示注音處先留空並以黃底標示。切到「改注音」點那個字補上，或在文字裡寫成 <b>字(注音)</b>。";
+alert.classList.add("show");
+}else{
+alert.classList.remove("show"); alert.innerHTML = "";
+}
+document.documentElement.style.setProperty("--cell", effectiveCell() + "px");
+saveState();
+}
+
+/* ---------- 點字循環切換空格 ---------- */
+function wrapKind(kind, s){
+if(kind === "charBlank") return "[" + s + "]";
+if(kind === "zyBlank") return "{" + s + "}";
+return s;
+}
+function cycleBlank(index){
+var parsed = parseText(state.text), target = null;
+parsed.paras.forEach(function(cells){
+cells.forEach(function(c){ if(c.index === index) target = c;});
+});
+if(!target) return;
+var next = target.kind === "normal"? "charBlank"
+: target.kind === "charBlank"? "zyBlank": "normal";
+var text = state.text, replacement, from, to;
+if(target.groupId < 0){
+from = target.srcStart; to = target.srcEnd;
+replacement = wrapKind(next, text.slice(from, to));
+}else{
+var group = parsed.groups[target.groupId];
+from = group.openPos; to = group.closePos;
+/* 同組其他字維持原種類，只改被點的字；連續同種合併包起來 */
+var segs = [];
+group.cells.forEach(function(c){
+var kind = c === target? next: c.kind;
+var raw = text.slice(c.srcStart, c.srcEnd);
+if(segs.length && segs[segs.length - 1].kind === kind) segs[segs.length - 1].raw += raw;
+else segs.push({kind:kind, raw:raw});
+});
+replacement = segs.map(function(s){ return wrapKind(s.kind, s.raw);}).join("");
+}
+state.text = text.slice(0, from) + replacement + text.slice(to);
+$("inputText").value = state.text;
+render();
+toast(next === "charBlank"? "「" + target.ch + "」改為寫國字空格"
+: next === "zyBlank"? "「" + target.ch + "」改為寫注音空格"
+: "「" + target.ch + "」恢復一般字");
+}
+
+/* ---------- AI 出題提示詞 ---------- */
+function aiPrompt(){
+var src = stripMarks(state.text).trim();
+if(!src || src === stripMarks(SAMPLE).trim()) src = "（把課文或生字貼在這裡）";
+return "你是國小低年級國語老師，請依下面的課文／生字，寫一段適合國小低年級的「填入國字或注音」考題短文。\n" +
+"規則：\n" +
+"1. 短文約 60–100 字，句子簡單、意思完整，標點符號照常寫。\n" +
+"2. 要學生寫國字的詞，用中括號包起來，例如 [圖畫書]（只給注音，國字挖空）。\n" +
+"3. 要學生寫注音的字，用大括號包起來，例如 {白}（給國字，注音挖空）。\n" +
+"4. 兩種空格都要有，合計約 6–10 個空格，挖本課生字，不要挖太難或太冷僻的字。\n" +
+"5. 只輸出短文本身，不要加說明、不要加注音、不要用 Markdown 格式。\n" +
+"\n" + src;
+}
+function copyText(text, done){
+function fallback(){
+var ta = document.createElement("textarea");
+ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+document.body.appendChild(ta); ta.select();
+var ok = false;
+try{ ok = document.execCommand("copy");}catch(e){}
+ta.remove();
+done(ok);
+}
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(text).then(function(){ done(true);}, fallback);
+}else fallback();
+}
+$("btnPrompt").addEventListener("click", function(){
+var p = aiPrompt();
+$("promptText").value = p;
+copyText(p, function(ok){
+if(ok) toast("提示詞已複製，貼給 AI 即可");
+else $("promptScrim").classList.add("show");
+});
+});
+$("promptCopy").addEventListener("click", function(){
+copyText($("promptText").value, function(ok){
+if(ok){ toast("提示詞已複製"); $("promptScrim").classList.remove("show");}
+else { $("promptText").select(); toast("請長按或按 Ctrl+C 複製");}
+});
+});
+$("promptClose").addEventListener("click", function(){ $("promptScrim").classList.remove("show");});
+$("promptScrim").addEventListener("click", function(ev){ if(ev.target === this) this.classList.remove("show");});
+
+/* ---------- 控制項 ---------- */
+function syncControls(){
+$("inputText").value = state.text;
+$("cbText").value = state.cbText;
+$("cbShowModel").checked = state.cbShowModel;
+$("cbTrace").checked = state.cbTrace;
+$("instrInput").value = state.instruction;
+$("titleInput").value = isCopybook()? state.cbTitle: state.title;
+$("perRow").value = state.perRow;
+$("cellSize").value = state.cellSize;
+$("rowGap").value = state.rowGap;
+$("gridStyle").value = state.gridStyle;
+$("fontSel").value = state.font;
+$("showBodyZy").checked = state.showBodyZy;
+$("showClass").checked = state.showClass;
+$("showSeat").checked = state.showSeat;
+$("showName").checked = state.showName;
+syncVals();
+}
+function syncVals(){
+$("perRowLab").textContent = isVertical()? "每欄字數": "每行字數";
+$("rowGapLab").textContent = isVertical()? "欄距": "行距";
+document.querySelectorAll("#dirs .mode").forEach(function(b){
+b.setAttribute("aria-pressed", b.dataset.dir === state.direction? "true": "false");
+});
+document.querySelectorAll("#sheetModes .mode").forEach(function(b){
+b.setAttribute("aria-pressed", (b.dataset.sheet === "answer") === state.answer? "true": "false");
+});
+document.querySelectorAll("#clickModes .mode").forEach(function(b){
+b.setAttribute("aria-pressed", b.dataset.click === state.clickMode? "true": "false");
+});
+document.querySelectorAll("#appModes .mode").forEach(function(b){
+b.setAttribute("aria-pressed", b.dataset.app === state.mode? "true": "false");
+});
+document.querySelectorAll("#cbLayouts .mode").forEach(function(b){
+b.setAttribute("aria-pressed", b.dataset.cblayout === state.cbLayout? "true": "false");
+});
+document.querySelectorAll("#cbZyModes .mode").forEach(function(b){
+b.setAttribute("aria-pressed", b.dataset.cbzy === state.cbZyMode? "true": "false");
+});
+$("examPanel").hidden = isCopybook();
+$("cbPanel").hidden =!isCopybook();
+$("instrField").hidden = isCopybook();
+$("perRowField").hidden = isCopybook();
+$("cellSizeLab").textContent = isCopybook()? "格子大小": "字體大小";
+$("outHeading").textContent = isCopybook()? "輸出練習頁": "輸出考卷";
+$("perRowVal").textContent = state.perRow + " 字";
+$("cellSizeVal").textContent = state.cellSize + " px";
+$("rowGapVal").textContent = state.rowGap + " px";
+}
+$("inputText").addEventListener("input", function(){ state.text = this.value; render();});
+$("instrInput").addEventListener("input", function(){ state.instruction = this.value; render();});
+$("titleInput").addEventListener("input", function(){
+if(isCopybook()) state.cbTitle = this.value; else state.title = this.value;
+render();
+});
+document.querySelectorAll("#appModes .mode").forEach(function(b){
+b.addEventListener("click", function(){
+state.mode = b.dataset.app;
+syncControls(); render();
+toast(isCopybook()? "生字簿模式：貼上生字自動排練習格": "考卷模式：填入國字或注音");
+});
+});
+$("cbText").addEventListener("input", function(){ state.cbText = this.value; render();});
+$("btnCbSample").addEventListener("click", function(){
+state.cbText = CB_SAMPLE; state.cbOverrides = {};
+$("cbText").value = CB_SAMPLE; render(); toast("已載入範例生字");
+});
+$("btnCbClear").addEventListener("click", function(){
+state.cbText = ""; state.cbOverrides = {};
+$("cbText").value = ""; render(); $("cbText").focus();
+});
+document.querySelectorAll("#cbLayouts .mode").forEach(function(b){
+b.addEventListener("click", function(){
+state.cbLayout = b.dataset.cblayout; syncVals(); render();
+toast(state.cbLayout === "half"? "一字半行：一頁排更多字": "一字一行：每字多練幾次");
+});
+});
+document.querySelectorAll("#cbZyModes .mode").forEach(function(b){
+b.addEventListener("click", function(){
+state.cbZyMode = b.dataset.cbzy; syncVals(); render();
+toast(state.cbZyMode === "blank"? "空白注音格：孩子自己寫注音"
+: state.cbZyMode === "print"? "印上注音：看著注音認字": "不要注音格：只練寫國字");
+});
+});
+$("cbShowModel").addEventListener("change", function(){
+state.cbShowModel = this.checked; render();
+toast(state.cbShowModel? "顯示範字": "隱藏範字：默寫");
+});
+$("cbTrace").addEventListener("change", function(){
+state.cbTrace = this.checked; render();
+});
+$("btnSample").addEventListener("click", function(){
+state.text = SAMPLE; state.overrides = {}; $("inputText").value = SAMPLE; render(); toast("已載入範例");
+});
+$("btnClear").addEventListener("click", function(){
+state.text = ""; state.overrides = {}; $("inputText").value = ""; render(); $("inputText").focus();
+});
+document.querySelectorAll("#sheetModes .mode").forEach(function(b){
+b.addEventListener("click", function(){
+state.answer = b.dataset.sheet === "answer";
+syncVals(); render();
+toast(state.answer? "答案卷：空格答案紅字": "學生卷：空格全空");
+});
+});
+document.querySelectorAll("#clickModes .mode").forEach(function(b){
+b.addEventListener("click", function(){
+state.clickMode = b.dataset.click;
+syncVals(); render();
+});
+});
+document.querySelectorAll("#dirs .mode").forEach(function(b){
+b.addEventListener("click", function(){
+state.direction = b.dataset.dir;
+syncVals(); render();
+toast(isVertical()? "已切換直書（由右而左）": "已切換橫書（由左而右）");
+});
+});
+$("perRow").addEventListener("input", function(){ state.perRow = +this.value; syncVals(); render();});
+$("cellSize").addEventListener("input", function(){ state.cellSize = +this.value; syncVals(); render();});
+$("rowGap").addEventListener("input", function(){ state.rowGap = +this.value; syncVals(); render();});
+$("gridStyle").addEventListener("change", function(){ state.gridStyle = this.value; render();});
+$("fontSel").addEventListener("change", function(){ state.font = this.value; render();});
+[["showBodyZy","showBodyZy"],["showClass","showClass"],["showSeat","showSeat"],["showName","showName"]]
+.forEach(function(pair){
+$(pair[0]).addEventListener("change", function(){ state[pair[1]] = this.checked; render();});
+});
+$("btnReset").addEventListener("click", function(){
+state = JSON.parse(JSON.stringify(DEFAULTS));
+syncControls(); render(); toast("已恢復預設");
+});
+$("btnFont").addEventListener("click", function(){ $("fontFile").click();});
+$("fontFile").addEventListener("change", function(){
+var file = this.files && this.files[0];
+if(!file) return;
+file.arrayBuffer().then(function(buf){
+var face = new FontFace("ImportedFont", buf);
+return face.load();
+}).then(function(face){
+document.fonts.add(face);
+importedFontName = file.name;
+var opt = $("importedOpt");
+opt.hidden = false; opt.textContent = "匯入：" + file.name;
+state.font = "imported"; $("fontSel").value = "imported";
+$("fontHint").textContent = "已套用匯入字型「" + file.name + "」（只在這次開啟有效，不上傳）。";
+render(); toast("字型已套用");
+}).catch(function(){ toast("這個字型檔讀不進來，換一個試試");});
+this.value = "";
+});
+var resizeTimer = null;
+window.addEventListener("resize", function(){
+clearTimeout(resizeTimer);
+resizeTimer = setTimeout(render, 150);
+});
+
+/* ---------- 點字：挖空格循環／改注音 ---------- */
+function openCbEditor(ch){
+editingCbChar = ch; editingIndex = -1;
+$("editorChar").textContent = ch;
+var item = null;
+cbChars().forEach(function(it){ if(it.ch === ch &&!item) item = it;});
+var zy = ch in state.cbOverrides? state.cbOverrides[ch]
+: (item && item.zyOverride) || ZY[ch] || "";
+$("editorInput").value = zy;
+$("editorNote").textContent = zy
+? "補這個字的注音（同一個字全部套用，多音字用這個）。留空儲存＝注音格空白。"
+: "這個字內建對照查不到，請手動輸入注音（同一個字全部套用）。";
+$("scrim").classList.add("show");
+setTimeout(function(){ $("editorInput").focus(); $("editorInput").select();}, 60);
+}
+function openEditor(index, ch){
+editingCbChar = "";
+editingIndex = index;
+$("editorChar").textContent = ch;
+var found = null;
+parseText(state.text).paras.forEach(function(cells){
+cells.forEach(function(c){ if(c.index === index) found = c;});
+});
+$("editorInput").value = found? cellZy(found): "";
+$("editorNote").textContent = (found && isUnknown(found))
+? "這個字內建對照查不到，請手動輸入注音（只改這一格）。"
+: "只改這一格（多音字用這個）。留空儲存＝注音欄空白。";
+$("scrim").classList.add("show");
+setTimeout(function(){ $("editorInput").focus(); $("editorInput").select();}, 60);
+}
+function closeEditor(){ $("scrim").classList.remove("show"); editingIndex = -1; editingCbChar = "";}
+function activateCell(cellEl){
+if(cellEl.dataset.cb){ openCbEditor(cellEl.dataset.ch); return;}
+var index = +cellEl.dataset.index;
+if(state.clickMode === "zy") openEditor(index, cellEl.dataset.ch);
+else cycleBlank(index);
+}
+$("rows").addEventListener("click", function(ev){
+var cell = ev.target.closest(".cell.clickable");
+if(cell) activateCell(cell);
+});
+$("rows").addEventListener("keydown", function(ev){
+if(ev.key!== "Enter" && ev.key!== " ") return;
+var cell = ev.target.closest(".cell.clickable");
+if(cell){ ev.preventDefault(); activateCell(cell);}
+});
+document.querySelectorAll(".tones button").forEach(function(b){
+b.addEventListener("click", function(){
+var inp = $("editorInput");
+inp.value = inp.value.replace(/[ˊˇˋ˙]/g, "") + b.dataset.tone;
+inp.focus();
+});
+});
+$("editorSave").addEventListener("click", function(){
+if(editingIndex < 0 &&!editingCbChar) return;
+var v = $("editorInput").value.replace(/\s/g, "");
+if(v &&!/^[ㄅ-ㄩˊˇˋ˙]+$/.test(v)){ toast("注音只能輸入注音符號和聲調"); return;}
+if(editingCbChar) state.cbOverrides[editingCbChar] = v;
+else state.overrides[editingIndex] = v;
+closeEditor(); render(); toast("注音已更新");
+});
+$("editorAuto").addEventListener("click", function(){
+if(editingIndex < 0 &&!editingCbChar) return;
+if(editingCbChar) delete state.cbOverrides[editingCbChar];
+else delete state.overrides[editingIndex];
+closeEditor(); render(); toast("已恢復自動注音");
+});
+$("editorCancel").addEventListener("click", closeEditor);
+$("scrim").addEventListener("click", function(ev){ if(ev.target === this) closeEditor();});
+document.addEventListener("keydown", function(ev){
+if(ev.key === "Escape"){ closeEditor(); $("promptScrim").classList.remove("show");}
+if(ev.key === "Enter" && $("scrim").classList.contains("show")) $("editorSave").click();
+});
+var toastTimer = null;
+function toast(msg){
+var t = $("toast"); t.textContent = msg; t.classList.add("show");
+clearTimeout(toastTimer);
+toastTimer = setTimeout(function(){ t.classList.remove("show");}, 2400);
+}
+
+/* ================================================================
+輸出：列印 / PNG / Word(.docx)，與預覽同一份解析與顯示規則
+一般字無框、空格有框、標點佔位置不加框、答案卷紅字
+================================================================ */
+$("btnPrint").addEventListener("click", function(){
+document.body.classList.add("printing");
+window.scrollTo(0, 0);
+render();
+});
+$("btnExitPrint").addEventListener("click", function(){
+document.body.classList.remove("printing");
+render();
+});
+function fontFamilyCSS(){ return FONTS[state.font] || FONTS.kai;}
+function fileBase(){
+var base = currentTitle().replace(/[\\/:*?"<>|]/g, "");
+if(isCopybook())
+return base + "-" + (state.cbLayout === "half"? "一字半行": "一字一行") +
+"-" + (isVertical()? "直書": "橫書");
+return base + "-" + (state.answer? "答案卷": "學生卷") + "-" + (isVertical()? "直書": "橫書");
+}
+function downloadBlob(blob, name){
+var a = document.createElement("a");
+a.href = URL.createObjectURL(blob); a.download = name;
+document.body.appendChild(a); a.click();
+setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove();}, 400);
+}
+function hasBodyText(){
+return isCopybook()? cbChars().length > 0: parseText(state.text).paras.length > 0;
+}
+
+/* ---- PNG ---- */
+function drawHeaderPNG(ctx, W, margin, scale){
+var y = margin * 0.8;
+ctx.fillStyle = "#1e2a32"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+ctx.font = "700 " + Math.round(27 * scale) + "px " + fontFamilyCSS();
+ctx.fillText(currentTitle().split("").join(" "), W / 2, y + 45);
+ctx.fillStyle = "#5b6b74";
+ctx.font = Math.round(14 * scale) + "px " + fontFamilyCSS();
+ctx.fillText(isCopybook()? "生 字 練 習": "國 語 練 習", W / 2, y + 45 + 27 * scale * 0.85);
+y += 150;
+if(state.showClass || state.showSeat || state.showName){
+ctx.fillStyle = "#1e2a32"; ctx.textAlign = "left";
+ctx.font = Math.round(16 * scale) + "px " + fontFamilyCSS();
+var x = margin;
+[["班級", state.showClass, 64], ["座號", state.showSeat, 64], ["姓名", state.showName, 118]]
+.forEach(function(f){
+if(!f[1]) return;
+ctx.fillText(f[0], x, y + 30);
+var lw = ctx.measureText(f[0]).width;
+ctx.strokeStyle = "#9fb0b8"; ctx.lineWidth = 3;
+ctx.beginPath();
+ctx.moveTo(x + lw + 14, y + 30 + 16 * scale * 0.42);
+ctx.lineTo(x + lw + 14 + f[2] * scale, y + 30 + 16 * scale * 0.42);
+ctx.stroke();
+x += lw + 14 + f[2] * scale + 26 * scale;
+});
+y += 105;
+}else y += 30;
+return y;
+}
+function drawCellPNG(ctx, x, y, cell, data){
+if(!data) return;
+var noZy = data.cb && state.cbZyMode === "none";
+var zyW = noZy? 0: cell * ZY_RATIO, unitW = cell + zyW;
+ctx.save();
+ctx.textAlign = "center"; ctx.textBaseline = "middle";
+if(data.kind === "punct"){
+var spec = punctSpec(data.ch), pSize = cell * spec.size;
+ctx.fillStyle = "#1e2a32";
+if(spec.draw){
+/* 與預覽同一份直式形狀路徑 */
+ctx.save();
+ctx.translate(x + cell / 2 - pSize / 2, y + cell / 2 - pSize / 2);
+ctx.scale(pSize / 100, pSize / 100);
+ctx.strokeStyle = "#1e2a32";
+ctx.lineWidth = data.instr? 7: 5;
+ctx.lineCap = "round"; ctx.lineJoin = "round";
+var path = new Path2D(spec.draw.d);
+if(spec.draw.fill) ctx.fill(path);
+ctx.stroke(path);
+ctx.restore();
+ctx.restore();
+return;
+}
+ctx.font = (data.instr? "700 ": "") + Math.round(pSize) + "px " + fontFamilyCSS();
+ctx.save();
+ctx.translate(x + cell / 2 + spec.dx * pSize, y + cell / 2 + spec.dy * pSize);
+if(spec.rot) ctx.rotate(spec.rot * Math.PI / 180);
+ctx.fillText(spec.glyph, 0, 0);
+ctx.restore();
+ctx.restore();
+return;
+}
+var rule = displayRule(data);
+if(isBlank(data)){
+ctx.fillStyle = data.kind === "copyModel"? "#eaf2fd": "#ffffff";
+ctx.fillRect(x, y, unitW, cell);
+if(state.gridStyle!== "plain"){
+ctx.strokeStyle = "#a9c6e8"; ctx.lineWidth = Math.max(2, cell * 0.016);
+ctx.setLineDash(state.gridStyle === "cross"? [cell * 0.045, cell * 0.045]: [cell * 0.06, cell * 0.05]);
+ctx.beginPath();
+ctx.moveTo(x + cell / 2, y); ctx.lineTo(x + cell / 2, y + cell);
+ctx.moveTo(x, y + cell / 2); ctx.lineTo(x + cell, y + cell / 2);
+ctx.stroke(); ctx.setLineDash([]);
+}
+}
+if(rule.showChar){
+ctx.fillStyle = rule.charRed? "#d92323": rule.trace? "#a8bfd4": "#1e2a32";
+ctx.font = (data.instr? "700 ": "") + Math.round(cell * 0.60) + "px " + fontFamilyCSS();
+ctx.fillText(data.ch, x + cell / 2, y + cell / 2 + cell * 0.02);
+}
+if(rule.showZy){
+var zy = cellZy(data);
+if(zy){
+var p = splitZy(zy), symSize = cell * SYM_SIZE, symH = symSize * SYM_LINE;
+var totalH = symH * p.syms.length;
+ctx.fillStyle = rule.zyRed? "#d92323": "#1e2a32";
+ctx.textAlign = "center";
+ctx.font = Math.round(symSize) + "px " + fontFamilyCSS();
+p.syms.forEach(function(s, i){
+ctx.fillText(s, x + cell + cell * SYM_X,
+y + cell / 2 - totalH / 2 + symH * (i + 0.5));
+});
+if(p.tone){
+ctx.font = Math.round(cell * TONE_SIZE) + "px " + fontFamilyCSS();
+if(p.tone === "˙"){
+ctx.fillText(p.tone, x + cell + cell * SYM_X,
+y + cell / 2 - totalH / 2 + symH / 2 - symH * 0.78);
+}else{
+ctx.fillText(p.tone, x + cell + cell * TONE_X,
+y + cell / 2 + totalH / 2 - symH / 2 - symH * 0.32);
+}
+}
+}else if(isUnknown(data)){
+ctx.fillStyle = "#fff7e0"; ctx.fillRect(x + cell, y, zyW, cell);
+ctx.fillStyle = "#d97706"; ctx.textAlign = "center";
+ctx.font = "700 " + Math.round(cell * 0.22) + "px " + fontFamilyCSS();
+ctx.fillText("？", x + cell + cell * SYM_X, y + cell / 2);
+}
+}
+if(isBlank(data)){
+ctx.strokeStyle = "#5f6d75"; ctx.lineWidth = Math.max(3, cell * 0.022);
+ctx.strokeRect(x, y, unitW, cell);
+if(!noZy){
+ctx.lineWidth = Math.max(2, cell * 0.016);
+ctx.beginPath(); ctx.moveTo(x + cell, y); ctx.lineTo(x + cell, y + cell); ctx.stroke();
+}
+}
+ctx.restore();
+}
+function finishPNG(canvas, H, W){
+var ctx = canvas.getContext("2d");
+ctx.fillStyle = "#8a979e"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+ctx.font = Math.round(11.5 * (W / 794)) + "px " + fontFamilyCSS();
+ctx.fillText("屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為 ｜ 更多 Puti-AI 教學工具",
+W / 2, H - 62);
+canvas.toBlob(function(blob){
+downloadBlob(blob, fileBase() + ".png");
+toast("PNG 已下載");
+}, "image/png");
+}
+function drawCopybookPNG(){
+var W = 2480, margin = 170, innerW = W - margin * 2, scale = W / 794;
+var lay = cbLayoutData(), ratio = unitRatioNow();
+var segGap = state.cbLayout === "half"? 14 * scale: 0;
+var canvas = document.createElement("canvas");
+var ctx = canvas.getContext("2d");
+var headH = margin * 0.8 + 150 + ((state.showClass || state.showSeat || state.showName)? 105: 30);
+if(isVertical()){
+var perBand = columnsPerBand(), gap = state.rowGap * scale;
+var cellV = Math.min(state.cellSize * scale,
+(innerW - (perBand - 1) * gap) / (perBand * ratio));
+var bandGap = Math.max(48, gap * 1.6 + 30);
+var bands = Math.ceil(lay.lines.length / perBand);
+var colH = lay.fullLen * cellV + segGap;
+var H = Math.ceil(headH + bands * colH + (bands - 1) * bandGap + 130);
+canvas.width = W; canvas.height = H;
+ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+var y = drawHeaderPNG(ctx, W, margin, scale);
+var unitW = cellV * ratio;
+for(var b = 0; b < bands; b++){
+lay.lines.slice(b * perBand, (b + 1) * perBand).forEach(function(line, ci){
+var cx = W - margin - (ci + 1) * unitW - ci * gap;
+var cy = y;
+line.forEach(function(seg){
+seg.forEach(function(data){ drawCellPNG(ctx, cx, cy, cellV, data); cy += cellV;});
+cy += segGap;
+});
+});
+y += colH + bandGap;
+}
+finishPNG(canvas, H, W);
+}else{
+var cellH = Math.min(state.cellSize * scale, (innerW - segGap) / (lay.fullLen * ratio));
+var rowGap = state.rowGap * scale;
+var rowsH = lay.lines.length * cellH + Math.max(0, lay.lines.length - 1) * rowGap;
+var H2 = Math.ceil(headH + rowsH + 130);
+canvas.width = W; canvas.height = H2;
+ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H2);
+var y2 = drawHeaderPNG(ctx, W, margin, scale);
+lay.lines.forEach(function(line){
+var x = margin;
+line.forEach(function(seg){
+seg.forEach(function(data){
+drawCellPNG(ctx, x, y2, cellH, data); x += cellH * ratio;
+});
+x += segGap;
+});
+y2 += cellH + rowGap;
+});
+finishPNG(canvas, H2, W);
+}
+}
+$("btnPng").addEventListener("click", function(){
+if(!hasBodyText()){ toast(isCopybook()? "先輸入生字再下載": "先輸入文字再下載"); return;}
+if(isCopybook()){ drawCopybookPNG(); return;}
+var W = 2480, margin = 170, innerW = W - margin * 2, scale = W / 794;
+var canvas = document.createElement("canvas");
+var ctx = canvas.getContext("2d");
+if(isVertical()){
+var cols = layoutColumns(), perBand = columnsPerBand();
+var gap = state.rowGap * scale;
+var cellV = Math.min(state.cellSize * scale, (innerW - (perBand - 1) * gap) / (perBand * UNIT_RATIO));
+var bandGap = Math.max(48, gap * 1.6 + 30);
+var bands = Math.ceil(cols.length / perBand);
+var headH = margin * 0.8 + 150 + ((state.showClass || state.showSeat || state.showName)? 105: 30);
+var H = Math.ceil(headH + bands * state.perRow * cellV + (bands - 1) * bandGap + 130);
+canvas.width = W; canvas.height = H;
+ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
+var y = drawHeaderPNG(ctx, W, margin, scale);
+var unitW = cellV * UNIT_RATIO;
+for(var b = 0; b < bands; b++){
+cols.slice(b * perBand, (b + 1) * perBand).forEach(function(col, ci){
+var cx = W - margin - (ci + 1) * unitW - ci * gap; /* 第一欄（題目說明）在最右 */
+col.cells.forEach(function(data, r){ drawCellPNG(ctx, cx, y + r * cellV, cellV, data);});
+});
+y += state.perRow * cellV + bandGap;
+}
+finishPNG(canvas, H, W);
+}else{
+var rows = layoutRows();
+var cellH = Math.min(state.cellSize * scale, innerW / (state.perRow * UNIT_RATIO));
+var rowGap = state.rowGap * scale;
+var rowsH = 0;
+rows.forEach(function(row, i){
+rowsH += cellH + (i > 0? rowGap + (row.paraStart? 14 * scale: 0): 0);
+});
+var headH2 = margin * 0.8 + 150 + ((state.showClass || state.showSeat || state.showName)? 105: 30);
+var H2 = Math.ceil(headH2 + rowsH + 130);
+canvas.width = W; canvas.height = H2;
+ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H2);
+var y2 = drawHeaderPNG(ctx, W, margin, scale);
+rows.forEach(function(row, ri){
+if(ri > 0) y2 += rowGap + (row.paraStart? 14 * scale: 0);
+row.cells.forEach(function(data, c){
+drawCellPNG(ctx, margin + c * cellH * UNIT_RATIO, y2, cellH, data);
+});
+y2 += cellH;
+});
+finishPNG(canvas, H2, W);
+}
+});
+
+/* ---- Word.docx ---- */
+$("btnDocx").addEventListener("click", function(){
+if(!hasBodyText()){ toast(isCopybook()? "先輸入生字再下載": "先輸入文字再下載"); return;}
+downloadBlob(buildDocx(), fileBase() + ".docx");
+toast("Word 檔已下載");
+});
+function xmlEsc(s){
+return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function docxHelpers(){
+var fontName = state.font === "hei"? "Microsoft JhengHei"
+: state.font === "song"? "PMingLiU": "DFKai-SB";
+/* extra: {spacing:字距(twips,加在字後), position:上移(半點)}，供聲調留間隙並抬到右上角 */
+function run(text, pt, color, bold, extra){
+if(!text) return "";
+extra = extra || {};
+return '<w:r><w:rPr><w:rFonts w:ascii="' + fontName + '" w:eastAsia="' + fontName +
+'" w:hAnsi="' + fontName + '"/>' + (bold? "<w:b/>": "") +
+(color? '<w:color w:val="' + color + '"/>': "") +
+(extra.spacing? '<w:spacing w:val="' + extra.spacing + '"/>': "") +
+(extra.position? '<w:position w:val="' + extra.position + '"/>': "") +
+'<w:sz w:val="' + pt * 2 + '"/><w:szCs w:val="' + pt * 2 + '"/>' +
+'</w:rPr><w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r>";
+}
+function para(content, align, spaceAfter, linePt, indentLeft){
+return '<w:p><w:pPr><w:spacing w:after="' + (spaceAfter || 0) + '"' +
+(linePt? ' w:line="' + Math.round(linePt * 20) + '" w:lineRule="exact"': "") + "/>" +
+(indentLeft? '<w:ind w:left="' + indentLeft + '"/>': "") +
+(align? '<w:jc w:val="' + align + '"/>': "") + "</w:pPr>" +
+content + "</w:p>";
+}
+/* 儲存格邊距歸零：Word 預設左右邊距會吃掉注音欄大半寬度，是欄位被擠窄的主因 */
+function tcMarZero(){
+return '<w:tcMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/>' +
+'<w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tcMar>';
+}
+function tblCellMarZero(){
+return '<w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/>' +
+'<w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>';
+}
+function tcBorders(single){
+var b = "<w:tcBorders>";
+["top","left","bottom","right"].forEach(function(side){
+b += single
+? '<w:' + side + ' w:val="single" w:sz="8" w:space="0" w:color="5F6D75"/>'
+: '<w:' + side + ' w:val="nil" w:sz="0" w:space="0" w:color="auto"/>';
+});
+return b + "</w:tcBorders>";
+}
+function header(){
+var body = para(run(currentTitle(), 20, null, true), "center", 60);
+body += para(run(isCopybook()? "生 字 練 習": "國 語 練 習", 11, "54687E"), "center", 240);
+var nameParts = [];
+if(state.showClass) nameParts.push("班級：＿＿＿＿");
+if(state.showSeat) nameParts.push("座號：＿＿＿＿");
+if(state.showName) nameParts.push("姓名：＿＿＿＿＿＿");
+if(nameParts.length) body += para(run(nameParts.join("　　　"), 13), null, 300);
+return body;
+}
+function footer(){
+return para(run("屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為 ｜ 更多 Puti-AI 教學工具", 8, "8A979E"), "center", 0);
+}
+/* 一個字元單位＝主格 tc ＋ 注音 tc；只有空格加框 */
+function unitTcs(data, mainW, zyW, charPt, zyPt){
+var blank = data && isBlank(data);
+var content = "";
+if(data && data.kind === "punct"){
+content = run(docxPunctGlyph(data.ch), charPt, null, data.instr);
+}else if(data){
+var rule = displayRule(data);
+if(rule.showChar) content = run(data.ch, charPt,
+rule.charRed? "D92323": rule.trace? "A8BFD4": null, data.instr);
+}
+/* 只有空格加框；一般字與標點的儲存格框線一律 nil（截圖的灰線是 Word 格線顯示，不列印） */
+var out = '<w:tc><w:tcPr><w:tcW w:w="' + mainW + '" w:type="dxa"/>' + tcBorders(blank) +
+(data && data.kind === "copyModel"? '<w:shd w:val="clear" w:fill="EAF2FD"/>': "") +
+'<w:noWrap/>' + tcMarZero() + '<w:vAlign w:val="center"/></w:tcPr>' +
+para(content, "center", 0, charPt * 1.15) + "</w:tc>";
+var zyParas = "";
+if(data && data.kind!== "punct"){
+var rule2 = displayRule(data);
+if(rule2.showZy){
+var zy = cellZy(data);
+if(zy){
+var p = splitZy(zy);
+var zyColor = rule2.zyRed? "D92323": null;
+/* 符號靠左固定縮排（與預覽 SYM_X 對齊），右側留聲調溝槽，不置中擠壓 */
+var indent = Math.round(mainW * 0.05);
+var linePt = zyPt * SYM_LINE;
+if(p.tone === "˙"){
+/* 輕聲獨立一行在符號正上方，行高固定不撐開列高 */
+zyParas += para(run("˙", zyPt, zyColor), "left", 0, zyPt, indent);
+}
+p.syms.forEach(function(sym, si){
+var runs = run(sym, zyPt, zyColor);
+if(si === p.syms.length - 1 && p.tone && p.tone!== "˙"){
+/* 聲調與符號間加字距留間隙，並上移至右上角；zyPt 已依欄寬算好不溢出 */
+runs = run(sym, zyPt, zyColor, false,
+{spacing:Math.round(Math.max(1, zyPt * 0.18) * 20)}) +
+run(p.tone, zyPt, zyColor, false, {position:Math.round(zyPt * 0.7)});
+}
+zyParas += para(runs, "left", 0, linePt, indent);
+});
+}else if(isUnknown(data)){
+zyParas = para(run("？", zyPt, "D97706", true), "left", 0, zyPt * SYM_LINE,
+Math.round(mainW * 0.05));
+}
+}
+}
+if(!zyParas) zyParas = para("", "left", 0, zyPt);
+if(zyW > 0)
+out += '<w:tc><w:tcPr><w:tcW w:w="' + zyW + '" w:type="dxa"/>' + tcBorders(blank) +
+'<w:noWrap/>' + tcMarZero() + '<w:vAlign w:val="center"/></w:tcPr>' + zyParas + "</w:tc>";
+return out;
+}
+function nilTblBorders(){
+var b = "<w:tblBorders>";
+["top","left","bottom","right","insideH","insideV"].forEach(function(side){
+b += '<w:' + side + ' w:val="nil" w:sz="0" w:space="0" w:color="auto"/>';
+});
+return b + "</w:tblBorders>";
+}
+return {run:run, para:para, tcBorders:tcBorders, tcMarZero:tcMarZero,
+tblCellMarZero:tblCellMarZero, header:header, footer:footer,
+unitTcs:unitTcs, nilTblBorders:nilTblBorders};
+}
+function buildCopybookDocx(H, usable){
+var lay = cbLayoutData(), body = "";
+var segGapW = state.cbLayout === "half"? 260: 0;
+function widths(unitW){
+if(state.cbZyMode === "none") return {main:unitW, zy:0};
+var main = Math.round(unitW / UNIT_RATIO);
+return {main:main, zy:unitW - main};
+}
+function pts(w){
+var charPt = Math.max(14, Math.round(w.main / 20 * 0.62));
+var zyPt = w.zy? Math.max(5, Math.min(Math.round(charPt * 0.37),
+Math.floor((w.zy / 20 - 1.5) / 2))): 8;
+return {charPt:charPt, zyPt:zyPt};
+}
+function gapTc(w){
+return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + H.tcBorders(false) +
+'<w:noWrap/>' + H.tcMarZero() + '</w:tcPr>' + H.para("", "center", 0) + "</w:tc>";
+}
+if(isVertical()){
+var perBand = columnsPerBand(), gapW = Math.round(state.rowGap * 15);
+var unitW = Math.floor((usable - (perBand - 1) * gapW) / perBand);
+var w = widths(unitW), p = pts(w);
+for(var b = 0; b < lay.lines.length; b += perBand){
+if(b > 0) body += H.para(H.run("", 2), null, 0, Math.max(6, Math.round(state.rowGap * 0.75) + 8));
+var bandCols = lay.lines.slice(b, b + perBand), actual = bandCols.length;
+var tableW = actual * unitW + (actual - 1) * gapW;
+var grid = "<w:tblGrid>";
+for(var c = 0; c < actual; c++){
+grid += '<w:gridCol w:w="' + w.main + '"/>';
+if(w.zy) grid += '<w:gridCol w:w="' + w.zy + '"/>';
+if(c < actual - 1) grid += '<w:gridCol w:w="' + gapW + '"/>';
+}
+grid += "</w:tblGrid>";
+var flat = bandCols.map(function(line){
+var cells = [];
+line.forEach(function(seg){ seg.forEach(function(cell){ cells.push(cell);});});
+return cells;
+});
+var trs = "";
+for(var r = 0; r < lay.fullLen; r++){
+if(state.cbLayout === "half" && r === lay.segLen){
+var gtr = '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="200" w:hRule="atLeast"/></w:trPr>';
+for(var g = 0; g < actual; g++){
+gtr += H.unitTcs(null, w.main, w.zy, p.charPt, p.zyPt);
+if(g < actual - 1) gtr += gapTc(gapW);
+}
+trs += gtr + "</w:tr>";
+}
+var tr = '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="' + w.main + '" w:hRule="atLeast"/></w:trPr>';
+for(var c2 = 0; c2 < actual; c2++){
+tr += H.unitTcs(flat[actual - 1 - c2][r] || null, w.main, w.zy, p.charPt, p.zyPt);
+if(c2 < actual - 1) tr += gapTc(gapW);
+}
+trs += tr + "</w:tr>";
+}
+body += '<w:tbl><w:tblPr><w:tblW w:w="' + tableW + '" w:type="dxa"/><w:jc w:val="right"/>' +
+H.nilTblBorders() + '<w:tblLayout w:type="fixed"/>' + H.tblCellMarZero() +
+"</w:tblPr>" + grid + trs + "</w:tbl>";
+}
+}else{
+var unitW2 = Math.floor((usable - segGapW) / lay.fullLen);
+var w2 = widths(unitW2), p2 = pts(w2);
+lay.lines.forEach(function(line, li){
+if(li > 0) body += H.para(H.run("", 2), null, 0,
+Math.max(2, Math.round(state.rowGap * 0.75)));
+var grid = "<w:tblGrid>";
+line.forEach(function(seg, si){
+seg.forEach(function(){
+grid += '<w:gridCol w:w="' + w2.main + '"/>';
+if(w2.zy) grid += '<w:gridCol w:w="' + w2.zy + '"/>';
+});
+if(si < line.length - 1) grid += '<w:gridCol w:w="' + segGapW + '"/>';
+});
+grid += "</w:tblGrid>";
+var tr = '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="' + w2.main + '" w:hRule="atLeast"/></w:trPr>';
+line.forEach(function(seg, si){
+seg.forEach(function(cell){ tr += H.unitTcs(cell, w2.main, w2.zy, p2.charPt, p2.zyPt);});
+if(si < line.length - 1) tr += gapTc(segGapW);
+});
+tr += "</w:tr>";
+body += '<w:tbl><w:tblPr><w:tblW w:w="' + usable + '" w:type="dxa"/>' +
+H.nilTblBorders() + '<w:tblLayout w:type="fixed"/>' + H.tblCellMarZero() +
+"</w:tblPr>" + grid + tr + "</w:tbl>";
+});
+}
+return body;
+}
+function buildDocx(){
+var H = docxHelpers(), usable = 10400, body = H.header();
+if(isCopybook()){
+body += buildCopybookDocx(H, usable);
+body += H.footer();
+return docxPackage(body);
+}
+if(isVertical()){
+var cols = layoutColumns(), perBand = columnsPerBand();
+var gapW = Math.round(state.rowGap * 15);
+var unitW = Math.floor((usable - (perBand - 1) * gapW) / perBand);
+/* 注音欄 = 國字格一半（與預覽一致）；欄數多時 unitW 等比例縮小，國字與注音一起縮 */
+var mainW = Math.round(unitW / UNIT_RATIO), zyW = unitW - mainW;
+var charPt = Math.max(14, Math.round(mainW / 20 * 0.62));
+/* zyPt 上限由注音欄寬反推：符號+字距+聲調必須放得進欄寬，不換行、不被擠壓 */
+var zyPt = Math.max(5, Math.min(Math.round(charPt * 0.37),
+Math.floor((zyW / 20 - 1.5) / 2)));
+for(var b = 0; b < cols.length; b += perBand){
+if(b > 0) body += H.para(H.run("", 2), null, 0, Math.max(6, Math.round(state.rowGap * 0.75) + 8));
+var bandCols = cols.slice(b, b + perBand), actual = bandCols.length;
+var tableW = actual * unitW + (actual - 1) * gapW;
+var grid = "<w:tblGrid>";
+for(var p = 0; p < actual; p++){
+grid += '<w:gridCol w:w="' + mainW + '"/><w:gridCol w:w="' + zyW + '"/>';
+if(p < actual - 1) grid += '<w:gridCol w:w="' + gapW + '"/>';
+}
+grid += "</w:tblGrid>";
+var trs = "";
+for(var r = 0; r < state.perRow; r++){
+var tr = '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="' + mainW + '" w:hRule="atLeast"/></w:trPr>';
+for(var p2 = 0; p2 < actual; p2++){
+/* 表格由左而右，讀序第一欄（題目說明）放最右 → 反轉取欄 */
+var data = bandCols[actual - 1 - p2].cells[r] || null;
+tr += H.unitTcs(data, mainW, zyW, charPt, zyPt);
+if(p2 < actual - 1){
+tr += '<w:tc><w:tcPr><w:tcW w:w="' + gapW + '" w:type="dxa"/>' + H.tcBorders(false) +
+'<w:noWrap/>' + H.tcMarZero() + '</w:tcPr>' + H.para("", "center", 0) + "</w:tc>";
+}
+}
+trs += tr + "</w:tr>";
+}
+/* fixed layout 關閉自動調整欄寬；gridCol 與每格 tcW 一致，老師打開不需調欄寬 */
+body += '<w:tbl><w:tblPr><w:tblW w:w="' + tableW + '" w:type="dxa"/><w:jc w:val="right"/>' +
+H.nilTblBorders() + '<w:tblLayout w:type="fixed"/>' + H.tblCellMarZero() +
+"</w:tblPr>" + grid + trs + "</w:tbl>";
+}
+}else{
+var rows = layoutRows();
+var cellW = Math.floor(usable / state.perRow);
+var mainW2 = Math.round(cellW / UNIT_RATIO), zyW2 = cellW - mainW2;
+var charPt2 = Math.max(14, Math.round(mainW2 / 20 * 0.62));
+var zyPt2 = Math.max(5, Math.min(Math.round(charPt2 * 0.37),
+Math.floor((zyW2 / 20 - 1.5) / 2)));
+rows.forEach(function(row, ri){
+if(ri > 0){
+var gapPt = Math.round(state.rowGap * 0.75) + (row.paraStart? 10: 0);
+body += H.para(H.run("", 2), null, 0, Math.max(2, gapPt));
+}
+var grid = "<w:tblGrid>";
+for(var c = 0; c < state.perRow; c++)
+grid += '<w:gridCol w:w="' + mainW2 + '"/><w:gridCol w:w="' + zyW2 + '"/>';
+grid += "</w:tblGrid>";
+var tr = '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="' + mainW2 + '" w:hRule="atLeast"/></w:trPr>';
+for(var i = 0; i < state.perRow; i++)
+tr += H.unitTcs(row.cells[i] || null, mainW2, zyW2, charPt2, zyPt2);
+tr += "</w:tr>";
+body += '<w:tbl><w:tblPr><w:tblW w:w="' + usable + '" w:type="dxa"/>' +
+H.nilTblBorders() + '<w:tblLayout w:type="fixed"/>' + H.tblCellMarZero() +
+"</w:tblPr>" + grid + tr + "</w:tbl>";
+});
+}
+body += H.footer();
+return docxPackage(body);
+}
+function docxPackage(body){
+var documentXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' +
+body +
+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="680" w:right="680" w:bottom="680" w:left="680"/></w:sectPr>' +
+"</w:body></w:document>";
+var contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+'<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+'<Default Extension="xml" ContentType="application/xml"/>' +
+'<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
+"</Types>";
+var rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+'<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>' +
+"</Relationships>";
+return zipStore([
+{name:"[Content_Types].xml", data:contentTypes},
+{name:"_rels/.rels", data:rels},
+{name:"word/document.xml", data:documentXml}
+], "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
+}
+var CRC_TABLE = null;
+function crc32(bytes){
+if(!CRC_TABLE){
+CRC_TABLE = [];
+for(var n = 0; n < 256; n++){
+var c = n;
+for(var k = 0; k < 8; k++) c = (c & 1)? (0xEDB88320 ^ (c >>> 1)): (c >>> 1);
+CRC_TABLE[n] = c >>> 0;
+}
+}
+var crc = 0xFFFFFFFF;
+for(var i = 0; i < bytes.length; i++) crc = CRC_TABLE[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+return (crc ^ 0xFFFFFFFF) >>> 0;
+}
+function zipStore(files, mime){
+var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
+files.forEach(function(f){
+var nameBytes = enc.encode(f.name), data = enc.encode(f.data);
+var crc = crc32(data);
+var head = new DataView(new ArrayBuffer(30));
+head.setUint32(0, 0x04034b50, true); head.setUint16(4, 20, true);
+head.setUint16(6, 0x0800, true);
+head.setUint16(8, 0, true);
+head.setUint32(14, crc, true);
+head.setUint32(18, data.length, true); head.setUint32(22, data.length, true);
+head.setUint16(26, nameBytes.length, true);
+chunks.push(new Uint8Array(head.buffer), nameBytes, data);
+var cen = new DataView(new ArrayBuffer(46));
+cen.setUint32(0, 0x02014b50, true); cen.setUint16(4, 20, true); cen.setUint16(6, 20, true);
+cen.setUint16(8, 0x0800, true); cen.setUint16(10, 0, true);
+cen.setUint32(16, crc, true);
+cen.setUint32(20, data.length, true); cen.setUint32(24, data.length, true);
+cen.setUint16(28, nameBytes.length, true);
+cen.setUint32(42, offset, true);
+central.push(new Uint8Array(cen.buffer), nameBytes);
+offset += 30 + nameBytes.length + data.length;
+});
+var centralSize = central.reduce(function(s, c){ return s + c.length;}, 0);
+var end = new DataView(new ArrayBuffer(22));
+end.setUint32(0, 0x06054b50, true);
+end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+end.setUint32(12, centralSize, true); end.setUint32(16, offset, true);
+return new Blob(chunks.concat(central, [new Uint8Array(end.buffer)]), {type:mime});
+}
+
+/* ---------- 啟動 ---------- */
+syncControls();
+render();
+</script>
+</body>
+</html>
