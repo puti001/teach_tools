@@ -1689,7 +1689,7 @@ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
 function docxHelpers(){
 var fontName = state.font === "hei"? "Microsoft JhengHei"
 : state.font === "song"? "PMingLiU": "DFKai-SB";
-/* extra: {spacing:字距(twips,加在字後), position:上移(半點)}，供聲調留間隙並抬到右上角 */
+/* extra: {position:上移(半點)}，供聲調抬到最後一個符號的右上角 */
 function run(text, pt, color, bold, extra){
 if(!text) return "";
 extra = extra || {};
@@ -1701,8 +1701,10 @@ return '<w:r><w:rPr><w:rFonts w:ascii="' + fontName + '" w:eastAsia="' + fontNam
 '<w:sz w:val="' + pt * 2 + '"/><w:szCs w:val="' + pt * 2 + '"/>' +
 '</w:rPr><w:t xml:space="preserve">' + xmlEsc(text) + "</w:t></w:r>";
 }
-function para(content, align, spaceAfter, linePt, indentLeft){
-return '<w:p><w:pPr><w:spacing w:after="' + (spaceAfter || 0) + '"' +
+function para(content, align, spaceAfter, linePt, indentLeft, noBreak){
+/* noBreak: 關閉逐字換行（wordWrap=0），注音段落不被 Word 拆行擠壓 */
+return '<w:p><w:pPr>' + (noBreak? '<w:wordWrap w:val="0"/>': "") +
+'<w:spacing w:after="' + (spaceAfter || 0) + '"' +
 (linePt? ' w:line="' + Math.round(linePt * 20) + '" w:lineRule="exact"': "") + "/>" +
 (indentLeft? '<w:ind w:left="' + indentLeft + '"/>': "") +
 (align? '<w:jc w:val="' + align + '"/>': "") + "</w:pPr>" +
@@ -1717,14 +1719,38 @@ function tblCellMarZero(){
 return '<w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="0" w:type="dxa"/>' +
 '<w:bottom w:w="0" w:type="dxa"/><w:right w:w="0" w:type="dxa"/></w:tblCellMar>';
 }
-function tcBorders(single){
-var b = "<w:tcBorders>";
+function tcBordersSides(top, left, bottom, right){
+var on = {top:top, left:left, bottom:bottom, right:right}, b = "<w:tcBorders>";
 ["top","left","bottom","right"].forEach(function(side){
-b += single
+b += on[side]
 ? '<w:' + side + ' w:val="single" w:sz="8" w:space="0" w:color="5F6D75"/>'
 : '<w:' + side + ' w:val="nil" w:sz="0" w:space="0" w:color="auto"/>';
 });
 return b + "</w:tcBorders>";
+}
+function tcBorders(single){ return tcBordersSides(single, single, single, single);}
+/* 注音欄再分「符號欄＋聲調欄」兩個儲存格（55:45）：
+舊做法把符號與聲調放在同一段，縮排＋符號＋字距＋聲調超出欄寬時，
+Word 就把聲調換行擠到符號下方。分欄後每欄每行只有一個字，
+沒有換行點，聲調永遠留在符號右側；55:45 讓符號中心（縮排後）
+與聲調中心對齊預覽的 SYM_X／TONE_X。 */
+function zySplit(zyW){
+var sym = Math.round(zyW * 0.55);
+return {sym:sym, tone:zyW - sym};
+}
+function unitGrid(mainW, zyW){
+var g = '<w:gridCol w:w="' + mainW + '"/>';
+if(zyW > 0){
+var s = zySplit(zyW);
+g += '<w:gridCol w:w="' + s.sym + '"/><w:gridCol w:w="' + s.tone + '"/>';
+}
+return g;
+}
+/* zyPt 上限由欄寬反推：縮排（主格寬 5%）＋符號＋聲調＋安全邊距
+必須放得進注音欄，符號欄與聲調欄才都不溢出 */
+function zyPtFor(mainW, zyW, charPt){
+return Math.max(5, Math.min(Math.round(charPt * 0.37),
+Math.floor((zyW - mainW * 0.05 - 10) / 40)));
 }
 function header(){
 var body = para(run(currentTitle(), 20, null, true), "center", 60);
@@ -1755,7 +1781,11 @@ var out = '<w:tc><w:tcPr><w:tcW w:w="' + mainW + '" w:type="dxa"/>' + tcBorders(
 (data && data.kind === "copyModel"? '<w:shd w:val="clear" w:fill="EAF2FD"/>': "") +
 '<w:noWrap/>' + tcMarZero() + '<w:vAlign w:val="center"/></w:tcPr>' +
 para(content, "center", 0, charPt * 1.15) + "</w:tc>";
-var zyParas = "";
+/* 符號欄與聲調欄分開成兩個儲存格（見 zySplit）：聲調獨立一欄，
+Word 無法把它換行擠到符號下方。兩欄段落數與行高完全相同、
+同樣垂直置中，聲調段與最後一個符號段自然對齊，再上移至右上角；
+輕聲照舊在符號欄第一個符號正上方。 */
+var symParas = "", toneParas = "";
 if(data && data.kind!== "punct"){
 var rule2 = displayRule(data);
 if(rule2.showZy){
@@ -1763,33 +1793,43 @@ var zy = cellZy(data);
 if(zy){
 var p = splitZy(zy);
 var zyColor = rule2.zyRed? "D92323": null;
-/* 符號靠左固定縮排（與預覽 SYM_X 對齊），右側留聲調溝槽，不置中擠壓 */
+/* 符號靠左固定縮排（與預覽 SYM_X 對齊），不置中擠壓 */
 var indent = Math.round(mainW * 0.05);
 var linePt = zyPt * SYM_LINE;
 if(p.tone === "˙"){
 /* 輕聲獨立一行在符號正上方，行高固定不撐開列高 */
-zyParas += para(run("˙", zyPt, zyColor), "left", 0, zyPt, indent);
+symParas += para(run("˙", zyPt, zyColor), "left", 0, zyPt, indent, true);
 }
 p.syms.forEach(function(sym, si){
-var runs = run(sym, zyPt, zyColor);
-if(si === p.syms.length - 1 && p.tone && p.tone!== "˙"){
-/* 聲調與符號間加字距留間隙，並上移至右上角；zyPt 已依欄寬算好不溢出 */
-runs = run(sym, zyPt, zyColor, false,
-{spacing:Math.round(Math.max(1, zyPt * 0.18) * 20)}) +
-run(p.tone, zyPt, zyColor, false, {position:Math.round(zyPt * 0.7)});
-}
-zyParas += para(runs, "left", 0, linePt, indent);
+symParas += para(run(sym, zyPt, zyColor), "left", 0, linePt, indent, true);
+/* 聲調欄同行數佔位，最後一行放聲調並上移至符號右上角 */
+toneParas += (si === p.syms.length - 1 && p.tone && p.tone!== "˙")
+? para(run(p.tone, zyPt, zyColor, false, {position:Math.round(zyPt * 0.7)}),
+"left", 0, linePt, 0, true)
+: para("", "left", 0, linePt, 0, true);
 });
+if(!p.syms.length && p.tone && p.tone!== "˙")
+toneParas = para(run(p.tone, zyPt, zyColor, false,
+{position:Math.round(zyPt * 0.7)}), "left", 0, linePt, 0, true);
 }else if(isUnknown(data)){
-zyParas = para(run("？", zyPt, "D97706", true), "left", 0, zyPt * SYM_LINE,
-Math.round(mainW * 0.05));
+symParas = para(run("？", zyPt, "D97706", true), "left", 0, zyPt * SYM_LINE,
+Math.round(mainW * 0.05), true);
 }
 }
 }
-if(!zyParas) zyParas = para("", "left", 0, zyPt);
-if(zyW > 0)
-out += '<w:tc><w:tcPr><w:tcW w:w="' + zyW + '" w:type="dxa"/>' + tcBorders(blank) +
-'<w:noWrap/>' + tcMarZero() + '<w:vAlign w:val="center"/></w:tcPr>' + zyParas + "</w:tc>";
+if(!symParas) symParas = para("", "left", 0, zyPt, 0, true);
+if(!toneParas) toneParas = para("", "left", 0, zyPt, 0, true);
+if(zyW > 0){
+var zs = zySplit(zyW);
+/* 空格外框：符號欄畫左邊（與國字格的分隔線）、聲調欄畫右邊，
+兩欄之間不畫線，合起來仍是一個注音欄的外框 */
+out += '<w:tc><w:tcPr><w:tcW w:w="' + zs.sym + '" w:type="dxa"/>' +
+tcBordersSides(blank, blank, blank, false) +
+'<w:noWrap/>' + tcMarZero() + '<w:vAlign w:val="center"/></w:tcPr>' + symParas + "</w:tc>";
+out += '<w:tc><w:tcPr><w:tcW w:w="' + zs.tone + '" w:type="dxa"/>' +
+tcBordersSides(blank, false, blank, blank) +
+'<w:noWrap/>' + tcMarZero() + '<w:vAlign w:val="center"/></w:tcPr>' + toneParas + "</w:tc>";
+}
 return out;
 }
 function nilTblBorders(){
@@ -1801,7 +1841,8 @@ return b + "</w:tblBorders>";
 }
 return {run:run, para:para, tcBorders:tcBorders, tcMarZero:tcMarZero,
 tblCellMarZero:tblCellMarZero, header:header, footer:footer,
-unitTcs:unitTcs, nilTblBorders:nilTblBorders};
+unitTcs:unitTcs, unitGrid:unitGrid, zyPtFor:zyPtFor,
+nilTblBorders:nilTblBorders};
 }
 function buildCopybookDocx(H, usable){
 var lay = cbLayoutData(), body = "";
@@ -1813,8 +1854,7 @@ return {main:main, zy:unitW - main};
 }
 function pts(w){
 var charPt = Math.max(14, Math.round(w.main / 20 * 0.62));
-var zyPt = w.zy? Math.max(5, Math.min(Math.round(charPt * 0.37),
-Math.floor((w.zy / 20 - 1.5) / 2))): 8;
+var zyPt = w.zy? H.zyPtFor(w.main, w.zy, charPt): 8;
 return {charPt:charPt, zyPt:zyPt};
 }
 function gapTc(w){
@@ -1831,8 +1871,7 @@ var bandCols = lay.lines.slice(b, b + perBand), actual = bandCols.length;
 var tableW = actual * unitW + (actual - 1) * gapW;
 var grid = "<w:tblGrid>";
 for(var c = 0; c < actual; c++){
-grid += '<w:gridCol w:w="' + w.main + '"/>';
-if(w.zy) grid += '<w:gridCol w:w="' + w.zy + '"/>';
+grid += H.unitGrid(w.main, w.zy);
 if(c < actual - 1) grid += '<w:gridCol w:w="' + gapW + '"/>';
 }
 grid += "</w:tblGrid>";
@@ -1871,8 +1910,7 @@ Math.max(2, Math.round(state.rowGap * 0.75)));
 var grid = "<w:tblGrid>";
 line.forEach(function(seg, si){
 seg.forEach(function(){
-grid += '<w:gridCol w:w="' + w2.main + '"/>';
-if(w2.zy) grid += '<w:gridCol w:w="' + w2.zy + '"/>';
+grid += H.unitGrid(w2.main, w2.zy);
 });
 if(si < line.length - 1) grid += '<w:gridCol w:w="' + segGapW + '"/>';
 });
@@ -1904,16 +1942,15 @@ var unitW = Math.floor((usable - (perBand - 1) * gapW) / perBand);
 /* 注音欄 = 國字格一半（與預覽一致）；欄數多時 unitW 等比例縮小，國字與注音一起縮 */
 var mainW = Math.round(unitW / UNIT_RATIO), zyW = unitW - mainW;
 var charPt = Math.max(14, Math.round(mainW / 20 * 0.62));
-/* zyPt 上限由注音欄寬反推：符號+字距+聲調必須放得進欄寬，不換行、不被擠壓 */
-var zyPt = Math.max(5, Math.min(Math.round(charPt * 0.37),
-Math.floor((zyW / 20 - 1.5) / 2)));
+/* zyPt 上限由欄寬反推（含縮排，見 zyPtFor），符號欄與聲調欄都不溢出 */
+var zyPt = H.zyPtFor(mainW, zyW, charPt);
 for(var b = 0; b < cols.length; b += perBand){
 if(b > 0) body += H.para(H.run("", 2), null, 0, Math.max(6, Math.round(state.rowGap * 0.75) + 8));
 var bandCols = cols.slice(b, b + perBand), actual = bandCols.length;
 var tableW = actual * unitW + (actual - 1) * gapW;
 var grid = "<w:tblGrid>";
 for(var p = 0; p < actual; p++){
-grid += '<w:gridCol w:w="' + mainW + '"/><w:gridCol w:w="' + zyW + '"/>';
+grid += H.unitGrid(mainW, zyW);
 if(p < actual - 1) grid += '<w:gridCol w:w="' + gapW + '"/>';
 }
 grid += "</w:tblGrid>";
@@ -1941,8 +1978,7 @@ var rows = layoutRows();
 var cellW = Math.floor(usable / state.perRow);
 var mainW2 = Math.round(cellW / UNIT_RATIO), zyW2 = cellW - mainW2;
 var charPt2 = Math.max(14, Math.round(mainW2 / 20 * 0.62));
-var zyPt2 = Math.max(5, Math.min(Math.round(charPt2 * 0.37),
-Math.floor((zyW2 / 20 - 1.5) / 2)));
+var zyPt2 = H.zyPtFor(mainW2, zyW2, charPt2);
 rows.forEach(function(row, ri){
 if(ri > 0){
 var gapPt = Math.round(state.rowGap * 0.75) + (row.paraStart? 10: 0);
@@ -1950,7 +1986,7 @@ body += H.para(H.run("", 2), null, 0, Math.max(2, gapPt));
 }
 var grid = "<w:tblGrid>";
 for(var c = 0; c < state.perRow; c++)
-grid += '<w:gridCol w:w="' + mainW2 + '"/><w:gridCol w:w="' + zyW2 + '"/>';
+grid += H.unitGrid(mainW2, zyW2);
 grid += "</w:tblGrid>";
 var tr = '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="' + mainW2 + '" w:hRule="atLeast"/></w:trPr>';
 for(var i = 0; i < state.perRow; i++)
