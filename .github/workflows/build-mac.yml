@@ -3,7 +3,12 @@ on:
   push:
     branches:
       - '**'
+    paths:
+      - 'ZoomPen/**'
   pull_request:
+    paths:
+      - 'ZoomPen/**'
+  workflow_dispatch:
 
 jobs:
   build:
