@@ -107,6 +107,8 @@
   .pill:hover{border-color:#9ec9f2}
   .pill:active{transform:scale(.96)}
   .pill[aria-pressed="true"]{border-color:var(--blue); background:var(--blue); color:#fff; box-shadow:0 4px 14px rgba(21,101,192,.3)}
+  .pills.nums{gap:8px}
+  .pills.nums .pill{flex:1 1 42px; max-width:72px; padding:10px 0; text-align:center}
   .custom-row{margin-top:12px; display:none}
   .custom-row.show{display:block}
   .text-input{
@@ -132,6 +134,11 @@
   }
   .chip:hover{border-color:var(--amber); background:#fff3d6}
   .chip:active{transform:scale(.95)}
+  .chip[aria-pressed="true"]{
+    background:var(--amber); border-color:var(--amber-deep); color:#4e2c00;
+    box-shadow:0 4px 12px rgba(255,179,0,.5);
+  }
+  .chip[aria-pressed="true"]::before{content:"✓ "; font-weight:900}
 
   /* ---------- preview mock ---------- */
   .preview-panel{padding:16px}
@@ -181,10 +188,13 @@
     margin-top:6px; font-weight:900; text-align:center; color:var(--mock-ink);
     font-size:clamp(19px,4.6vw,27px); line-height:1.3; min-height:1.3em; padding:0 6px;
   }
-  .mock-char{position:relative; flex:1; min-height:0; display:grid; place-items:center; width:100%}
-  .mock-char .char-svg{height:208px; width:208px; flex:none; transition:transform .45s cubic-bezier(.34,1.4,.64,1), opacity .3s}
-  @media (max-width:979px){ .mock-char .char-svg{height:130px; width:130px} }
-  .mock-char .char-svg svg{width:100%; height:100%; overflow:visible}
+  .mock-char{position:relative; flex:1; min-height:0; display:flex; align-items:center; justify-content:center; width:100%}
+  .char-grid{display:flex; flex-wrap:wrap; justify-content:center; align-items:center; column-gap:6px; row-gap:4px; max-width:100%}
+  .char-unit{flex:none; width:180px; height:180px; transition:transform .45s cubic-bezier(.34,1.4,.64,1), opacity .3s}
+  .char-unit svg{width:100%; height:100%; overflow:visible}
+  .char-unit:nth-child(2n) .char-body{animation-delay:-.9s}
+  .char-unit:nth-child(3n) .char-body{animation-delay:-1.7s}
+  .char-unit:nth-child(2n) .svg-zzz{animation-delay:-1.2s}
   .mock .char-body{animation:breathe 3.2s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 92%}
   @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,1.045)}}
   .mock .svg-zzz{animation:zfloat 2.6s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%}
@@ -193,8 +203,9 @@
   .mock.awake .eyes-open{display:block}
   .mock.awake .eyes-closed{display:none}
   .mock.awake .sleep-only{display:none}
-  .mock.react-hide .char-svg{animation:none; transform:translateY(42%) scale(.94)}
-  .mock.react-ears .char-svg{animation:shake .45s ease-in-out 2}
+  .mock.react-hide .char-unit{animation:none; transform:translateY(34%) scale(.94)}
+  .mock.react-ears .char-unit{animation:shake .45s ease-in-out 2}
+  .mock.react-ears .char-unit:nth-child(2n){animation-delay:.08s}
   @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3.5deg)}75%{transform:rotate(3.5deg)}}
   .paws{display:none}
   .mock.react-ears .paws{display:block}
@@ -262,7 +273,7 @@
   footer a:hover{color:var(--blue-deep)}
   footer a:focus-visible{outline:3px solid var(--amber); outline-offset:2px; border-radius:4px}
   @media (prefers-reduced-motion:reduce){
-    .mock .char-body,.mock .svg-zzz,.mock-goals .goal.lit,.mock.react-ears .char-svg{animation:none !important}
+    .mock .char-body,.mock .svg-zzz,.mock-goals .goal.lit,.mock.react-ears .char-unit{animation:none !important}
     .confetti{display:none}
   }
 </style>
@@ -302,8 +313,8 @@
             <span class="mock-style" id="mock-style">可愛插畫</span>
           </div>
           <div class="mock-status" id="mock-status" aria-live="polite">準備好了嗎？</div>
-          <div class="mock-char">
-            <div class="char-svg" id="mock-char"></div>
+          <div class="mock-char" id="mock-char-wrap">
+            <div class="char-grid" id="mock-char"></div>
           </div>
           <div class="mock-goals" id="mock-goals" aria-hidden="true"></div>
           <div class="mock-vol" aria-hidden="true"><div class="mask" id="vol-mask"></div><div class="thresh"></div></div>
@@ -364,7 +375,7 @@ var STYLES = {
 };
 
 var state = {
-  character:"dino", characterCustom:"",
+  character:"dino", characterCustom:"", count:1,
   reaction:"eyes", reactionCustom:"",
   times:[10], customMinutes:"", reward:"", style:"cute",
   toolName:""
@@ -591,15 +602,24 @@ function getTimes(){
   if(c && list.indexOf(c)<0) list.push(c);
   return list.sort(function(a,b){return a-b;});
 }
-function reactionDesc(){
+function charPlural(){
   var c = charShort();
-  if(state.reaction==="eyes") return c + "睜開眼睛看著全班";
-  if(state.reaction==="hide") return c + "嚇一跳，躲起來只露出眼睛偷看全班";
-  if(state.reaction==="ears") return c + "摀住耳朵，皺著眉頭看著全班";
-  return trim(state.reactionCustom) || (c + "被吵醒，睜開眼睛看著全班");
+  return state.count > 1 ? c + "們" : c;
+}
+function charSubject(){
+  return state.count > 1 ? state.count + " 隻" + charShort() + "一起" : charShort();
+}
+function reactionDesc(){
+  var s = charSubject();
+  if(state.reaction==="eyes") return s + "睜開眼睛看著全班";
+  if(state.reaction==="hide") return s + "嚇一跳，躲起來只露出眼睛偷看全班";
+  if(state.reaction==="ears") return s + "摀住耳朵，皺著眉頭看著全班";
+  var custom = trim(state.reactionCustom);
+  if(custom) return custom + (state.count > 1 ? "（全部 " + state.count + " 隻一起有反應）" : "");
+  return s + "被吵醒，睜開眼睛看著全班";
 }
 function noisyLine(){
-  var c = charShort();
+  var c = charPlural();
   if(state.reaction==="hide") return "噓…" + c + "躲起來了！";
   if(state.reaction==="ears") return "噓…" + c + "摀住耳朵了！";
   if(state.reaction==="custom") return "噓…太吵了！";
@@ -612,30 +632,36 @@ function toolName(){ return trim(state.toolName) || autoToolName(); }
 function defaultMinutes(){ var t=getTimes(); return t.indexOf(10)>=0 ? 10 : t[0]; }
 
 function buildPrompt(){
-  var name = toolName(), c = charShort(), reward = trim(state.reward);
+  var name = toolName(), c = charShort(), cp = charPlural(), n = state.count, reward = trim(state.reward);
   var timesText = getTimes().map(function(t){ return t + " 分鐘"; }).join("／");
   var lines = [];
   lines.push("請做一個網頁工具「" + name + "」，給國小老師投影在教室用，幫全班安靜下來。原則：簡單、畫面大、吸引小朋友，不要做成儀表板。");
   lines.push("請做成單一 HTML 檔（所有 CSS 與 JavaScript 都寫在同一個檔案裡，不依賴外部檔案），我可以直接用瀏覽器開啟使用。");
   lines.push("");
   lines.push("【主角與場景】");
-  lines.push("- 主角：" + charDesc() + "。");
+  lines.push(n > 1
+    ? "- 主角：畫面中央有 " + n + " 隻" + c + "一起睡覺，每隻大小一致、整齊排列成陣列（例如一排 3 隻），不要互相遮擋。" + charDesc() + "。"
+    : "- 主角：" + charDesc() + "。");
   lines.push("- 場景由你（AI）依主角自行設計，要吸引小朋友，背景乾淨、不搶主角風采。");
   lines.push("- 畫面風格：" + STYLES[state.style].desc + "。");
   lines.push("");
   lines.push("【核心玩法】");
   lines.push("- 安靜要累積什麼由你（AI）依主角自行設計（例如星星、蛋、魚乾等與主角搭配的東西），共 10 個、逐個完成，要吸引小朋友。");
-  lines.push("- 畫面中央是大大隻的" + c + "，牠的下方整齊排著這 10 個累積目標，一開始都是暗的（還沒完成）狀態。");
+  lines.push(n > 1
+    ? "- 畫面中央整齊排列著 " + n + " 隻" + c + "一起睡覺，牠們的下方整齊排著這 10 個累積目標，一開始都是暗的（還沒完成）狀態。"
+    : "- 畫面中央是大大隻的" + c + "，牠的下方整齊排著這 10 個累積目標，一開始都是暗的（還沒完成）狀態。");
   lines.push("- 老師按「開始」後開啟麥克風偵測教室音量：全班安靜，進度就慢慢累積，每累積滿目標時間的十分之一，就完成一個累積目標，完成的那一個輕輕彈跳一下。");
   lines.push("- 太吵時：" + reactionDesc() + "，已完成的累積目標輕輕閃爍，進度暫停（不倒扣、不熄滅已完成的），畫面出現一句大字「" + noisyLine() + "」。");
-  lines.push("- 重新安靜滿 3 秒（畫面用 3 個小圓點倒數），" + c + "恢復睡覺的樣子，進度接著累積。");
-  lines.push("- 10 個累積目標全部完成：紙花掉落，" + c + "醒來開心揮手，大字顯示「" + doneLine() + "」"
+  lines.push("- 重新安靜滿 3 秒（畫面用 3 個小圓點倒數），" + cp + "恢復睡覺的樣子，進度接著累積。");
+  lines.push("- 10 個累積目標全部完成：紙花掉落，" + cp + "醒來開心揮手，大字顯示「" + doneLine() + "」"
     + (reward ? "，並在下方顯示完成獎勵「" + reward + "」" : "")
     + "，出現「再玩一次」按鈕。");
   lines.push("");
   lines.push("【畫面】");
-  lines.push("- 整頁就是一幅完整的場景畫面（場景由你依主角自行設計），" + c + "佔畫面中央最大面積，10 個累積目標排在牠下方，一眼就看得懂進度。");
-  lines.push("- 畫面上永遠只有一句大字狀態文案（例如「" + c + "睡得香甜，安靜累積中…」），字要大到教室後排看得清楚。");
+  lines.push(n > 1
+    ? "- 整頁就是一幅完整的場景畫面（場景由你依主角自行設計），" + n + " 隻" + c + "整齊排列成陣列、佔畫面中央最大面積，數量多時自動縮小，不要遮擋下方的 10 個累積目標與按鈕，一眼就看得懂進度。"
+    : "- 整頁就是一幅完整的場景畫面（場景由你依主角自行設計），" + c + "佔畫面中央最大面積，10 個累積目標排在牠下方，一眼就看得懂進度。");
+  lines.push("- 畫面上永遠只有一句大字狀態文案（例如「" + cp + "睡得香甜，安靜累積中…」），字要大到教室後排看得清楚。");
   lines.push("- 一條大音量條：綠→黃→紅漸層，上面有一條門檻線，讓小朋友看懂「聲音不要超過這條線」。");
   lines.push("- 不要統計、不要紀錄、不要多主題、不要一堆設定面板。畫面乾淨到小朋友一眼就懂。");
   lines.push("");
@@ -652,7 +678,7 @@ function buildPrompt(){
   lines.push("- 麥克風權限被拒或找不到裝置時，用白話中文說明怎麼辦，並引導改用試玩模式。");
   lines.push("- 手機和教室投影都能用，畫面不可溢出；角色與場景用原創 SVG 或 CSS 繪製，不要抄襲任何現有作品的角色與畫面。");
   lines.push("");
-  lines.push("完成後請實際測試：試玩模式安靜時累積目標逐個完成、拉到太吵時" + c + "出現反應且進度停住不倒扣、拉回安靜 3 秒後繼續、滿 10 秒紙花慶祝，並截圖證明。");
+  lines.push("完成後請實際測試：試玩模式安靜時累積目標逐個完成、拉到太吵時" + cp + "出現反應且進度停住不倒扣、拉回安靜 3 秒後繼續、滿 10 秒紙花慶祝，並截圖證明。");
   return lines.join("\n");
 }
 
@@ -693,18 +719,29 @@ function customRow(id, placeholder, note){
   fs.appendChild(customRow("character-custom", "例如：一隻住在雲朵上的小綿羊，抱著月亮抱枕睡覺",
     "用一句話描述你的主角，寫得越具體，AI 畫得越像你想的。"));
 })();
-/* 2 reaction */
+/* 2 count */
 (function(){
-  var fs = groupShell("2. 太吵的時候，主角怎麼反應？", "進度會暫停但不倒扣，用反應提醒全班安靜下來。");
+  var fs = groupShell("2. 主角有幾隻？", "1–10 隻一起睡覺；數量多時會自動縮小、整齊排成陣列。");
+  var row = el('<div class="pills nums"></div>');
+  for(var n=1; n<=10; n++){
+    var b = pillButton("count", String(n), String(n));
+    b.setAttribute("aria-label", "主角 " + n + " 隻");
+    row.appendChild(b);
+  }
+  fs.appendChild(row);
+})();
+/* 3 reaction */
+(function(){
+  var fs = groupShell("3. 太吵的時候，主角怎麼反應？", "進度會暫停但不倒扣，用反應提醒全班安靜下來。");
   var row = el('<div class="pills"></div>');
   Object.keys(REACTIONS).forEach(function(id){ row.appendChild(pillButton("reaction", id, REACTIONS[id].label)); });
   fs.appendChild(row);
   fs.appendChild(customRow("reaction-custom", "例如：翻個身用枕頭蓋住頭，露出尾巴搖來搖去",
     "描述太吵時主角的動作。"));
 })();
-/* 3 times */
+/* 4 times */
 (function(){
-  var fs = groupShell("3. 目標時間", "可以多選，會變成工具裡的時間按鈕；預設 10 分鐘。也可以再自訂一個。");
+  var fs = groupShell("4. 目標時間", "可以多選，會變成工具裡的時間按鈕；預設 10 分鐘。也可以再自訂一個。");
   var row = el('<div class="pills"></div>');
   [5,10,15].forEach(function(t){ row.appendChild(pillButton("times", String(t), t + " 分鐘")); });
   fs.appendChild(row);
@@ -713,21 +750,22 @@ function customRow(id, placeholder, note){
     + '<span class="unit">分鐘（1–60，選填）</span></div>'));
   fs.appendChild(el('<p class="field-note" id="times-note"></p>'));
 })();
-/* 4 reward */
+/* 5 reward */
 (function(){
-  var fs = groupShell("4. 完成獎勵（選填）", "集滿慶祝時顯示給全班看的一句話。點一個靈感自動填入，填好還可以再改；也可以完全自己打。不填就不顯示。");
+  var fs = groupShell("5. 完成獎勵（選填，可複選）", "集滿慶祝時顯示給全班看。靈感膠囊可以同時點選多個，會用「、」串起來自動填入下面，再點一次取消；填好還可以自由改字，也可以完全自己打。不填就不顯示。");
   var chips = el('<div class="chips"></div>');
   REWARD_IDEAS.forEach(function(r){
     var chip = document.createElement("button");
     chip.type = "button"; chip.className = "chip"; chip.dataset.reward = r; chip.textContent = r;
+    chip.setAttribute("aria-pressed", "false");
     chips.appendChild(chip);
   });
   fs.appendChild(chips);
-  fs.appendChild(el('<input class="text-input" id="reward" type="text" placeholder="點上面的靈感，或自己打一句獎勵" />'));
+  fs.appendChild(el('<input class="text-input" id="reward" type="text" placeholder="點上面的靈感（可複選），或自己打獎勵" />'));
 })();
-/* 5 style */
+/* 6 style */
 (function(){
-  var fs = groupShell("5. 畫面風格", "整體的顏色與氛圍。");
+  var fs = groupShell("6. 畫面風格", "整體的顏色與氛圍。");
   var grid = el('<div class="cards wide"></div>');
   Object.keys(STYLES).forEach(function(id){
     var dots = STYLES[id].dots.map(function(d){ return '<i style="background:'+d+'"></i>'; }).join("");
@@ -735,9 +773,9 @@ function customRow(id, placeholder, note){
   });
   fs.appendChild(grid);
 })();
-/* 6 tool name */
+/* 7 tool name */
 (function(){
-  var fs = groupShell("6. 工具名稱（選填）", "不填會依主角自動取一個。");
+  var fs = groupShell("7. 工具名稱（選填）", "不填會依主角自動取一個。");
   fs.appendChild(el('<input class="text-input" id="tool-name" type="text" />'));
 })();
 /* ================= preview demo ================= */
@@ -754,6 +792,23 @@ var mock = document.getElementById("mock"),
     confettiEl = document.getElementById("confetti");
 
 var demo = { phase:"idle", lit:0, timer:null };
+/* count -> [columns, rows, max unit size]; units shrink to fit the preview area */
+var CHAR_LAYOUT = {1:[1,1,208],2:[2,1,176],3:[3,1,156],4:[4,1,124],5:[3,2,118],
+  6:[3,2,118],7:[4,2,110],8:[4,2,110],9:[5,2,98],10:[5,2,98]};
+function fitChars(){
+  var wrap = document.getElementById("mock-char-wrap");
+  if(!wrap || !mockChar.firstChild) return;
+  var layout = CHAR_LAYOUT[state.count] || CHAR_LAYOUT[1];
+  var cols = layout[0], rows = layout[1], cap = layout[2];
+  var w = wrap.clientWidth, h = wrap.clientHeight;
+  if(!w || !h) return;
+  var size = Math.min(cap, Math.floor((w - (cols-1)*6) / cols), Math.floor((h - (rows-1)*4) / rows));
+  size = Math.max(36, size);
+  mockChar.style.maxWidth = (cols*size + (cols-1)*6) + "px";
+  Array.prototype.forEach.call(mockChar.children, function(u){
+    u.style.width = size + "px"; u.style.height = size + "px";
+  });
+}
 function clearDemoTimer(){ if(demo.timer){ clearInterval(demo.timer); demo.timer=null; } }
 function renderGoals(){
   mockGoals.innerHTML = "";
@@ -797,7 +852,7 @@ function tickDemo(){
 function runDemo(){
   demo.phase="running";
   mock.classList.remove("awake","react-hide","react-ears");
-  mockStatus.textContent = charShort() + "睡得香甜，安靜累積中…";
+  mockStatus.textContent = charPlural() + "睡得香甜，安靜累積中…";
   startBtn.textContent = "⏸ 暫停示範"; noisyBtn.hidden = false; setVol(24);
   clearDemoTimer(); demo.timer = setInterval(tickDemo, 750);
 }
@@ -842,8 +897,15 @@ function render(){
   document.querySelectorAll("[data-group]").forEach(function(btn){
     var g = btn.dataset.group, v = btn.dataset.value, on = false;
     if(g==="times") on = state.times.indexOf(Number(v)) >= 0;
+    else if(g==="count") on = state.count === Number(v);
     else on = state[g] === v;
     btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  var rewardSegments = trim(state.reward) ? state.reward.split(/[、,，]/) : [];
+  document.querySelectorAll("[data-reward]").forEach(function(chip){
+    var idea = chip.dataset.reward;
+    var on = rewardSegments.some(function(s){ return s.indexOf(idea) >= 0; });
+    chip.setAttribute("aria-pressed", on ? "true" : "false");
   });
   ["character","reaction"].forEach(function(g){
     document.getElementById(g+"-custom-row").classList.toggle("show", state[g]==="custom");
@@ -864,12 +926,16 @@ function render(){
     + (mock.classList.contains("react-hide") ? " react-hide" : "")
     + (mock.classList.contains("react-ears") ? " react-ears" : "");
   mockDeco.innerHTML = neutralDeco();
-  mockChar.innerHTML = charSVG(state.character);
+  var units = "";
+  for(var i=0; i<state.count; i++)
+    units += '<div class="char-unit"' + (i>0 ? ' aria-hidden="true"' : '') + '>' + charSVG(state.character) + '</div>';
+  mockChar.innerHTML = units;
+  fitChars();
   mockTitle.textContent = toolName();
   mockStyle.textContent = STYLES[state.style].label;
   renderGoals();
   if(demo.phase==="idle") mockStatus.textContent = "準備好了嗎？";
-  else if(demo.phase==="running") mockStatus.textContent = charShort() + "睡得香甜，安靜累積中…";
+  else if(demo.phase==="running") mockStatus.textContent = charPlural() + "睡得香甜，安靜累積中…";
   else if(demo.phase==="noisy") mockStatus.textContent = noisyLine();
   else if(demo.phase==="done") mockStatus.textContent = doneLine() + (trim(state.reward) ? " 獎勵：" + trim(state.reward) : "");
 
@@ -881,12 +947,16 @@ function render(){
 optionsEl.addEventListener("click", function(e){
   var chip = e.target.closest("[data-reward]");
   if(chip){
-    state.reward = chip.dataset.reward;
-    var rewardInput = document.getElementById("reward");
-    rewardInput.value = state.reward;
+    var idea = chip.dataset.reward;
+    var segments = trim(state.reward)
+      ? state.reward.split(/[、,，]/).map(trim).filter(Boolean) : [];
+    var found = -1;
+    segments.forEach(function(s, i){ if(found < 0 && s.indexOf(idea) >= 0) found = i; });
+    if(found >= 0) segments.splice(found, 1);
+    else segments.push(idea);
+    state.reward = segments.join("、");
+    document.getElementById("reward").value = state.reward;
     render();
-    rewardInput.focus({preventScroll:true});
-    rewardInput.setSelectionRange(rewardInput.value.length, rewardInput.value.length);
     return;
   }
   var btn = e.target.closest("[data-group]");
@@ -904,6 +974,8 @@ optionsEl.addEventListener("click", function(e){
     } else {
       state.times.push(t); state.times.sort(function(a,b){return a-b;});
     }
+  } else if(g==="count"){
+    state.count = Number(v);
   } else {
     state[g] = v;
     if(g==="character" || g==="reaction") resetDemo();
@@ -958,6 +1030,12 @@ function copyPrompt(btn){
   }
 }
 document.getElementById("copy-prompt").addEventListener("click", function(){ copyPrompt(this); });
+
+window.addEventListener("resize", fitChars);
+if(window.ResizeObserver){
+  new ResizeObserver(function(){ fitChars(); })
+    .observe(document.getElementById("mock-char-wrap"));
+}
 
 resetDemo();
 render();
