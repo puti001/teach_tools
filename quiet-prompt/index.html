@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>Puti-AI - 安靜工具提示詞產生器</title>
+<title>Puti-AI 班級安靜工具提示詞產生器</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
@@ -31,13 +31,15 @@
   button:focus-visible, input:focus-visible, textarea:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
   .wrap{max-width:1180px; margin:0 auto; padding:18px 16px 8px}
 
-  /* ---------- intro + steps ---------- */
-  .intro{max-width:760px}
-  .intro h1{font-size:clamp(26px,5.4vw,38px); font-weight:900; line-height:1.25; margin:4px 0 8px; letter-spacing:.01em}
-  .intro h1 .hl{color:var(--blue); position:relative; white-space:nowrap}
-  .intro h1 .hl::after{content:""; position:absolute; left:0; right:0; bottom:2px; height:.34em; background:#ffe082; z-index:-1; border-radius:4px}
-  .intro p{margin:0; font-size:16.5px; line-height:1.7; color:var(--ink-soft)}
-  .steps{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 22px; padding:0; list-style:none}
+  /* ---------- page title + steps ---------- */
+  .page-title{
+    font-size:clamp(30px,6.4vw,50px); font-weight:900; line-height:1.22;
+    margin:10px 0 6px; letter-spacing:.01em; color:var(--blue-deep);
+  }
+  .page-title .nowrap{white-space:nowrap}
+  .page-title .hl{color:var(--blue); position:relative; white-space:nowrap}
+  .page-title .hl::after{content:""; position:absolute; left:0; right:0; bottom:3px; height:.3em; background:#ffe082; z-index:-1; border-radius:4px}
+  .steps{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 22px; padding:0; list-style:none}
   .steps li{
     display:flex; align-items:center; gap:9px; background:var(--card); border:1.5px solid var(--line);
     border-radius:999px; padding:7px 16px 7px 8px; font-weight:700; font-size:15.5px; box-shadow:var(--shadow);
@@ -175,8 +177,6 @@
   .mock-title{font-weight:900; font-size:15px; color:var(--mock-ink); background:rgba(255,255,255,.55);
     padding:3px 12px; border-radius:999px; max-width:72%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .mock-style{font-size:12px; font-weight:700; color:var(--mock-ink); background:rgba(255,255,255,.55); padding:3px 10px; border-radius:999px; white-space:nowrap}
-  .brand-line{display:inline-block; font-weight:900; font-size:14.5px; color:var(--blue-deep);
-    background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:5px 14px; box-shadow:var(--shadow)}
   .mock-status{
     margin-top:6px; font-weight:900; text-align:center; color:var(--mock-ink);
     font-size:clamp(19px,4.6vw,27px); line-height:1.3; min-height:1.3em; padding:0 6px;
@@ -258,6 +258,9 @@
 
   footer{max-width:1180px; margin:0 auto; padding:26px 20px 30px; text-align:center;
     font-size:13px; line-height:1.8; color:var(--ink-soft)}
+  footer a{color:var(--blue); font-weight:900; text-decoration:underline; text-underline-offset:3px; padding:4px 2px}
+  footer a:hover{color:var(--blue-deep)}
+  footer a:focus-visible{outline:3px solid var(--amber); outline-offset:2px; border-radius:4px}
   @media (prefers-reduced-motion:reduce){
     .mock .char-body,.mock .svg-zzz,.mock-goals .goal.lit,.mock.react-ears .char-svg{animation:none !important}
     .confetti{display:none}
@@ -266,10 +269,8 @@
 </head>
 <body>
 <div class="wrap">
-  <header class="intro">
-    <span class="brand-line">Puti-AI - 安靜工具提示詞產生器</span>
-    <h1>客製你的教室<span class="hl">安靜工具</span>，<br />提示詞自動寫好給你</h1>
-    <p>不用自己想提示詞：點一點選主角和玩法（場景、安靜要累積什麼，都交給 AI 依主角設計），預覽馬上跟著變，最後複製提示詞，貼給你的 AI，任何 AI 都可以，它就會幫你把專屬的安靜工具做出來。什麼都不改也可以直接複製。</p>
+  <header>
+    <h1 class="page-title"><span class="nowrap">Puti-AI</span> <span class="hl">班級安靜工具</span><span class="nowrap">提示詞產生器</span></h1>
     <ol class="steps">
       <li><span class="n">1</span>客製你的安靜工具</li>
       <li><span class="n">2</span>看預覽</li>
@@ -333,7 +334,7 @@
 </div>
 
 <footer>
-  屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為
+  屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為 ｜ <a href="https://padlet.com/clongwh/puti_ai_tools" target="_blank" rel="noopener">更多 Puti-AI 教學工具</a>
 </footer>
 
 <script>
