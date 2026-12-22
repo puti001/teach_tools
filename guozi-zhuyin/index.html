@@ -79,6 +79,7 @@ border-radius:999px;padding:8px 13px;font-size:14.5px;font-weight:600;cursor:poi
 .stagebar .stat{background:#fff;border:1px solid var(--line);border-radius:999px;
 padding:6px 13px;font-size:13.5px;color:var(--muted)}
 .stagebar .stat b{color:var(--ink)}
+.stagebar .stat.hot{background:var(--amber-soft);border-color:#f2d492;color:#92400e;font-weight:700}
 .paper-wrap{display:flex;justify-content:center}
 .paper{background:#fff;width:min(820px,100%);border-radius:6px;
 box-shadow:0 10px 34px rgba(13,71,161,.16),0 2px 8px rgba(13,71,161,.10);
@@ -211,7 +212,7 @@ body{background:#fff;padding:0}
 <section class="sec">
 <h2><span class="no">1</span>輸入考題文字</h2>
 <textarea id="inputText" aria-label="考題文字" placeholder="貼上整段課文或考題文字，每按一次 Enter 就是新的一段……"></textarea>
-<p class="hint">最簡單：輸入全文後，直接點右側預覽——<b>點國字，國字挖空</b>（給注音、寫國字）；<b>點注音，注音挖空</b>（給國字、寫注音）；再點一次就復原。也可以在文字裡標記：<code>[圖畫書]</code>＝挖國字、<code>{白}</code>＝挖注音。若預覽看不到注音，先勾下方「一般內文注音」。多音字可寫 <code>行(ㄒㄧㄥˊ)走</code> 指定注音。</p>
+<p class="hint">最簡單：輸入全文後，直接點右側預覽——<b>點國字，國字挖空</b>（給注音、寫國字）；<b>點注音，注音挖空</b>（給國字、寫注音）；再點一次就復原。也可以在文字裡標記：<code>[圖畫書]</code>＝挖國字、<code>{白}</code>＝挖注音。每次開啟都會自動回到挖空格模式並顯示內文注音，不用打符號。多音字可寫 <code>行(ㄒㄧㄥˊ)走</code> 指定注音。</p>
 <div class="btnrow">
 <button class="btn" id="btnSample" type="button">載入範例</button>
 <button class="btn warn" id="btnClear" type="button">清空</button>
@@ -543,7 +544,11 @@ if(o.overrides) out.overrides = o.overrides;
 if(out.font === "imported") out.font = "kai";
 if(out.direction!== "vertical" && out.direction!== "horizontal") out.direction = "vertical";
 if(["plain","cross","tian"].indexOf(out.gridStyle) < 0) out.gridStyle = "plain";
-if(out.clickMode!== "zy") out.clickMode = "blank";
+/* 點選挖空是招牌功能：每次開啟都回到「挖空格」＋顯示一般內文注音，
+   不讓上次留下的「改注音」模式或關閉注音，讓挖空看起來像消失了。
+   「改注音」只在這次開啟內有效；注音也可隨時再取消勾選。 */
+out.clickMode = "blank";
+out.showBodyZy = true;
 if(out.mode!== "copybook") out.mode = "exam";
 if(out.cbLayout!== "full") out.cbLayout = "half";
 if(["blank","print","none"].indexOf(out.cbZyMode) < 0) out.cbZyMode = "blank";
@@ -1001,6 +1006,7 @@ $("statRowsLab").textContent = isVertical()? "欄": "行";
 $("statMode").textContent = "生字簿・" + (state.cbLayout === "half"? "一字半行": "一字一行") +
 "・" + (isVertical()? "直書": "橫書");
 $("statHint").textContent = "點範字可補注音";
+$("statHint").classList.remove("hot");
 $("printBarText").innerHTML = "<b>列印預覽（A4 直式・生字簿・" +
 (isVertical()? "直書由右而左": "橫書由左而右") + "・" +
 (state.cbLayout === "half"? "一字半行": "一字一行") +
@@ -1074,8 +1080,9 @@ $("statBlanks").textContent = totalBlanks;
 $("statRows").textContent = totalUnits;
 $("statRowsLab").textContent = isVertical()? "欄": "行";
 $("statMode").textContent = (state.answer? "答案卷": "學生卷") + "・" + (isVertical()? "直書": "橫書");
-$("statHint").textContent = state.clickMode === "zy"? "點字改注音"
+$("statHint").textContent = state.clickMode === "zy"? "改注音中：點字修正注音（挖空請切回左側「挖空格」）"
 : "點國字挖國字・點注音挖注音，再點復原";
+$("statHint").classList.toggle("hot", state.clickMode!== "zy");
 $("printBarText").innerHTML = "<b>列印預覽（A4 直式・" +
 (isVertical()? "直書由右而左": "橫書由左而右") + "・" + (state.answer? "答案卷": "學生卷") +
 "）</b>　用瀏覽器選單的「列印」，或按 Ctrl／⌘ + P，即可列印或另存 PDF；控制面板不會印出來。";
@@ -1287,6 +1294,8 @@ document.querySelectorAll("#clickModes .mode").forEach(function(b){
 b.addEventListener("click", function(){
 state.clickMode = b.dataset.click;
 syncVals(); render();
+toast(state.clickMode === "zy"? "改注音：點預覽的字修正注音"
+: "挖空格：點國字挖國字、點注音挖注音，再點復原");
 });
 });
 document.querySelectorAll("#dirs .mode").forEach(function(b){
