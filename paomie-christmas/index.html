@@ -553,10 +553,10 @@
         <div class="share-btns">
           <a class="share-btn line" id="lineShare" href="#" target="_blank" rel="noopener">傳到 LINE</a>
           <button class="share-btn fb" id="fbShare" type="button">複製貼到 Facebook</button>
-          <button class="share-btn copy" id="copyShare" type="button">複製祝福文字＋祝福碼</button>
+          <button class="share-btn copy" id="copyShare" type="button">複製祝福文字＋連結</button>
         </div>
         <p class="copied-note" id="copiedNote" aria-live="polite"></p>
-        <p class="hint">對方打開遊戲後貼上祝福碼，就會先看到「你幫他點亮的」平安夜，再自己玩一次。祝福只編碼在文字裡，不用登入、不存個資。</p>
+        <p class="hint">對方點連結打開，就會先看到「你幫他點亮的」平安夜，再自己玩一次。祝福只放在連結裡，不用登入、不存個資。</p>
       </div>
 
       <p class="fan-home">🐑 想看看泡咩平常的樣子？牠的家在這裡：<a href="https://www.facebook.com/paomie.today" target="_blank" rel="noopener">泡咩｜今天先這樣</a></p>
@@ -1230,14 +1230,16 @@
   $("makeShareBtn").addEventListener("click", function () {
     var from = $("fromName").value.trim().slice(0, 12) || "泡咩的朋友";
     var msg = blessMsg.value.trim().slice(0, 60) || DEFAULT_MSG[who];
-    var code = encodeBlessing({ f: from, t: who, m: msg });
     var suffix = "?from=" + encodeURIComponent(from) + "&to=" + encodeURIComponent(who) + "&msg=" + encodeURIComponent(msg);
+    var base = /^https?:$/.test(window.location.protocol)
+      ? window.location.origin + window.location.pathname
+      : "https://puti001.github.io/teach_tools/paomie-christmas/";
+    var directUrl = base + suffix;
     shareTextValue =
       "🎄 " + from + " 幫你點亮了泡咩的平安夜！\n" +
       "給" + who + "：「" + msg + "」\n" +
       "平安夜，不用很平安。暖一點，就好。\n" +
-      "打開《泡咩的平安夜》小遊戲，貼上祝福碼就能看到專屬祝福，再自己玩一次：\n" + code + "\n" +
-      "（也可以把這串接在遊戲網址後面：" + suffix + "）\n" +
+      "點這個連結就能看到專屬祝福，再自己玩一次：\n" + directUrl + "\n" +
       "🐑 泡咩的家：泡咩｜今天先這樣 https://www.facebook.com/paomie.today";
     $("cardTo").textContent = "給" + who + "的平安夜";
     $("cardMsg").textContent = "「" + msg + "」";
