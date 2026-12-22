@@ -161,7 +161,11 @@
     .mock-inner{padding:9px 10px 10px}
     .mock-status{font-size:19px; margin-top:3px}
     .mock-goals .goal{width:21px; height:21px}
-    .mock-vol{height:13px; margin-top:6px}
+    .mock-style{display:none}
+    .mock-countdown{font-size:23px; padding:5px 12px}
+    .mock-vol-row{margin-top:6px; width:96%}
+    .mock-vol{height:13px}
+    .mock-db{min-width:74px; font-size:17px; padding:3px 8px}
     .mock-controls{margin-top:8px}
     .mock-btn{padding:8px 24px; min-height:42px; font-size:15.5px}
     .mock-btn.noisy{padding:7px 14px; font-size:14px}
@@ -182,8 +186,18 @@
   .mock-inner{position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; padding:12px 14px 12px}
   .mock-top{width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px}
   .mock-title{font-weight:900; font-size:15px; color:var(--mock-ink); background:rgba(255,255,255,.55);
-    padding:3px 12px; border-radius:999px; max-width:72%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .mock-style{font-size:12px; font-weight:700; color:var(--mock-ink); background:rgba(255,255,255,.55); padding:3px 10px; border-radius:999px; white-space:nowrap}
+    padding:3px 12px; border-radius:999px; flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mock-countdown{
+    flex:none; display:flex; align-items:baseline; gap:7px;
+    font-weight:900; font-size:clamp(24px,4.5vw,34px); line-height:1; letter-spacing:.03em;
+    font-variant-numeric:tabular-nums; color:var(--blue-deep);
+    background:rgba(255,255,255,.8); border:2px solid rgba(13,71,161,.28);
+    padding:6px 16px; border-radius:999px; box-shadow:0 3px 10px rgba(13,71,161,.14);
+    transition:color .2s, border-color .2s, background .2s;
+  }
+  .mock-countdown .cd-label{font-size:11.5px; font-weight:700; letter-spacing:.12em; color:var(--ink-soft); white-space:nowrap}
+  .mock.awake .mock-countdown{color:var(--amber-deep); border-color:var(--amber); background:#fff8ec}
+  .mock-style{flex:none; font-size:12px; font-weight:700; color:var(--mock-ink); background:rgba(255,255,255,.55); padding:3px 10px; border-radius:999px; white-space:nowrap}
   .mock-status{
     margin-top:6px; font-weight:900; text-align:center; color:var(--mock-ink);
     font-size:clamp(19px,4.6vw,27px); line-height:1.3; min-height:1.3em; padding:0 6px;
@@ -228,8 +242,17 @@
     animation:pop .5s cubic-bezier(.34,1.8,.64,1);
   }
   @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
-  .mock-vol{width:min(420px,88%); height:16px; border-radius:999px; margin-top:9px; position:relative;
+  .mock-vol-row{display:flex; align-items:center; gap:10px; width:min(520px,94%); margin-top:9px}
+  .mock-vol{flex:1; min-width:0; height:16px; border-radius:999px; position:relative;
     background:linear-gradient(90deg,#43c465 0%,#ffd54f 62%,#ef5350 100%); border:1.5px solid rgba(23,58,94,.25); overflow:hidden}
+  .mock-db{
+    flex:none; min-width:86px; text-align:center; font-weight:900; font-size:19px; line-height:1.25;
+    font-variant-numeric:tabular-nums; color:var(--mock-ink);
+    background:rgba(255,255,255,.78); border:1.5px solid rgba(23,58,94,.22);
+    padding:4px 10px; border-radius:999px; transition:color .15s, background .15s, border-color .15s;
+  }
+  .mock-db small{font-size:12px; font-weight:700; opacity:.75; margin-left:2px}
+  .mock-db.loud{color:#c62828; background:#ffebee; border-color:#ef5350}
   .mock-vol .mask{position:absolute; top:0; bottom:0; right:0; background:rgba(235,242,250,.82); width:82%; transition:width .35s}
   .mock-vol .thresh{position:absolute; top:-2px; bottom:-2px; left:68%; width:3px; background:#173a5e; border-radius:2px; z-index:2}
   .mock-controls{display:flex; gap:10px; align-items:center; margin-top:11px; flex-wrap:wrap; justify-content:center}
@@ -310,6 +333,7 @@
         <div class="mock-inner">
           <div class="mock-top">
             <span class="mock-title" id="mock-title">小恐龍的安靜午睡</span>
+            <span class="mock-countdown" id="mock-countdown" role="timer" aria-label="剩餘時間倒計時"><span class="cd-label" id="mock-cd-label">剩餘</span><span id="mock-cd-time">10:00</span></span>
             <span class="mock-style" id="mock-style">可愛插畫</span>
           </div>
           <div class="mock-status" id="mock-status" aria-live="polite">準備好了嗎？</div>
@@ -317,7 +341,10 @@
             <div class="char-grid" id="mock-char"></div>
           </div>
           <div class="mock-goals" id="mock-goals" aria-hidden="true"></div>
-          <div class="mock-vol" aria-hidden="true"><div class="mask" id="vol-mask"></div><div class="thresh"></div></div>
+          <div class="mock-vol-row">
+            <div class="mock-vol" aria-hidden="true"><div class="mask" id="vol-mask"></div><div class="thresh"></div></div>
+            <span class="mock-db" id="mock-db" aria-label="目前音量分貝"><span id="mock-db-num">42</span><small>dB</small></span>
+          </div>
           <div class="mock-controls">
             <button type="button" class="mock-btn" id="mock-start">▶ 開始示範</button>
             <button type="button" class="mock-btn noisy" id="mock-noisy" hidden>🔊 模擬太吵</button>
@@ -325,7 +352,7 @@
         </div>
         <div class="confetti" id="confetti" aria-hidden="true"></div>
       </div>
-      <p class="preview-note">按「開始示範」可以先玩一次：安靜時進度點逐個亮起（實際累積什麼由 AI 依主角設計），按「模擬太吵」看主角的反應。真正生成的工具會用<b>麥克風偵測教室音量</b>，投影給全班看。</p>
+      <p class="preview-note">按「開始示範」可以先玩一次：上方<b>大字倒計時</b>會自動倒數（示範加速呈現，太吵時跟著暫停），音量條旁的<b>分貝數字</b>即時變化、太吵時衝高變紅，安靜時進度點逐個亮起（實際累積什麼由 AI 依主角設計），按「模擬太吵」看主角的反應。真正生成的工具會用<b>麥克風偵測教室音量</b>，投影給全班看。</p>
     </section>
 
     <!-- ===== prompt ===== -->
@@ -651,8 +678,9 @@ function buildPrompt(){
     ? "- 畫面中央整齊排列著 " + n + " 隻" + c + "一起睡覺，牠們的下方整齊排著這 10 個累積目標，一開始都是暗的（還沒完成）狀態。"
     : "- 畫面中央是大大隻的" + c + "，牠的下方整齊排著這 10 個累積目標，一開始都是暗的（還沒完成）狀態。");
   lines.push("- 老師按「開始」後開啟麥克風偵測教室音量：全班安靜，進度就慢慢累積，每累積滿目標時間的十分之一，就完成一個累積目標，完成的那一個輕輕彈跳一下。");
-  lines.push("- 太吵時：" + reactionDesc() + "，已完成的累積目標輕輕閃爍，進度暫停（不倒扣、不熄滅已完成的），畫面出現一句大字「" + noisyLine() + "」。");
-  lines.push("- 重新安靜滿 3 秒（畫面用 3 個小圓點倒數），" + cp + "恢復睡覺的樣子，進度接著累積。");
+  lines.push("- 畫面要有大字倒計時（mm:ss 格式，例如 09:58）：按「開始」後自動倒數剩餘時間，讓小朋友看得懂還剩多久；安靜累積模式下，太吵造成進度暫停時，倒計時也跟著暫停（凍結不動、不倒退），重新安靜恢復累積後，倒計時接著往下倒數；老師按「暫停」時倒計時也暫停；全部完成時倒計時歸零（00:00）。");
+  lines.push("- 太吵時：" + reactionDesc() + "，已完成的累積目標輕輕閃爍，進度與倒計時都暫停（不倒扣、不熄滅已完成的），畫面出現一句大字「" + noisyLine() + "」。");
+  lines.push("- 重新安靜滿 3 秒（畫面用 3 個小圓點倒數），" + cp + "恢復睡覺的樣子，進度與倒計時接著累積、倒數。");
   lines.push("- 10 個累積目標全部完成：紙花掉落，" + cp + "醒來開心揮手，大字顯示「" + doneLine() + "」"
     + (reward ? "，並在下方顯示完成獎勵「" + reward + "」" : "")
     + "，出現「再玩一次」按鈕。");
@@ -662,13 +690,14 @@ function buildPrompt(){
     ? "- 整頁就是一幅完整的場景畫面（場景由你依主角自行設計），" + n + " 隻" + c + "整齊排列成陣列、佔畫面中央最大面積，數量多時自動縮小，不要遮擋下方的 10 個累積目標與按鈕，一眼就看得懂進度。"
     : "- 整頁就是一幅完整的場景畫面（場景由你依主角自行設計），" + c + "佔畫面中央最大面積，10 個累積目標排在牠下方，一眼就看得懂進度。");
   lines.push("- 畫面上永遠只有一句大字狀態文案（例如「" + cp + "睡得香甜，安靜累積中…」），字要大到教室後排看得清楚。");
-  lines.push("- 一條大音量條：綠→黃→紅漸層，上面有一條門檻線，讓小朋友看懂「聲音不要超過這條線」。");
+  lines.push("- 大字倒計時放在畫面上方中央等醒目位置，字要大、數字寬度固定不要跳來跳去，教室後排也看得清楚還剩多久。");
+  lines.push("- 一條大音量條：綠→黃→紅漸層，上面有一條門檻線，讓小朋友看懂「聲音不要超過這條線」；音量條旁邊即時顯示分貝數字（例如「46 dB」），以相對音量估算即可、不必是精密量測值，數字要隨聲音大小即時變化（安靜時低、吵時高），超過門檻太吵時數字變紅（可加粗提醒），回到安靜後恢復正常顏色。");
   lines.push("- 不要統計、不要紀錄、不要多主題、不要一堆設定面板。畫面乾淨到小朋友一眼就懂。");
   lines.push("");
   lines.push("【控制（全部在底部，一排就好）】");
   lines.push("- 一個大大的「開始／暫停」按鈕。");
   lines.push("- 目標時間按鈕：" + timesText + "，預設 " + defaultMinutes() + " 分鐘。");
-  lines.push("- 「試玩」按鈕：不用麥克風，用一條模擬音量滑桿，10 秒就能完整體驗從開始到完成，方便老師課前測試。");
+  lines.push("- 「試玩」按鈕：不用麥克風，用一條模擬音量滑桿，10 秒就能完整體驗從開始到完成，方便老師課前測試；試玩時大字倒計時也要同步倒數（加速呈現、完成時歸零，模擬太吵暫停時倒計時也暫停），分貝數字隨模擬音量滑桿即時變化、太吵時變紅。");
   lines.push("- 靈敏度滑桿藏在一個小齒輪裡，點開才出現，預設中間值；教室很安靜卻常暫停時往左調。");
   lines.push("- 右上角一個小小的全螢幕按鈕。");
   lines.push("");
@@ -678,7 +707,7 @@ function buildPrompt(){
   lines.push("- 麥克風權限被拒或找不到裝置時，用白話中文說明怎麼辦，並引導改用試玩模式。");
   lines.push("- 手機和教室投影都能用，畫面不可溢出；角色與場景用原創 SVG 或 CSS 繪製，不要抄襲任何現有作品的角色與畫面。");
   lines.push("");
-  lines.push("完成後請實際測試：試玩模式安靜時累積目標逐個完成、拉到太吵時" + cp + "出現反應且進度停住不倒扣、拉回安靜 3 秒後繼續、滿 10 秒紙花慶祝，並截圖證明。");
+  lines.push("完成後請實際測試：試玩模式安靜時累積目標逐個完成且大字倒計時自動倒數、音量條旁分貝數字隨音量即時變化、拉到太吵時" + cp + "出現反應且進度與倒計時都停住不倒扣、分貝數字衝高變紅、拉回安靜 3 秒後進度與倒計時接續、分貝數字恢復正常顏色、滿 10 秒倒計時歸零並紙花慶祝，並截圖證明。");
   return lines.join("\n");
 }
 
@@ -787,11 +816,16 @@ var mock = document.getElementById("mock"),
     mockStyle = document.getElementById("mock-style"),
     mockDeco = document.getElementById("mock-deco"),
     volMask = document.getElementById("vol-mask"),
+    mockDb = document.getElementById("mock-db"),
+    mockDbNum = document.getElementById("mock-db-num"),
+    mockCdTime = document.getElementById("mock-cd-time"),
+    mockCdLabel = document.getElementById("mock-cd-label"),
     startBtn = document.getElementById("mock-start"),
     noisyBtn = document.getElementById("mock-noisy"),
     confettiEl = document.getElementById("confetti");
 
-var demo = { phase:"idle", lit:0, timer:null };
+var DEMO_TOTAL = 7500; /* ms of quiet to finish the preview demo (accelerated) */
+var demo = { phase:"idle", lit:0, elapsed:0, timer:null, volTimer:null };
 /* count -> [columns, rows, max unit size]; units shrink to fit the preview area */
 var CHAR_LAYOUT = {1:[1,1,208],2:[2,1,176],3:[3,1,156],4:[4,1,124],5:[3,2,118],
   6:[3,2,118],7:[4,2,110],8:[4,2,110],9:[5,2,98],10:[5,2,98]};
@@ -810,6 +844,17 @@ function fitChars(){
   });
 }
 function clearDemoTimer(){ if(demo.timer){ clearInterval(demo.timer); demo.timer=null; } }
+function clearVolTimer(){ if(demo.volTimer){ clearInterval(demo.volTimer); demo.volTimer=null; } }
+function pad2(n){ return (n<10 ? "0" : "") + n; }
+function updateCountdown(){
+  var totalSec = defaultMinutes() * 60;
+  var remain = demo.phase==="done" ? 0
+    : Math.max(0, Math.ceil(totalSec * (1 - demo.elapsed / DEMO_TOTAL)));
+  mockCdTime.textContent = pad2(Math.floor(remain/60)) + ":" + pad2(remain%60);
+  mockCdLabel.textContent =
+    (demo.phase==="noisy" || demo.phase==="recovering" || demo.phase==="paused") ? "已暫停"
+    : demo.phase==="done" ? "完成" : "剩餘";
+}
 function renderGoals(){
   mockGoals.innerHTML = "";
   for(var i=0;i<10;i++){
@@ -818,20 +863,35 @@ function renderGoals(){
     mockGoals.appendChild(g);
   }
 }
-function setVol(pct){ volMask.style.width = (100-pct) + "%"; }
+function setVol(pct){
+  volMask.style.width = (100-pct) + "%";
+  /* relative-volume estimate: quiet room ~40s dB, over the 68% threshold ~75+ dB */
+  mockDbNum.textContent = Math.round(30 + pct * 0.65);
+  mockDb.classList.toggle("loud", pct >= 68);
+}
+function jitterVol(lo, hi){
+  clearVolTimer();
+  demo.volTimer = setInterval(function(){
+    setVol(lo + Math.random() * (hi - lo));
+  }, 160);
+}
 function resetDemo(keepStatus){
-  clearDemoTimer(); demo.phase="idle"; demo.lit=0;
+  clearDemoTimer(); clearVolTimer();
+  demo.phase="idle"; demo.lit=0; demo.elapsed=0;
   mock.classList.remove("awake","react-hide","react-ears");
   startBtn.textContent = "▶ 開始示範"; noisyBtn.hidden = true;
+  noisyBtn.textContent = "🔊 模擬太吵"; noisyBtn.onclick = null;
   if(!keepStatus) mockStatus.textContent = "準備好了嗎？";
-  setVol(18); renderGoals();
+  setVol(18); renderGoals(); updateCountdown();
 }
 function finishDemo(){
-  clearDemoTimer(); demo.phase="done";
+  clearDemoTimer(); clearVolTimer();
+  demo.phase="done"; demo.elapsed=DEMO_TOTAL; demo.lit=10; renderGoals();
   mock.classList.remove("react-hide","react-ears"); mock.classList.add("awake");
   var reward = trim(state.reward);
   mockStatus.textContent = doneLine() + (reward ? " 獎勵：" + reward : "");
   startBtn.textContent = "↻ 再看一次"; noisyBtn.hidden = true; setVol(30);
+  updateCountdown();
   confettiEl.innerHTML = "";
   var colors = ["#ffb300","#ff7043","#4fc3f7","#81c784","#f48fb1"];
   for(var i=0;i<36;i++){
@@ -845,38 +905,51 @@ function finishDemo(){
   setTimeout(function(){ confettiEl.innerHTML=""; }, 3600);
 }
 function tickDemo(){
-  demo.lit++;
-  renderGoals();
-  if(demo.lit >= 10) finishDemo();
+  demo.elapsed += 100;
+  var lit = Math.min(10, Math.floor(demo.elapsed / (DEMO_TOTAL/10)));
+  if(lit !== demo.lit){ demo.lit = lit; renderGoals(); }
+  setVol(17 + Math.random() * 17); /* quiet: dB stays in the low 40s */
+  updateCountdown();
+  if(demo.elapsed >= DEMO_TOTAL) finishDemo();
 }
 function runDemo(){
   demo.phase="running";
   mock.classList.remove("awake","react-hide","react-ears");
   mockStatus.textContent = charPlural() + "睡得香甜，安靜累積中…";
-  startBtn.textContent = "⏸ 暫停示範"; noisyBtn.hidden = false; setVol(24);
-  clearDemoTimer(); demo.timer = setInterval(tickDemo, 750);
+  startBtn.textContent = "⏸ 暫停示範"; noisyBtn.hidden = false;
+  noisyBtn.textContent = "🔊 模擬太吵"; noisyBtn.onclick = null;
+  setVol(24); updateCountdown();
+  clearDemoTimer(); clearVolTimer();
+  demo.timer = setInterval(tickDemo, 100);
 }
 startBtn.addEventListener("click", function(){
-  if(demo.phase==="idle" || demo.phase==="done"){ demo.lit=0; renderGoals(); runDemo(); }
-  else if(demo.phase==="running"){ clearDemoTimer(); demo.phase="paused"; startBtn.textContent="▶ 繼續示範"; noisyBtn.hidden=true; }
+  if(demo.phase==="idle" || demo.phase==="done"){
+    demo.lit=0; demo.elapsed=0; renderGoals(); updateCountdown(); runDemo();
+  }
+  else if(demo.phase==="running"){
+    clearDemoTimer(); clearVolTimer(); demo.phase="paused";
+    startBtn.textContent="▶ 繼續示範"; noisyBtn.hidden=true;
+    setVol(15); updateCountdown();
+  }
   else if(demo.phase==="paused"){ runDemo(); }
   else if(demo.phase==="noisy" || demo.phase==="recovering"){ resetDemo(); }
 });
 noisyBtn.addEventListener("click", function(){
   if(demo.phase!=="running") return;
-  clearDemoTimer(); demo.phase="noisy";
+  clearDemoTimer(); demo.phase="noisy"; /* progress + countdown freeze here */
   mock.classList.add("awake");
   if(state.reaction==="hide") mock.classList.add("react-hide");
   if(state.reaction==="ears" || state.reaction==="custom") mock.classList.add("react-ears");
   mockStatus.textContent = noisyLine();
-  setVol(88);
+  setVol(88); jitterVol(82, 96); /* dB surges into the 80s-90s, shown red */
+  updateCountdown();
   noisyBtn.textContent = "🤫 安靜下來";
   startBtn.textContent = "⏹ 停止示範";
   noisyBtn.onclick = function(){
     noisyBtn.onclick = null;
     demo.phase="recovering";
     mockStatus.textContent = "安靜了… ● ○ ○";
-    setVol(20);
+    setVol(20); jitterVol(14, 26); updateCountdown();
     var dots = ["安靜了… ● ● ○","安靜了… ● ● ●"];
     var step = 0;
     clearDemoTimer();
@@ -934,6 +1007,7 @@ function render(){
   mockTitle.textContent = toolName();
   mockStyle.textContent = STYLES[state.style].label;
   renderGoals();
+  updateCountdown();
   if(demo.phase==="idle") mockStatus.textContent = "準備好了嗎？";
   else if(demo.phase==="running") mockStatus.textContent = charPlural() + "睡得香甜，安靜累積中…";
   else if(demo.phase==="noisy") mockStatus.textContent = noisyLine();
