@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Puti-AI - 安靜工具提示詞產生器</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#173a5e; --ink-soft:#4a6a8a; --blue:#1565c0; --blue-deep:#0d47a1;
+    --sky:#e8f3fe; --card:#ffffff; --line:#d3e6f7; --amber:#ffb300; --amber-deep:#e65100;
+    --coral:#ff7043; --green:#2e9e5b; --radius:20px;
+    --shadow:0 6px 24px rgba(13,71,161,.10);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 420px at 85% -80px, #cfe8ff 0%, rgba(207,232,255,0) 60%),
+      radial-gradient(700px 380px at -10% 120px, #fff3d6 0%, rgba(255,243,214,0) 55%),
+      linear-gradient(180deg,#eef6ff 0%,#f7fbff 340px,#f7fbff 100%);
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button{font:inherit; cursor:pointer; min-height:44px}
+  button:focus-visible, input:focus-visible, textarea:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .wrap{max-width:1180px; margin:0 auto; padding:18px 16px 8px}
+
+  /* ---------- intro + steps ---------- */
+  .intro{max-width:760px}
+  .intro h1{font-size:clamp(26px,5.4vw,38px); font-weight:900; line-height:1.25; margin:4px 0 8px; letter-spacing:.01em}
+  .intro h1 .hl{color:var(--blue); position:relative; white-space:nowrap}
+  .intro h1 .hl::after{content:""; position:absolute; left:0; right:0; bottom:2px; height:.34em; background:#ffe082; z-index:-1; border-radius:4px}
+  .intro p{margin:0; font-size:16.5px; line-height:1.7; color:var(--ink-soft)}
+  .steps{display:flex; flex-wrap:wrap; gap:10px; margin:18px 0 22px; padding:0; list-style:none}
+  .steps li{
+    display:flex; align-items:center; gap:9px; background:var(--card); border:1.5px solid var(--line);
+    border-radius:999px; padding:7px 16px 7px 8px; font-weight:700; font-size:15.5px; box-shadow:var(--shadow);
+  }
+  .steps .n{
+    width:30px; height:30px; border-radius:50%; display:grid; place-items:center; flex:none;
+    background:var(--blue); color:#fff; font-weight:900; font-size:16px;
+  }
+  .steps li:nth-child(2) .n{background:var(--coral)}
+  .steps li:nth-child(3) .n{background:var(--amber-deep)}
+
+  /* ---------- layout ---------- */
+  .layout{display:grid; gap:20px; grid-template-areas:"preview" "options" "prompt"; align-items:start}
+  .area-preview{grid-area:preview}
+  .area-options{grid-area:options}
+  .area-prompt{grid-area:prompt}
+  @media (min-width:980px){
+    .layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); grid-template-areas:"options preview" "options prompt"}
+    .side-sticky{position:sticky; top:16px}
+  }
+  @media (max-width:979px){
+    .area-preview{position:sticky; top:8px; z-index:30}
+  }
+
+  .panel{background:var(--card); border:1.5px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
+  .panel > h2{margin:0 0 4px; font-size:20px; font-weight:900; display:flex; align-items:center; gap:10px}
+  .panel > h2 .step-n{
+    width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:none;
+    background:var(--blue);color:#fff;font-size:16px;font-weight:900;
+  }
+  .panel .sub{margin:0 0 6px 40px; color:var(--ink-soft); font-size:14.5px; line-height:1.6}
+
+  /* ---------- option groups ---------- */
+  .group{border:0; margin:0; padding:18px 0 4px}
+  .group + .group{border-top:1.5px dashed var(--line)}
+  .group legend{padding:0; font-weight:900; font-size:17.5px; float:left; width:100%; margin-bottom:2px}
+  .group .hint{clear:both; margin:0 0 12px; color:var(--ink-soft); font-size:14px; line-height:1.55}
+  .cards{display:grid; grid-template-columns:repeat(auto-fill,minmax(104px,1fr)); gap:10px}
+  .cards.wide{grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+  .opt{
+    position:relative; border:2px solid var(--line); background:#fbfdff; border-radius:16px;
+    padding:12px 8px 10px; display:flex; flex-direction:column; align-items:center; gap:7px;
+    font-weight:700; font-size:15px; color:var(--ink); text-align:center; line-height:1.35;
+    transition:border-color .15s, background .15s, transform .15s;
+  }
+  .opt:hover{border-color:#9ec9f2}
+  .opt:active{transform:scale(.97)}
+  .opt[aria-pressed="true"]{border-color:var(--blue); background:var(--sky); box-shadow:0 0 0 3px rgba(21,101,192,.14)}
+  .opt[aria-pressed="true"]::after{
+    content:"✓"; position:absolute; top:-9px; right:-7px; width:24px; height:24px; border-radius:50%;
+    background:var(--blue); color:#fff; font-size:14px; font-weight:900; display:grid; place-items:center;
+    box-shadow:0 2px 8px rgba(13,71,161,.35);
+  }
+  .opt .thumb{width:64px; height:64px; display:grid; place-items:center}
+  .opt .thumb svg{width:64px; height:64px; overflow:visible}
+  .opt .swatch{width:100%; height:40px; border-radius:10px; border:1px solid rgba(23,58,94,.12)}
+  .opt .dots{display:flex; gap:5px}
+  .opt .dots i{width:16px; height:16px; border-radius:50%; border:1px solid rgba(23,58,94,.15)}
+  .pills{display:flex; flex-wrap:wrap; gap:10px}
+  .pill{
+    position:relative; border:2px solid var(--line); background:#fbfdff; border-radius:999px;
+    padding:10px 20px; font-weight:700; font-size:16px; color:var(--ink);
+    transition:border-color .15s, background .15s, transform .15s;
+  }
+  .pill:hover{border-color:#9ec9f2}
+  .pill:active{transform:scale(.96)}
+  .pill[aria-pressed="true"]{border-color:var(--blue); background:var(--blue); color:#fff; box-shadow:0 4px 14px rgba(21,101,192,.3)}
+  .custom-row{margin-top:12px; display:none}
+  .custom-row.show{display:block}
+  .text-input{
+    width:100%; font:inherit; font-size:16.5px; color:var(--ink);
+    border:2px solid var(--line); border-radius:14px; padding:13px 15px; background:#fff; min-height:52px;
+  }
+  .text-input::placeholder{color:#93aec6}
+  .field-note{margin:8px 2px 0; font-size:13.5px; color:var(--ink-soft); line-height:1.55}
+  .warn{color:var(--amber-deep); font-weight:700}
+  .custom-time{display:flex; align-items:center; gap:10px; margin-top:14px; flex-wrap:wrap}
+  .custom-time label{font-weight:900; font-size:16px}
+  .custom-time .num-input{
+    width:104px; font:inherit; font-size:17px; font-weight:700; text-align:center; color:var(--ink);
+    border:2px solid var(--line); border-radius:14px; padding:11px 8px; background:#fff; min-height:50px;
+  }
+  .custom-time .num-input::placeholder{color:#93aec6; font-weight:500}
+  .custom-time .unit{font-weight:700; color:var(--ink-soft)}
+  .chips{display:flex; flex-wrap:wrap; gap:9px; margin-bottom:12px}
+  .chip{
+    border:2px solid #ffe0b2; background:#fff8ec; color:#8d4e00; border-radius:999px;
+    padding:8px 16px; font-weight:700; font-size:15px; min-height:42px;
+    transition:border-color .15s, background .15s, transform .15s;
+  }
+  .chip:hover{border-color:var(--amber); background:#fff3d6}
+  .chip:active{transform:scale(.95)}
+
+  /* ---------- preview mock ---------- */
+  .preview-panel{padding:16px}
+  .preview-head{display:flex; align-items:baseline; justify-content:space-between; gap:10px; margin:2px 4px 12px}
+  .preview-head h2{margin:0; font-size:18px; font-weight:900; display:flex; align-items:center; gap:9px}
+  .preview-head h2 .step-n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:#fff;font-size:15px;font-weight:900}
+  .preview-head .tag{font-size:12.5px; color:var(--ink-soft); text-align:right; line-height:1.4}
+  .mock{
+    position:relative; border-radius:18px; overflow:hidden; height:440px;
+    border:2px solid rgba(23,58,94,.14); --mock-ink:#173a5e; --mock-sub:rgba(23,58,94,.65);
+    transition:filter .25s;
+  }
+  @media (max-width:979px){
+    .mock{height:312px}
+    .preview-panel{padding:12px}
+    .preview-head{margin:0 2px 9px}
+    .preview-head h2{font-size:16px}
+    .preview-head .tag{font-size:11.5px}
+    .preview-note{display:none}
+    .mock-inner{padding:9px 10px 10px}
+    .mock-status{font-size:19px; margin-top:3px}
+    .mock-goals .goal{width:21px; height:21px}
+    .mock-vol{height:13px; margin-top:6px}
+    .mock-controls{margin-top:8px}
+    .mock-btn{padding:8px 24px; min-height:42px; font-size:15.5px}
+    .mock-btn.noisy{padding:7px 14px; font-size:14px}
+  }
+  .mock.style-pastel{filter:saturate(.62) brightness(1.07)}
+  .mock.style-bright{filter:saturate(1.28) contrast(1.04)}
+  .mock.style-dreamy{filter:saturate(1.05) brightness(.96) hue-rotate(-8deg)}
+  .mock .mock-bg{position:absolute; inset:0; transition:background .3s}
+  .mock .mock-bg{background:
+    radial-gradient(340px 200px at 82% 4%, rgba(255,236,170,.95) 0%, rgba(255,236,170,0) 62%),
+    radial-gradient(420px 260px at 8% 0%, rgba(255,255,255,.75) 0%, rgba(255,255,255,0) 60%),
+    linear-gradient(180deg,#cdeaff 0%,#e6f6ff 42%,#eef9e2 68%,#cdeebd 100%)}
+  .mock .deco{position:absolute; inset:0; pointer-events:none}
+  .mock .deco svg{position:absolute}
+  .mock .tint{position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .25s;
+    background:radial-gradient(120% 90% at 50% 20%, rgba(124,93,250,.28), rgba(18,39,94,.18) 75%)}
+  .mock.style-dreamy .tint{opacity:1}
+  .mock-inner{position:relative; z-index:2; height:100%; display:flex; flex-direction:column; align-items:center; padding:12px 14px 12px}
+  .mock-top{width:100%; display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .mock-title{font-weight:900; font-size:15px; color:var(--mock-ink); background:rgba(255,255,255,.55);
+    padding:3px 12px; border-radius:999px; max-width:72%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mock-style{font-size:12px; font-weight:700; color:var(--mock-ink); background:rgba(255,255,255,.55); padding:3px 10px; border-radius:999px; white-space:nowrap}
+  .brand-line{display:inline-block; font-weight:900; font-size:14.5px; color:var(--blue-deep);
+    background:#fff; border:1.5px solid var(--line); border-radius:999px; padding:5px 14px; box-shadow:var(--shadow)}
+  .mock-status{
+    margin-top:6px; font-weight:900; text-align:center; color:var(--mock-ink);
+    font-size:clamp(19px,4.6vw,27px); line-height:1.3; min-height:1.3em; padding:0 6px;
+  }
+  .mock-char{position:relative; flex:1; min-height:0; display:grid; place-items:center; width:100%}
+  .mock-char .char-svg{height:208px; width:208px; flex:none; transition:transform .45s cubic-bezier(.34,1.4,.64,1), opacity .3s}
+  @media (max-width:979px){ .mock-char .char-svg{height:130px; width:130px} }
+  .mock-char .char-svg svg{width:100%; height:100%; overflow:visible}
+  .mock .char-body{animation:breathe 3.2s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 92%}
+  @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03,1.045)}}
+  .mock .svg-zzz{animation:zfloat 2.6s ease-in-out infinite; transform-box:fill-box; transform-origin:50% 50%}
+  @keyframes zfloat{0%,100%{transform:translateY(0); opacity:.55}50%{transform:translateY(-6px); opacity:1}}
+  .eyes-open{display:none}
+  .mock.awake .eyes-open{display:block}
+  .mock.awake .eyes-closed{display:none}
+  .mock.awake .sleep-only{display:none}
+  .mock.react-hide .char-svg{animation:none; transform:translateY(42%) scale(.94)}
+  .mock.react-ears .char-svg{animation:shake .45s ease-in-out 2}
+  @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3.5deg)}75%{transform:rotate(3.5deg)}}
+  .paws{display:none}
+  .mock.react-ears .paws{display:block}
+  .mock-goals{display:flex; justify-content:center; gap:clamp(5px,1.6vw,11px); width:100%; padding:4px 2px 2px}
+  .mock-goals .goal{
+    position:relative; width:clamp(21px,5.6vw,30px); height:clamp(21px,5.6vw,30px); flex:none; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.95) 0%, rgba(226,238,248,.9) 42%, rgba(169,196,219,.9) 100%);
+    border:2px solid rgba(90,125,160,.45);
+    box-shadow:inset 0 -3px 6px rgba(90,125,160,.28), 0 2px 5px rgba(23,58,94,.14);
+    transition:background .3s, border-color .3s, box-shadow .3s;
+  }
+  .mock-goals .goal::after{
+    content:""; position:absolute; left:22%; top:14%; width:34%; height:24%; border-radius:50%;
+    background:rgba(255,255,255,.9); transform:rotate(-24deg);
+  }
+  .mock-goals .goal.lit{
+    background:radial-gradient(circle at 35% 30%, #fff8e1 0%, #ffd54f 45%, #ff9800 100%);
+    border-color:#e65100;
+    box-shadow:inset 0 -3px 6px rgba(230,81,0,.35), 0 0 14px rgba(255,179,0,.75), 0 3px 8px rgba(230,81,0,.3);
+    animation:pop .5s cubic-bezier(.34,1.8,.64,1);
+  }
+  @keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+  .mock-vol{width:min(420px,88%); height:16px; border-radius:999px; margin-top:9px; position:relative;
+    background:linear-gradient(90deg,#43c465 0%,#ffd54f 62%,#ef5350 100%); border:1.5px solid rgba(23,58,94,.25); overflow:hidden}
+  .mock-vol .mask{position:absolute; top:0; bottom:0; right:0; background:rgba(235,242,250,.82); width:82%; transition:width .35s}
+  .mock-vol .thresh{position:absolute; top:-2px; bottom:-2px; left:68%; width:3px; background:#173a5e; border-radius:2px; z-index:2}
+  .mock-controls{display:flex; gap:10px; align-items:center; margin-top:11px; flex-wrap:wrap; justify-content:center}
+  .mock-btn{
+    border:0; border-radius:999px; padding:11px 30px; font-weight:900; font-size:17px; color:#fff;
+    background:var(--blue); box-shadow:0 5px 16px rgba(13,71,161,.4); min-height:48px;
+  }
+  .mock-btn:active{transform:scale(.96)}
+  .mock-btn.noisy{background:#fff; color:var(--amber-deep); border:2px solid var(--amber); box-shadow:none; padding:9px 18px; font-size:15px}
+  .mock-btn[hidden]{display:none}
+  .confetti{position:absolute; inset:0; pointer-events:none; z-index:3; overflow:hidden}
+  .confetti i{position:absolute; top:-14px; width:9px; height:14px; border-radius:2px; animation:fall 2.4s ease-in forwards}
+  @keyframes fall{to{transform:translateY(430px) rotate(560deg); opacity:.15}}
+  .preview-note{margin:11px 4px 2px; font-size:13.5px; color:var(--ink-soft); line-height:1.6}
+  .preview-note b{color:var(--ink)}
+
+  /* ---------- prompt + copy ---------- */
+  .prompt-panel > h2 .step-n{background:var(--amber-deep)}
+  .prompt-text{
+    width:100%; height:300px; resize:vertical; font:inherit; font-size:14.5px; line-height:1.75;
+    color:var(--ink); background:#fbfdff; border:2px solid var(--line); border-radius:16px; padding:16px;
+  }
+  .copy-row{margin-top:14px}
+  .copy-btn{
+    border:0; border-radius:16px; padding:15px 10px; font-weight:900; font-size:17.5px; color:#fff;
+    min-height:58px; transition:transform .12s, background .2s;
+  }
+  .copy-btn:active{transform:scale(.97)}
+  .copy-btn small{display:block; font-size:12.5px; font-weight:700; opacity:.88; margin-top:2px}
+  .copy-btn{width:100%; background:linear-gradient(135deg,var(--blue),var(--blue-deep)); box-shadow:0 6px 18px rgba(21,101,192,.35)}
+  .copy-btn.done{background:linear-gradient(135deg,#43a047,var(--green)) !important}
+  .copy-status{margin:12px 2px 0; font-size:15px; line-height:1.65; min-height:1.65em}
+  .copy-status.ok{color:var(--green); font-weight:900}
+  .copy-status.err{color:var(--amber-deep); font-weight:700}
+  .howto{margin-top:14px; background:var(--sky); border-radius:14px; padding:13px 16px; font-size:14.5px; line-height:1.75; color:var(--ink)}
+  .howto b{color:var(--blue-deep)}
+
+  footer{max-width:1180px; margin:0 auto; padding:26px 20px 30px; text-align:center;
+    font-size:13px; line-height:1.8; color:var(--ink-soft)}
+  @media (prefers-reduced-motion:reduce){
+    .mock .char-body,.mock .svg-zzz,.mock-goals .goal.lit,.mock.react-ears .char-svg{animation:none !important}
+    .confetti{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <span class="brand-line">Puti-AI - 安靜工具提示詞產生器</span>
+    <h1>客製你的教室<span class="hl">安靜工具</span>，<br />提示詞自動寫好給你</h1>
+    <p>不用自己想提示詞：點一點選主角和玩法（場景、安靜要累積什麼，都交給 AI 依主角設計），預覽馬上跟著變，最後複製提示詞，貼給你的 AI，任何 AI 都可以，它就會幫你把專屬的安靜工具做出來。什麼都不改也可以直接複製。</p>
+    <ol class="steps">
+      <li><span class="n">1</span>客製你的安靜工具</li>
+      <li><span class="n">2</span>看預覽</li>
+      <li><span class="n">3</span>複製提示詞貼給 AI</li>
+    </ol>
+  </header>
+
+  <div class="layout">
+    <!-- ===== options ===== -->
+    <section class="panel area-options" aria-labelledby="opt-title">
+      <h2 id="opt-title"><span class="step-n">1</span>客製你的安靜工具</h2>
+      <p class="sub">全部點選就好，少打字；每一項都有預設值。</p>
+      <div id="options"></div>
+    </section>
+
+    <!-- ===== preview ===== -->
+    <section class="panel preview-panel area-preview" aria-labelledby="prev-title">
+      <div class="preview-head">
+        <h2 id="prev-title"><span class="step-n">2</span>即時預覽<small style="font-size:13px;color:var(--ink-soft);font-weight:700">邊選邊看</small></h2>
+        <span class="tag">示意預覽<br />實際畫面由 AI 生成</span>
+      </div>
+      <div class="mock" id="mock">
+        <div class="mock-bg"></div>
+        <div class="deco" id="mock-deco"></div>
+        <div class="tint"></div>
+        <div class="mock-inner">
+          <div class="mock-top">
+            <span class="mock-title" id="mock-title">小恐龍的安靜午睡</span>
+            <span class="mock-style" id="mock-style">可愛插畫</span>
+          </div>
+          <div class="mock-status" id="mock-status" aria-live="polite">準備好了嗎？</div>
+          <div class="mock-char">
+            <div class="char-svg" id="mock-char"></div>
+          </div>
+          <div class="mock-goals" id="mock-goals" aria-hidden="true"></div>
+          <div class="mock-vol" aria-hidden="true"><div class="mask" id="vol-mask"></div><div class="thresh"></div></div>
+          <div class="mock-controls">
+            <button type="button" class="mock-btn" id="mock-start">▶ 開始示範</button>
+            <button type="button" class="mock-btn noisy" id="mock-noisy" hidden>🔊 模擬太吵</button>
+          </div>
+        </div>
+        <div class="confetti" id="confetti" aria-hidden="true"></div>
+      </div>
+      <p class="preview-note">按「開始示範」可以先玩一次：安靜時進度點逐個亮起（實際累積什麼由 AI 依主角設計），按「模擬太吵」看主角的反應。真正生成的工具會用<b>麥克風偵測教室音量</b>，投影給全班看。</p>
+    </section>
+
+    <!-- ===== prompt ===== -->
+    <section class="panel prompt-panel area-prompt" aria-labelledby="prompt-title">
+      <h2 id="prompt-title"><span class="step-n">3</span>複製提示詞，貼給 AI</h2>
+      <p class="sub">提示詞會跟著你的選擇即時更新，複製後貼到 AI 對話裡送出就好。</p>
+      <textarea class="prompt-text" id="prompt-text" readonly aria-label="產生的提示詞全文"></textarea>
+      <div class="copy-row">
+        <button type="button" class="copy-btn" id="copy-prompt">複製提示詞<small>貼到你的 AI 對話裡，生成你的工具</small></button>
+      </div>
+      <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      <div class="howto">
+        <b>貼上之後呢？</b>AI 會照提示詞把工具做出來，並自己試玩測試。做出來覺得哪裡想改，直接跟 AI 說（例如「主角再大一點」），或回來這裡換個選項、重新複製一份新的。
+      </div>
+    </section>
+  </div>
+</div>
+
+<footer>
+  屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為
+</footer>
+
+<script>
+"use strict";
+/* ================= data ================= */
+var CHARACTERS = {
+  dino:{label:"小恐龍", sub:"抱著尾巴睡", short:"小恐龍",
+    desc:"圓滾滾的原創小恐龍，背上有小小背鰭，抱著自己的尾巴閉眼睡覺，鼻子冒著小泡泡，身體慢慢呼吸起伏"},
+  cat:{label:"小貓咪", sub:"蜷成一團睡", short:"小貓咪",
+    desc:"圓臉的原創小貓咪，蜷成一團閉眼睡覺，耳朵偶爾抖一下，尾巴輕輕搖，頭上飄 Zzz，身體慢慢呼吸起伏"},
+  rabbit:{label:"小兔子", sub:"抱著小枕頭", short:"小兔子",
+    desc:"長耳朵的原創小兔子，抱著小枕頭閉眼睡覺，耳朵軟軟垂下來，臉頰粉粉的，身體慢慢呼吸起伏"},
+  custom:{label:"自訂主角", sub:"自己描述", short:"小主角", desc:""}
+};
+var REWARD_IDEAS = ["作業減少券","下課多 5 分鐘","自由閱讀 10 分鐘","點歌券","選座位券","免值日券","故事時間","貼紙一張"];
+var REACTIONS = {
+  eyes:{label:"睜眼看著全班"},
+  hide:{label:"嚇跑躲起來"},
+  ears:{label:"摀住耳朵"},
+  custom:{label:"自訂反應"}
+};
+var STYLES = {
+  cute:{label:"可愛插畫", desc:"可愛插畫風，圓潤造型、粗細適中的描邊、色彩飽和明亮", dots:["#ff8a65","#ffd54f","#4fc3f7"]},
+  pastel:{label:"粉彩療癒", desc:"粉彩療癒風，柔和的粉色系、淡淡的陰影、看起來放鬆舒服", dots:["#f8bbd0","#c5e1a5","#b3e5fc"]},
+  dreamy:{label:"夜空夢幻", desc:"夜空夢幻風，深藍紫色調、微微發光的星點與柔光，像睡前故事書", dots:["#5e35b1","#7986cb","#ffe082"]},
+  bright:{label:"明亮童趣", desc:"明亮童趣風，高彩度大色塊、對比清楚，教室後排也看得一清二楚", dots:["#ef5350","#ffee58","#29b6f6"]}
+};
+
+var state = {
+  character:"dino", characterCustom:"",
+  reaction:"eyes", reactionCustom:"",
+  times:[10], customMinutes:"", reward:"", style:"cute",
+  toolName:""
+};
+
+/* ================= svg art (original, hand-drawn) ================= */
+var svgUid = 0;
+function grad(u, name, stops){
+  var s = stops.map(function(c, i){
+    return '<stop offset="' + Math.round(i/(stops.length-1)*100) + '%" stop-color="' + c + '"/>';
+  }).join("");
+  return '<linearGradient id="' + u + name + '" x1="0" y1="0" x2="0" y2="1">' + s + '</linearGradient>';
+}
+function zzz(x, y, color){
+  return '<g class="sleep-only svg-zzz" fill="' + color + '" font-weight="900">'
+    + '<text x="' + x + '" y="' + y + '" font-size="15" transform="rotate(-10 ' + x + ' ' + y + ')">z</text>'
+    + '<text x="' + (x+13) + '" y="' + (y-15) + '" font-size="21" transform="rotate(-6 ' + (x+13) + ' ' + (y-15) + ')">z</text>'
+    + '<text x="' + (x+29) + '" y="' + (y-34) + '" font-size="29">Z</text></g>';
+}
+function eyesClosed(y){
+  return '<g class="eyes-closed" stroke="#4a3428" stroke-width="5" stroke-linecap="round" fill="none">'
+    + '<path d="M62 ' + y + ' q11 9 22 0"/><path d="M116 ' + y + ' q11 9 22 0"/>'
+    + '<path d="M60 ' + (y-3) + ' l-6 -4" stroke-width="4"/><path d="M140 ' + (y-3) + ' l6 -4" stroke-width="4"/></g>';
+}
+function eyesOpen(y){
+  return '<g class="eyes-open"><circle cx="73" cy="' + (y-2) + '" r="7.5" fill="#33302e"/>'
+    + '<circle cx="127" cy="' + (y-2) + '" r="7.5" fill="#33302e"/>'
+    + '<circle cx="75.6" cy="' + (y-4.6) + '" r="2.6" fill="#fff"/><circle cx="129.6" cy="' + (y-4.6) + '" r="2.6" fill="#fff"/>'
+    + '<circle cx="70.6" cy="' + (y+1.6) + '" r="1.3" fill="#fff" opacity=".85"/>'
+    + '<circle cx="124.6" cy="' + (y+1.6) + '" r="1.3" fill="#fff" opacity=".85"/></g>';
+}
+function blush(x1, x2, y, color){
+  return '<ellipse cx="' + x1 + '" cy="' + y + '" rx="10.5" ry="6.5" fill="' + color + '" opacity=".75"/>'
+    + '<ellipse cx="' + x2 + '" cy="' + y + '" rx="10.5" ry="6.5" fill="' + color + '" opacity=".75"/>'
+    + '<g stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".65">'
+    + '<path d="M' + (x1-5) + ' ' + (y-1) + ' l4 3"/><path d="M' + (x2+1) + ' ' + (y-1) + ' l4 3"/></g>';
+}
+function earPaws(x1, x2, y, fill, stroke){
+  return '<g class="paws">'
+    + '<ellipse cx="' + x1 + '" cy="' + y + '" rx="15" ry="20" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3" transform="rotate(14 ' + x1 + ' ' + y + ')"/>'
+    + '<ellipse cx="' + x2 + '" cy="' + y + '" rx="15" ry="20" fill="' + fill + '" stroke="' + stroke + '" stroke-width="3" transform="rotate(-14 ' + x2 + ' ' + y + ')"/>'
+    + '<g stroke="' + stroke + '" stroke-width="2.6" stroke-linecap="round">'
+    + '<path d="M' + (x1-5) + ' ' + (y-13) + ' v9"/><path d="M' + (x1+4) + ' ' + (y-14) + ' v9"/>'
+    + '<path d="M' + (x2-4) + ' ' + (y-14) + ' v9"/><path d="M' + (x2+5) + ' ' + (y-13) + ' v9"/></g></g>';
+}
+function shadow(rx){
+  return '<ellipse cx="100" cy="185" rx="' + rx + '" ry="10" fill="#2c4a63" opacity=".16"/>';
+}
+function charSVG(id){
+  var u = "g" + (++svgUid) + "-";
+  if(id==="dino") return '<svg viewBox="0 0 200 200" role="img" aria-label="小恐龍"><defs>'
+    + grad(u,"body",["#b9e7a8","#74c476","#459e5f"]) + grad(u,"head",["#d2f2ba","#8fd18b","#5cb877"])
+    + grad(u,"belly",["#fffbe9","#fdf0c4"]) + grad(u,"spike",["#ffd08a","#ff9e4f"])
+    + '</defs>' + shadow(64) + '<g class="char-body">'
+    + '<path d="M146 160 Q190 160 187 126" fill="none" stroke="url(#' + u + 'body)" stroke-width="19" stroke-linecap="round"/>'
+    + '<path d="M172 152 q6 -3 9 -9 M182 138 q5 -4 6 -10" stroke="#3d8a52" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/>'
+    + '<ellipse cx="100" cy="140" rx="57" ry="42" fill="url(#' + u + 'body)"/>'
+    + '<ellipse cx="100" cy="151" rx="34" ry="29" fill="url(#' + u + 'belly)"/>'
+    + '<path d="M78 140 q22 10 44 0 M76 154 q24 11 48 0" stroke="#ecd9a4" stroke-width="3.5" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cx="50" cy="176" rx="21" ry="11" fill="#57a96b"/><ellipse cx="150" cy="176" rx="21" ry="11" fill="#57a96b"/>'
+    + '<g fill="#fff6d8"><circle cx="40" cy="173" r="4"/><circle cx="52" cy="171" r="4"/><circle cx="148" cy="171" r="4"/><circle cx="160" cy="173" r="4"/></g>'
+    + '<ellipse cx="57" cy="143" rx="11" ry="20" fill="#67b874" transform="rotate(24 57 143)"/>'
+    + '<ellipse cx="143" cy="143" rx="11" ry="20" fill="#67b874" transform="rotate(-24 143 143)"/>'
+    + '<g fill="url(#' + u + 'spike)"><path d="M66 46 Q58 22 76 16 Q86 30 82 48 Z"/>'
+    + '<path d="M92 38 Q92 12 108 10 Q116 26 110 40 Z"/><path d="M118 42 Q126 18 142 22 Q144 40 134 50 Z"/></g>'
+    + '<circle cx="100" cy="80" r="47" fill="url(#' + u + 'head)"/>'
+    + '<circle cx="63" cy="62" r="7" fill="#a9dd9b" opacity=".8"/><circle cx="139" cy="58" r="5.5" fill="#a9dd9b" opacity=".8"/>'
+    + '<path d="M100 36 q-2 -12 -13 -15 M100 36 q3 -13 15 -16" stroke="#3d8a52" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cx="82" cy="19" rx="10" ry="6" fill="#7cc47f" transform="rotate(-28 82 19)"/>'
+    + '<ellipse cx="119" cy="18" rx="10" ry="6" fill="#95d68f" transform="rotate(26 119 18)"/>'
+    + '<ellipse cx="100" cy="98" rx="28" ry="19" fill="#e9f8d8"/>'
+    + '<circle cx="90" cy="93" r="3.4" fill="#33691e"/><circle cx="110" cy="93" r="3.4" fill="#33691e"/>'
+    + '<path d="M87 105 q13 9 26 0" stroke="#33691e" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+    + '<path d="M107 109 l3 8 l4 -7 Z" fill="#fff"/>'
+    + eyesClosed(74) + eyesOpen(74) + blush(56,144,94,"#ff9e9e")
+    + '<g class="sleep-only"><circle cx="140" cy="86" r="9.5" fill="#ffffff" opacity=".5" stroke="#bfe3ff" stroke-width="2"/>'
+    + '<circle cx="136.5" cy="82.5" r="2.8" fill="#fff" opacity=".9"/></g>'
+    + earPaws(50,150,78,"#8fd18b","#4c9a5f")
+    + '</g>' + zzz(150,46,"#5b8dd9") + '</svg>';
+  if(id==="cat") return '<svg viewBox="0 0 200 200" role="img" aria-label="小貓咪"><defs>'
+    + grad(u,"body",["#ffd9a0","#ffb26b","#f28c3c"]) + grad(u,"head",["#ffe7ba","#ffc078","#ffa94d"])
+    + grad(u,"cushion",["#d3c2f7","#a58fe0"]) + grad(u,"bell",["#ffe082","#ffb300"])
+    + '</defs>' + shadow(72) + '<g class="char-body">'
+    + '<ellipse cx="100" cy="170" rx="75" ry="19" fill="url(#' + u + 'cushion)"/>'
+    + '<ellipse cx="100" cy="166" rx="60" ry="13" fill="#e2d7fb" opacity=".85"/>'
+    + '<g fill="#fff" opacity=".55"><circle cx="44" cy="172" r="3"/><circle cx="70" cy="179" r="3"/><circle cx="130" cy="179" r="3"/><circle cx="156" cy="172" r="3"/></g>'
+    + '<path d="M36 158 Q100 194 164 156" fill="none" stroke="url(#' + u + 'body)" stroke-width="17" stroke-linecap="round"/>'
+    + '<path d="M62 172 l4 9 M100 179 v10 M138 170 l-4 9" stroke="#d96f24" stroke-width="4.5" stroke-linecap="round" opacity=".7"/>'
+    + '<ellipse cx="100" cy="142" rx="58" ry="38" fill="url(#' + u + 'body)"/>'
+    + '<ellipse cx="100" cy="152" rx="30" ry="24" fill="#fff3df"/>'
+    + '<g transform="translate(36 146) rotate(-18)"><path d="M14 0 L30 -11 L28 0 L30 11 Z" fill="#5aa9cf"/>'
+    + '<ellipse cx="0" cy="0" rx="21" ry="13" fill="#8fd0ea"/><path d="M4 -12 q6 12 0 24" stroke="#5aa9cf" stroke-width="3.5" fill="none"/>'
+    + '<circle cx="-11" cy="-3" r="2.6" fill="#24506b"/><path d="M-17 4 q4 3 8 0" stroke="#24506b" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>'
+    + '<path d="M60 60 Q46 20 62 14 Q84 22 90 46 Z" fill="url(#' + u + 'head)"/>'
+    + '<path d="M140 60 Q154 20 138 14 Q116 22 110 46 Z" fill="url(#' + u + 'head)"/>'
+    + '<path d="M61 50 Q55 28 63 25 Q75 31 79 44 Z" fill="#f9b8c9"/><path d="M139 50 Q145 28 137 25 Q125 31 121 44 Z" fill="#f9b8c9"/>'
+    + '<circle cx="100" cy="90" r="51" fill="url(#' + u + 'head)"/>'
+    + '<path d="M82 46 v13 M100 42 v14 M118 46 v13" stroke="#e07b2a" stroke-width="6.5" stroke-linecap="round" opacity=".8"/>'
+    + '<path d="M52 84 l13 3 M148 84 l-13 3" stroke="#e07b2a" stroke-width="5.5" stroke-linecap="round" opacity=".65"/>'
+    + '<ellipse cx="100" cy="109" rx="26" ry="16" fill="#fff3df"/>'
+    + eyesClosed(88) + eyesOpen(88)
+    + '<path d="M92 102 h16 l-8 9 Z" fill="#ef6a8a" stroke="#ef6a8a" stroke-width="3" stroke-linejoin="round"/>'
+    + '<path d="M100 111 q0 7 -9 7 M100 111 q0 7 9 7" stroke="#4a3428" stroke-width="4" fill="none" stroke-linecap="round"/>'
+    + '<g stroke="#c9a27a" stroke-width="3.2" stroke-linecap="round" fill="none">'
+    + '<path d="M30 100 q14 3 26 6"/><path d="M32 114 q13 -1 24 -2"/><path d="M170 100 q-14 3 -26 6"/><path d="M168 114 q-13 -1 -24 -2"/></g>'
+    + blush(54,146,107,"#ff9e8a")
+    + '<path d="M70 131 Q100 147 130 131" stroke="#e05252" stroke-width="8" fill="none" stroke-linecap="round"/>'
+    + '<circle cx="100" cy="143" r="8.5" fill="url(#' + u + 'bell)"/><path d="M93 140 h14" stroke="#c77800" stroke-width="2.6"/><circle cx="100" cy="146" r="2.2" fill="#c77800"/>'
+    + '<ellipse cx="73" cy="169" rx="17" ry="10" fill="#ffe0b0"/><ellipse cx="127" cy="169" rx="17" ry="10" fill="#ffe0b0"/>'
+    + '<path d="M67 163 v8 M79 163 v8 M121 163 v8 M133 163 v8" stroke="#e0a35e" stroke-width="3" stroke-linecap="round"/>'
+    + earPaws(45,155,86,"#ffc078","#d97e35")
+    + '</g>' + zzz(152,42,"#7a6fd0") + '</svg>';
+  if(id==="rabbit") return '<svg viewBox="0 0 200 200" role="img" aria-label="小兔子"><defs>'
+    + grad(u,"body",["#ffffff","#efeaf9","#ddd2f2"]) + grad(u,"ear",["#ffffff","#e6def6"])
+    + grad(u,"inner",["#ffd3e2","#f79ec0"]) + grad(u,"blanket",["#d3c2f7","#a58fe0"])
+    + grad(u,"star",["#ffe082","#ffb74d"])
+    + '</defs>' + shadow(70) + '<g class="char-body">'
+    + '<rect x="26" y="150" width="148" height="36" rx="18" fill="url(#' + u + 'blanket)"/>'
+    + '<path d="M26 164 h148" stroke="#c3b0ee" stroke-width="4"/>'
+    + '<g fill="#fff" opacity=".8"><path d="M48 172 l2 5 l5 1 l-4 3 l1 5 l-4 -3 l-4 3 l1 -5 l-4 -3 l5 -1 Z"/>'
+    + '<path d="M148 170 l2 5 l5 1 l-4 3 l1 5 l-4 -3 l-4 3 l1 -5 l-4 -3 l5 -1 Z"/></g>'
+    + '<ellipse cx="54" cy="60" rx="17" ry="49" fill="url(#' + u + 'ear)" transform="rotate(15 54 60)"/>'
+    + '<ellipse cx="146" cy="60" rx="17" ry="49" fill="url(#' + u + 'ear)" transform="rotate(-15 146 60)"/>'
+    + '<ellipse cx="56" cy="64" rx="8.5" ry="35" fill="url(#' + u + 'inner)" transform="rotate(15 56 64)"/>'
+    + '<ellipse cx="144" cy="64" rx="8.5" ry="35" fill="url(#' + u + 'inner)" transform="rotate(-15 144 64)"/>'
+    + '<ellipse cx="100" cy="144" rx="52" ry="36" fill="url(#' + u + 'body)"/>'
+    + '<ellipse cx="100" cy="152" rx="30" ry="24" fill="#fff8f2"/>'
+    + '<circle cx="100" cy="94" r="49" fill="url(#' + u + 'body)"/>'
+    + '<g fill="#fff"><circle cx="84" cy="50" r="10"/><circle cx="100" cy="44" r="12"/><circle cx="116" cy="50" r="10"/></g>'
+    + '<g transform="translate(141 36) rotate(18)"><ellipse cx="-11" cy="0" rx="12" ry="8" fill="#f79ec0" transform="rotate(-24)"/>'
+    + '<ellipse cx="11" cy="0" rx="12" ry="8" fill="#f79ec0" transform="rotate(24)"/><circle cx="0" cy="0" r="6" fill="#ef6a9c"/></g>'
+    + '<ellipse cx="100" cy="111" rx="24" ry="15" fill="#fff5f7"/>'
+    + eyesClosed(92) + eyesOpen(92)
+    + '<ellipse cx="100" cy="106" rx="6.5" ry="4.8" fill="#ef6a9c"/>'
+    + '<path d="M100 111 v4 M100 115 q-7 6 -13 1 M100 115 q7 6 13 1" stroke="#4a3428" stroke-width="3.8" fill="none" stroke-linecap="round"/>'
+    + '<rect x="93.5" y="117" width="13" height="11" rx="3" fill="#fff" stroke="#d8c9d4" stroke-width="2"/><path d="M100 118 v9" stroke="#d8c9d4" stroke-width="2"/>'
+    + blush(56,144,111,"#f9a8c0")
+    + '<g transform="translate(100 150)"><path d="M0 -28 L7.5 -9.5 L27 -8.5 L11.5 4 L16.5 24 L0 13 L-16.5 24 L-11.5 4 L-27 -8.5 L-7.5 -9.5 Z"'
+    + ' fill="url(#' + u + 'star)" stroke="#e8a33d" stroke-width="3" stroke-linejoin="round"/>'
+    + '<path d="M-11 0 q4 4 8 0 M3 0 q4 4 8 0" stroke="#9c6408" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    + '<path d="M-4 8 q4 4 8 0" stroke="#9c6408" stroke-width="3" fill="none" stroke-linecap="round"/></g>'
+    + '<ellipse cx="66" cy="146" rx="10" ry="17" fill="#f4effc" transform="rotate(32 66 146)"/>'
+    + '<ellipse cx="134" cy="146" rx="10" ry="17" fill="#f4effc" transform="rotate(-32 134 146)"/>'
+    + '<ellipse cx="50" cy="179" rx="19" ry="10" fill="#f4effc"/><ellipse cx="150" cy="179" rx="19" ry="10" fill="#f4effc"/>'
+    + '<ellipse cx="50" cy="178" rx="8" ry="4.5" fill="#f9b8c9"/><ellipse cx="150" cy="178" rx="8" ry="4.5" fill="#f9b8c9"/>'
+    + earPaws(47,153,94,"#ffffff","#cbbede")
+    + '</g>' + zzz(154,44,"#9a7fd4") + '</svg>';
+  return '<svg viewBox="0 0 200 200" role="img" aria-label="自訂主角"><defs>'
+    + grad(u,"body",["#c9b8f5","#9a86e0","#6f5fc0"]) + grad(u,"cap",["#8ec9f2","#4a90d9"])
+    + grad(u,"moon",["#ffe082","#ffb74d"])
+    + '</defs>' + shadow(62) + '<g class="char-body">'
+    + '<path d="M100 36 C137 36 157 67 155 105 C153 146 131 177 100 177 C69 177 47 146 45 105 C43 67 63 36 100 36 Z" fill="url(#' + u + 'body)"/>'
+    + '<ellipse cx="100" cy="150" rx="34" ry="26" fill="#e6defa" opacity=".9"/>'
+    + '<g fill="#fff" opacity=".75"><path d="M62 76 l1.8 4.4 l4.4 1.8 l-4.4 1.8 L62 88.4 l-1.8 -4.4 l-4.4 -1.8 l4.4 -1.8 Z"/>'
+    + '<path d="M140 118 l1.5 3.7 l3.7 1.5 l-3.7 1.5 L140 128.4 l-1.5 -3.7 l-3.7 -1.5 l3.7 -1.5 Z"/><circle cx="132" cy="66" r="2.6"/></g>'
+    + '<path d="M58 52 Q86 8 132 22 Q158 30 156 56 Q128 40 100 42 Q74 44 58 52 Z" fill="url(#' + u + 'cap)"/>'
+    + '<path d="M132 22 Q162 34 164 62" fill="none" stroke="url(#' + u + 'cap)" stroke-width="17" stroke-linecap="round"/>'
+    + '<circle cx="165" cy="68" r="10" fill="#ffd54f"/><circle cx="161" cy="64" r="3.4" fill="#fff3c4"/>'
+    + '<rect x="52" y="44" width="96" height="17" rx="8.5" fill="#eaf5ff" transform="rotate(-3 100 52)"/>'
+    + '<g fill="#ffd54f"><path d="M84 24 l2 5 l5 1 l-4 3 l1 5 l-4 -3 l-4 3 l1 -5 l-4 -3 l5 -1 Z"/>'
+    + '<path d="M118 18 l1.6 4 l4 .8 l-3.2 2.4 l.8 4 l-3.2 -2.4 l-3.2 2.4 l.8 -4 l-3.2 -2.4 l4 -.8 Z"/></g>'
+    + eyesClosed(94) + eyesOpen(94)
+    + '<path d="M90 114 q10 8 20 0" stroke="#3d2c6e" stroke-width="4.8" fill="none" stroke-linecap="round"/>'
+    + blush(58,142,112,"#f9a8c0")
+    + '<path d="M118 128 Q92 142 96 166 Q99 182 118 186 Q96 192 80 176 Q64 160 72 140 Q80 120 104 120 Q112 120 118 128 Z"'
+    + ' fill="url(#' + u + 'moon)" stroke="#e8a33d" stroke-width="3" stroke-linejoin="round" transform="translate(6 -6)"/>'
+    + '<path d="M84 146 q4 4 8 0" stroke="#9c6408" stroke-width="3" fill="none" stroke-linecap="round"/>'
+    + '<ellipse cx="60" cy="146" rx="10" ry="18" fill="#8a74d6" transform="rotate(30 60 146)"/>'
+    + '<ellipse cx="140" cy="146" rx="10" ry="18" fill="#8a74d6" transform="rotate(-30 140 146)"/>'
+    + '<ellipse cx="66" cy="180" rx="17" ry="9" fill="#6f5fc0"/><ellipse cx="134" cy="180" rx="17" ry="9" fill="#6f5fc0"/>'
+    + '<circle cx="146" cy="128" r="14" fill="#ff8a65" stroke="#fff" stroke-width="3.5"/>'
+    + '<text x="146" y="136" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">?</text>'
+    + earPaws(45,155,94,"#b3a1ec","#6f5fc0")
+    + '</g>' + zzz(152,48,"#6f5fc0") + '</svg>';
+}
+function neutralDeco(){
+  return '<svg style="right:5%;top:6%" width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="15" fill="#ffd54f"/>'
+    + '<circle cx="23" cy="23" r="5" fill="#ffecb3"/><g stroke="#ffb300" stroke-width="4" stroke-linecap="round">'
+    + '<path d="M28 2v7M28 47v7M2 28h7M47 28h7M9 9l5 5M42 42l5 5M47 9l-5 5M14 42l-5 5"/></g></svg>'
+    + '<svg style="left:4%;top:9%" width="104" height="42" viewBox="0 0 104 42"><g fill="#ffffff" opacity=".92">'
+    + '<ellipse cx="34" cy="29" rx="31" ry="12"/><ellipse cx="62" cy="21" rx="26" ry="15"/><ellipse cx="84" cy="30" rx="19" ry="10"/></g>'
+    + '<ellipse cx="54" cy="35" rx="38" ry="6" fill="#dceefc" opacity=".8"/></svg>'
+    + '<svg style="right:10%;top:27%" width="72" height="30" viewBox="0 0 104 42"><g fill="#ffffff" opacity=".62">'
+    + '<ellipse cx="34" cy="29" rx="31" ry="12"/><ellipse cx="62" cy="21" rx="26" ry="15"/></g></svg>'
+    + '<svg style="left:0;bottom:0" width="100%" height="86" viewBox="0 0 400 86" preserveAspectRatio="none">'
+    + '<path d="M0 52 Q110 14 225 42 Q330 66 400 38 V86 H0 Z" fill="#b7e39b" opacity=".5"/>'
+    + '<path d="M0 68 Q130 38 260 60 Q340 74 400 58 V86 H0 Z" fill="#93d67c" opacity=".45"/></svg>'
+    + '<svg style="left:3%;bottom:5%" width="54" height="34" viewBox="0 0 54 34">'
+    + '<g stroke="#5da84e" stroke-width="3" stroke-linecap="round" fill="none"><path d="M8 32 q-2 -12 -7 -17 M14 32 q0 -14 5 -20 M44 32 q2 -11 7 -15"/></g>'
+    + '<g><circle cx="24" cy="18" r="5" fill="#f48fb1"/><circle cx="24" cy="18" r="2" fill="#fff59d"/>'
+    + '<circle cx="36" cy="24" r="4" fill="#fff"/><circle cx="36" cy="24" r="1.7" fill="#ffd54f"/></g></svg>'
+    + '<svg style="right:3%;bottom:6%" width="54" height="34" viewBox="0 0 54 34">'
+    + '<g stroke="#5da84e" stroke-width="3" stroke-linecap="round" fill="none"><path d="M46 32 q2 -12 7 -17 M40 32 q0 -14 -5 -20 M10 32 q-2 -11 -7 -15"/></g>'
+    + '<g><circle cx="29" cy="18" r="5" fill="#ba9df2"/><circle cx="29" cy="18" r="2" fill="#fff59d"/>'
+    + '<circle cx="17" cy="25" r="4" fill="#f48fb1"/><circle cx="17" cy="25" r="1.7" fill="#fff"/></g></svg>'
+    + '<svg style="left:16%;top:20%" width="20" height="20" viewBox="0 0 20 20"><path d="M10 1 l2 7 l7 2 l-7 2 l-2 7 l-2 -7 l-7 -2 l7 -2 Z" fill="#ffd54f" opacity=".8"/></svg>'
+    + '<svg style="right:20%;top:14%" width="14" height="14" viewBox="0 0 20 20"><path d="M10 1 l2 7 l7 2 l-7 2 l-2 7 l-2 -7 l-7 -2 l7 -2 Z" fill="#f48fb1" opacity=".7"/></svg>';
+}
+
+/* ================= derived text ================= */
+function trim(v){ return (v||"").trim(); }
+function charShort(){
+  if(state.character!=="custom") return CHARACTERS[state.character].short;
+  var t = trim(state.characterCustom);
+  if(!t) return "小主角";
+  var m = t.split(/[，,、。；;：:\s]/)[0].replace(/^(一隻|一個|一條|一位)/, "");
+  return (m.length>=2 && m.length<=5) ? m : "小主角";
+}
+function charDesc(){
+  if(state.character!=="custom") return CHARACTERS[state.character].desc;
+  return trim(state.characterCustom) || "一隻老師自訂的原創可愛角色，圓滾滾的，閉著眼睛睡覺，頭上飄 Zzz，身體慢慢呼吸起伏";
+}
+function doneLine(){ return "全班好棒，任務完成了！"; }
+function customMinutesValue(){
+  var raw = trim(state.customMinutes);
+  if(!raw) return null;
+  if(!/^\d+$/.test(raw)) return NaN;
+  var n = Number(raw);
+  return (n>=1 && n<=60) ? n : NaN;
+}
+function getTimes(){
+  var list = state.times.slice();
+  var c = customMinutesValue();
+  if(c && list.indexOf(c)<0) list.push(c);
+  return list.sort(function(a,b){return a-b;});
+}
+function reactionDesc(){
+  var c = charShort();
+  if(state.reaction==="eyes") return c + "睜開眼睛看著全班";
+  if(state.reaction==="hide") return c + "嚇一跳，躲起來只露出眼睛偷看全班";
+  if(state.reaction==="ears") return c + "摀住耳朵，皺著眉頭看著全班";
+  return trim(state.reactionCustom) || (c + "被吵醒，睜開眼睛看著全班");
+}
+function noisyLine(){
+  var c = charShort();
+  if(state.reaction==="hide") return "噓…" + c + "躲起來了！";
+  if(state.reaction==="ears") return "噓…" + c + "摀住耳朵了！";
+  if(state.reaction==="custom") return "噓…太吵了！";
+  return "噓…" + c + "醒了！";
+}
+function autoToolName(){
+  return charShort() + "的安靜午睡";
+}
+function toolName(){ return trim(state.toolName) || autoToolName(); }
+function defaultMinutes(){ var t=getTimes(); return t.indexOf(10)>=0 ? 10 : t[0]; }
+
+function buildPrompt(){
+  var name = toolName(), c = charShort(), reward = trim(state.reward);
+  var timesText = getTimes().map(function(t){ return t + " 分鐘"; }).join("／");
+  var lines = [];
+  lines.push("請做一個網頁工具「" + name + "」，給國小老師投影在教室用，幫全班安靜下來。原則：簡單、畫面大、吸引小朋友，不要做成儀表板。");
+  lines.push("請做成單一 HTML 檔（所有 CSS 與 JavaScript 都寫在同一個檔案裡，不依賴外部檔案），我可以直接用瀏覽器開啟使用。");
+  lines.push("");
+  lines.push("【主角與場景】");
+  lines.push("- 主角：" + charDesc() + "。");
+  lines.push("- 場景由你（AI）依主角自行設計，要吸引小朋友，背景乾淨、不搶主角風采。");
+  lines.push("- 畫面風格：" + STYLES[state.style].desc + "。");
+  lines.push("");
+  lines.push("【核心玩法】");
+  lines.push("- 安靜要累積什麼由你（AI）依主角自行設計（例如星星、蛋、魚乾等與主角搭配的東西），共 10 個、逐個完成，要吸引小朋友。");
+  lines.push("- 畫面中央是大大隻的" + c + "，牠的下方整齊排著這 10 個累積目標，一開始都是暗的（還沒完成）狀態。");
+  lines.push("- 老師按「開始」後開啟麥克風偵測教室音量：全班安靜，進度就慢慢累積，每累積滿目標時間的十分之一，就完成一個累積目標，完成的那一個輕輕彈跳一下。");
+  lines.push("- 太吵時：" + reactionDesc() + "，已完成的累積目標輕輕閃爍，進度暫停（不倒扣、不熄滅已完成的），畫面出現一句大字「" + noisyLine() + "」。");
+  lines.push("- 重新安靜滿 3 秒（畫面用 3 個小圓點倒數），" + c + "恢復睡覺的樣子，進度接著累積。");
+  lines.push("- 10 個累積目標全部完成：紙花掉落，" + c + "醒來開心揮手，大字顯示「" + doneLine() + "」"
+    + (reward ? "，並在下方顯示完成獎勵「" + reward + "」" : "")
+    + "，出現「再玩一次」按鈕。");
+  lines.push("");
+  lines.push("【畫面】");
+  lines.push("- 整頁就是一幅完整的場景畫面（場景由你依主角自行設計），" + c + "佔畫面中央最大面積，10 個累積目標排在牠下方，一眼就看得懂進度。");
+  lines.push("- 畫面上永遠只有一句大字狀態文案（例如「" + c + "睡得香甜，安靜累積中…」），字要大到教室後排看得清楚。");
+  lines.push("- 一條大音量條：綠→黃→紅漸層，上面有一條門檻線，讓小朋友看懂「聲音不要超過這條線」。");
+  lines.push("- 不要統計、不要紀錄、不要多主題、不要一堆設定面板。畫面乾淨到小朋友一眼就懂。");
+  lines.push("");
+  lines.push("【控制（全部在底部，一排就好）】");
+  lines.push("- 一個大大的「開始／暫停」按鈕。");
+  lines.push("- 目標時間按鈕：" + timesText + "，預設 " + defaultMinutes() + " 分鐘。");
+  lines.push("- 「試玩」按鈕：不用麥克風，用一條模擬音量滑桿，10 秒就能完整體驗從開始到完成，方便老師課前測試。");
+  lines.push("- 靈敏度滑桿藏在一個小齒輪裡，點開才出現，預設中間值；教室很安靜卻常暫停時往左調。");
+  lines.push("- 右上角一個小小的全螢幕按鈕。");
+  lines.push("");
+  lines.push("【技術要求】");
+  lines.push("- 麥克風只在本機分析相對音量，不錄音、不上傳，頁面要寫明這句話。");
+  lines.push("- 太吵要持續約 0.4 秒才觸發，避免咳嗽、掉東西的瞬間聲響誤判。");
+  lines.push("- 麥克風權限被拒或找不到裝置時，用白話中文說明怎麼辦，並引導改用試玩模式。");
+  lines.push("- 手機和教室投影都能用，畫面不可溢出；角色與場景用原創 SVG 或 CSS 繪製，不要抄襲任何現有作品的角色與畫面。");
+  lines.push("");
+  lines.push("完成後請實際測試：試玩模式安靜時累積目標逐個完成、拉到太吵時" + c + "出現反應且進度停住不倒扣、拉回安靜 3 秒後繼續、滿 10 秒紙花慶祝，並截圖證明。");
+  return lines.join("\n");
+}
+
+/* ================= build options UI ================= */
+var optionsEl = document.getElementById("options");
+function el(html){ var d=document.createElement("div"); d.innerHTML=html; return d.firstElementChild; }
+function groupShell(title, hint){
+  var fs = document.createElement("fieldset"); fs.className="group";
+  fs.innerHTML = "<legend>" + title + "</legend><p class=\"hint\">" + hint + "</p>";
+  optionsEl.appendChild(fs); return fs;
+}
+function cardButton(group, value, inner){
+  var b = document.createElement("button");
+  b.type="button"; b.className="opt"; b.dataset.group=group; b.dataset.value=value;
+  b.setAttribute("aria-pressed","false"); b.innerHTML=inner; return b;
+}
+function pillButton(group, value, label){
+  var b = document.createElement("button");
+  b.type="button"; b.className="pill"; b.dataset.group=group; b.dataset.value=value;
+  b.setAttribute("aria-pressed","false"); b.textContent=label; return b;
+}
+function customRow(id, placeholder, note){
+  var row = el('<div class="custom-row" id="'+id+'-row"><input class="text-input" id="'+id+'" type="text" placeholder="'+placeholder+'" />'
+    + (note ? '<p class="field-note">'+note+'</p>' : '') + '</div>');
+  return row;
+}
+
+/* 1 character */
+(function(){
+  var fs = groupShell("1. 主角是誰？", "全班要一起守護牠睡覺，選一隻小朋友最喜歡的。");
+  var grid = el('<div class="cards"></div>');
+  Object.keys(CHARACTERS).forEach(function(id){
+    var c = CHARACTERS[id];
+    grid.appendChild(cardButton("character", id,
+      '<span class="thumb">'+charSVG(id)+'</span><span>'+c.label+'<br /><small style="color:var(--ink-soft);font-weight:500">'+c.sub+'</small></span>'));
+  });
+  fs.appendChild(grid);
+  fs.appendChild(customRow("character-custom", "例如：一隻住在雲朵上的小綿羊，抱著月亮抱枕睡覺",
+    "用一句話描述你的主角，寫得越具體，AI 畫得越像你想的。"));
+})();
+/* 2 reaction */
+(function(){
+  var fs = groupShell("2. 太吵的時候，主角怎麼反應？", "進度會暫停但不倒扣，用反應提醒全班安靜下來。");
+  var row = el('<div class="pills"></div>');
+  Object.keys(REACTIONS).forEach(function(id){ row.appendChild(pillButton("reaction", id, REACTIONS[id].label)); });
+  fs.appendChild(row);
+  fs.appendChild(customRow("reaction-custom", "例如：翻個身用枕頭蓋住頭，露出尾巴搖來搖去",
+    "描述太吵時主角的動作。"));
+})();
+/* 3 times */
+(function(){
+  var fs = groupShell("3. 目標時間", "可以多選，會變成工具裡的時間按鈕；預設 10 分鐘。也可以再自訂一個。");
+  var row = el('<div class="pills"></div>');
+  [5,10,15].forEach(function(t){ row.appendChild(pillButton("times", String(t), t + " 分鐘")); });
+  fs.appendChild(row);
+  fs.appendChild(el('<div class="custom-time"><label for="custom-minutes">自訂</label>'
+    + '<input class="num-input" id="custom-minutes" type="number" min="1" max="60" step="1" inputmode="numeric" placeholder="例如 20" />'
+    + '<span class="unit">分鐘（1–60，選填）</span></div>'));
+  fs.appendChild(el('<p class="field-note" id="times-note"></p>'));
+})();
+/* 4 reward */
+(function(){
+  var fs = groupShell("4. 完成獎勵（選填）", "集滿慶祝時顯示給全班看的一句話。點一個靈感自動填入，填好還可以再改；也可以完全自己打。不填就不顯示。");
+  var chips = el('<div class="chips"></div>');
+  REWARD_IDEAS.forEach(function(r){
+    var chip = document.createElement("button");
+    chip.type = "button"; chip.className = "chip"; chip.dataset.reward = r; chip.textContent = r;
+    chips.appendChild(chip);
+  });
+  fs.appendChild(chips);
+  fs.appendChild(el('<input class="text-input" id="reward" type="text" placeholder="點上面的靈感，或自己打一句獎勵" />'));
+})();
+/* 5 style */
+(function(){
+  var fs = groupShell("5. 畫面風格", "整體的顏色與氛圍。");
+  var grid = el('<div class="cards wide"></div>');
+  Object.keys(STYLES).forEach(function(id){
+    var dots = STYLES[id].dots.map(function(d){ return '<i style="background:'+d+'"></i>'; }).join("");
+    grid.appendChild(cardButton("style", id, '<span class="dots">'+dots+'</span><span>'+STYLES[id].label+'</span>'));
+  });
+  fs.appendChild(grid);
+})();
+/* 6 tool name */
+(function(){
+  var fs = groupShell("6. 工具名稱（選填）", "不填會依主角自動取一個。");
+  fs.appendChild(el('<input class="text-input" id="tool-name" type="text" />'));
+})();
+/* ================= preview demo ================= */
+var mock = document.getElementById("mock"),
+    mockChar = document.getElementById("mock-char"),
+    mockGoals = document.getElementById("mock-goals"),
+    mockStatus = document.getElementById("mock-status"),
+    mockTitle = document.getElementById("mock-title"),
+    mockStyle = document.getElementById("mock-style"),
+    mockDeco = document.getElementById("mock-deco"),
+    volMask = document.getElementById("vol-mask"),
+    startBtn = document.getElementById("mock-start"),
+    noisyBtn = document.getElementById("mock-noisy"),
+    confettiEl = document.getElementById("confetti");
+
+var demo = { phase:"idle", lit:0, timer:null };
+function clearDemoTimer(){ if(demo.timer){ clearInterval(demo.timer); demo.timer=null; } }
+function renderGoals(){
+  mockGoals.innerHTML = "";
+  for(var i=0;i<10;i++){
+    var g = document.createElement("span");
+    g.className = "goal" + (i < demo.lit ? " lit" : "");
+    mockGoals.appendChild(g);
+  }
+}
+function setVol(pct){ volMask.style.width = (100-pct) + "%"; }
+function resetDemo(keepStatus){
+  clearDemoTimer(); demo.phase="idle"; demo.lit=0;
+  mock.classList.remove("awake","react-hide","react-ears");
+  startBtn.textContent = "▶ 開始示範"; noisyBtn.hidden = true;
+  if(!keepStatus) mockStatus.textContent = "準備好了嗎？";
+  setVol(18); renderGoals();
+}
+function finishDemo(){
+  clearDemoTimer(); demo.phase="done";
+  mock.classList.remove("react-hide","react-ears"); mock.classList.add("awake");
+  var reward = trim(state.reward);
+  mockStatus.textContent = doneLine() + (reward ? " 獎勵：" + reward : "");
+  startBtn.textContent = "↻ 再看一次"; noisyBtn.hidden = true; setVol(30);
+  confettiEl.innerHTML = "";
+  var colors = ["#ffb300","#ff7043","#4fc3f7","#81c784","#f48fb1"];
+  for(var i=0;i<36;i++){
+    var piece = document.createElement("i");
+    piece.style.left = (Math.random()*100) + "%";
+    piece.style.background = colors[i%colors.length];
+    piece.style.animationDelay = (Math.random()*0.7) + "s";
+    piece.style.transform = "rotate(" + (Math.random()*180) + "deg)";
+    confettiEl.appendChild(piece);
+  }
+  setTimeout(function(){ confettiEl.innerHTML=""; }, 3600);
+}
+function tickDemo(){
+  demo.lit++;
+  renderGoals();
+  if(demo.lit >= 10) finishDemo();
+}
+function runDemo(){
+  demo.phase="running";
+  mock.classList.remove("awake","react-hide","react-ears");
+  mockStatus.textContent = charShort() + "睡得香甜，安靜累積中…";
+  startBtn.textContent = "⏸ 暫停示範"; noisyBtn.hidden = false; setVol(24);
+  clearDemoTimer(); demo.timer = setInterval(tickDemo, 750);
+}
+startBtn.addEventListener("click", function(){
+  if(demo.phase==="idle" || demo.phase==="done"){ demo.lit=0; renderGoals(); runDemo(); }
+  else if(demo.phase==="running"){ clearDemoTimer(); demo.phase="paused"; startBtn.textContent="▶ 繼續示範"; noisyBtn.hidden=true; }
+  else if(demo.phase==="paused"){ runDemo(); }
+  else if(demo.phase==="noisy" || demo.phase==="recovering"){ resetDemo(); }
+});
+noisyBtn.addEventListener("click", function(){
+  if(demo.phase!=="running") return;
+  clearDemoTimer(); demo.phase="noisy";
+  mock.classList.add("awake");
+  if(state.reaction==="hide") mock.classList.add("react-hide");
+  if(state.reaction==="ears" || state.reaction==="custom") mock.classList.add("react-ears");
+  mockStatus.textContent = noisyLine();
+  setVol(88);
+  noisyBtn.textContent = "🤫 安靜下來";
+  startBtn.textContent = "⏹ 停止示範";
+  noisyBtn.onclick = function(){
+    noisyBtn.onclick = null;
+    demo.phase="recovering";
+    mockStatus.textContent = "安靜了… ● ○ ○";
+    setVol(20);
+    var dots = ["安靜了… ● ● ○","安靜了… ● ● ●"];
+    var step = 0;
+    clearDemoTimer();
+    demo.timer = setInterval(function(){
+      if(step < dots.length){ mockStatus.textContent = dots[step++]; }
+      else {
+        clearDemoTimer();
+        noisyBtn.textContent = "🔊 模擬太吵";
+        runDemo();
+      }
+    }, 650);
+  };
+});
+
+/* ================= render ================= */
+var promptText = document.getElementById("prompt-text");
+function render(){
+  document.querySelectorAll("[data-group]").forEach(function(btn){
+    var g = btn.dataset.group, v = btn.dataset.value, on = false;
+    if(g==="times") on = state.times.indexOf(Number(v)) >= 0;
+    else on = state[g] === v;
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  ["character","reaction"].forEach(function(g){
+    document.getElementById(g+"-custom-row").classList.toggle("show", state[g]==="custom");
+  });
+  var cMin = customMinutesValue();
+  var timesNote = "工具裡會有 " + getTimes().map(function(t){return t+" 分鐘";}).join("、") +
+    " 按鈕，預設選 " + defaultMinutes() + " 分鐘。";
+  if(trim(state.customMinutes) && !cMin)
+    timesNote += ' <span class="warn">自訂分鐘請填 1–60 的整數，現在這個不會寫進提示詞。</span>';
+  else if(cMin && state.times.indexOf(cMin)>=0)
+    timesNote += "（自訂的 " + cMin + " 分鐘和快選重複，只會出現一次。）";
+  document.getElementById("times-note").innerHTML = timesNote;
+  document.getElementById("tool-name").placeholder = "自動名稱：" + autoToolName();
+
+  /* preview */
+  mock.className = "mock style-" + state.style
+    + (mock.classList.contains("awake") ? " awake" : "")
+    + (mock.classList.contains("react-hide") ? " react-hide" : "")
+    + (mock.classList.contains("react-ears") ? " react-ears" : "");
+  mockDeco.innerHTML = neutralDeco();
+  mockChar.innerHTML = charSVG(state.character);
+  mockTitle.textContent = toolName();
+  mockStyle.textContent = STYLES[state.style].label;
+  renderGoals();
+  if(demo.phase==="idle") mockStatus.textContent = "準備好了嗎？";
+  else if(demo.phase==="running") mockStatus.textContent = charShort() + "睡得香甜，安靜累積中…";
+  else if(demo.phase==="noisy") mockStatus.textContent = noisyLine();
+  else if(demo.phase==="done") mockStatus.textContent = doneLine() + (trim(state.reward) ? " 獎勵：" + trim(state.reward) : "");
+
+  /* prompt */
+  promptText.value = buildPrompt();
+}
+
+/* ================= events ================= */
+optionsEl.addEventListener("click", function(e){
+  var chip = e.target.closest("[data-reward]");
+  if(chip){
+    state.reward = chip.dataset.reward;
+    var rewardInput = document.getElementById("reward");
+    rewardInput.value = state.reward;
+    render();
+    rewardInput.focus({preventScroll:true});
+    rewardInput.setSelectionRange(rewardInput.value.length, rewardInput.value.length);
+    return;
+  }
+  var btn = e.target.closest("[data-group]");
+  if(!btn) return;
+  var g = btn.dataset.group, v = btn.dataset.value;
+  if(g==="times"){
+    var t = Number(v), idx = state.times.indexOf(t);
+    if(idx>=0){
+      if(state.times.length===1){
+        document.getElementById("times-note").innerHTML =
+          '<span class="warn">至少要留一個目標時間喔。</span>';
+        return;
+      }
+      state.times.splice(idx,1);
+    } else {
+      state.times.push(t); state.times.sort(function(a,b){return a-b;});
+    }
+  } else {
+    state[g] = v;
+    if(g==="character" || g==="reaction") resetDemo();
+  }
+  render();
+});
+function bindInput(id, key){
+  document.getElementById(id).addEventListener("input", function(e){
+    state[key] = e.target.value; render();
+  });
+}
+bindInput("character-custom","characterCustom");
+bindInput("custom-minutes","customMinutes");
+bindInput("reaction-custom","reactionCustom");
+bindInput("reward","reward");
+bindInput("tool-name","toolName");
+
+/* ================= copy ================= */
+var copyStatus = document.getElementById("copy-status");
+var copyTimer = null;
+function copyPrompt(btn){
+  var text = buildPrompt();
+  render();
+  function success(){
+    var original = btn.innerHTML;
+    btn.classList.add("done");
+    btn.innerHTML = "✓ 已複製！<small>貼到你的 AI 對話裡送出就好</small>";
+    copyStatus.className = "copy-status ok";
+    copyStatus.textContent = "✓ 複製好了！打開你的 AI，貼上送出，它就會開始幫你做「" + toolName() + "」。";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(function(){
+      btn.classList.remove("done"); btn.innerHTML = original;
+    }, 3000);
+  }
+  function manualFallback(){
+    promptText.focus(); promptText.select();
+    copyStatus.className = "copy-status err";
+    copyStatus.textContent = "自動複製沒成功，提示詞已經幫你全選好了：請按 Ctrl+C（手機長按選「複製」）手動複製。";
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(success).catch(function(){
+      try{
+        promptText.focus(); promptText.select();
+        if(document.execCommand("copy")) success(); else manualFallback();
+      }catch(err){ manualFallback(); }
+    });
+  } else {
+    try{
+      promptText.focus(); promptText.select();
+      if(document.execCommand("copy")) success(); else manualFallback();
+    }catch(err){ manualFallback(); }
+  }
+}
+document.getElementById("copy-prompt").addEventListener("click", function(){ copyPrompt(this); });
+
+resetDemo();
+render();
+</script>
+</body>
+</html>
