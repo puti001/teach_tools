@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puti-AI - 即時彈幕字幕（核心版）</title>
+<meta name="description" content="老師開房間、學生掃 QR Code：即時彈幕飛上畫面，老師講話變成多語字幕送到學生手機。免費、免安裝、免帳號。">
+<style>
+  :root{
+    --blue:#0D47A1; --blue2:#1565C0; --sky:#E3F2FD; --amber:#FFB300;
+    --ink:#12304f; --muted:#5b7290; --ok:#1b8a4b; --warn:#c62828; --card:#ffffff;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;background:linear-gradient(180deg,#eaf4ff,#f7fbff);color:var(--ink);min-height:100dvh}
+  header{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header h1{font-size:20px;margin:0;font-weight:800;letter-spacing:.02em}
+  header .sub{font-size:13px;opacity:.92}
+  .pill{margin-left:auto;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700}
+  .pill.on{background:#e8f7ee;color:var(--ok);border-color:#bfe6cf}
+  .pill.off{background:#fdecec;color:var(--warn);border-color:#f5c6c6}
+  main{max-width:1100px;margin:0 auto;padding:16px}
+  .card{background:var(--card);border:1px solid #d7e6f5;border-radius:18px;box-shadow:0 6px 24px rgba(13,71,161,.08);padding:18px;margin-bottom:16px}
+  .hidden{display:none!important}
+  .bigbtn{display:block;width:100%;border:0;border-radius:16px;padding:20px;font-size:20px;font-weight:800;cursor:pointer;margin:10px 0}
+  .bigbtn.teacher{background:linear-gradient(90deg,var(--blue),var(--blue2));color:#fff}
+  .bigbtn.student{background:#fff;color:var(--blue);border:2px solid var(--blue2)}
+  .bigbtn:active{transform:scale(.99)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{border:0;border-radius:12px;padding:12px 18px;font-size:16px;font-weight:800;cursor:pointer;background:var(--blue2);color:#fff}
+  .btn.ghost{background:#fff;color:var(--blue);border:2px solid #bcd6f2}
+  .btn.amber{background:var(--amber);color:#4a3200}
+  .btn.danger{background:#e53935;color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  input[type=text]{font-size:18px;padding:12px 14px;border:2px solid #bcd6f2;border-radius:12px;width:100%;color:var(--ink)}
+  input.code{text-transform:uppercase;letter-spacing:.35em;text-align:center;font-weight:800;font-size:24px}
+  label{font-weight:700;font-size:14px;color:var(--muted)}
+  .note{font-size:13.5px;color:var(--muted);line-height:1.65}
+  .warnbox{background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:10px 14px;font-size:13.5px;line-height:1.65;color:#6d4c00}
+  /* teacher stage */
+  #stage{position:relative;height:min(56dvh,520px);min-height:300px;border-radius:18px;overflow:hidden;background:radial-gradient(1200px 500px at 50% -10%,#2a6fd6,#0d2f66 70%);border:1px solid #0a2a5c}
+  #stage .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.75);font-size:18px;font-weight:700;text-align:center;padding:20px;pointer-events:none}
+  .danmaku{position:absolute;white-space:nowrap;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.55);will-change:transform;pointer-events:none}
+  #teacherSub{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;padding:10px 16px;font-size:clamp(18px,3.4vw,30px);font-weight:800;text-align:center;line-height:1.35}
+  #teacherSub .tr{display:block;font-size:.68em;color:#ffe082;font-weight:700}
+  .roomcode{font-size:clamp(34px,7vw,56px);font-weight:900;letter-spacing:.28em;color:var(--blue);text-align:center;line-height:1.1}
+  #qr{display:flex;justify-content:center;margin:8px 0}
+  #qr img,#qr canvas,#qr table{border-radius:12px;border:6px solid #fff;box-shadow:0 4px 18px rgba(13,71,161,.18)}
+  .joinlink{word-break:break-all;font-size:13px;color:var(--blue2);text-align:center}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:860px){.grid{grid-template-columns:340px 1fr}}
+  .langchips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:2px solid #bcd6f2;background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:800;cursor:pointer}
+  .chip.sel{background:var(--blue2);color:#fff;border-color:var(--blue2)}
+  /* student */
+  #subBig{font-size:clamp(26px,7vw,44px);font-weight:900;line-height:1.4;text-align:center;min-height:2.6em;display:flex;align-items:center;justify-content:center;padding:10px}
+  #subZh{text-align:center;color:var(--muted);font-size:17px;min-height:1.6em;line-height:1.5}
+  #history{max-height:220px;overflow:auto;font-size:15px;line-height:1.7;color:var(--ink)}
+  #history div{border-bottom:1px dashed #d7e6f5;padding:6px 2px}
+  footer{max-width:1100px;margin:0 auto;padding:6px 18px 28px;font-size:12.5px;color:var(--muted);line-height:1.7;text-align:center}
+  .stat{font-size:15px;font-weight:800;color:var(--blue)}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Puti-AI - 即時彈幕字幕</h1>
+    <div class="sub">老師開房間 · 學生掃 QR Code · 彈幕飛起來 · 講話變多語字幕</div>
+  </div>
+  <span id="connPill" class="pill off">未連線</span>
+</header>
+
+<main>
+  <!-- 首頁 -->
+  <section id="homeView">
+    <div class="card">
+      <button class="bigbtn teacher" id="btnTeacher">我是老師，開房間</button>
+      <button class="bigbtn student" id="btnStudent">我是學生，加入房間</button>
+      <p class="note">免費、免安裝、免帳號。老師建議用電腦 Chrome 開房間（語音辨識與即時翻譯效果最好）；學生用手機瀏覽器掃 QR Code 就能加入。</p>
+      <div class="warnbox">這是核心版測試中：訊息走公共即時通道，房間代碼是隨機的，請勿公開代碼、不要傳送個人資料。正式上課前請先自己試一次。</div>
+    </div>
+  </section>
+
+  <!-- 老師 -->
+  <section id="teacherView" class="hidden">
+    <div class="grid">
+      <div class="card">
+        <label>房間代碼（學生掃 QR Code 免輸入）</label>
+        <div class="roomcode" id="roomCode">------</div>
+        <div id="qr"></div>
+        <div class="joinlink" id="joinLink"></div>
+        <p class="stat" id="studentCount">已加入學生：0 人</p>
+        <div class="row">
+          <button class="btn ghost" id="btnCopyLink">複製加入連結</button>
+          <button class="btn ghost" id="btnNewRoom">換新房間</button>
+        </div>
+      </div>
+      <div>
+        <div id="stage">
+          <div class="hint" id="stageHint">彈幕會飛過這裡<br>學生加入後，叫他們先發一則打招呼吧</div>
+          <div id="teacherSub" class="hidden"></div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="row">
+            <button class="btn amber" id="btnMic">開始講話字幕</button>
+            <button class="btn ghost" id="btnPauseDanmaku">暫停彈幕</button>
+            <button class="btn ghost" id="btnClearStage">清空畫面</button>
+          </div>
+          <p class="note" id="micStatus">按「開始講話字幕」後，對著麥克風說中文，字幕會即時送到學生手機，並自動翻譯成下面勾選的語言。翻譯用 Chrome 內建翻譯（免費、免金鑰，第一次會下載語言包）。</p>
+          <label>翻譯成（可複選）</label>
+          <div class="langchips" id="langChips" style="margin:8px 0 14px"></div>
+          <label>不用麥克風測試：打一句話送出字幕</label>
+          <div class="row" style="margin-top:6px">
+            <div style="flex:1;min-width:200px"><input type="text" id="manualSub" placeholder="例如：同學們早安，今天我們來上國語課" maxlength="120"></div>
+            <button class="btn" id="btnManualSub">送出字幕</button>
+          </div>
+          <p class="note" id="transStatus"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 學生 -->
+  <section id="studentView" class="hidden">
+    <div class="card" id="joinCard">
+      <label>輸入老師的房間代碼</label>
+      <input type="text" class="code" id="joinCode" maxlength="8" placeholder="ABC123" autocomplete="off">
+      <div style="height:10px"></div>
+      <label>你的暱稱（可留空，匿名）</label>
+      <input type="text" id="nick" maxlength="12" placeholder="例如：小明">
+      <button class="bigbtn teacher" id="btnJoin">加入</button>
+    </div>
+    <div class="card hidden" id="studentMain">
+      <label>字幕語言</label>
+      <div class="langchips" id="studentLangs" style="margin:8px 0"></div>
+      <div id="subBig">等老師開始講話…</div>
+      <div id="subZh"></div>
+      <div style="height:8px"></div>
+      <label>發彈幕給老師（會飛上大畫面）</label>
+      <div class="row" style="margin-top:6px">
+        <div style="flex:1;min-width:180px"><input type="text" id="danmakuInput" maxlength="60" placeholder="打一句話，按送出"></div>
+        <button class="btn amber" id="btnSendDanmaku">送出彈幕</button>
+      </div>
+      <p class="note" id="studentStatus"></p>
+      <label>字幕紀錄</label>
+      <div id="history"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為 ｜ 更多 Puti-AI 教學工具<br>
+  核心版 v0.1：即時彈幕＋即時字幕翻譯。公共通道不儲存課堂資料；請勿在彈幕與字幕中傳送個人資料。
+</footer>
+
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const LANGS=[
+  {code:"en",name:"English 英文"},
+  {code:"ja",name:"日本語 日文"},
+  {code:"ko",name:"한국어 韓文"},
+  {code:"vi",name:"Tiếng Việt 越南文"},
+  {code:"id",name:"Indonesia 印尼文"},
+  {code:"th",name:"ไทย 泰文"}
+];
+const BROKERS=[
+  "wss://broker.emqx.io:8084/mqtt",
+  "wss://broker.hivemq.com:8884/mqtt",
+  "wss://broker.connectmq.com:8084/mqtt"
+];
+const params=new URLSearchParams(location.search);
+let role=null, room=null, client=null, brokerIdx=0, connected=false;
+let myId=Math.random().toString(36).slice(2,10);
+let seenIds=new Set();
+let bc=null;
+try{ bc=new BroadcastChannel("puti-danmaku"); }catch(e){}
+
+function setPill(text,cls){ const p=$("connPill"); p.textContent=text; p.className="pill "+(cls||""); }
+function topic(){ return "puti-ai/danmaku/v1/"+room; }
+function newCode(){
+  const chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s="";
+  const buf=new Uint32Array(8); crypto.getRandomValues(buf);
+  for(let i=0;i<8;i++) s+=chars[buf[i]%chars.length];
+  return s;
+}
+function loadScript(src){ return new Promise((res,rej)=>{ const s=document.createElement("script"); s.src=src; s.onload=res; s.onerror=rej; document.head.appendChild(s); }); }
+async function ensureLibs(){
+  if(!window.mqtt){
+    try{ await loadScript("https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"); }
+    catch(e){ await loadScript("https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js"); }
+  }
+}
+async function ensureQR(){
+  if(!window.QRCode){
+    try{ await loadScript("https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"); }catch(e){}
+  }
+}
+function publish(msg){
+  msg.id=myId+"-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+  msg.from=myId; msg.ts=Date.now();
+  const payload=JSON.stringify(msg);
+  if(client&&connected){ client.publish(topic(),payload,{qos:0}); }
+  if(bc){ try{ bc.postMessage({room:room,payload:payload}); }catch(e){} }
+  handleMessage(msg,true);
+}
+function onPayload(payload){
+  let msg; try{ msg=JSON.parse(payload); }catch(e){ return; }
+  if(!msg||!msg.id||seenIds.has(msg.id)) return;
+  seenIds.add(msg.id);
+  if(seenIds.size>500){ seenIds=new Set(Array.from(seenIds).slice(-250)); }
+  handleMessage(msg,false);
+}
+if(bc){ bc.onmessage=e=>{ if(e.data&&e.data.room===room) onPayload(e.data.payload); }; }
+
+async function connect(){
+  await ensureLibs();
+  brokerIdx=0; tryBroker();
+}
+function tryBroker(){
+  if(brokerIdx>=BROKERS.length){ setPill("連線失敗，請檢查網路後重新整理","off"); return; }
+  const url=BROKERS[brokerIdx];
+  setPill("連線中…","off");
+  let settled=false;
+  client=mqtt.connect(url,{clientId:"puti-"+myId+"-"+Math.random().toString(36).slice(2,6),connectTimeout:8000,reconnectPeriod:2500,clean:true});
+  const failTimer=setTimeout(()=>{ if(!settled){ settled=true; try{client.end(true);}catch(e){} brokerIdx++; tryBroker(); } },9000);
+  client.on("connect",()=>{
+    settled=true; clearTimeout(failTimer); connected=true;
+    setPill("已連線","on");
+    client.subscribe(topic(),{qos:0});
+    if(role==="student") sendHello();
+  });
+  client.on("message",(t,p)=>onPayload(p.toString()));
+  client.on("reconnect",()=>{ connected=false; setPill("重新連線中…","off"); });
+  client.on("offline",()=>{ connected=false; setPill("已離線，自動重連中","off"); });
+  client.on("error",()=>{ if(!settled){ settled=true; clearTimeout(failTimer); try{client.end(true);}catch(e){} brokerIdx++; tryBroker(); } });
+}
+
+/* ---------- 老師 ---------- */
+let danmakuPaused=false, students=new Map(), laneIdx=0;
+const DANMAKU_COLORS=["#ffffff","#ffe082","#a5d6a7","#90caf9","#f8bbd0","#ffcc80","#ce93d8"];
+function flyDanmaku(text,nick){
+  if(danmakuPaused) return;
+  $("stageHint").classList.add("hidden");
+  const stage=$("stage");
+  const el=document.createElement("div");
+  el.className="danmaku";
+  el.textContent=(nick?nick+"：":"")+text;
+  const lanes=Math.max(4,Math.floor(stage.clientHeight/52));
+  const lane=(laneIdx++)%lanes;
+  el.style.top=(12+lane*52)+"px";
+  el.style.left=stage.clientWidth+"px";
+  el.style.fontSize=(24+Math.random()*14)+"px";
+  el.style.color=DANMAKU_COLORS[Math.floor(Math.random()*DANMAKU_COLORS.length)];
+  stage.appendChild(el);
+  const dist=stage.clientWidth+el.scrollWidth+60;
+  const dur=6500+Math.random()*3000;
+  const anim=el.animate(
+    [{transform:"translateX(0)"},{transform:"translateX(-"+dist+"px)"}],
+    {duration:dur,easing:"linear"}
+  );
+  anim.onfinish=()=>el.remove();
+}
+function updateStudentCount(){
+  const now=Date.now();
+  for(const [id,t] of students){ if(now-t>50000) students.delete(id); }
+  $("studentCount").textContent="已加入學生："+students.size+" 人";
+}
+setInterval(()=>{ if(role==="teacher") updateStudentCount(); },10000);
+
+/* 翻譯（Chrome 內建，免費免金鑰） */
+let translators={};
+async function getTranslator(lang){
+  if(translators[lang]) return translators[lang];
+  if(!("Translator" in self)) return null;
+  for(const src of ["zh-Hant","zh"]){
+    try{
+      const avail=await Translator.availability({sourceLanguage:src,targetLanguage:lang});
+      if(avail==="unavailable") continue;
+      const tr=await Translator.create({sourceLanguage:src,targetLanguage:lang,
+        monitor(m){ m.addEventListener("downloadprogress",e=>{
+          $("transStatus").textContent="正在下載 "+lang+" 語言包… "+Math.round((e.loaded||0)*100)+"%（只下載一次）";
+        });}});
+      translators[lang]=tr; return tr;
+    }catch(e){ /* try next source */ }
+  }
+  return null;
+}
+function selectedLangs(){
+  return Array.from(document.querySelectorAll("#langChips .chip.sel")).map(c=>c.dataset.code);
+}
+async function broadcastSubtitle(zh){
+  zh=(zh||"").trim(); if(!zh) return;
+  const tr={}; const missing=[];
+  for(const lang of selectedLangs()){
+    const t=await getTranslator(lang);
+    if(t){ try{ tr[lang]=await t.translate(zh); }catch(e){ missing.push(lang); } }
+    else missing.push(lang);
+  }
+  if(missing.length){
+    $("transStatus").textContent="提醒：這個瀏覽器無法翻譯 "+missing.join("、")+"（需要電腦版 Chrome 138 以上）。中文原文字幕仍會送出。";
+  }else{
+    $("transStatus").textContent="";
+  }
+  publish({t:"subtitle",zh:zh,tr:tr});
+}
+function showTeacherSubtitle(msg){
+  const box=$("teacherSub"); box.classList.remove("hidden");
+  box.textContent="";
+  box.appendChild(document.createTextNode(msg.zh));
+  const first=selectedLangs().map(l=>msg.tr&&msg.tr[l]).find(Boolean);
+  if(first){
+    const s=document.createElement("span"); s.className="tr"; s.textContent=first; box.appendChild(s);
+  }
+}
+
+/* 語音辨識 */
+let recog=null, micOn=false;
+function setMicUI(){
+  $("btnMic").textContent=micOn?"停止講話字幕":"開始講話字幕";
+  $("btnMic").className="btn "+(micOn?"danger":"amber");
+}
+function toggleMic(){
+  if(micOn){ micOn=false; if(recog) try{recog.stop();}catch(e){} setMicUI();
+    $("micStatus").textContent="已停止講話字幕。"; return; }
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    $("micStatus").textContent="這個瀏覽器不支援語音辨識，請改用電腦版 Chrome，或用下方打字送出字幕。";
+    return;
+  }
+  recog=new SR();
+  recog.lang="zh-TW"; recog.continuous=true; recog.interimResults=true;
+  recog.onresult=e=>{
+    let interim="";
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const r=e.results[i];
+      if(r.isFinal){ broadcastSubtitle(r[0].transcript); }
+      else interim+=r[0].transcript;
+    }
+    if(interim) $("micStatus").textContent="聆聽中："+interim;
+  };
+  recog.onerror=e=>{
+    if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+      micOn=false; setMicUI();
+      $("micStatus").textContent="麥克風權限被擋住了：請點網址列旁的圖示，允許麥克風後再按一次。";
+    }
+  };
+  recog.onend=()=>{ if(micOn){ try{recog.start();}catch(e){} } };
+  micOn=true; setMicUI();
+  $("micStatus").textContent="聆聽中…對著麥克風說中文，一句話講完字幕就會送出。";
+  try{ recog.start(); }catch(e){}
+  /* 在使用者手勢中先建立翻譯器，觸發語言包下載 */
+  selectedLangs().forEach(l=>getTranslator(l));
+}
+
+/* ---------- 學生 ---------- */
+let studentLang=localStorage.getItem("puti-sub-lang")||"en";
+let lastSend=0;
+function sendHello(){ publish({t:"hello",nick:($("nick").value||"").trim()}); }
+function showStudentSubtitle(msg){
+  const text=(studentLang==="zh")?msg.zh:((msg.tr&&msg.tr[studentLang])||msg.zh);
+  $("subBig").textContent=text;
+  $("subZh").textContent=(studentLang==="zh")?"":msg.zh;
+  const h=$("history"); const d=document.createElement("div");
+  d.textContent=text+(studentLang!=="zh"&&msg.tr&&msg.tr[studentLang]?"（"+msg.zh+"）":"");
+  h.prepend(d);
+  while(h.children.length>30) h.lastChild.remove();
+}
+
+/* ---------- 訊息分派 ---------- */
+function handleMessage(msg,self){
+  if(role==="teacher"){
+    if(msg.t==="danmaku"&&!self) flyDanmaku(String(msg.text||"").slice(0,60),String(msg.nick||"").slice(0,12));
+    if(msg.t==="hello"&&!self){ students.set(msg.from,Date.now()); updateStudentCount(); }
+    if(msg.t==="subtitle") showTeacherSubtitle(msg);
+  }else if(role==="student"){
+    if(msg.t==="subtitle") showStudentSubtitle(msg);
+    if(msg.t==="control"&&msg.danmakuPaused!==undefined){
+      $("studentStatus").textContent=msg.danmakuPaused?"老師暫停了彈幕，先專心看字幕。":"";
+      $("btnSendDanmaku").disabled=!!msg.danmakuPaused;
+    }
+  }
+}
+
+/* ---------- 畫面切換 ---------- */
+function show(view){
+  ["homeView","teacherView","studentView"].forEach(v=>$(v).classList.toggle("hidden",v!==view));
+}
+async function startTeacher(code){
+  role="teacher"; room=code||newCode();
+  show("teacherView");
+  $("roomCode").textContent=room;
+  const link=location.origin+location.pathname+"?room="+room;
+  $("joinLink").textContent=link;
+  await ensureQR();
+  $("qr").innerHTML="";
+  if(window.QRCode){ new QRCode($("qr"),{text:link,width:220,height:220,correctLevel:QRCode.CorrectLevel.M}); }
+  connect();
+}
+function startStudent(code){
+  role="student";
+  show("studentView");
+  if(code){ $("joinCode").value=code; joinRoom(); }
+}
+function joinRoom(){
+  const code=($("joinCode").value||"").trim().toUpperCase();
+  if(code.length<4){ alert("請輸入老師給的房間代碼"); return; }
+  room=code;
+  $("joinCard").classList.add("hidden");
+  $("studentMain").classList.remove("hidden");
+  $("studentStatus").textContent="房間 "+room+"，連線中…";
+  connect();
+  setInterval(()=>{ if(connected) sendHello(); },20000);
+}
+
+/* 語言 chips */
+function buildChips(){
+  const tc=$("langChips");
+  LANGS.forEach((l,i)=>{
+    const b=document.createElement("button");
+    b.className="chip"+(i<2?" sel":""); b.dataset.code=l.code; b.textContent=l.name;
+    b.onclick=()=>{ b.classList.toggle("sel"); if(b.classList.contains("sel")) getTranslator(l.code); };
+    tc.appendChild(b);
+  });
+  const sc=$("studentLangs");
+  [{code:"zh",name:"中文原文"}].concat(LANGS).forEach(l=>{
+    const b=document.createElement("button");
+    b.className="chip"+(studentLang===l.code?" sel":""); b.dataset.code=l.code; b.textContent=l.name;
+    b.onclick=()=>{
+      studentLang=l.code; localStorage.setItem("puti-sub-lang",l.code);
+      sc.querySelectorAll(".chip").forEach(c=>c.classList.toggle("sel",c.dataset.code===l.code));
+    };
+    sc.appendChild(b);
+  });
+}
+buildChips();
+
+/* 事件 */
+$("btnTeacher").onclick=()=>startTeacher();
+$("btnStudent").onclick=()=>startStudent();
+$("btnJoin").onclick=joinRoom;
+$("joinCode").addEventListener("keydown",e=>{ if(e.key==="Enter") joinRoom(); });
+$("btnNewRoom").onclick=()=>{ location.href=location.pathname+"?teacher=1"; };
+$("btnCopyLink").onclick=async()=>{
+  try{ await navigator.clipboard.writeText($("joinLink").textContent); $("btnCopyLink").textContent="已複製"; }
+  catch(e){ $("btnCopyLink").textContent="複製失敗，請長按連結"; }
+  setTimeout(()=>$("btnCopyLink").textContent="複製加入連結",2000);
+};
+$("btnMic").onclick=toggleMic;
+$("btnManualSub").onclick=()=>{ broadcastSubtitle($("manualSub").value); $("manualSub").value=""; };
+$("manualSub").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnManualSub").click(); });
+$("btnPauseDanmaku").onclick=()=>{
+  danmakuPaused=!danmakuPaused;
+  $("btnPauseDanmaku").textContent=danmakuPaused?"恢復彈幕":"暫停彈幕";
+  publish({t:"control",danmakuPaused:danmakuPaused});
+};
+$("btnClearStage").onclick=()=>{
+  document.querySelectorAll(".danmaku").forEach(e=>e.remove());
+  $("teacherSub").classList.add("hidden");
+};
+function sendDanmaku(){
+  const input=$("danmakuInput");
+  const text=input.value.trim(); if(!text) return;
+  const now=Date.now();
+  if(now-lastSend<1500){ $("studentStatus").textContent="送太快了，休息一下再發。"; return; }
+  lastSend=now;
+  publish({t:"danmaku",text:text.slice(0,60),nick:($("nick").value||"").trim().slice(0,12)});
+  input.value="";
+  $("studentStatus").textContent=connected?"彈幕已送出，看大畫面！":"尚未連線，彈幕可能沒送到，請等上方顯示已連線。";
+}
+$("btnSendDanmaku").onclick=sendDanmaku;
+$("danmakuInput").addEventListener("keydown",e=>{ if(e.key==="Enter") sendDanmaku(); });
+
+/* 入口：?room=CODE 學生直達；?teacher=1 老師開新房 */
+const roomParam=(params.get("room")||"").trim().toUpperCase();
+if(roomParam) startStudent(roomParam);
+else if(params.get("teacher")) startTeacher();
+})();
+</script>
+</body>
+</html>
