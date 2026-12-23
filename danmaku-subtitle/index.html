@@ -42,12 +42,20 @@
   .danmaku{position:absolute;white-space:nowrap;font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.55);will-change:transform;pointer-events:none}
   #teacherSub{position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.55);color:#fff;padding:10px 16px;font-size:clamp(18px,3.4vw,30px);font-weight:800;text-align:center;line-height:1.35}
   #teacherSub .tr{display:block;font-size:.68em;color:#ffe082;font-weight:700}
-  .roomcode{font-size:clamp(34px,7vw,56px);font-weight:900;letter-spacing:.28em;color:var(--blue);text-align:center;line-height:1.1}
+  .roomcode{font-size:clamp(26px,4vw,38px);font-weight:900;letter-spacing:.12em;color:var(--blue);text-align:center;line-height:1.15;white-space:nowrap}
+  #stageContent{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  #stageContent iframe{width:100%;height:100%;border:0}
+  #stageContent img,#stageContent canvas{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+  .danmaku{z-index:5}
+  #teacherSub{z-index:6;pointer-events:none}
+  .stagebar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .stagebar .btn{padding:10px 14px;font-size:15px}
+  .stagebar input[type=text]{flex:1;min-width:180px;font-size:15px;padding:10px 12px}
   #qr{display:flex;justify-content:center;margin:8px 0}
   #qr img,#qr canvas,#qr table{border-radius:12px;border:6px solid #fff;box-shadow:0 4px 18px rgba(13,71,161,.18)}
   .joinlink{word-break:break-all;font-size:13px;color:var(--blue2);text-align:center}
   .grid{display:grid;grid-template-columns:1fr;gap:16px}
-  @media(min-width:860px){.grid{grid-template-columns:340px 1fr}}
+  @media(min-width:860px){.grid{grid-template-columns:300px 1fr}}
   .langchips{display:flex;gap:8px;flex-wrap:wrap}
   .chip{border:2px solid #bcd6f2;background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:800;cursor:pointer}
   .chip.sel{background:var(--blue2);color:#fff;border-color:var(--blue2)}
@@ -95,8 +103,20 @@
         </div>
       </div>
       <div>
+        <div class="stagebar">
+          <button class="btn" id="btnOpenFile">開啟 PDF／圖片</button>
+          <input type="file" id="fileInput" accept=".pdf,image/*" class="hidden">
+          <input type="text" id="ytInput" placeholder="貼上 YouTube 連結">
+          <button class="btn ghost" id="btnLoadYt">播放 YouTube</button>
+          <button class="btn ghost hidden" id="btnPrevPage">上一頁</button>
+          <span class="stat hidden" id="pageInfo"></span>
+          <button class="btn ghost hidden" id="btnNextPage">下一頁</button>
+          <button class="btn ghost" id="btnFullscreen">舞台全螢幕</button>
+        </div>
+        <p class="note" style="margin:0 0 10px">上課畫面就放這裡：PDF、圖片直接開本機檔案（不上傳）；YouTube 貼連結播放；PPT 請先在 PowerPoint「另存新檔」成 PDF 再開啟。彈幕和字幕會疊在畫面上。</p>
         <div id="stage">
-          <div class="hint" id="stageHint">彈幕會飛過這裡<br>學生加入後，叫他們先發一則打招呼吧</div>
+          <div id="stageContent"></div>
+          <div class="hint" id="stageHint">彈幕會飛過這裡<br>開啟 PDF、圖片或 YouTube，開始上課吧</div>
           <div id="teacherSub" class="hidden"></div>
         </div>
         <div class="card" style="margin-top:16px">
@@ -149,7 +169,7 @@
 
 <footer>
   屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為 ｜ 更多 Puti-AI 教學工具<br>
-  核心版 v0.1：即時彈幕＋即時字幕翻譯。公共通道不儲存課堂資料；請勿在彈幕與字幕中傳送個人資料。
+  核心版 v0.2：即時彈幕＋即時字幕翻譯。公共通道不儲存課堂資料；請勿在彈幕與字幕中傳送個人資料。
 </footer>
 
 <script>
@@ -394,7 +414,7 @@ async function startTeacher(code){
   $("joinLink").textContent=link;
   await ensureQR();
   $("qr").innerHTML="";
-  if(window.QRCode){ new QRCode($("qr"),{text:link,width:220,height:220,correctLevel:QRCode.CorrectLevel.M}); }
+  if(window.QRCode){ new QRCode($("qr"),{text:link,width:190,height:190,correctLevel:QRCode.CorrectLevel.M}); }
   connect();
 }
 function startStudent(code){
@@ -457,6 +477,78 @@ $("btnPauseDanmaku").onclick=()=>{
 $("btnClearStage").onclick=()=>{
   document.querySelectorAll(".danmaku").forEach(e=>e.remove());
   $("teacherSub").classList.add("hidden");
+  if(!$("stageContent").children.length) $("stageHint").classList.remove("hidden");
+};
+
+/* ---------- 上課畫面：PDF／圖片／YouTube ---------- */
+let pdfDoc=null, pdfPage=1;
+function setStageContent(el){
+  const c=$("stageContent"); c.innerHTML=""; c.appendChild(el);
+  $("stageHint").classList.add("hidden");
+}
+function showPageControls(show){
+  ["btnPrevPage","btnNextPage","pageInfo"].forEach(id=>$(id).classList.toggle("hidden",!show));
+}
+async function ensurePdfJs(){
+  if(window.pdfjsLib) return true;
+  try{
+    await loadScript("https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js");
+    pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js";
+    return true;
+  }catch(e){ return false; }
+}
+async function renderPdfPage(){
+  if(!pdfDoc) return;
+  const page=await pdfDoc.getPage(pdfPage);
+  const stage=$("stage");
+  const base=page.getViewport({scale:1});
+  const scale=Math.min(stage.clientWidth/base.width,stage.clientHeight/base.height)*1.6;
+  const vp=page.getViewport({scale:scale});
+  const canvas=document.createElement("canvas");
+  canvas.width=vp.width; canvas.height=vp.height;
+  await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;
+  setStageContent(canvas);
+  $("pageInfo").textContent=pdfPage+" / "+pdfDoc.numPages;
+}
+$("btnOpenFile").onclick=()=>$("fileInput").click();
+$("fileInput").addEventListener("change",async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  if(f.type==="application/pdf"||/\.pdf$/i.test(f.name)){
+    if(!(await ensurePdfJs())){ alert("PDF 元件載入失敗，請檢查網路後再試一次"); return; }
+    const buf=await f.arrayBuffer();
+    pdfDoc=await pdfjsLib.getDocument({data:buf}).promise;
+    pdfPage=1; showPageControls(true); renderPdfPage();
+  }else if(f.type.startsWith("image/")){
+    pdfDoc=null; showPageControls(false);
+    const img=document.createElement("img");
+    img.src=URL.createObjectURL(f); img.alt=f.name;
+    setStageContent(img);
+  }else{
+    alert("這個檔案格式不支援。PPT 請先另存成 PDF 再開啟。");
+  }
+  e.target.value="";
+});
+$("btnPrevPage").onclick=()=>{ if(pdfDoc&&pdfPage>1){ pdfPage--; renderPdfPage(); } };
+$("btnNextPage").onclick=()=>{ if(pdfDoc&&pdfPage<pdfDoc.numPages){ pdfPage++; renderPdfPage(); } };
+function youtubeId(url){
+  const m=String(url).match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+  return m?m[1]:null;
+}
+$("btnLoadYt").onclick=()=>{
+  const id=youtubeId($("ytInput").value.trim());
+  if(!id){ alert("看不懂這個 YouTube 連結，請貼上影片頁面的完整網址"); return; }
+  pdfDoc=null; showPageControls(false);
+  const iframe=document.createElement("iframe");
+  iframe.src="https://www.youtube-nocookie.com/embed/"+id+"?rel=0";
+  iframe.allow="accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen";
+  iframe.allowFullscreen=true;
+  setStageContent(iframe);
+};
+$("ytInput").addEventListener("keydown",e=>{ if(e.key==="Enter") $("btnLoadYt").click(); });
+$("btnFullscreen").onclick=()=>{
+  const stage=$("stage");
+  if(document.fullscreenElement) document.exitFullscreen();
+  else if(stage.requestFullscreen) stage.requestFullscreen();
 };
 function sendDanmaku(){
   const input=$("danmakuInput");
