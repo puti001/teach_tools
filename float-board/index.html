@@ -118,13 +118,13 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
 <body>
 <header>
   <h1>Puti-AI - 全科目浮板</h1>
-  <p>一塊浮在電子書上方的白板：數學教具都在裡面，不用切視窗，課堂節奏不斷掉。</p>
+  <p>一塊浮在電子書上方的白板：國語、數學教具都在裡面，不用切視窗，課堂節奏不斷掉。</p>
 </header>
 <main>
   <div class="steps">
     <div class="step"><b>1. 開浮板</b><br>按下面按鈕，浮板會跳成一個永遠在最上層的小視窗。</div>
     <div class="step"><b>2. 切回電子書</b><br>把浮板拖到順手的位置、拉大小，電子書照樣翻頁。</div>
-    <div class="step"><b>3. 直接上課</b><br>畫筆蓋著寫、貼課本截圖、叫出數學小工具。</div>
+    <div class="step"><b>3. 直接上課</b><br>畫筆蓋著寫、貼課本截圖、叫出國語／數學小工具。</div>
   </div>
   <button class="bigbtn" id="openPip">🪟 開啟浮板（浮在電子書上方）</button>
   <p class="note" id="pipNote">浮窗功能需要電腦版 Chrome 或 Edge。其他瀏覽器也能直接用下面的白板，只是不能浮起來。手機、平板請直接用下方白板。</p>
@@ -132,7 +132,8 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
   <div id="boardHome">
   <div id="board">
     <div class="toolbar">
-      <button class="tbtn on" data-subject="math">數學</button>
+      <button class="tbtn on" data-subject="guoyu">國語</button>
+      <button class="tbtn" data-subject="math">數學</button>
       <button class="tbtn" data-subject="blank">空白板</button>
       <div class="sep"></div>
       <span style="font-size:14px;color:var(--muted);font-weight:700">✏️ 直接畫，按鈕也能點</span>
@@ -245,7 +246,7 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
   </div>
   <p class="note" style="margin-top:12px">小提醒：浮板是「永遠在最上層」的視窗，不會透視到電子書；要對著題目寫，先把題目截圖貼進浮板，或把浮板拖到題目旁邊寫。</p>
 </main>
-<footer>屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為<br>Puti-AI - 全科目浮板 v4</footer>
+<footer>屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為<br>Puti-AI - 全科目浮板 v5</footer>
 
 <script>
 (function(){
@@ -254,11 +255,12 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
 /* ---------- 工具切換 ---------- */
 const TOOLS={
+  guoyu:[["bigchar","生字放大"],["zhuyin","注音拼讀"],["vertical","直書稿紙"]],
   math:[["fraction","分數牆"],["numline","數線"],["pegboard","釘板"],["verticalmath","直式格"]],
   blank:[["blank","空白板"]]
 };
 const BG_FOR={vertical:"bg-vertical", verticalmath:"bg-grid", bigchar:"", zhuyin:"", fraction:"", numline:"", pegboard:"", blank:""};
-let subject="math", tool="fraction";
+let subject="guoyu", tool="bigchar";
 const stage=$("#stage"), toolBar=$("#toolBar");
 function renderToolBar(){
   toolBar.innerHTML="";
