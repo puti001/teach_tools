@@ -41,9 +41,10 @@ body.inpip #board{height:100vh; max-height:none; border:none; border-radius:0;}
 .swatch.on{outline:3px solid var(--amber);}
 .toolbar label{font-size:14px; color:var(--muted); display:flex; align-items:center; gap:4px;}
 #stage{position:relative; flex:1; overflow:hidden; background:#fff;}
-#toolLayer{position:absolute; inset:0; overflow:auto; padding:16px;}
-#ink{position:absolute; inset:0; touch-action:none; cursor:crosshair;}
-#ink.off{pointer-events:none;}
+#toolLayer{position:absolute; inset:0; overflow:auto; padding:16px; z-index:3; pointer-events:none;}
+#toolLayer input,#toolLayer button,#toolLayer .fbar,#toolLayer #numline,#toolLayer #peg{pointer-events:auto;}
+#ink{position:absolute; inset:0; touch-action:none; cursor:crosshair; z-index:2;}
+#pasteImg{z-index:1;}
 #pasteImg{position:absolute; max-width:92%; max-height:92%; left:50%; top:50%; transform:translate(-50%,-50%);
   display:none; border:1px solid var(--line); border-radius:8px;}
 
@@ -135,8 +136,7 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
       <button class="tbtn" data-subject="math">數學</button>
       <button class="tbtn" data-subject="blank">空白板</button>
       <div class="sep"></div>
-      <button class="tbtn amber" id="modePen">✏️ 畫筆</button>
-      <button class="tbtn amber on" id="modeTouch">👆 操作工具</button>
+      <span style="font-size:14px;color:var(--muted);font-weight:700">✏️ 直接畫，按鈕也能點</span>
       <div class="sep"></div>
       <button class="swatch on" data-color="#1a2b3c" style="background:#1a2b3c" title="黑"></button>
       <button class="swatch" data-color="#d32f2f" style="background:#d32f2f" title="紅"></button>
@@ -166,7 +166,7 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
             <div id="tianBox"><div class="diag"></div><div id="bigChar">字</div></div>
             <div id="bigZhuyin"></div>
           </div>
-          <p class="hint">切到「✏️ 畫筆」可以直接在田字格上描寫筆順。</p>
+          <p class="hint">直接在田字格上描寫筆順就可以。</p>
         </section>
 
         <!-- 國語：注音拼讀 -->
@@ -186,7 +186,7 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
         <!-- 國語：直書稿紙 -->
         <section class="panel" data-panel="vertical">
           <h2>直書稿紙</h2>
-          <p class="hint" style="font-size:16px">背景已切成直書格線（由右而左）。切到「✏️ 畫筆」就能在格子裡書寫、示範直書格式。</p>
+          <p class="hint" style="font-size:16px">背景已切成直書格線（由右而左）。直接在格子裡書寫、示範直書格式。</p>
         </section>
 
         <!-- 數學：分數牆 -->
@@ -230,7 +230,7 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
         <!-- 數學：直式格 -->
         <section class="panel" data-panel="verticalmath">
           <h2>直式計算格</h2>
-          <p class="hint" style="font-size:16px">背景已切成方格，對齊位數寫直式最清楚。切到「✏️ 畫筆」開始計算。</p>
+          <p class="hint" style="font-size:16px">背景已切成方格，對齊位數寫直式最清楚。直接開始計算。</p>
         </section>
 
         <!-- 空白板 -->
@@ -240,13 +240,13 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
         </section>
       </div>
       <img id="pasteImg" alt="貼上的截圖">
-      <canvas id="ink" class="off"></canvas>
+      <canvas id="ink"></canvas>
     </div>
   </div>
   </div>
   <p class="note" style="margin-top:12px">小提醒：浮板是「永遠在最上層」的視窗，不會透視到電子書；要對著題目寫，先把題目截圖貼進浮板，或把浮板拖到題目旁邊寫。</p>
 </main>
-<footer>屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為<br>Puti-AI - 全科目浮板 v1</footer>
+<footer>屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為<br>Puti-AI - 全科目浮板 v2</footer>
 
 <script>
 (function(){
@@ -277,8 +277,6 @@ function showPanel(){
   bgLabel();
   if(tool==="numline") drawNumline();
   if(tool==="pegboard") drawPeg();
-  /* 書寫型面板自動進畫筆模式，操作型面板自動進操作模式 */
-  setMode(["vertical","verticalmath","blank"].includes(tool));
 }
 $$("[data-subject]").forEach(b=>b.onclick=()=>{
   subject=b.dataset.subject; tool=TOOLS[subject][0][0];
@@ -348,15 +346,6 @@ $("#undoBtn").onclick=()=>{
   img.onload=()=>{ictx.clearRect(0,0,ink.width,ink.height); ictx.drawImage(img,0,0);};
   img.src=prev;
 };
-
-/* 模式切換 */
-function setMode(pen){
-  ink.classList.toggle("off",!pen);
-  $("#modePen").classList.toggle("on",pen);
-  $("#modeTouch").classList.toggle("on",!pen);
-}
-$("#modePen").onclick=()=>setMode(true);
-$("#modeTouch").onclick=()=>setMode(false);
 
 /* ---------- 貼截圖 ---------- */
 const pasteImg=$("#pasteImg");
@@ -539,6 +528,8 @@ openBtn.onclick=async()=>{
     });
     pip.document.title="Puti-AI - 全科目浮板";
     pip.document.body.className="inpip";
+    pip.document.documentElement.style.height="100%";
+    pip.document.body.style.cssText="margin:0;height:100vh;overflow:hidden;";
     pip.document.body.appendChild(board);
     openBtn.disabled=true; openBtn.textContent="浮板已開啟（關閉浮窗就會回到這裡）";
     pip.addEventListener("pagehide",()=>{
@@ -546,7 +537,8 @@ openBtn.onclick=async()=>{
       openBtn.disabled=false; openBtn.textContent="🪟 開啟浮板（浮在電子書上方）";
       sizeInk();
     });
-    setTimeout(sizeInk,60);
+    pip.addEventListener("resize",()=>sizeInk());
+    setTimeout(sizeInk,60); setTimeout(sizeInk,400);
   }catch(err){
     alert("浮窗開不起來："+err.message+"\n請確認用的是電腦版 Chrome 或 Edge，並再按一次。");
   }
