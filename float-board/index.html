@@ -40,7 +40,7 @@ body.inpip #board{height:100vh; max-height:none; border:none; border-radius:0;}
 .swatch{width:26px; height:26px; border-radius:50%; border:3px solid #fff; outline:1.5px solid var(--line); cursor:pointer; padding:0;}
 .swatch.on{outline:3px solid var(--amber);}
 .toolbar label{font-size:14px; color:var(--muted); display:flex; align-items:center; gap:4px;}
-#stage{position:relative; flex:1; overflow:hidden; background:#fff;}
+#stage{position:relative; flex:1; overflow:hidden; background-color:#fff;}
 #toolLayer{position:absolute; inset:0; overflow:auto; padding:16px; z-index:3; pointer-events:none;}
 #toolLayer input,#toolLayer button,#toolLayer .fbar,#toolLayer #numline,#toolLayer #peg{pointer-events:auto;}
 #ink{position:absolute; inset:0; touch-action:none; cursor:crosshair; z-index:2;}
@@ -50,14 +50,14 @@ body.inpip #board{height:100vh; max-height:none; border:none; border-radius:0;}
 
 /* 背景格線 */
 .bg-tian{background-image:
-  linear-gradient(to right, rgba(21,101,192,.14) 1px, transparent 1px),
-  linear-gradient(to bottom, rgba(21,101,192,.14) 1px, transparent 1px);
+  linear-gradient(to right, rgba(21,101,192,.28) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(21,101,192,.28) 1px, transparent 1px);
   background-size:96px 96px;}
-.bg-vertical{background-image:linear-gradient(to left, rgba(21,101,192,.35) 1.5px, transparent 1.5px);
+.bg-vertical{background-image:linear-gradient(to left, rgba(21,101,192,.55) 2px, transparent 1.5px);
   background-size:64px 100%;}
 .bg-grid{background-image:
-  linear-gradient(to right, rgba(21,101,192,.18) 1px, transparent 1px),
-  linear-gradient(to bottom, rgba(21,101,192,.18) 1px, transparent 1px);
+  linear-gradient(to right, rgba(21,101,192,.32) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(21,101,192,.32) 1px, transparent 1px);
   background-size:48px 48px;}
 
 /* 工具面板 */
@@ -246,7 +246,7 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
   </div>
   <p class="note" style="margin-top:12px">小提醒：浮板是「永遠在最上層」的視窗，不會透視到電子書；要對著題目寫，先把題目截圖貼進浮板，或把浮板拖到題目旁邊寫。</p>
 </main>
-<footer>屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為<br>Puti-AI - 全科目浮板 v2</footer>
+<footer>屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為<br>Puti-AI - 全科目浮板 v3</footer>
 
 <script>
 (function(){
