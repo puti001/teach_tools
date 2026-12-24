@@ -135,8 +135,8 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
       <button class="tbtn" data-subject="math">數學</button>
       <button class="tbtn" data-subject="blank">空白板</button>
       <div class="sep"></div>
-      <button class="tbtn amber on" id="modePen">✏️ 畫筆</button>
-      <button class="tbtn amber" id="modeTouch">👆 操作工具</button>
+      <button class="tbtn amber" id="modePen">✏️ 畫筆</button>
+      <button class="tbtn amber on" id="modeTouch">👆 操作工具</button>
       <div class="sep"></div>
       <button class="swatch on" data-color="#1a2b3c" style="background:#1a2b3c" title="黑"></button>
       <button class="swatch" data-color="#d32f2f" style="background:#d32f2f" title="紅"></button>
@@ -240,7 +240,7 @@ input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5
         </section>
       </div>
       <img id="pasteImg" alt="貼上的截圖">
-      <canvas id="ink"></canvas>
+      <canvas id="ink" class="off"></canvas>
     </div>
   </div>
   </div>
@@ -277,6 +277,8 @@ function showPanel(){
   bgLabel();
   if(tool==="numline") drawNumline();
   if(tool==="pegboard") drawPeg();
+  /* 書寫型面板自動進畫筆模式，操作型面板自動進操作模式 */
+  setMode(["vertical","verticalmath","blank"].includes(tool));
 }
 $$("[data-subject]").forEach(b=>b.onclick=()=>{
   subject=b.dataset.subject; tool=TOOLS[subject][0][0];
