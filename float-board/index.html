@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Puti-AI - 全科目浮板</title>
+<style>
+:root{
+  --blue:#0D47A1; --blue2:#1565C0; --light:#E3F2FD; --amber:#FFB300;
+  --ink:#1a2b3c; --muted:#5a7186; --line:#c9d9e8; --bg:#f4f8fc;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+body{font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif; background:var(--bg); color:var(--ink);}
+header{background:linear-gradient(135deg,var(--blue),var(--blue2)); color:#fff; padding:18px 20px;}
+header h1{font-size:26px; letter-spacing:1px;}
+header p{margin-top:6px; font-size:15px; opacity:.92;}
+main{max-width:980px; margin:0 auto; padding:18px 14px 30px;}
+.steps{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;}
+.step{flex:1 1 200px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:12px 14px; font-size:15px; line-height:1.55;}
+.step b{color:var(--blue);}
+.bigbtn{display:block; width:100%; padding:16px; font-size:20px; font-weight:700; color:#fff;
+  background:var(--blue2); border:none; border-radius:14px; cursor:pointer; margin-bottom:8px;}
+.bigbtn:hover{background:var(--blue);}
+.bigbtn:disabled{background:#9db8d2; cursor:not-allowed;}
+.note{font-size:14px; color:var(--muted); line-height:1.6; margin-bottom:16px;}
+footer{font-size:13px; color:var(--muted); text-align:center; padding:16px 10px 26px; line-height:1.7;}
+
+/* ===== 浮板本體 ===== */
+#board{background:#fff; border:2px solid var(--blue2); border-radius:14px; overflow:hidden;
+  display:flex; flex-direction:column; height:640px; max-height:86vh;}
+body.inpip #board{height:100vh; max-height:none; border:none; border-radius:0;}
+.toolbar{background:var(--light); border-bottom:1px solid var(--line); padding:8px 10px;
+  display:flex; flex-wrap:wrap; gap:6px; align-items:center;}
+.toolbar .sep{width:1px; align-self:stretch; background:var(--line); margin:2px 2px;}
+.tbtn{padding:7px 12px; font-size:15px; border:1.5px solid var(--blue2); background:#fff; color:var(--blue);
+  border-radius:999px; cursor:pointer; font-family:inherit; font-weight:600;}
+.tbtn.on{background:var(--blue2); color:#fff;}
+.tbtn.amber{border-color:var(--amber); color:#8a6100;}
+.tbtn.amber.on{background:var(--amber); color:#3a2a00;}
+.swatch{width:26px; height:26px; border-radius:50%; border:3px solid #fff; outline:1.5px solid var(--line); cursor:pointer; padding:0;}
+.swatch.on{outline:3px solid var(--amber);}
+.toolbar label{font-size:14px; color:var(--muted); display:flex; align-items:center; gap:4px;}
+#stage{position:relative; flex:1; overflow:hidden; background:#fff;}
+#toolLayer{position:absolute; inset:0; overflow:auto; padding:16px;}
+#ink{position:absolute; inset:0; touch-action:none; cursor:crosshair;}
+#ink.off{pointer-events:none;}
+#pasteImg{position:absolute; max-width:92%; max-height:92%; left:50%; top:50%; transform:translate(-50%,-50%);
+  display:none; border:1px solid var(--line); border-radius:8px;}
+
+/* 背景格線 */
+.bg-tian{background-image:
+  linear-gradient(to right, rgba(21,101,192,.14) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(21,101,192,.14) 1px, transparent 1px);
+  background-size:96px 96px;}
+.bg-vertical{background-image:linear-gradient(to left, rgba(21,101,192,.35) 1.5px, transparent 1.5px);
+  background-size:64px 100%;}
+.bg-grid{background-image:
+  linear-gradient(to right, rgba(21,101,192,.18) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(21,101,192,.18) 1px, transparent 1px);
+  background-size:48px 48px;}
+
+/* 工具面板 */
+.panel{display:none;}
+.panel.on{display:block;}
+.panel h2{font-size:19px; color:var(--blue); margin-bottom:10px;}
+.row{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px;}
+input[type=text],input[type=number]{font-size:17px; padding:8px 10px; border:1.5px solid var(--line);
+  border-radius:10px; font-family:inherit;}
+.abtn{padding:8px 16px; font-size:16px; font-weight:700; border:none; border-radius:10px;
+  background:var(--blue2); color:#fff; cursor:pointer; font-family:inherit;}
+.abtn.ghost{background:#fff; color:var(--blue); border:1.5px solid var(--blue2);}
+
+/* 生字放大 */
+#bigCharWrap{display:flex; gap:18px; align-items:flex-start; flex-wrap:wrap;}
+#tianBox{width:min(62vw,340px); aspect-ratio:1; border:3px solid var(--blue2); position:relative; background:#fff;}
+#tianBox::before,#tianBox::after{content:""; position:absolute; background:rgba(21,101,192,.35);}
+#tianBox::before{left:50%; top:0; width:1.5px; height:100%;}
+#tianBox::after{top:50%; left:0; height:1.5px; width:100%;}
+#tianBox .diag{position:absolute; inset:0;
+  background:linear-gradient(to top right, transparent calc(50% - .75px), rgba(21,101,192,.25) 50%, transparent calc(50% + .75px)),
+             linear-gradient(to bottom right, transparent calc(50% - .75px), rgba(21,101,192,.25) 50%, transparent calc(50% + .75px));}
+#bigChar{position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-size:min(48vw,260px); line-height:1; color:var(--ink); font-family:"DFKai-SB","KaiTi","Microsoft JhengHei",serif;}
+#bigZhuyin{font-size:44px; color:var(--blue); writing-mode:vertical-rl; letter-spacing:6px; min-height:200px;}
+
+/* 注音拼讀 */
+#zhuyinOut{font-size:44px; min-height:66px; border:2px dashed var(--line); border-radius:12px;
+  padding:6px 16px; letter-spacing:4px; background:#fbfdff; margin-bottom:12px; word-break:break-all;}
+.zygrid{display:flex; flex-wrap:wrap; gap:6px;}
+.zy{width:52px; height:52px; font-size:24px; border:1.5px solid var(--line); background:#fff;
+  border-radius:10px; cursor:pointer; font-family:inherit;}
+.zy:hover{background:var(--light);}
+.zy.tone{border-color:var(--amber); color:#8a6100; font-weight:700;}
+
+/* 分數牆 */
+.frow{display:flex; align-items:center; gap:8px; margin-bottom:5px;}
+.frow .flab{width:64px; font-size:16px; font-weight:700; color:var(--blue); text-align:right;}
+.fbar{flex:1; display:flex; height:34px; border:1.5px solid var(--blue2); border-radius:6px; overflow:hidden; cursor:pointer;}
+.fcell{flex:1; border-right:1px solid rgba(255,255,255,.8); background:#fff;}
+.fcell:last-child{border-right:none;}
+.fcell.fill{background:var(--amber);}
+.frow.hl .fcell.fill{background:#fb8c00;}
+.frow.hl .flab{color:#e65100;}
+
+/* 數線 */
+#numline{width:100%; height:170px; background:#fbfdff; border:1.5px solid var(--line); border-radius:12px; cursor:pointer;}
+#nlVal{font-size:22px; font-weight:700; color:var(--blue);}
+
+/* 釘板 */
+#peg{width:min(80vw,420px); aspect-ratio:1; background:#fbfdff; border:1.5px solid var(--line);
+  border-radius:12px; cursor:pointer; display:block;}
+#pegInfo{font-size:19px; font-weight:700; color:var(--blue); margin-top:10px;}
+
+.hint{font-size:14px; color:var(--muted); line-height:1.6; margin-top:8px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Puti-AI - 全科目浮板</h1>
+  <p>一塊浮在電子書上方的白板：國語、數學教具都在裡面，不用切視窗，課堂節奏不斷掉。</p>
+</header>
+<main>
+  <div class="steps">
+    <div class="step"><b>1. 開浮板</b><br>按下面按鈕，浮板會跳成一個永遠在最上層的小視窗。</div>
+    <div class="step"><b>2. 切回電子書</b><br>把浮板拖到順手的位置、拉大小，電子書照樣翻頁。</div>
+    <div class="step"><b>3. 直接上課</b><br>畫筆蓋著寫、貼課本截圖、叫出國語／數學小工具。</div>
+  </div>
+  <button class="bigbtn" id="openPip">🪟 開啟浮板（浮在電子書上方）</button>
+  <p class="note" id="pipNote">浮窗功能需要電腦版 Chrome 或 Edge。其他瀏覽器也能直接用下面的白板，只是不能浮起來。手機、平板請直接用下方白板。</p>
+
+  <div id="boardHome">
+  <div id="board">
+    <div class="toolbar">
+      <button class="tbtn on" data-subject="guoyu">國語</button>
+      <button class="tbtn" data-subject="math">數學</button>
+      <button class="tbtn" data-subject="blank">空白板</button>
+      <div class="sep"></div>
+      <button class="tbtn amber on" id="modePen">✏️ 畫筆</button>
+      <button class="tbtn amber" id="modeTouch">👆 操作工具</button>
+      <div class="sep"></div>
+      <button class="swatch on" data-color="#1a2b3c" style="background:#1a2b3c" title="黑"></button>
+      <button class="swatch" data-color="#d32f2f" style="background:#d32f2f" title="紅"></button>
+      <button class="swatch" data-color="#1565C0" style="background:#1565C0" title="藍"></button>
+      <button class="swatch" data-color="#2e7d32" style="background:#2e7d32" title="綠"></button>
+      <label>粗細 <input type="range" id="penSize" min="2" max="14" value="4" style="width:70px"></label>
+      <button class="tbtn" id="eraserBtn">橡皮擦</button>
+      <button class="tbtn" id="undoBtn">復原</button>
+      <button class="tbtn" id="clearBtn">清筆跡</button>
+      <div class="sep"></div>
+      <button class="tbtn" id="pasteBtn">📸 貼截圖</button>
+      <button class="tbtn" id="bgBtn">背景：白</button>
+    </div>
+    <div class="toolbar" id="toolBar"></div>
+    <div id="stage">
+      <div id="toolLayer">
+        <!-- 國語：生字放大 -->
+        <section class="panel" data-panel="bigchar">
+          <h2>生字放大（田字格）</h2>
+          <div class="row">
+            <input type="text" id="charIn" maxlength="1" placeholder="輸入一個生字" style="width:150px">
+            <input type="text" id="zyIn" placeholder="注音（可不填）" style="width:170px">
+            <button class="abtn" id="charGo">放大</button>
+            <button class="abtn ghost" id="charSpeak">🔊 唸出來</button>
+          </div>
+          <div id="bigCharWrap">
+            <div id="tianBox"><div class="diag"></div><div id="bigChar">字</div></div>
+            <div id="bigZhuyin"></div>
+          </div>
+          <p class="hint">切到「✏️ 畫筆」可以直接在田字格上描寫筆順。</p>
+        </section>
+
+        <!-- 國語：注音拼讀 -->
+        <section class="panel" data-panel="zhuyin">
+          <h2>注音拼讀</h2>
+          <div id="zhuyinOut"></div>
+          <div class="row">
+            <button class="abtn" id="zySpeak">🔊 拼讀播放</button>
+            <button class="abtn ghost" id="zyBack">⌫ 退一格</button>
+            <button class="abtn ghost" id="zyClear">清除</button>
+            <button class="abtn ghost" id="zySpace">空一格</button>
+          </div>
+          <div class="zygrid" id="zyGrid"></div>
+          <p class="hint">點符號拼出音節，再按播放。播放用的是電腦內建語音，唸的是拼出的注音串。</p>
+        </section>
+
+        <!-- 國語：直書稿紙 -->
+        <section class="panel" data-panel="vertical">
+          <h2>直書稿紙</h2>
+          <p class="hint" style="font-size:16px">背景已切成直書格線（由右而左）。切到「✏️ 畫筆」就能在格子裡書寫、示範直書格式。</p>
+        </section>
+
+        <!-- 數學：分數牆 -->
+        <section class="panel" data-panel="fraction">
+          <h2>分數牆（等值分數）</h2>
+          <div class="row">
+            <label style="font-size:16px">分子 <input type="number" id="fracNum" value="1" min="0" max="24" style="width:76px"></label>
+            <label style="font-size:16px">分母 <input type="number" id="fracDen" value="2" min="1" max="12" style="width:76px"></label>
+            <button class="abtn" id="fracGo">顯示</button>
+            <span id="fracEq" style="font-size:19px;font-weight:700;color:var(--blue)"></span>
+          </div>
+          <div id="fracWall"></div>
+          <p class="hint">橘色長度一樣長的，就是等值分數。點某一列可以標亮對照。</p>
+        </section>
+
+        <!-- 數學：數線 -->
+        <section class="panel" data-panel="numline">
+          <h2>數線</h2>
+          <div class="row">
+            <label style="font-size:16px">從 <input type="number" id="nlMin" value="-5" style="width:76px"></label>
+            <label style="font-size:16px">到 <input type="number" id="nlMax" value="5" style="width:76px"></label>
+            <button class="abtn" id="nlGo">重畫</button>
+            <span id="nlVal"></span>
+          </div>
+          <canvas id="numline" width="900" height="170"></canvas>
+          <p class="hint">在數線上點一下，就會標出那個位置的數（到小數第一位）。</p>
+        </section>
+
+        <!-- 數學：釘板 -->
+        <section class="panel" data-panel="pegboard">
+          <h2>釘板（面積與周長）</h2>
+          <canvas id="peg" width="420" height="420"></canvas>
+          <div id="pegInfo">點釘子依序連成圖形，至少 3 個點。</div>
+          <div class="row" style="margin-top:10px">
+            <button class="abtn ghost" id="pegUndo">退一點</button>
+            <button class="abtn ghost" id="pegClear">清除重來</button>
+          </div>
+          <p class="hint">相鄰兩釘距離算 1 單位，面積用鞋帶公式計算，單位是「平方單位」。</p>
+        </section>
+
+        <!-- 數學：直式格 -->
+        <section class="panel" data-panel="verticalmath">
+          <h2>直式計算格</h2>
+          <p class="hint" style="font-size:16px">背景已切成方格，對齊位數寫直式最清楚。切到「✏️ 畫筆」開始計算。</p>
+        </section>
+
+        <!-- 空白板 -->
+        <section class="panel" data-panel="blank">
+          <h2>空白板</h2>
+          <p class="hint" style="font-size:16px">貼上課本截圖（Ctrl+V 或上方「📸 貼截圖」），再用畫筆蓋著講解。</p>
+        </section>
+      </div>
+      <img id="pasteImg" alt="貼上的截圖">
+      <canvas id="ink"></canvas>
+    </div>
+  </div>
+  </div>
+  <p class="note" style="margin-top:12px">小提醒：浮板是「永遠在最上層」的視窗，不會透視到電子書；要對著題目寫，先把題目截圖貼進浮板，或把浮板拖到題目旁邊寫。</p>
+</main>
+<footer>屏東縣後庄國小黃朝榮老師作品，免費分享，歡迎擴散推廣，嚴禁商用與任何侵權、不尊重著作權的行為<br>Puti-AI - 全科目浮板 v1</footer>
+
+<script>
+(function(){
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* ---------- 工具切換 ---------- */
+const TOOLS={
+  guoyu:[["bigchar","生字放大"],["zhuyin","注音拼讀"],["vertical","直書稿紙"]],
+  math:[["fraction","分數牆"],["numline","數線"],["pegboard","釘板"],["verticalmath","直式格"]],
+  blank:[["blank","空白板"]]
+};
+const BG_FOR={vertical:"bg-vertical", verticalmath:"bg-grid", bigchar:"", zhuyin:"", fraction:"", numline:"", pegboard:"", blank:""};
+let subject="guoyu", tool="bigchar";
+const stage=$("#stage"), toolBar=$("#toolBar");
+function renderToolBar(){
+  toolBar.innerHTML="";
+  TOOLS[subject].forEach(([id,name])=>{
+    const b=document.createElement("button");
+    b.className="tbtn"+(id===tool?" on":""); b.textContent=name;
+    b.onclick=()=>{tool=id; renderToolBar(); showPanel();};
+    toolBar.appendChild(b);
+  });
+}
+function showPanel(){
+  $$(".panel").forEach(p=>p.classList.toggle("on",p.dataset.panel===tool));
+  stage.className=BG_FOR[tool]||"";
+  bgLabel();
+  if(tool==="numline") drawNumline();
+  if(tool==="pegboard") drawPeg();
+}
+$$("[data-subject]").forEach(b=>b.onclick=()=>{
+  subject=b.dataset.subject; tool=TOOLS[subject][0][0];
+  $$("[data-subject]").forEach(x=>x.classList.toggle("on",x===b));
+  renderToolBar(); showPanel();
+});
+
+/* ---------- 背景循環 ---------- */
+const BGS=[["","白"],["bg-tian","田字格"],["bg-vertical","直書格"],["bg-grid","方格"]];
+let bgIdx=0;
+function bgLabel(){
+  const cur=BGS.find(([c])=>c===stage.className);
+  $("#bgBtn").textContent="背景："+(cur?cur[1]:"白");
+}
+$("#bgBtn").onclick=()=>{
+  bgIdx=(BGS.findIndex(([c])=>c===stage.className)+1)%BGS.length;
+  stage.className=BGS[bgIdx][0]; bgLabel();
+};
+
+/* ---------- 畫筆層 ---------- */
+const ink=$("#ink"), ictx=ink.getContext("2d");
+let penColor="#1a2b3c", erasing=false, drawing=false, last=null;
+const undoStack=[];
+function sizeInk(){
+  const r=stage.getBoundingClientRect();
+  const keep=document.createElement("canvas");
+  keep.width=ink.width; keep.height=ink.height;
+  if(ink.width) keep.getContext("2d").drawImage(ink,0,0);
+  ink.width=Math.max(50,Math.round(r.width));
+  ink.height=Math.max(50,Math.round(r.height));
+  if(keep.width) ictx.drawImage(keep,0,0);
+  ictx.lineCap="round"; ictx.lineJoin="round";
+}
+new ResizeObserver(()=>sizeInk()).observe(stage);
+function pos(e){const r=ink.getBoundingClientRect();
+  return [ (e.clientX-r.left)*ink.width/r.width, (e.clientY-r.top)*ink.height/r.height ];}
+ink.addEventListener("pointerdown",e=>{
+  drawing=true; last=pos(e); ink.setPointerCapture(e.pointerId);
+  undoStack.push(ink.toDataURL()); if(undoStack.length>20) undoStack.shift();
+  dot(last);
+});
+ink.addEventListener("pointermove",e=>{
+  if(!drawing) return;
+  const p=pos(e);
+  ictx.globalCompositeOperation=erasing?"destination-out":"source-over";
+  ictx.strokeStyle=penColor;
+  ictx.lineWidth=(+$("#penSize").value)*(erasing?4:1);
+  ictx.beginPath(); ictx.moveTo(last[0],last[1]); ictx.lineTo(p[0],p[1]); ictx.stroke();
+  last=p;
+});
+["pointerup","pointercancel"].forEach(ev=>ink.addEventListener(ev,()=>drawing=false));
+function dot(p){
+  ictx.globalCompositeOperation=erasing?"destination-out":"source-over";
+  ictx.fillStyle=penColor;
+  ictx.beginPath();
+  ictx.arc(p[0],p[1],(+$("#penSize").value)*(erasing?2:.5),0,7); ictx.fill();
+}
+$$(".swatch").forEach(s=>s.onclick=()=>{
+  penColor=s.dataset.color; erasing=false; $("#eraserBtn").classList.remove("on");
+  $$(".swatch").forEach(x=>x.classList.toggle("on",x===s));
+});
+$("#eraserBtn").onclick=e=>{erasing=!erasing; e.currentTarget.classList.toggle("on",erasing);};
+$("#clearBtn").onclick=()=>{undoStack.push(ink.toDataURL()); ictx.clearRect(0,0,ink.width,ink.height);};
+$("#undoBtn").onclick=()=>{
+  const prev=undoStack.pop(); if(!prev) return;
+  const img=new Image();
+  img.onload=()=>{ictx.clearRect(0,0,ink.width,ink.height); ictx.drawImage(img,0,0);};
+  img.src=prev;
+};
+
+/* 模式切換 */
+function setMode(pen){
+  ink.classList.toggle("off",!pen);
+  $("#modePen").classList.toggle("on",pen);
+  $("#modeTouch").classList.toggle("on",!pen);
+}
+$("#modePen").onclick=()=>setMode(true);
+$("#modeTouch").onclick=()=>setMode(false);
+
+/* ---------- 貼截圖 ---------- */
+const pasteImg=$("#pasteImg");
+function showPaste(src){pasteImg.src=src; pasteImg.style.display="block";}
+document.addEventListener("paste",e=>{
+  const item=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith("image/"));
+  if(item) showPaste(URL.createObjectURL(item.getAsFile()));
+});
+$("#pasteBtn").onclick=async()=>{
+  try{
+    const items=await navigator.clipboard.read();
+    for(const it of items){
+      const t=it.types.find(x=>x.startsWith("image/"));
+      if(t){showPaste(URL.createObjectURL(await it.getType(t))); return;}
+    }
+    alert("剪貼簿裡沒有圖片。先用 Win+Shift+S 截圖，再按一次貼截圖，或直接按 Ctrl+V。");
+  }catch(_){
+    alert("瀏覽器不讓我讀剪貼簿。請直接按 Ctrl+V 貼上截圖。");
+  }
+};
+pasteImg.ondblclick=()=>{pasteImg.style.display="none"; pasteImg.removeAttribute("src");};
+
+/* ---------- 生字放大 ---------- */
+function showChar(){
+  const c=$("#charIn").value.trim();
+  if(c) $("#bigChar").textContent=c[0];
+  $("#bigZhuyin").textContent=$("#zyIn").value.trim();
+}
+$("#charGo").onclick=showChar;
+$("#charIn").addEventListener("input",showChar);
+$("#zyIn").addEventListener("input",showChar);
+function speak(text){
+  if(!text) return;
+  const u=new SpeechSynthesisUtterance(text); u.lang="zh-TW"; u.rate=.85;
+  speechSynthesis.cancel(); speechSynthesis.speak(u);
+}
+$("#charSpeak").onclick=()=>speak($("#charIn").value.trim()||$("#bigChar").textContent);
+
+/* ---------- 注音拼讀 ---------- */
+const ZY="ㄅㄆㄇㄈㄉㄊㄋㄌㄍㄎㄏㄐㄑㄒㄓㄔㄕㄖㄗㄘㄙㄧㄨㄩㄚㄛㄜㄝㄞㄟㄠㄡㄢㄣㄤㄥㄦ".split("");
+const TONES=["ˊ","ˇ","ˋ","˙"];
+const zyOut=$("#zhuyinOut");
+[...ZY,...TONES].forEach(s=>{
+  const b=document.createElement("button");
+  b.className="zy"+(TONES.includes(s)?" tone":""); b.textContent=s;
+  b.onclick=()=>zyOut.textContent+=s;
+  $("#zyGrid").appendChild(b);
+});
+$("#zyBack").onclick=()=>zyOut.textContent=zyOut.textContent.slice(0,-1);
+$("#zyClear").onclick=()=>zyOut.textContent="";
+$("#zySpace").onclick=()=>zyOut.textContent+="　";
+$("#zySpeak").onclick=()=>speak(zyOut.textContent.replace(/　/g," "));
+
+/* ---------- 分數牆 ---------- */
+function gcd(a,b){return b?gcd(b,a%b):a;}
+function drawFraction(){
+  let num=+$("#fracNum").value||0, den=Math.max(1,+$("#fracDen").value||1);
+  const wall=$("#fracWall"); wall.innerHTML="";
+  const eqs=[];
+  for(let d=1;d<=12;d++){
+    const filled=num*d/den;
+    const row=document.createElement("div"); row.className="frow";
+    const lab=document.createElement("div"); lab.className="flab";
+    lab.textContent=(Number.isInteger(filled)?filled:"?")+"/"+d;
+    const bar=document.createElement("div"); bar.className="fbar";
+    for(let i=0;i<d;i++){
+      const cell=document.createElement("div");
+      cell.className="fcell"+(i<filled?" fill":"");
+      bar.appendChild(cell);
+    }
+    if(Number.isInteger(filled)&&filled<=d&&d!==den) eqs.push(filled+"/"+d);
+    if(d===den) row.classList.add("hl");
+    bar.onclick=()=>{$$(".frow").forEach(r=>r.classList.remove("hl")); row.classList.add("hl");};
+    row.append(lab,bar); wall.appendChild(row);
+  }
+  const g=gcd(num,den);
+  $("#fracEq").textContent = num+"/"+den+(g>1?" = "+(num/g)+"/"+(den/g):"")
+    +(eqs.length?" ＝ "+eqs.slice(0,3).join(" ＝ "):"");
+}
+$("#fracGo").onclick=drawFraction;
+drawFraction();
+
+/* ---------- 數線 ---------- */
+const nl=$("#numline"), nlx=nl.getContext("2d");
+let nlMark=null;
+function nlRange(){let a=+$("#nlMin").value||0,b=+$("#nlMax").value||0;
+  if(b<=a){b=a+1;} return [a,b];}
+function drawNumline(){
+  const [a,b]=nlRange(), W=nl.width,H=nl.height,pad=50,y=H/2;
+  nlx.clearRect(0,0,W,H);
+  nlx.strokeStyle="#1565C0"; nlx.lineWidth=3;
+  nlx.beginPath(); nlx.moveTo(pad-24,y); nlx.lineTo(W-pad+24,y); nlx.stroke();
+  nlx.fillStyle="#1565C0";
+  nlx.beginPath(); nlx.moveTo(W-pad+24,y); nlx.lineTo(W-pad+8,y-8); nlx.lineTo(W-pad+8,y+8); nlx.fill();
+  const span=b-a, step=span>20?5:span>10?2:1;
+  nlx.font="22px 'Microsoft JhengHei',sans-serif"; nlx.textAlign="center";
+  for(let v=Math.ceil(a/step)*step;v<=b;v+=step){
+    const x=pad+(v-a)/span*(W-2*pad);
+    nlx.strokeStyle=v===0?"#d32f2f":"#90a9c4"; nlx.lineWidth=v===0?3:2;
+    nlx.beginPath(); nlx.moveTo(x,y-14); nlx.lineTo(x,y+14); nlx.stroke();
+    nlx.fillStyle=v===0?"#d32f2f":"#1a2b3c";
+    nlx.fillText(String(v),x,y+46);
+  }
+  if(nlMark!==null&&nlMark>=a&&nlMark<=b){
+    const x=pad+(nlMark-a)/span*(W-2*pad);
+    nlx.fillStyle="#fb8c00";
+    nlx.beginPath(); nlx.arc(x,y,11,0,7); nlx.fill();
+    nlx.strokeStyle="#e65100"; nlx.lineWidth=3; nlx.stroke();
+    nlx.fillStyle="#e65100"; nlx.font="bold 26px 'Microsoft JhengHei',sans-serif";
+    nlx.fillText(String(nlMark),x,y-30);
+  }
+}
+nl.addEventListener("click",e=>{
+  const r=nl.getBoundingClientRect(), [a,b]=nlRange(), pad=50;
+  const x=(e.clientX-r.left)*nl.width/r.width;
+  let v=a+(x-pad)/(nl.width-2*pad)*(b-a);
+  v=Math.round(v*10)/10;
+  nlMark=Math.min(b,Math.max(a,v));
+  $("#nlVal").textContent="標記："+nlMark;
+  drawNumline();
+});
+$("#nlGo").onclick=()=>{nlMark=null; $("#nlVal").textContent=""; drawNumline();};
+
+/* ---------- 釘板 ---------- */
+const peg=$("#peg"), pegx=peg.getContext("2d");
+const N=5, PM=46, PS=(420-2*PM)/(N-1);
+let pegPts=[];
+function drawPeg(){
+  pegx.clearRect(0,0,420,420);
+  if(pegPts.length>1){
+    pegx.beginPath();
+    pegPts.forEach(([i,j],k)=>{const x=PM+i*PS,y=PM+j*PS;
+      k?pegx.lineTo(x,y):pegx.moveTo(x,y);});
+    if(pegPts.length>2){pegx.closePath();
+      pegx.fillStyle="rgba(255,179,0,.35)"; pegx.fill();}
+    pegx.strokeStyle="#e65100"; pegx.lineWidth=4; pegx.stroke();
+  }
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+    const on=pegPts.some(([a,b])=>a===i&&b===j);
+    pegx.beginPath(); pegx.arc(PM+i*PS,PM+j*PS,on?10:7,0,7);
+    pegx.fillStyle=on?"#fb8c00":"#1565C0"; pegx.fill();
+  }
+  const info=$("#pegInfo");
+  if(pegPts.length<3){info.textContent="已選 "+pegPts.length+" 個點，至少 3 個點連成圖形。"; return;}
+  let area=0, per=0;
+  pegPts.forEach(([x1,y1],k)=>{
+    const [x2,y2]=pegPts[(k+1)%pegPts.length];
+    area+=x1*y2-x2*y1; per+=Math.hypot(x2-x1,y2-y1);
+  });
+  info.textContent="面積 = "+(Math.abs(area)/2)+" 平方單位　周長 ≈ "+per.toFixed(2)+" 單位";
+}
+peg.addEventListener("click",e=>{
+  const r=peg.getBoundingClientRect();
+  const x=(e.clientX-r.left)*420/r.width, y=(e.clientY-r.top)*420/r.height;
+  const i=Math.round((x-PM)/PS), j=Math.round((y-PM)/PS);
+  if(i<0||i>=N||j<0||j>=N) return;
+  if(Math.hypot(x-(PM+i*PS),y-(PM+j*PS))>26) return;
+  if(pegPts.length&&pegPts[pegPts.length-1][0]===i&&pegPts[pegPts.length-1][1]===j) return;
+  pegPts.push([i,j]); drawPeg();
+});
+$("#pegUndo").onclick=()=>{pegPts.pop(); drawPeg();};
+$("#pegClear").onclick=()=>{pegPts=[]; drawPeg();};
+
+/* ---------- 浮窗（Document Picture-in-Picture） ---------- */
+const board=$("#board"), home=$("#boardHome"), openBtn=$("#openPip");
+if(!("documentPictureInPicture" in window)){
+  openBtn.disabled=true;
+  openBtn.textContent="這個瀏覽器不能浮窗，請直接用下方白板";
+  $("#pipNote").textContent="浮窗功能需要電腦版 Chrome 或 Edge（最新版）。你現在這個瀏覽器不支援，下面的白板功能都一樣能用，只是不能浮在電子書上方。";
+}
+openBtn.onclick=async()=>{
+  try{
+    const pip=await documentPictureInPicture.requestWindow({width:860,height:640});
+    [...document.styleSheets].forEach(sheet=>{
+      try{
+        const style=pip.document.createElement("style");
+        style.textContent=[...sheet.cssRules].map(r=>r.cssText).join("\n");
+        pip.document.head.appendChild(style);
+      }catch(_){}
+    });
+    pip.document.title="Puti-AI - 全科目浮板";
+    pip.document.body.className="inpip";
+    pip.document.body.appendChild(board);
+    openBtn.disabled=true; openBtn.textContent="浮板已開啟（關閉浮窗就會回到這裡）";
+    pip.addEventListener("pagehide",()=>{
+      home.appendChild(board);
+      openBtn.disabled=false; openBtn.textContent="🪟 開啟浮板（浮在電子書上方）";
+      sizeInk();
+    });
+    setTimeout(sizeInk,60);
+  }catch(err){
+    alert("浮窗開不起來："+err.message+"\n請確認用的是電腦版 Chrome 或 Edge，並再按一次。");
+  }
+};
+
+renderToolBar(); showPanel(); sizeInk();
+})();
+</script>
+</body>
+</html>
