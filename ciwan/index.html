@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puti-AI - 瓷碗術語圖鑑</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:#F4F8FB;color:#1A2B3C}
+header{background:linear-gradient(135deg,#0D47A1,#1565C0 55%,#5E9C8F);color:#fff;padding:34px 20px 26px;text-align:center}
+header h1{margin:0;font-size:clamp(28px,6vw,44px);letter-spacing:.08em}
+header p{margin:10px auto 0;max-width:640px;line-height:1.7;opacity:.95}
+.wrap{max-width:1080px;margin:0 auto;padding:18px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0 16px}
+.chip{border:2px solid #1565C0;background:#fff;color:#0D47A1;border-radius:999px;padding:10px 16px;min-height:44px;font-size:15px;cursor:pointer;font-weight:700;-webkit-tap-highlight-color:transparent}
+.chip.on{background:#1565C0;color:#fff}
+input[type=search]{border:2px solid #B0C4DE;border-radius:999px;padding:11px 16px;min-height:44px;font-size:16px;width:min(260px,86vw)}
+.act{border:none;background:#F9A825;color:#4E342E;border-radius:999px;padding:12px 20px;min-height:48px;font-size:16px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.act.blue{background:#0D47A1;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(13,71,161,.10);border:1px solid #DCE9F5}
+.art{background:linear-gradient(180deg,#EFF6FC,#E0F2F1);padding:10px 16px 2px}
+.art svg{width:100%;height:auto;display:block}
+.body{padding:10px 16px 16px}
+.tag{display:inline-block;background:#E3F2FD;color:#0D47A1;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+h3{margin:8px 0 6px;font-size:24px;color:#0D47A1}
+.zy{font-size:13px;color:#78909C;font-weight:400;margin-left:8px;letter-spacing:.05em}
+.body p{margin:4px 0;line-height:1.65;font-size:15px}
+.tip{color:#6D4C41;background:#FFF8E1;border-radius:8px;padding:6px 10px}
+#quiz{display:none;background:#fff;border:2px solid #F9A825;border-radius:16px;padding:20px;margin:0 0 18px}
+#quiz h2{margin:0 0 6px;color:#0D47A1} #qdef{font-size:18px;line-height:1.7}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.opt{border:2px solid #1565C0;background:#F4F8FB;border-radius:12px;padding:16px 10px;min-height:60px;font-size:19px;font-weight:700;cursor:pointer;color:#0D47A1;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.opt:active{transform:scale(.96)}
+#qbar{height:10px;background:#E3F2FD;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+#qfill{height:100%;width:0;background:linear-gradient(90deg,#1565C0,#5E9C8F);border-radius:999px;transition:width .4s}
+#qmsg{cursor:pointer}
+#qimg{display:none;max-width:280px;margin:10px auto 0;background:linear-gradient(180deg,#EFF6FC,#E0F2F1);border-radius:14px;padding:8px 14px}
+#qimg svg{width:100%;height:auto;display:block}
+#qimg .cap{text-align:center;font-weight:800;color:#0D47A1;font-size:18px;padding:2px 0 6px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr;gap:10px}.body{padding:8px 10px 12px}h3{font-size:19px}.zy{display:block;margin:2px 0 0}.body p{font-size:13.5px}.opts{grid-template-columns:1fr 1fr}header{padding:26px 14px 20px}header p br{display:none}}
+.opt.good{background:#C8E6C9;border-color:#2E7D32;color:#1B5E20}
+.opt.bad{background:#FFCDD2;border-color:#C62828;color:#7F0000}
+#qmsg{min-height:26px;font-weight:700;margin-top:10px}
+footer{text-align:center;color:#607D8B;font-size:13px;line-height:1.8;padding:0 16px 30px}
+footer a{color:#1565C0}
+@media print{ .bar,#quiz,.act{display:none!important} body{background:#fff} header{padding:16px} .grid{grid-template-columns:repeat(3,1fr)} .card{box-shadow:none;break-inside:avoid} }
+</style></head><body>
+<header><h1>🍚 瓷碗術語圖鑑</h1>
+<p>一只碗，23 個名字。從器形、工藝、燒造、釉下彩到紋飾寓意，<br>看圖認詞，順便把吉祥話學起來。</p></header>
+<div class="wrap">
+<div class="bar"><button class="chip on" data-f="全部">全部 23</button><button class="chip" data-f="看器形">看器形</button><button class="chip" data-f="做碗工藝">做碗工藝</button><button class="chip" data-f="燒造與修口">燒造與修口</button><button class="chip" data-f="釉下彩">釉下彩</button><button class="chip" data-f="紋飾寓意">紋飾寓意</button>
+<input type="search" id="q" placeholder="🔍 搜尋術語或關鍵字">
+<button class="act" id="quizBtn">🎯 挑戰測驗</button>
+<button class="act blue" onclick="window.print()">🖨️ 列印／存 PDF</button></div>
+<section id="quiz"><h2>🎯 看意思，猜術語 <span id="qprog" style="font-size:15px;color:#78909C"></span></h2>
+<div id="qbar"><div id="qfill"></div></div>
+<div id="qsetup" style="display:none"><p style="font-size:17px;margin:6px 0">選測驗範圍：</p><div class="opts" id="qscopes"></div></div>
+<p id="qdef"></p><div class="opts" id="qopts"></div><div id="qimg"></div><p id="qmsg"></p>
+<button class="act" id="qnext" style="display:none">看完了，下一題 →</button>
+<button class="act blue" id="qclose">結束測驗</button>
+<button class="act" id="qsound">🔊 音效開</button></section>
+<main class="grid" id="grid"><article class="card" data-group="看器形" data-text="圈足 ㄑㄩㄢ ㄗㄨˊ 碗底凸起的一圈底座，讓碗站得穩、也隔熱好拿。 碗的「腳」，不叫碗底。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,26 L95,26" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,26 Q28,58 48,62 L72,62 Q92,58 95,26" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M46,62 L46,72 L74,72 L74,62" fill="#F9A825" stroke="#0D47A1" stroke-width="3"/><path d="M88,66 L104,66 M100,60 L106,66 L100,72" stroke="#C62828" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="tag">看器形</div>
+      <h3>圈足<span class="zy">ㄑㄩㄢ ㄗㄨˊ</span></h3>
+      <p>碗底凸起的一圈底座，讓碗站得穩、也隔熱好拿。</p><p class="tip">💡 碗的「腳」，不叫碗底。</p></div></article>
+<article class="card" data-group="看器形" data-text="高足碗 ㄍㄠ ㄗㄨˊ ㄨㄢˇ 把圈足拉高、做成喇叭形的碗，常見於供器與酒器。 腳長高了，就是高足。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,20 L95,20" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,20 Q28,44 48,48 L72,48 Q92,44 95,20" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M52,48 L46,72 L74,72 L68,48" fill="#C8E6C9" stroke="#5E9C8F" stroke-width="3" stroke-linejoin="round"/></svg></div>
+      <div class="body"><div class="tag">看器形</div>
+      <h3>高足碗<span class="zy">ㄍㄠ ㄗㄨˊ ㄨㄢˇ</span></h3>
+      <p>把圈足拉高、做成喇叭形的碗，常見於供器與酒器。</p><p class="tip">💡 腳長高了，就是高足。</p></div></article>
+<article class="card" data-group="看器形" data-text="斗笠碗 ㄉㄡˇ ㄌㄧˋ ㄨㄢˇ 碗口寬、碗底小，倒扣過來像一頂斗笠的碗。 倒過來看，像斗笠。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M15,22 L105,22 L66,64 L54,64 Z" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M50,64 L70,64 L70,71 L50,71 Z" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3"/></svg></div>
+      <div class="body"><div class="tag">看器形</div>
+      <h3>斗笠碗<span class="zy">ㄉㄡˇ ㄌㄧˋ ㄨㄢˇ</span></h3>
+      <p>碗口寬、碗底小，倒扣過來像一頂斗笠的碗。</p><p class="tip">💡 倒過來看，像斗笠。</p></div></article>
+<article class="card" data-group="看器形" data-text="花口碗 ㄏㄨㄚ ㄎㄡˇ ㄨㄢˇ 碗沿一起一伏、像花瓣波浪的碗。 碗口開花了。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,28 Q33,16 42,28 Q51,16 60,28 Q69,16 78,28 Q87,16 95,28" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,28 Q28,58 48,62 L72,62 Q92,58 95,28" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M48,62 L48,70 L72,70 L72,62" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3"/></svg></div>
+      <div class="body"><div class="tag">看器形</div>
+      <h3>花口碗<span class="zy">ㄏㄨㄚ ㄎㄡˇ ㄨㄢˇ</span></h3>
+      <p>碗沿一起一伏、像花瓣波浪的碗。</p><p class="tip">💡 碗口開花了。</p></div></article>
+<article class="card" data-group="做碗工藝" data-text="拉坯 ㄌㄚ ㄆㄧ 第1步・濕泥：泥團放上轉盤中心，雙手沾水扶住，轉動中由下往上提拉，拉出碗壁和口沿。 雙手把泥「拉」成碗。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><ellipse cx="60" cy="70" rx="46" ry="7" fill="#CFD8DC" stroke="#0D47A1" stroke-width="3"/><path d="M22,70 Q60,79 98,70" fill="none" stroke="#1565C0" stroke-width="2" stroke-dasharray="5 4"/><path d="M42,68 Q40,46 47,40 L73,40 Q80,46 78,68 Q60,73 42,68" fill="#D7CCC8" stroke="#6D4C41" stroke-width="3"/><ellipse cx="60" cy="40" rx="13" ry="4.5" fill="#EFEBE9" stroke="#6D4C41" stroke-width="3"/><g fill="#FFCCBC" stroke="#A1887F" stroke-width="2"><rect x="30" y="30" width="7" height="24" rx="3.5" transform="rotate(10 33 42)"/><rect x="39" y="28" width="7" height="22" rx="3.5" transform="rotate(6 42 39)"/><rect x="74" y="28" width="7" height="22" rx="3.5" transform="rotate(-6 77 39)"/><rect x="83" y="30" width="7" height="24" rx="3.5" transform="rotate(-10 86 42)"/></g><path d="M18,44 L18,26 M12,34 L18,24 L24,34 M102,44 L102,26 M96,34 L102,24 L108,34" stroke="#F9A825" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="60" y="16" font-size="9" text-anchor="middle" fill="#0D47A1" font-weight="bold">雙手往上拉</text></svg></div>
+      <div class="body"><div class="tag">做碗工藝</div>
+      <h3>拉坯<span class="zy">ㄌㄚ ㄆㄧ</span></h3>
+      <p>第1步・濕泥：泥團放上轉盤中心，雙手沾水扶住，轉動中由下往上提拉，拉出碗壁和口沿。</p><p class="tip">💡 雙手把泥「拉」成碗。</p></div></article>
+<article class="card" data-group="做碗工藝" data-text="利坯 ㄌㄧˋ ㄆㄧ 第2步・半乾：坯倒扣在轉盤上，用利坯刀轉著圈削去多餘的泥，修薄碗壁、修出圈足。 倒扣著削，修出圈足。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><ellipse cx="54" cy="72" rx="46" ry="7" fill="#CFD8DC" stroke="#0D47A1" stroke-width="3"/><path d="M20,70 Q24,36 42,30 L66,30 Q84,36 88,70" fill="#EFEBE9" stroke="#6D4C41" stroke-width="3"/><ellipse cx="54" cy="30" rx="13" ry="4" fill="#D7CCC8" stroke="#6D4C41" stroke-width="3"/><path d="M42,30 L42,24 L66,24 L66,30" fill="none" stroke="#6D4C41" stroke-width="3"/><path d="M114,36 L86,62 L81,56 L104,28 Z" fill="#B0BEC5" stroke="#37474F" stroke-width="2.5" stroke-linejoin="round"/><path d="M84,64 q10,1 8,8 q-2,6 -10,4 q-7,-2 -5,-8" fill="none" stroke="#A1887F" stroke-width="3.5" stroke-linecap="round"/><path d="M96,50 L88,62 M88,54 L87,64 L95,60" stroke="#C62828" stroke-width="3" fill="none" stroke-linecap="round"/><text x="48" y="14" font-size="9" text-anchor="middle" fill="#0D47A1" font-weight="bold">刀往下削碗口餘泥</text></svg></div>
+      <div class="body"><div class="tag">做碗工藝</div>
+      <h3>利坯<span class="zy">ㄌㄧˋ ㄆㄧ</span></h3>
+      <p>第2步・半乾：坯倒扣在轉盤上，用利坯刀轉著圈削去多餘的泥，修薄碗壁、修出圈足。</p><p class="tip">💡 倒扣著削，修出圈足。</p></div></article>
+<article class="card" data-group="做碗工藝" data-text="刻花 ㄎㄜˋ ㄏㄨㄚ 第3步・半乾：用刀尖在坯的外壁刻劃線條，花紋凹進坯裡。 刀尖刻線，紋路凹入。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M8,14 L86,14 Q84,52 66,60 L28,60 Q10,52 8,14" fill="#EFEBE9" stroke="#6D4C41" stroke-width="3"/><path d="M34,60 L34,68 L60,68 L60,60" fill="#D7CCC8" stroke="#6D4C41" stroke-width="3"/><path d="M40,52 Q44,38 52,32 M52,32 q-8,-2 -10,-9 q8,0 10,9 M52,32 q1,-9 8,-12 q2,8 -8,12 M46,44 q-8,1 -12,-5 q7,-3 12,5" fill="none" stroke="#0D47A1" stroke-width="2"/><path d="M52,32 L78,30" stroke="#37474F" stroke-width="2.5" stroke-linecap="round"/><path d="M78,26 L104,24 L104,34 L78,34 Z" fill="#90A4AE" stroke="#37474F" stroke-width="2.5"/><path d="M84,26 l3,8 M90,25 l3,9 M96,25 l3,9" stroke="#546E7A" stroke-width="2"/><g fill="#BCAAA4"><circle cx="50" cy="58" r="1.6"/><circle cx="55" cy="64" r="1.6"/><circle cx="47" cy="66" r="1.6"/></g><text x="44" y="10" font-size="9" text-anchor="middle" fill="#0D47A1" font-weight="bold">針刀刻外壁</text></svg></div>
+      <div class="body"><div class="tag">做碗工藝</div>
+      <h3>刻花<span class="zy">ㄎㄜˋ ㄏㄨㄚ</span></h3>
+      <p>第3步・半乾：用刀尖在坯的外壁刻劃線條，花紋凹進坯裡。</p><p class="tip">💡 刀尖刻線，紋路凹入。</p></div></article>
+<article class="card" data-group="做碗工藝" data-text="印花 ㄧㄣˋ ㄏㄨㄚ 第3步・半乾：把帶花紋的模子壓進坯的內壁，紋路一次壓印成形。 模子壓內壁，像蓋印章。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><ellipse cx="52" cy="54" rx="42" ry="23" fill="#E3F2FD" stroke="#1565C0" stroke-width="3"/><ellipse cx="52" cy="54" rx="32" ry="16" fill="#FFF8E1" stroke="#5E9C8F" stroke-width="2.5"/><g fill="#1565C0"><circle cx="30" cy="54" r="2.6"/><circle cx="40" cy="63" r="2.6"/><circle cx="64" cy="63" r="2.6"/><circle cx="74" cy="54" r="2.6"/></g><path d="M104,6 L66,40" stroke="#C96F4A" stroke-width="9" stroke-linecap="round"/><ellipse cx="58" cy="46" rx="15" ry="9" fill="#D98A63" stroke="#8D4E2F" stroke-width="3"/><path d="M58,40 q-4,6 0,10 q4,-4 0,-10 M50,46 q8,-4 16,0" fill="none" stroke="#8D4E2F" stroke-width="2"/><path d="M26,26 L26,38 M20,32 L26,40 L32,32" stroke="#F9A825" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="34" y="16" font-size="9" text-anchor="middle" fill="#0D47A1" font-weight="bold">模子壓進內壁</text></svg></div>
+      <div class="body"><div class="tag">做碗工藝</div>
+      <h3>印花<span class="zy">ㄧㄣˋ ㄏㄨㄚ</span></h3>
+      <p>第3步・半乾：把帶花紋的模子壓進坯的內壁，紋路一次壓印成形。</p><p class="tip">💡 模子壓內壁，像蓋印章。</p></div></article>
+<article class="card" data-group="做碗工藝" data-text="蘸釉 ㄓㄢˋ ㄧㄡˋ 第4步・生坯：用釉夾夾住坯，倒扣浸入釉漿再迅速提起，表面附上均勻釉層，燒後成光亮釉面。 釉夾夾著，一蘸就起。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M14,58 L106,58 L98,78 L22,78 Z" fill="#E0F2F1" stroke="#5E9C8F" stroke-width="3" stroke-linejoin="round"/><ellipse cx="60" cy="58" rx="46" ry="7" fill="#FFFFFF" stroke="#5E9C8F" stroke-width="2.5"/><path d="M36,58 Q38,38 50,34 L70,34 Q82,38 84,58" fill="#E8C39E" stroke="#8D6E63" stroke-width="3"/><path d="M50,34 L50,28 L70,28 L70,34" fill="#E8C39E" stroke="#8D6E63" stroke-width="3"/><path d="M36,58 Q60,65 84,58 L84,62 Q60,69 36,62 Z" fill="#FFFFFF" opacity=".85"/><path d="M54,28 L52,4 M66,28 L68,4" stroke="#37474F" stroke-width="3.5" stroke-linecap="round"/><path d="M98,34 L98,50 M92,42 L98,52 L104,42" stroke="#F9A825" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="26" y="20" font-size="9" text-anchor="middle" fill="#0D47A1" font-weight="bold">釉夾夾圈足</text><text x="26" y="33" font-size="9" text-anchor="middle" fill="#0D47A1" font-weight="bold">倒扣浸釉漿</text></svg></div>
+      <div class="body"><div class="tag">做碗工藝</div>
+      <h3>蘸釉<span class="zy">ㄓㄢˋ ㄧㄡˋ</span></h3>
+      <p>第4步・生坯：用釉夾夾住坯，倒扣浸入釉漿再迅速提起，表面附上均勻釉層，燒後成光亮釉面。</p><p class="tip">💡 釉夾夾著，一蘸就起。</p></div></article>
+<article class="card" data-group="燒造與修口" data-text="覆燒 ㄈㄨˋ ㄕㄠ 把碗口朝下、倒扣著放進窯裡燒，省空間又不易變形。 倒扣著燒，叫覆燒。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M18,74 L18,40 Q18,12 60,12 Q102,12 102,40 L102,74" fill="none" stroke="#8D6E63" stroke-width="4"/><path d="M36,62 Q38,40 52,37 L68,37 Q82,40 84,62" fill="#FFE0B2" stroke="#1565C0" stroke-width="3"/><path d="M36,62 L84,62" stroke="#0D47A1" stroke-width="3"/><path d="M44,70 Q48,64 52,70 M60,70 Q64,64 68,70 M76,70 Q80,64 84,70" stroke="#C62828" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="tag">燒造與修口</div>
+      <h3>覆燒<span class="zy">ㄈㄨˋ ㄕㄠ</span></h3>
+      <p>把碗口朝下、倒扣著放進窯裡燒，省空間又不易變形。</p><p class="tip">💡 倒扣著燒，叫覆燒。</p></div></article>
+<article class="card" data-group="燒造與修口" data-text="芒口 ㄇㄤˊ ㄎㄡˇ 覆燒怕沾黏，先刮掉口沿的釉，燒好後露出一圈無釉的澀口。 碗口一圈「沒穿衣服」。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,26 L95,26" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,26 Q28,58 48,62 L72,62 Q92,58 95,26" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M48,62 L48,70 L72,70 L72,62" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3"/><path d="M25,26 L95,26" stroke="#F9A825" stroke-width="7" stroke-dasharray="5 4" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="tag">燒造與修口</div>
+      <h3>芒口<span class="zy">ㄇㄤˊ ㄎㄡˇ</span></h3>
+      <p>覆燒怕沾黏，先刮掉口沿的釉，燒好後露出一圈無釉的澀口。</p><p class="tip">💡 碗口一圈「沒穿衣服」。</p></div></article>
+<article class="card" data-group="燒造與修口" data-text="鑲銅口 ㄒㄧㄤ ㄊㄨㄥˊ ㄎㄡˇ 在芒口上包一圈薄銅片，遮住澀口、也保護碗沿。 給碗口戴一圈銅戒指。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,26 L95,26" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,26 Q28,58 48,62 L72,62 Q92,58 95,26" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M48,62 L48,70 L72,70 L72,62" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3"/><path d="M24,22 L96,22 L96,31 L24,31 Z" fill="#B87333" stroke="#7A4A21" stroke-width="2.5"/></svg></div>
+      <div class="body"><div class="tag">燒造與修口</div>
+      <h3>鑲銅口<span class="zy">ㄒㄧㄤ ㄊㄨㄥˊ ㄎㄡˇ</span></h3>
+      <p>在芒口上包一圈薄銅片，遮住澀口、也保護碗沿。</p><p class="tip">💡 給碗口戴一圈銅戒指。</p></div></article>
+<article class="card" data-group="燒造與修口" data-text="玲瓏眼 ㄌㄧㄥˊ ㄌㄨㄥˊ ㄧㄢˇ 碗壁上鏤出的米粒狀小孔。 碗壁上的小眼睛。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,26 L95,26" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,26 Q28,58 48,62 L72,62 Q92,58 95,26" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M48,62 L48,70 L72,70 L72,62" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3"/><g fill="#FFF" stroke="#0D47A1" stroke-width="2"><ellipse cx="44" cy="42" rx="4" ry="6"/><ellipse cx="60" cy="46" rx="4" ry="6"/><ellipse cx="76" cy="42" rx="4" ry="6"/></g></svg></div>
+      <div class="body"><div class="tag">燒造與修口</div>
+      <h3>玲瓏眼<span class="zy">ㄌㄧㄥˊ ㄌㄨㄥˊ ㄧㄢˇ</span></h3>
+      <p>碗壁上鏤出的米粒狀小孔。</p><p class="tip">💡 碗壁上的小眼睛。</p></div></article>
+<article class="card" data-group="燒造與修口" data-text="玲瓏瓷 ㄌㄧㄥˊ ㄌㄨㄥˊ ㄘˊ 玲瓏眼填上釉燒成後透光卻不漏水的瓷器。 透光不漏水，是玲瓏瓷。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,26 L95,26" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,26 Q28,58 48,62 L72,62 Q92,58 95,26" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M48,62 L48,70 L72,70 L72,62" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3"/><g fill="#FFF59D" stroke="#F9A825" stroke-width="2"><ellipse cx="44" cy="42" rx="4" ry="6"/><ellipse cx="60" cy="46" rx="4" ry="6"/><ellipse cx="76" cy="42" rx="4" ry="6"/></g><path d="M30,30 L24,24 M90,30 L96,24 M60,24 L60,15" stroke="#F9A825" stroke-width="3" stroke-linecap="round"/></svg></div>
+      <div class="body"><div class="tag">燒造與修口</div>
+      <h3>玲瓏瓷<span class="zy">ㄌㄧㄥˊ ㄌㄨㄥˊ ㄘˊ</span></h3>
+      <p>玲瓏眼填上釉燒成後透光卻不漏水的瓷器。</p><p class="tip">💡 透光不漏水，是玲瓏瓷。</p></div></article>
+<article class="card" data-group="釉下彩" data-text="青花 ㄑㄧㄥ ㄏㄨㄚ 用鈷料在坯上畫花、罩上透明釉，燒成藍色的紋飾。 藍色花紋，先畫再上釉。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,26 L95,26" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,26 Q28,58 48,62 L72,62 Q92,58 95,26" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M48,62 L48,70 L72,70 L72,62" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3"/><path d="M36,50 Q48,34 60,46 Q72,58 84,40" stroke="#0D47A1" stroke-width="3" fill="none"/><circle cx="48" cy="40" r="5" fill="#1565C0"/><circle cx="72" cy="50" r="5" fill="#1565C0"/></svg></div>
+      <div class="body"><div class="tag">釉下彩</div>
+      <h3>青花<span class="zy">ㄑㄧㄥ ㄏㄨㄚ</span></h3>
+      <p>用鈷料在坯上畫花、罩上透明釉，燒成藍色的紋飾。</p><p class="tip">💡 藍色花紋，先畫再上釉。</p></div></article>
+<article class="card" data-group="釉下彩" data-text="釉裡紅 ㄧㄡˋ ㄌㄧˇ ㄏㄨㄥˊ 用銅料在釉下畫花，燒出紅色的紋飾。 紅色藏在釉底下。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,26 L95,26" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,26 Q28,58 48,62 L72,62 Q92,58 95,26" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M48,62 L48,70 L72,70 L72,62" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3"/><path d="M36,50 Q48,34 60,46 Q72,58 84,40" stroke="#C62828" stroke-width="3" fill="none"/><circle cx="48" cy="40" r="5" fill="#C62828"/><circle cx="72" cy="50" r="5" fill="#C62828"/></svg></div>
+      <div class="body"><div class="tag">釉下彩</div>
+      <h3>釉裡紅<span class="zy">ㄧㄡˋ ㄌㄧˇ ㄏㄨㄥˊ</span></h3>
+      <p>用銅料在釉下畫花，燒出紅色的紋飾。</p><p class="tip">💡 紅色藏在釉底下。</p></div></article>
+<article class="card" data-group="釉下彩" data-text="青花釉裡紅 ㄑㄧㄥ ㄏㄨㄚ ㄧㄡˋ ㄌㄧˇ ㄏㄨㄥˊ 青花與釉裡紅同燒在一件器物上，藍紅相映。 藍和紅，同桌吃飯。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M25,26 L95,26" fill="none" stroke="#0D47A1" stroke-width="3" stroke-linecap="round"/><path d="M25,26 Q28,58 48,62 L72,62 Q92,58 95,26" fill="#E3F2FD" stroke="#1565C0" stroke-width="3" stroke-linejoin="round"/><path d="M48,62 L48,70 L72,70 L72,62" fill="#BBDEFB" stroke="#0D47A1" stroke-width="3"/><circle cx="46" cy="44" r="7" fill="#1565C0"/><circle cx="74" cy="44" r="7" fill="#C62828"/><path d="M53,44 Q60,36 67,44" stroke="#5E9C8F" stroke-width="3" fill="none"/></svg></div>
+      <div class="body"><div class="tag">釉下彩</div>
+      <h3>青花釉裡紅<span class="zy">ㄑㄧㄥ ㄏㄨㄚ ㄧㄡˋ ㄌㄧˇ ㄏㄨㄥˊ</span></h3>
+      <p>青花與釉裡紅同燒在一件器物上，藍紅相映。</p><p class="tip">💡 藍和紅，同桌吃飯。</p></div></article>
+<article class="card" data-group="紋飾寓意" data-text="折枝花 ㄓㄜˊ ㄓ ㄏㄨㄚ 碗上只畫一小段帶花的枝條。 折一枝花，點到為止。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M30,68 Q52,44 88,20" stroke="#6D4C41" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="72" cy="32" r="8" fill="#F8BBD0" stroke="#C62828" stroke-width="2.5"/><circle cx="56" cy="46" r="6" fill="#F8BBD0" stroke="#C62828" stroke-width="2.5"/><path d="M44,56 Q34,50 32,40 Q44,42 46,52" fill="#C8E6C9" stroke="#5E9C8F" stroke-width="2.5"/></svg></div>
+      <div class="body"><div class="tag">紋飾寓意</div>
+      <h3>折枝花<span class="zy">ㄓㄜˊ ㄓ ㄏㄨㄚ</span></h3>
+      <p>碗上只畫一小段帶花的枝條。</p><p class="tip">💡 折一枝花，點到為止。</p></div></article>
+<article class="card" data-group="紋飾寓意" data-text="纏枝花 ㄔㄢˊ ㄓ ㄏㄨㄚ 花枝繞著碗身連綿不斷、循環纏繞的紋飾。 藤蔓繞圈圈，沒完沒了。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M14,46 Q30,20 48,40 Q64,58 80,36 Q92,20 106,34" stroke="#5E9C8F" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle cx="38" cy="32" r="7" fill="#F8BBD0" stroke="#C62828" stroke-width="2.5"/><circle cx="82" cy="40" r="7" fill="#F8BBD0" stroke="#C62828" stroke-width="2.5"/><circle cx="60" cy="50" r="5" fill="#BBDEFB" stroke="#1565C0" stroke-width="2.5"/></svg></div>
+      <div class="body"><div class="tag">紋飾寓意</div>
+      <h3>纏枝花<span class="zy">ㄔㄢˊ ㄓ ㄏㄨㄚ</span></h3>
+      <p>花枝繞著碗身連綿不斷、循環纏繞的紋飾。</p><p class="tip">💡 藤蔓繞圈圈，沒完沒了。</p></div></article>
+<article class="card" data-group="紋飾寓意" data-text="團花 ㄊㄨㄢˊ ㄏㄨㄚ 把花枝盤成圓圓一團的紋飾。 花朵抱成一團。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><circle cx="60" cy="40" r="26" fill="#FFF8E1" stroke="#F9A825" stroke-width="3"/><g fill="#F8BBD0" stroke="#C62828" stroke-width="2"><circle cx="60" cy="26" r="7"/><circle cx="73" cy="36" r="7"/><circle cx="68" cy="52" r="7"/><circle cx="52" cy="52" r="7"/><circle cx="47" cy="36" r="7"/></g><circle cx="60" cy="40" r="6" fill="#F9A825"/></svg></div>
+      <div class="body"><div class="tag">紋飾寓意</div>
+      <h3>團花<span class="zy">ㄊㄨㄢˊ ㄏㄨㄚ</span></h3>
+      <p>把花枝盤成圓圓一團的紋飾。</p><p class="tip">💡 花朵抱成一團。</p></div></article>
+<article class="card" data-group="紋飾寓意" data-text="喜上眉梢 ㄒㄧˇ ㄕㄤˋ ㄇㄟˊ ㄕㄠ 喜鵲站在梅花枝頭，諧音「喜上眉梢」，寓意喜事臨門。 喜鵲＋梅花＝喜上眉（梅）梢。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M18,66 Q52,50 96,24" stroke="#6D4C41" stroke-width="3.5" fill="none" stroke-linecap="round"/><g fill="#FCE4EC" stroke="#C62828" stroke-width="2"><circle cx="34" cy="58" r="5"/><circle cx="84" cy="32" r="5"/><circle cx="96" cy="22" r="5"/></g><ellipse cx="60" cy="38" rx="13" ry="9" fill="#263238" transform="rotate(-18 60 38)"/><circle cx="71" cy="30" r="6" fill="#263238"/><path d="M76,30 L86,27 L77,34 Z" fill="#F9A825"/><path d="M48,42 L30,54 L46,50 Z" fill="#37474F"/><circle cx="72" cy="29" r="1.8" fill="#FFF"/></svg></div>
+      <div class="body"><div class="tag">紋飾寓意</div>
+      <h3>喜上眉梢<span class="zy">ㄒㄧˇ ㄕㄤˋ ㄇㄟˊ ㄕㄠ</span></h3>
+      <p>喜鵲站在梅花枝頭，諧音「喜上眉梢」，寓意喜事臨門。</p><p class="tip">💡 喜鵲＋梅花＝喜上眉（梅）梢。</p></div></article>
+<article class="card" data-group="紋飾寓意" data-text="五福捧壽 ㄨˇ ㄈㄨˊ ㄆㄥˇ ㄕㄡˋ 五隻蝙蝠圍繞「壽」字，寓意五福齊全、健康長壽。 蝠＝福，五福圍著壽。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><circle cx="60" cy="40" r="17" fill="#FFF8E1" stroke="#C62828" stroke-width="3"/><text x="60" y="49" font-size="22" text-anchor="middle" fill="#C62828" font-family="serif" font-weight="bold">壽</text><path d="M51,12 Q56,5 60,10 Q64,5 69,12 Q64,15 60,13 Q56,15 51,12 Z" fill="#0D47A1"/><path d="M17,28 Q22,21 26,26 Q30,21 35,28 Q30,31 26,29 Q22,31 17,28 Z" fill="#0D47A1"/><path d="M85,28 Q90,21 94,26 Q98,21 103,28 Q98,31 94,29 Q90,31 85,28 Z" fill="#0D47A1"/><path d="M25,64 Q30,57 34,62 Q38,57 43,64 Q38,67 34,65 Q30,67 25,64 Z" fill="#0D47A1"/><path d="M77,64 Q82,57 86,62 Q90,57 95,64 Q90,67 86,65 Q82,67 77,64 Z" fill="#0D47A1"/></svg></div>
+      <div class="body"><div class="tag">紋飾寓意</div>
+      <h3>五福捧壽<span class="zy">ㄨˇ ㄈㄨˊ ㄆㄥˇ ㄕㄡˋ</span></h3>
+      <p>五隻蝙蝠圍繞「壽」字，寓意五福齊全、健康長壽。</p><p class="tip">💡 蝠＝福，五福圍著壽。</p></div></article>
+<article class="card" data-group="紋飾寓意" data-text="年年有餘 ㄋㄧㄢˊ ㄋㄧㄢˊ ㄧㄡˇ ㄩˊ 蓮花下有一條鯉魚，諧音「連年有餘」，寓意年年富足。 蓮＝連，魚＝餘。">
+      <div class="art"><svg viewBox="0 0 120 80" role="img" aria-label="示意圖"><path d="M60,18 Q70,34 60,46 Q50,34 60,18" fill="#F8BBD0" stroke="#C62828" stroke-width="2.5"/><path d="M38,30 Q52,38 56,48 Q42,48 38,30" fill="#FCE4EC" stroke="#C62828" stroke-width="2.5"/><path d="M82,30 Q68,38 64,48 Q78,48 82,30" fill="#FCE4EC" stroke="#C62828" stroke-width="2.5"/><path d="M28,62 Q46,50 66,60 Q82,68 96,58 L88,72 Q60,80 36,72 Z" fill="#FFCC80" stroke="#E65100" stroke-width="2.5"/><circle cx="44" cy="62" r="2.5" fill="#263238"/><path d="M20,74 Q34,68 48,74 Q62,80 76,74 Q90,68 102,74" stroke="#1565C0" stroke-width="2.5" fill="none"/></svg></div>
+      <div class="body"><div class="tag">紋飾寓意</div>
+      <h3>年年有餘<span class="zy">ㄋㄧㄢˊ ㄋㄧㄢˊ ㄧㄡˇ ㄩˊ</span></h3>
+      <p>蓮花下有一條鯉魚，諧音「連年有餘」，寓意年年富足。</p><p class="tip">💡 蓮＝連，魚＝餘。</p></div></article>
+</main>
+<p id="none" style="display:none;text-align:center;color:#78909C">找不到符合的術語，換個關鍵字試試。</p>
+</div>
+<footer>靈感來源：Michael learns Chinese 影片〈「瓷碗」一次性全部認清楚了！〉
+<a href="https://www.facebook.com/reel/1729612952065266/" target="_blank" rel="noopener">觀看原影片</a>；本圖鑑文字與示意圖為 Puti-AI 原創整理。<br>
+屏東縣後庄國小黃朝榮老師作品，請尊重著作權 ｜ <a href="https://padlet.com/clongwh/puti_ai_tools" target="_blank" rel="noopener">更多 Puti-AI 教學工具</a> ｜ <a href="https://www.facebook.com/paomie.today" target="_blank" rel="noopener">追蹤🐑泡咩的家</a></footer>
+<script>
+const cards=[...document.querySelectorAll('.card')];let filter='全部';
+function apply(){const kw=document.getElementById('q').value.trim();let n=0;
+cards.forEach(c=>{const ok=(filter==='全部'||c.dataset.group===filter)&&(!kw||c.dataset.text.includes(kw));
+c.style.display=ok?'':'none';if(ok)n++});document.getElementById('none').style.display=n?'none':'block'}
+document.querySelectorAll('.chip').forEach(ch=>ch.onclick=()=>{document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));ch.classList.add('on');filter=ch.dataset.f;apply()});
+document.getElementById('q').oninput=apply;
+const DATA=[{"t": "圈足", "g": "看器形", "d": "碗底凸起的一圈底座，讓碗站得穩、也隔熱好拿。", "tip": "碗的「腳」，不叫碗底。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,26 L95,26\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,26 Q28,58 48,62 L72,62 Q92,58 95,26\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M46,62 L46,72 L74,72 L74,62\" fill=\"#F9A825\" stroke=\"#0D47A1\" stroke-width=\"3\"/><path d=\"M88,66 L104,66 M100,60 L106,66 L100,72\" stroke=\"#C62828\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></svg>"}, {"t": "高足碗", "g": "看器形", "d": "把圈足拉高、做成喇叭形的碗，常見於供器與酒器。", "tip": "腳長高了，就是高足。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,20 L95,20\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,20 Q28,44 48,48 L72,48 Q92,44 95,20\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M52,48 L46,72 L74,72 L68,48\" fill=\"#C8E6C9\" stroke=\"#5E9C8F\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"}, {"t": "斗笠碗", "g": "看器形", "d": "碗口寬、碗底小，倒扣過來像一頂斗笠的碗。", "tip": "倒過來看，像斗笠。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M15,22 L105,22 L66,64 L54,64 Z\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M50,64 L70,64 L70,71 L50,71 Z\" fill=\"#BBDEFB\" stroke=\"#0D47A1\" stroke-width=\"3\"/></svg>"}, {"t": "花口碗", "g": "看器形", "d": "碗沿一起一伏、像花瓣波浪的碗。", "tip": "碗口開花了。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,28 Q33,16 42,28 Q51,16 60,28 Q69,16 78,28 Q87,16 95,28\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,28 Q28,58 48,62 L72,62 Q92,58 95,28\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M48,62 L48,70 L72,70 L72,62\" fill=\"#BBDEFB\" stroke=\"#0D47A1\" stroke-width=\"3\"/></svg>"}, {"t": "拉坯", "g": "做碗工藝", "d": "第1步・濕泥：泥團放上轉盤中心，雙手沾水扶住，轉動中由下往上提拉，拉出碗壁和口沿。", "tip": "雙手把泥「拉」成碗。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><ellipse cx=\"60\" cy=\"70\" rx=\"46\" ry=\"7\" fill=\"#CFD8DC\" stroke=\"#0D47A1\" stroke-width=\"3\"/><path d=\"M22,70 Q60,79 98,70\" fill=\"none\" stroke=\"#1565C0\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><path d=\"M42,68 Q40,46 47,40 L73,40 Q80,46 78,68 Q60,73 42,68\" fill=\"#D7CCC8\" stroke=\"#6D4C41\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"40\" rx=\"13\" ry=\"4.5\" fill=\"#EFEBE9\" stroke=\"#6D4C41\" stroke-width=\"3\"/><g fill=\"#FFCCBC\" stroke=\"#A1887F\" stroke-width=\"2\"><rect x=\"30\" y=\"30\" width=\"7\" height=\"24\" rx=\"3.5\" transform=\"rotate(10 33 42)\"/><rect x=\"39\" y=\"28\" width=\"7\" height=\"22\" rx=\"3.5\" transform=\"rotate(6 42 39)\"/><rect x=\"74\" y=\"28\" width=\"7\" height=\"22\" rx=\"3.5\" transform=\"rotate(-6 77 39)\"/><rect x=\"83\" y=\"30\" width=\"7\" height=\"24\" rx=\"3.5\" transform=\"rotate(-10 86 42)\"/></g><path d=\"M18,44 L18,26 M12,34 L18,24 L24,34 M102,44 L102,26 M96,34 L102,24 L108,34\" stroke=\"#F9A825\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"60\" y=\"16\" font-size=\"9\" text-anchor=\"middle\" fill=\"#0D47A1\" font-weight=\"bold\">雙手往上拉</text></svg>"}, {"t": "利坯", "g": "做碗工藝", "d": "第2步・半乾：坯倒扣在轉盤上，用利坯刀轉著圈削去多餘的泥，修薄碗壁、修出圈足。", "tip": "倒扣著削，修出圈足。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><ellipse cx=\"54\" cy=\"72\" rx=\"46\" ry=\"7\" fill=\"#CFD8DC\" stroke=\"#0D47A1\" stroke-width=\"3\"/><path d=\"M20,70 Q24,36 42,30 L66,30 Q84,36 88,70\" fill=\"#EFEBE9\" stroke=\"#6D4C41\" stroke-width=\"3\"/><ellipse cx=\"54\" cy=\"30\" rx=\"13\" ry=\"4\" fill=\"#D7CCC8\" stroke=\"#6D4C41\" stroke-width=\"3\"/><path d=\"M42,30 L42,24 L66,24 L66,30\" fill=\"none\" stroke=\"#6D4C41\" stroke-width=\"3\"/><path d=\"M114,36 L86,62 L81,56 L104,28 Z\" fill=\"#B0BEC5\" stroke=\"#37474F\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M84,64 q10,1 8,8 q-2,6 -10,4 q-7,-2 -5,-8\" fill=\"none\" stroke=\"#A1887F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M96,50 L88,62 M88,54 L87,64 L95,60\" stroke=\"#C62828\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"48\" y=\"14\" font-size=\"9\" text-anchor=\"middle\" fill=\"#0D47A1\" font-weight=\"bold\">刀往下削碗口餘泥</text></svg>"}, {"t": "刻花", "g": "做碗工藝", "d": "第3步・半乾：用刀尖在坯的外壁刻劃線條，花紋凹進坯裡。", "tip": "刀尖刻線，紋路凹入。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M8,14 L86,14 Q84,52 66,60 L28,60 Q10,52 8,14\" fill=\"#EFEBE9\" stroke=\"#6D4C41\" stroke-width=\"3\"/><path d=\"M34,60 L34,68 L60,68 L60,60\" fill=\"#D7CCC8\" stroke=\"#6D4C41\" stroke-width=\"3\"/><path d=\"M40,52 Q44,38 52,32 M52,32 q-8,-2 -10,-9 q8,0 10,9 M52,32 q1,-9 8,-12 q2,8 -8,12 M46,44 q-8,1 -12,-5 q7,-3 12,5\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"2\"/><path d=\"M52,32 L78,30\" stroke=\"#37474F\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M78,26 L104,24 L104,34 L78,34 Z\" fill=\"#90A4AE\" stroke=\"#37474F\" stroke-width=\"2.5\"/><path d=\"M84,26 l3,8 M90,25 l3,9 M96,25 l3,9\" stroke=\"#546E7A\" stroke-width=\"2\"/><g fill=\"#BCAAA4\"><circle cx=\"50\" cy=\"58\" r=\"1.6\"/><circle cx=\"55\" cy=\"64\" r=\"1.6\"/><circle cx=\"47\" cy=\"66\" r=\"1.6\"/></g><text x=\"44\" y=\"10\" font-size=\"9\" text-anchor=\"middle\" fill=\"#0D47A1\" font-weight=\"bold\">針刀刻外壁</text></svg>"}, {"t": "印花", "g": "做碗工藝", "d": "第3步・半乾：把帶花紋的模子壓進坯的內壁，紋路一次壓印成形。", "tip": "模子壓內壁，像蓋印章。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><ellipse cx=\"52\" cy=\"54\" rx=\"42\" ry=\"23\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\"/><ellipse cx=\"52\" cy=\"54\" rx=\"32\" ry=\"16\" fill=\"#FFF8E1\" stroke=\"#5E9C8F\" stroke-width=\"2.5\"/><g fill=\"#1565C0\"><circle cx=\"30\" cy=\"54\" r=\"2.6\"/><circle cx=\"40\" cy=\"63\" r=\"2.6\"/><circle cx=\"64\" cy=\"63\" r=\"2.6\"/><circle cx=\"74\" cy=\"54\" r=\"2.6\"/></g><path d=\"M104,6 L66,40\" stroke=\"#C96F4A\" stroke-width=\"9\" stroke-linecap=\"round\"/><ellipse cx=\"58\" cy=\"46\" rx=\"15\" ry=\"9\" fill=\"#D98A63\" stroke=\"#8D4E2F\" stroke-width=\"3\"/><path d=\"M58,40 q-4,6 0,10 q4,-4 0,-10 M50,46 q8,-4 16,0\" fill=\"none\" stroke=\"#8D4E2F\" stroke-width=\"2\"/><path d=\"M26,26 L26,38 M20,32 L26,40 L32,32\" stroke=\"#F9A825\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"34\" y=\"16\" font-size=\"9\" text-anchor=\"middle\" fill=\"#0D47A1\" font-weight=\"bold\">模子壓進內壁</text></svg>"}, {"t": "蘸釉", "g": "做碗工藝", "d": "第4步・生坯：用釉夾夾住坯，倒扣浸入釉漿再迅速提起，表面附上均勻釉層，燒後成光亮釉面。", "tip": "釉夾夾著，一蘸就起。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M14,58 L106,58 L98,78 L22,78 Z\" fill=\"#E0F2F1\" stroke=\"#5E9C8F\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"60\" cy=\"58\" rx=\"46\" ry=\"7\" fill=\"#FFFFFF\" stroke=\"#5E9C8F\" stroke-width=\"2.5\"/><path d=\"M36,58 Q38,38 50,34 L70,34 Q82,38 84,58\" fill=\"#E8C39E\" stroke=\"#8D6E63\" stroke-width=\"3\"/><path d=\"M50,34 L50,28 L70,28 L70,34\" fill=\"#E8C39E\" stroke=\"#8D6E63\" stroke-width=\"3\"/><path d=\"M36,58 Q60,65 84,58 L84,62 Q60,69 36,62 Z\" fill=\"#FFFFFF\" opacity=\".85\"/><path d=\"M54,28 L52,4 M66,28 L68,4\" stroke=\"#37474F\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M98,34 L98,50 M92,42 L98,52 L104,42\" stroke=\"#F9A825\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><text x=\"26\" y=\"20\" font-size=\"9\" text-anchor=\"middle\" fill=\"#0D47A1\" font-weight=\"bold\">釉夾夾圈足</text><text x=\"26\" y=\"33\" font-size=\"9\" text-anchor=\"middle\" fill=\"#0D47A1\" font-weight=\"bold\">倒扣浸釉漿</text></svg>"}, {"t": "覆燒", "g": "燒造與修口", "d": "把碗口朝下、倒扣著放進窯裡燒，省空間又不易變形。", "tip": "倒扣著燒，叫覆燒。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M18,74 L18,40 Q18,12 60,12 Q102,12 102,40 L102,74\" fill=\"none\" stroke=\"#8D6E63\" stroke-width=\"4\"/><path d=\"M36,62 Q38,40 52,37 L68,37 Q82,40 84,62\" fill=\"#FFE0B2\" stroke=\"#1565C0\" stroke-width=\"3\"/><path d=\"M36,62 L84,62\" stroke=\"#0D47A1\" stroke-width=\"3\"/><path d=\"M44,70 Q48,64 52,70 M60,70 Q64,64 68,70 M76,70 Q80,64 84,70\" stroke=\"#C62828\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"/></svg>"}, {"t": "芒口", "g": "燒造與修口", "d": "覆燒怕沾黏，先刮掉口沿的釉，燒好後露出一圈無釉的澀口。", "tip": "碗口一圈「沒穿衣服」。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,26 L95,26\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,26 Q28,58 48,62 L72,62 Q92,58 95,26\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M48,62 L48,70 L72,70 L72,62\" fill=\"#BBDEFB\" stroke=\"#0D47A1\" stroke-width=\"3\"/><path d=\"M25,26 L95,26\" stroke=\"#F9A825\" stroke-width=\"7\" stroke-dasharray=\"5 4\" stroke-linecap=\"round\"/></svg>"}, {"t": "鑲銅口", "g": "燒造與修口", "d": "在芒口上包一圈薄銅片，遮住澀口、也保護碗沿。", "tip": "給碗口戴一圈銅戒指。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,26 L95,26\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,26 Q28,58 48,62 L72,62 Q92,58 95,26\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M48,62 L48,70 L72,70 L72,62\" fill=\"#BBDEFB\" stroke=\"#0D47A1\" stroke-width=\"3\"/><path d=\"M24,22 L96,22 L96,31 L24,31 Z\" fill=\"#B87333\" stroke=\"#7A4A21\" stroke-width=\"2.5\"/></svg>"}, {"t": "玲瓏眼", "g": "燒造與修口", "d": "碗壁上鏤出的米粒狀小孔。", "tip": "碗壁上的小眼睛。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,26 L95,26\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,26 Q28,58 48,62 L72,62 Q92,58 95,26\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M48,62 L48,70 L72,70 L72,62\" fill=\"#BBDEFB\" stroke=\"#0D47A1\" stroke-width=\"3\"/><g fill=\"#FFF\" stroke=\"#0D47A1\" stroke-width=\"2\"><ellipse cx=\"44\" cy=\"42\" rx=\"4\" ry=\"6\"/><ellipse cx=\"60\" cy=\"46\" rx=\"4\" ry=\"6\"/><ellipse cx=\"76\" cy=\"42\" rx=\"4\" ry=\"6\"/></g></svg>"}, {"t": "玲瓏瓷", "g": "燒造與修口", "d": "玲瓏眼填上釉燒成後透光卻不漏水的瓷器。", "tip": "透光不漏水，是玲瓏瓷。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,26 L95,26\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,26 Q28,58 48,62 L72,62 Q92,58 95,26\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M48,62 L48,70 L72,70 L72,62\" fill=\"#BBDEFB\" stroke=\"#0D47A1\" stroke-width=\"3\"/><g fill=\"#FFF59D\" stroke=\"#F9A825\" stroke-width=\"2\"><ellipse cx=\"44\" cy=\"42\" rx=\"4\" ry=\"6\"/><ellipse cx=\"60\" cy=\"46\" rx=\"4\" ry=\"6\"/><ellipse cx=\"76\" cy=\"42\" rx=\"4\" ry=\"6\"/></g><path d=\"M30,30 L24,24 M90,30 L96,24 M60,24 L60,15\" stroke=\"#F9A825\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"}, {"t": "青花", "g": "釉下彩", "d": "用鈷料在坯上畫花、罩上透明釉，燒成藍色的紋飾。", "tip": "藍色花紋，先畫再上釉。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,26 L95,26\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,26 Q28,58 48,62 L72,62 Q92,58 95,26\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M48,62 L48,70 L72,70 L72,62\" fill=\"#BBDEFB\" stroke=\"#0D47A1\" stroke-width=\"3\"/><path d=\"M36,50 Q48,34 60,46 Q72,58 84,40\" stroke=\"#0D47A1\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"48\" cy=\"40\" r=\"5\" fill=\"#1565C0\"/><circle cx=\"72\" cy=\"50\" r=\"5\" fill=\"#1565C0\"/></svg>"}, {"t": "釉裡紅", "g": "釉下彩", "d": "用銅料在釉下畫花，燒出紅色的紋飾。", "tip": "紅色藏在釉底下。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,26 L95,26\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,26 Q28,58 48,62 L72,62 Q92,58 95,26\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M48,62 L48,70 L72,70 L72,62\" fill=\"#BBDEFB\" stroke=\"#0D47A1\" stroke-width=\"3\"/><path d=\"M36,50 Q48,34 60,46 Q72,58 84,40\" stroke=\"#C62828\" stroke-width=\"3\" fill=\"none\"/><circle cx=\"48\" cy=\"40\" r=\"5\" fill=\"#C62828\"/><circle cx=\"72\" cy=\"50\" r=\"5\" fill=\"#C62828\"/></svg>"}, {"t": "青花釉裡紅", "g": "釉下彩", "d": "青花與釉裡紅同燒在一件器物上，藍紅相映。", "tip": "藍和紅，同桌吃飯。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M25,26 L95,26\" fill=\"none\" stroke=\"#0D47A1\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M25,26 Q28,58 48,62 L72,62 Q92,58 95,26\" fill=\"#E3F2FD\" stroke=\"#1565C0\" stroke-width=\"3\" stroke-linejoin=\"round\"/><path d=\"M48,62 L48,70 L72,70 L72,62\" fill=\"#BBDEFB\" stroke=\"#0D47A1\" stroke-width=\"3\"/><circle cx=\"46\" cy=\"44\" r=\"7\" fill=\"#1565C0\"/><circle cx=\"74\" cy=\"44\" r=\"7\" fill=\"#C62828\"/><path d=\"M53,44 Q60,36 67,44\" stroke=\"#5E9C8F\" stroke-width=\"3\" fill=\"none\"/></svg>"}, {"t": "折枝花", "g": "紋飾寓意", "d": "碗上只畫一小段帶花的枝條。", "tip": "折一枝花，點到為止。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M30,68 Q52,44 88,20\" stroke=\"#6D4C41\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"72\" cy=\"32\" r=\"8\" fill=\"#F8BBD0\" stroke=\"#C62828\" stroke-width=\"2.5\"/><circle cx=\"56\" cy=\"46\" r=\"6\" fill=\"#F8BBD0\" stroke=\"#C62828\" stroke-width=\"2.5\"/><path d=\"M44,56 Q34,50 32,40 Q44,42 46,52\" fill=\"#C8E6C9\" stroke=\"#5E9C8F\" stroke-width=\"2.5\"/></svg>"}, {"t": "纏枝花", "g": "紋飾寓意", "d": "花枝繞著碗身連綿不斷、循環纏繞的紋飾。", "tip": "藤蔓繞圈圈，沒完沒了。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M14,46 Q30,20 48,40 Q64,58 80,36 Q92,20 106,34\" stroke=\"#5E9C8F\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><circle cx=\"38\" cy=\"32\" r=\"7\" fill=\"#F8BBD0\" stroke=\"#C62828\" stroke-width=\"2.5\"/><circle cx=\"82\" cy=\"40\" r=\"7\" fill=\"#F8BBD0\" stroke=\"#C62828\" stroke-width=\"2.5\"/><circle cx=\"60\" cy=\"50\" r=\"5\" fill=\"#BBDEFB\" stroke=\"#1565C0\" stroke-width=\"2.5\"/></svg>"}, {"t": "團花", "g": "紋飾寓意", "d": "把花枝盤成圓圓一團的紋飾。", "tip": "花朵抱成一團。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><circle cx=\"60\" cy=\"40\" r=\"26\" fill=\"#FFF8E1\" stroke=\"#F9A825\" stroke-width=\"3\"/><g fill=\"#F8BBD0\" stroke=\"#C62828\" stroke-width=\"2\"><circle cx=\"60\" cy=\"26\" r=\"7\"/><circle cx=\"73\" cy=\"36\" r=\"7\"/><circle cx=\"68\" cy=\"52\" r=\"7\"/><circle cx=\"52\" cy=\"52\" r=\"7\"/><circle cx=\"47\" cy=\"36\" r=\"7\"/></g><circle cx=\"60\" cy=\"40\" r=\"6\" fill=\"#F9A825\"/></svg>"}, {"t": "喜上眉梢", "g": "紋飾寓意", "d": "喜鵲站在梅花枝頭，諧音「喜上眉梢」，寓意喜事臨門。", "tip": "喜鵲＋梅花＝喜上眉（梅）梢。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M18,66 Q52,50 96,24\" stroke=\"#6D4C41\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\"/><g fill=\"#FCE4EC\" stroke=\"#C62828\" stroke-width=\"2\"><circle cx=\"34\" cy=\"58\" r=\"5\"/><circle cx=\"84\" cy=\"32\" r=\"5\"/><circle cx=\"96\" cy=\"22\" r=\"5\"/></g><ellipse cx=\"60\" cy=\"38\" rx=\"13\" ry=\"9\" fill=\"#263238\" transform=\"rotate(-18 60 38)\"/><circle cx=\"71\" cy=\"30\" r=\"6\" fill=\"#263238\"/><path d=\"M76,30 L86,27 L77,34 Z\" fill=\"#F9A825\"/><path d=\"M48,42 L30,54 L46,50 Z\" fill=\"#37474F\"/><circle cx=\"72\" cy=\"29\" r=\"1.8\" fill=\"#FFF\"/></svg>"}, {"t": "五福捧壽", "g": "紋飾寓意", "d": "五隻蝙蝠圍繞「壽」字，寓意五福齊全、健康長壽。", "tip": "蝠＝福，五福圍著壽。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><circle cx=\"60\" cy=\"40\" r=\"17\" fill=\"#FFF8E1\" stroke=\"#C62828\" stroke-width=\"3\"/><text x=\"60\" y=\"49\" font-size=\"22\" text-anchor=\"middle\" fill=\"#C62828\" font-family=\"serif\" font-weight=\"bold\">壽</text><path d=\"M51,12 Q56,5 60,10 Q64,5 69,12 Q64,15 60,13 Q56,15 51,12 Z\" fill=\"#0D47A1\"/><path d=\"M17,28 Q22,21 26,26 Q30,21 35,28 Q30,31 26,29 Q22,31 17,28 Z\" fill=\"#0D47A1\"/><path d=\"M85,28 Q90,21 94,26 Q98,21 103,28 Q98,31 94,29 Q90,31 85,28 Z\" fill=\"#0D47A1\"/><path d=\"M25,64 Q30,57 34,62 Q38,57 43,64 Q38,67 34,65 Q30,67 25,64 Z\" fill=\"#0D47A1\"/><path d=\"M77,64 Q82,57 86,62 Q90,57 95,64 Q90,67 86,65 Q82,67 77,64 Z\" fill=\"#0D47A1\"/></svg>"}, {"t": "年年有餘", "g": "紋飾寓意", "d": "蓮花下有一條鯉魚，諧音「連年有餘」，寓意年年富足。", "tip": "蓮＝連，魚＝餘。", "svg": "<svg viewBox=\"0 0 120 80\" role=\"img\" aria-label=\"示意圖\"><path d=\"M60,18 Q70,34 60,46 Q50,34 60,18\" fill=\"#F8BBD0\" stroke=\"#C62828\" stroke-width=\"2.5\"/><path d=\"M38,30 Q52,38 56,48 Q42,48 38,30\" fill=\"#FCE4EC\" stroke=\"#C62828\" stroke-width=\"2.5\"/><path d=\"M82,30 Q68,38 64,48 Q78,48 82,30\" fill=\"#FCE4EC\" stroke=\"#C62828\" stroke-width=\"2.5\"/><path d=\"M28,62 Q46,50 66,60 Q82,68 96,58 L88,72 Q60,80 36,72 Z\" fill=\"#FFCC80\" stroke=\"#E65100\" stroke-width=\"2.5\"/><circle cx=\"44\" cy=\"62\" r=\"2.5\" fill=\"#263238\"/><path d=\"M20,74 Q34,68 48,74 Q62,80 76,74 Q90,68 102,74\" stroke=\"#1565C0\" stroke-width=\"2.5\" fill=\"none\"/></svg>"}];let qs=[],qi=0,score=0,answered=0,timer=null,finished=false,soundOn=true,actx=null,scope='全部',reviewMode=false;
+const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let wrongSet=new Set();
+try{wrongSet=new Set(JSON.parse(localStorage.getItem('ciwan-wrong')||'[]'))}catch(e){}
+const saveWrong=()=>{try{localStorage.setItem('ciwan-wrong',JSON.stringify([...wrongSet]))}catch(e){}};
+function beep(freq,t0,dur,type='sine',vol=.18){if(!soundOn||!actx)return;const o=actx.createOscillator(),g=actx.createGain();
+o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(vol,actx.currentTime+t0);
+g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t0+dur);o.connect(g).connect(actx.destination);
+o.start(actx.currentTime+t0);o.stop(actx.currentTime+t0+dur)}
+const sndGood=()=>{beep(880,0,.14);beep(1318,.11,.22)};
+const sndBad=()=>{beep(196,0,.28,'triangle',.22);beep(147,.05,.3,'triangle',.18)};
+const sndEnd=()=>{[523,659,784,1046].forEach((f,i)=>beep(f,i*.13,.26))};
+const buzz=p=>{if(navigator.vibrate)navigator.vibrate(p)};
+function prog(){document.getElementById('qprog').textContent=(reviewMode?'錯題複習・':scope+'・')+`第 ${Math.min(qi+1,qs.length)} / ${qs.length} 題・得分 ${score}`;
+document.getElementById('qfill').style.width=(qs.length?answered/qs.length*100:0)+'%'} 
+function showQ(){const item=qs[qi];prog();
+document.getElementById('qsetup').style.display='none';
+document.getElementById('qdef').textContent='「'+item.d+'」這是在說哪個術語？';
+document.getElementById('qmsg').textContent='';
+document.getElementById('qnext').style.display='none';document.getElementById('qimg').style.display='none';
+const opts=sh([item,...sh(DATA.filter(x=>x.t!==item.t)).slice(0,3)]);
+document.getElementById('qopts').innerHTML='';
+opts.forEach(o=>{const b=document.createElement('button');b.className='opt';b.textContent=o.t;
+b.onclick=()=>{document.querySelectorAll('.opt').forEach(x=>x.disabled=true);answered++;
+const qi2=document.getElementById('qimg');qi2.innerHTML=item.svg+'<div class="cap">'+item.t+'</div>';qi2.style.display='block';
+const msg=document.getElementById('qmsg');
+if(o.t===item.t){b.classList.add('good');score++;sndGood();buzz(35);
+if(wrongSet.delete(item.t))saveWrong();
+msg.textContent='✅ 答對了！'+item.tip;
+timer=setTimeout(nextQ,2000)}
+else{b.classList.add('bad');sndBad();buzz([90,50,90]);
+wrongSet.add(item.t);saveWrong();
+document.querySelectorAll('.opt').forEach(x=>{if(x.textContent===item.t)x.classList.add('good')});
+msg.textContent='❌ 正確答案是「'+item.t+'」：'+item.d+' '+item.tip+'（已收進錯題本）';
+const nx=document.getElementById('qnext');nx.style.display='';
+nx.textContent=qi+1<qs.length?'看完了，下一題 →':'看完了，看成績 🏁'}
+prog()};
+document.getElementById('qopts').appendChild(b)})}
+function nextQ(){clearTimeout(timer);timer=null;qi++;
+if(qi<qs.length)showQ();else finish(false)}
+function finish(early){finished=true;clearTimeout(timer);timer=null;sndEnd();buzz([50,60,50,60,120]);
+document.getElementById('qfill').style.width='100%';
+document.getElementById('qprog').textContent=early?'已結束':'完成';
+document.getElementById('qdef').textContent=`🏁 ${early?'測驗結束':'完成'}！你答對 ${score} / ${answered} 題。`+
+(answered&&score/answered>=.8?'瓷碗達人就是你！':answered&&score/answered>=.5?'很不錯，再看一次圖卡就全記住了。':'沒關係，滑下去看圖卡，再挑戰一次！')+
+(wrongSet.size?` 錯題本還有 ${wrongSet.size} 題。`:' 錯題本清空了，太棒了！');
+document.getElementById('qopts').innerHTML='';document.getElementById('qmsg').textContent='';
+document.getElementById('qnext').style.display='none';document.getElementById('qimg').style.display='none';
+const b=document.createElement('button');b.className='opt';b.textContent='🔁 再玩一次';
+b.onclick=()=>startQuiz(scope);document.getElementById('qopts').appendChild(b);
+if(wrongSet.size){const w=document.createElement('button');w.className='opt';
+w.textContent=`📕 錯題複習（${wrongSet.size} 題）`;w.onclick=()=>startQuiz('錯題');
+document.getElementById('qopts').appendChild(w)}
+const c=document.createElement('button');c.className='opt';c.textContent='🎯 換個範圍';
+c.onclick=openSetup;document.getElementById('qopts').appendChild(c)}
+function startQuiz(sc){scope=sc;reviewMode=(sc==='錯題');
+if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+if(actx.state==='suspended')actx.resume();
+qs=sh(reviewMode?DATA.filter(x=>wrongSet.has(x.t)):sc==='全部'?DATA:DATA.filter(x=>x.g===sc));
+qi=0;score=0;answered=0;finished=false;
+document.getElementById('quiz').style.display='block';
+if(!qs.length){document.getElementById('qdef').textContent='📕 錯題本是空的，先玩一輪測驗吧！';
+document.getElementById('qopts').innerHTML='';return}
+showQ();document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
+function openSetup(){clearTimeout(timer);timer=null;
+document.getElementById('quiz').style.display='block';
+document.getElementById('qprog').textContent='';document.getElementById('qfill').style.width='0';
+document.getElementById('qdef').textContent='';document.getElementById('qmsg').textContent='';
+document.getElementById('qopts').innerHTML='';document.getElementById('qimg').style.display='none';
+document.getElementById('qnext').style.display='none';
+const box=document.getElementById('qscopes');box.innerHTML='';
+const groups=[...new Set(DATA.map(x=>x.g))];
+const mk=(label,sc,dis)=>{const b=document.createElement('button');b.className='opt';b.textContent=label;
+b.disabled=!!dis;if(dis)b.style.opacity=.45;b.onclick=()=>startQuiz(sc);box.appendChild(b)};
+mk(`全部 ${DATA.length} 題`,'全部');
+groups.forEach(g=>mk(`${g}（${DATA.filter(x=>x.g===g).length} 題）`,g));
+mk(`📕 錯題複習（${wrongSet.size} 題）`,'錯題',!wrongSet.size);
+document.getElementById('qsetup').style.display='block';
+document.getElementById('quiz').scrollIntoView({behavior:'smooth'})}
+document.getElementById('quizBtn').onclick=openSetup;
+document.getElementById('qnext').onclick=nextQ;
+document.getElementById('qclose').onclick=()=>{if(document.getElementById('qsetup').style.display==='block')document.getElementById('quiz').style.display='none';
+else if(!finished&&qs.length)finish(true);
+else document.getElementById('quiz').style.display='none'};
+document.getElementById('qsound').onclick=e=>{soundOn=!soundOn;
+e.target.textContent=soundOn?'🔊 音效開':'🔇 音效關';if(soundOn)sndGood()};
+</script></body></html>
