@@ -182,7 +182,10 @@
 
             <div class="drag-workspace-container" style="display: flex; flex-direction: column; gap: 25px; margin-bottom: 40px;">
                 <div class="student-pool-container" style="background: rgba(255, 255, 255, 0.5); padding: 20px; border-radius: 16px; border: 1px solid var(--border-color);">
-                    <h3 style="margin-top: 0; margin-bottom: 12px; color: #1e3a8a; font-size: 1.15em;">待分類學生</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                        <h3 style="margin: 0; color: #1e3a8a; font-size: 1.15em;">待分類學生</h3>
+                        <button id="dragClearStudents" class="card-btn restore" style="padding: 6px 14px;" title="清空所有學生名單與分類（保留自訂分類標題與描述）">清空學生</button>
+                    </div>
                     <div id="dragStudentButtons" class="drag-student-buttons" style="display: flex; flex-wrap: wrap; gap: 10px; min-height: 60px; padding: 15px; border: 2px dashed #cbd5e1; border-radius: 12px; background: white; align-items: flex-start; align-content: flex-start;">
                     </div>
                 </div>
@@ -295,6 +298,6 @@
             <p>更多 Puti-AI 教學工具 <a href="https://padlet.com/clongwh/puti_ai_tools" target="_blank">https://padlet.com/clongwh/puti_ai_tools</a></p>
         </footer>
     </div>
-    <script src="script.js?v=4"></script>
+    <script src="script.js?v=5"></script>
 </body>
 </html>

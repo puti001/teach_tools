@@ -927,6 +927,19 @@ function setupDragEventListeners() {
         resetBtn.onclick = confirmDragReset;
     }
 
+    const clearStudentsBtn = document.getElementById('dragClearStudents');
+    if (clearStudentsBtn) {
+        clearStudentsBtn.onclick = () => {
+            if (dragStudentsData.length === 0 && !document.getElementById('dragStudentNames').value.trim()) {
+                showToast('目前沒有可清空的學生名單！', 'error');
+                return;
+            }
+            if (confirm('確定要清空所有學生與分類位置嗎？（會保留年級、字數與自訂分類標題／描述）')) {
+                clearDragStudents();
+            }
+        };
+    }
+
     // 拖曳至待分類區（學生池）
     const studentPool = document.getElementById('dragStudentButtons');
     if (studentPool) {
@@ -1078,6 +1091,26 @@ function enterCardEditMode(el, fieldType, slotClass, card) {
     el.addEventListener('blur', blurHandler);
 }
 
+function clearDragStudents(toastMsg = '已清空快速分類學生名單') {
+    dragClassification = {};
+    dragStudentsData = [];
+    dragSelectedButtons.clear();
+
+    const pool = document.getElementById('dragStudentButtons');
+    if (pool) pool.innerHTML = '';
+
+    document.querySelectorAll('.drag-drop-zone').forEach(zone => zone.innerHTML = '');
+
+    const textarea = document.getElementById('dragStudentNames');
+    if (textarea) textarea.value = '';
+
+    const preview = document.getElementById('dragPromptPreview');
+    if (preview) preview.value = '';
+
+    saveDragStateToLocalStorage();
+    if (toastMsg) showToast(toastMsg);
+}
+
 function generateDragStudentButtons() {
     const textarea = document.getElementById('dragStudentNames');
     if (!textarea) return;
@@ -1087,11 +1120,16 @@ function generateDragStudentButtons() {
         .filter(name => name);
     
     if (names.length === 0) {
-        showToast('請輸入學生名單！', 'error');
+        clearDragStudents('名單為空，已清空學生按鈕');
         return;
     }
 
     dragStudentsData = names.map((name, index) => parseStudentEntry(name, index));
+    // 移除已不在新名單中的舊分類紀錄
+    const validKeys = new Set(dragStudentsData.map(s => `${s.id}.${s.name}`));
+    Object.keys(dragClassification).forEach(k => {
+        if (!validKeys.has(k)) delete dragClassification[k];
+    });
 
     renderDragStudentButtons();
     saveDragStateToLocalStorage();
