@@ -195,13 +195,16 @@ function setupEventListeners() {
         }
     });
 
+    // 個別生成名單輸入框變更時也即時存檔（保留尚未按「確定」的名單文字）
+    const studentNamesEl = document.getElementById('studentNames');
+    if (studentNamesEl) {
+        studentNamesEl.addEventListener('input', saveToLocalStorage);
+    }
+
     // 快速分類設定變更時自動存檔；若預覽區已有內容則即時更新
     const onDragSettingsChanged = () => {
         saveDragStateToLocalStorage();
-        const preview = document.getElementById('dragPromptPreview');
-        if (preview && preview.value.trim()) {
-            renderDragPromptsText(false);
-        }
+        refreshDragPreviewIfPresent();
     };
     ['dragGrade', 'dragWordCount'].forEach(id => {
         const el = document.getElementById(id);
@@ -386,7 +389,7 @@ function generatePrompt() {
             generatedPrompts.push(promptData);
         }
 
-        const buttons = document.querySelectorAll('.student-button');
+        const buttons = document.querySelectorAll('#studentButtons .student-button');
         buttons.forEach(button => {
             if (button.textContent === studentKey) {
                 button.classList.add('generated');
@@ -401,7 +404,7 @@ function generatePrompt() {
     selectedTraits.clear();
     document.querySelectorAll('.trait-button').forEach(btn => btn.classList.remove('selected'));
     selectedStudents.clear();
-    document.querySelectorAll('.student-button').forEach(btn => btn.classList.remove('selected'));
+    document.querySelectorAll('#studentButtons .student-button').forEach(btn => btn.classList.remove('selected'));
     
     saveToLocalStorage();
     showToast(`已生成 ${selectedStudentArray.length} 位學生的提示詞！`);
@@ -484,7 +487,7 @@ window.restoreStudent = function(id, name) {
     updateCombinedPromptDisplay();
     
     const studentKey = `${id}.${name}`;
-    const buttons = document.querySelectorAll('.student-button');
+    const buttons = document.querySelectorAll('#studentButtons .student-button');
     buttons.forEach(button => {
         if (button.textContent === studentKey) {
             button.classList.remove('generated');
@@ -602,7 +605,7 @@ function loadRecordFromHistory() {
             generatedPrompts.forEach(p => {
                 if (!p) return;
                 const studentKey = `${p.studentId}.${p.studentName}`;
-                const buttons = document.querySelectorAll('.student-button');
+                const buttons = document.querySelectorAll('#studentButtons .student-button');
                 buttons.forEach(button => {
                     if (button.textContent === studentKey) {
                         button.classList.add('generated');
@@ -667,6 +670,7 @@ function getCurrentStateSnapshot() {
         grade: document.getElementById('grade').value,
         wordCount: document.getElementById('wordCount').value,
         template: document.getElementById('promptTemplate').value,
+        studentNamesRaw: document.getElementById('studentNames').value,
         studentsData: studentsData,
         generatedPrompts: generatedPrompts,
         theme: currentTheme
@@ -778,15 +782,14 @@ function importBackupJson(event) {
                 }
             }
 
-            if (!restoredExtras && firstLoadedKey) {
-                document.getElementById('historySelect').value = firstLoadedKey;
-                loadRecordFromHistory();
-            }
-
             const summary = [`新增 ${addedCount} 筆`];
             if (renamedCount > 0) summary.push(`改名保留 ${renamedCount} 筆`);
             if (skippedCount > 0) summary.push(`略過 ${skippedCount} 筆`);
-            if (restoredExtras) summary.push('已還原目前進度與快速分類');
+            if (restoredExtras) {
+                summary.push('已還原目前進度與快速分類');
+            } else if (firstLoadedKey) {
+                summary.push('目前畫面未變動，可從「本機歷史紀錄」選單自行載入');
+            }
             showToast(`匯入完成：${summary.join('、')}`);
         } catch (err) {
             showToast('匯入失敗：檔案格式不正確！', 'error');
@@ -809,7 +812,7 @@ function resetAll() {
     const combinedText = document.getElementById('combinedPromptText');
     if (combinedText) combinedText.value = '';
     
-    document.querySelectorAll('.student-button').forEach(button => {
+    document.querySelectorAll('#studentButtons .student-button').forEach(button => {
         button.style.display = 'inline-block';
         button.classList.remove('selected', 'generated');
     });
@@ -826,15 +829,7 @@ function resetAll() {
 }
 
 function saveToLocalStorage() {
-    const state = {
-        grade: document.getElementById('grade').value,
-        wordCount: document.getElementById('wordCount').value,
-        template: document.getElementById('promptTemplate').value,
-        studentsData: studentsData,
-        generatedPrompts: generatedPrompts,
-        theme: currentTheme
-    };
-    safeSetStorage('promptGeneratorState', JSON.stringify(state));
+    safeSetStorage('promptGeneratorState', JSON.stringify(getCurrentStateSnapshot()));
 }
 
 function loadFromLocalStorage() {
@@ -865,16 +860,16 @@ function loadFromLocalStorage() {
         } else {
             setTheme('blue', false);
         }
-        if (Array.isArray(state.studentsData)) {
+        if (Array.isArray(state.studentsData) && state.studentsData.length > 0) {
             studentsData = state.studentsData.filter(s => s && typeof s === 'object' && s.name);
-            const studentNamesText = studentsData.map(s => s.id ? `${s.id}.${s.name}` : s.name).join('\n');
-            document.getElementById('studentNames').value = studentNamesText;
+            const fallbackText = studentsData.map(s => s.id ? `${s.id}.${s.name}` : s.name).join('\n');
+            document.getElementById('studentNames').value = typeof state.studentNamesRaw === 'string' ? state.studentNamesRaw : fallbackText;
             generateStudentButtons();
             
             if (generatedPrompts.length > 0) {
                 generatedPrompts.forEach(p => {
                     const studentKey = `${p.studentId}.${p.studentName}`;
-                    const buttons = document.querySelectorAll('.student-button');
+                    const buttons = document.querySelectorAll('#studentButtons .student-button');
                     buttons.forEach(button => {
                         if (button.textContent === studentKey) {
                             button.classList.add('generated');
@@ -883,6 +878,8 @@ function loadFromLocalStorage() {
                     });
                 });
             }
+        } else if (typeof state.studentNamesRaw === 'string') {
+            document.getElementById('studentNames').value = state.studentNamesRaw;
         }
     } else {
         setTheme('blue', false);
@@ -1122,6 +1119,7 @@ function setupDragEventListeners() {
                 const studentKey = dragDraggingElement.getAttribute('data-student-key');
                 delete dragClassification[studentKey];
                 saveDragStateToLocalStorage();
+                refreshDragPreviewIfPresent();
             }
         });
     }
@@ -1149,6 +1147,7 @@ function setupDragEventListeners() {
                 const studentKey = dragDraggingElement.getAttribute('data-student-key');
                 dragClassification[studentKey] = type;
                 saveDragStateToLocalStorage();
+                refreshDragPreviewIfPresent();
             }
         });
 
@@ -1168,6 +1167,7 @@ function setupDragEventListeners() {
                 });
                 dragSelectedButtons.clear();
                 saveDragStateToLocalStorage();
+                refreshDragPreviewIfPresent();
                 showToast(`已將學生移入「${type}」`);
             }
         });
@@ -1256,6 +1256,7 @@ function enterCardEditMode(el, fieldType, slotClass, card) {
         }
 
         saveDragStateToLocalStorage();
+        refreshDragPreviewIfPresent();
     };
 
     el.addEventListener('keydown', keydownHandler);
@@ -1311,6 +1312,7 @@ function generateDragStudentButtons() {
 
     renderDragStudentButtons();
     saveDragStateToLocalStorage();
+    refreshDragPreviewIfPresent();
 }
 
 function renderDragStudentButtons() {
@@ -1353,6 +1355,7 @@ function renderDragStudentButtons() {
                 dragSelectedButtons.delete(button);
                 delete dragClassification[studentKey];
                 saveDragStateToLocalStorage();
+                refreshDragPreviewIfPresent();
                 showToast(`已將 ${student.name} 移回待分類區`);
             }
         });
@@ -1400,6 +1403,17 @@ function collectDragStudentsStatus() {
     }
 
     return { classifiedStudents, unclassifiedStudents };
+}
+
+function refreshDragPreviewIfPresent() {
+    const preview = document.getElementById('dragPromptPreview');
+    if (!preview || !preview.value.trim()) return;
+    const { classifiedStudents } = collectDragStudentsStatus();
+    if (classifiedStudents.length === 0) {
+        preview.value = '';
+        return;
+    }
+    renderDragPromptsText(false);
 }
 
 function renderDragPromptsText(warnMissing = true) {
