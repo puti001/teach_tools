@@ -32,17 +32,78 @@ let studentsData = [];
 let generatedPrompts = [];
 let currentTheme = 'blue';
 
+// 安全的 localStorage 包裝（避免 LINE/FB 內建瀏覽器、無痕模式或空間已滿時拋錯）
+function safeGetStorage(key) {
+    try {
+        return localStorage.getItem(key);
+    } catch (e) {
+        console.warn(`讀取 localStorage(${key}) 失敗：`, e);
+        return null;
+    }
+}
+
+function safeSetStorage(key, value) {
+    try {
+        localStorage.setItem(key, value);
+        return true;
+    } catch (e) {
+        console.warn(`寫入 localStorage(${key}) 失敗：`, e);
+        return false;
+    }
+}
+
+function safeRemoveStorage(key) {
+    try {
+        localStorage.removeItem(key);
+    } catch (e) {
+        console.warn(`移除 localStorage(${key}) 失敗：`, e);
+    }
+}
+
+function safeParseJsonObject(raw) {
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('JSON 根節點不是物件');
+    }
+    return parsed;
+}
+
+function parseStudentKey(studentKey) {
+    const dotIndex = studentKey.indexOf('.');
+    if (dotIndex === -1) return { id: '', name: studentKey };
+    return {
+        id: studentKey.slice(0, dotIndex),
+        name: studentKey.slice(dotIndex + 1)
+    };
+}
+
 // Initialize the app
 document.addEventListener('DOMContentLoaded', () => {
-    loadFromLocalStorage();
-    initializeTraitButtons();
+    // 先綁定事件並初始化預設按鈕，確保就算快取異常或封鎖，按鈕依然能正常操作
     setupEventListeners();
-    updateHistoryDropdown();
+    initializeTraitButtons();
+    try {
+        loadFromLocalStorage();
+    } catch (e) {
+        console.error('載入本機狀態失敗，已重置異常資料：', e);
+        safeRemoveStorage('promptGeneratorState');
+        setTheme('blue', false);
+    }
+    try {
+        updateHistoryDropdown();
+    } catch (e) {
+        console.error('載入歷史紀錄失敗：', e);
+        safeRemoveStorage('promptGeneratorHistory');
+    }
     renderPromptPreview();
     updateCombinedPromptDisplay();
     
     // 初始化拖曳分類生成器
-    initDragClassify();
+    try {
+        initDragClassify();
+    } catch (e) {
+        console.error('初始化快速分類失敗：', e);
+    }
 });
 
 function initializeTraitButtons() {
@@ -129,7 +190,7 @@ function setupEventListeners() {
     });
 }
 
-function setTheme(theme) {
+function setTheme(theme, persist = true) {
     currentTheme = theme;
     document.body.setAttribute('data-theme', theme);
     
@@ -141,7 +202,9 @@ function setTheme(theme) {
         }
     });
     
-    saveToLocalStorage();
+    if (persist) {
+        saveToLocalStorage();
+    }
 }
 
 function generateStudentButtons() {
@@ -191,7 +254,7 @@ function toggleTrait(button, trait) {
 
 function generatePrompt() {
     if (selectedStudents.size === 0 || selectedTraits.size === 0) {
-        alert('請選擇學生和特質！');
+        showToast('請先點選至少一位學生與一個特質！', 'error');
         return;
     }
 
@@ -202,12 +265,12 @@ function generatePrompt() {
     
     const selectedStudentArray = Array.from(selectedStudents);
     selectedStudentArray.forEach(studentKey => {
-        const [id, name] = studentKey.split('.');
+        const { id, name } = parseStudentKey(studentKey);
         
         const prompt = template
             .replace(/{grade}/g, grade)
             .replace(/{name}/g, `${id}.${name}`)
-            .replace(/{traits}/g, traitsText)
+            .replace(/\{\{traits\}\}|\{traits\}/g, traitsText)
             .replace(/{wordCount}/g, wordCount);
             
         const existingIndex = generatedPrompts.findIndex(p => p.studentId === id);
@@ -242,6 +305,7 @@ function generatePrompt() {
     document.querySelectorAll('.student-button').forEach(btn => btn.classList.remove('selected'));
     
     saveToLocalStorage();
+    showToast(`已生成 ${selectedStudentArray.length} 位學生的提示詞！`);
 }
 
 function updateCombinedPromptDisplay() {
@@ -260,7 +324,7 @@ function updateCombinedPromptDisplay() {
     let header = template
         .replace(/{grade}/g, grade)
         .replace(/{name}/g, '') // 刪除「以下學生」等贅字，直接接引導語
-        .replace(/{traits}/g, '各學生特質')
+        .replace(/\{\{traits\}\}|\{traits\}/g, '各學生特質')
         .replace(/{wordCount}/g, wordCount);
         
     if (!header.endsWith('\n') && !header.endsWith('：') && !header.endsWith(':')) {
@@ -270,7 +334,8 @@ function updateCombinedPromptDisplay() {
     }
     
     const studentLines = generatedPrompts.map(p => {
-        const traitsStr = p.traits.join('、');
+        const traitsList = Array.isArray(p.traits) ? p.traits : [];
+        const traitsStr = traitsList.join('、');
         return `${p.studentId}.${p.studentName}{${traitsStr}}`;
     }).join('\n');
     
@@ -323,30 +388,43 @@ window.restoreStudent = function(id, name) {
 function copyCombinedPrompt() {
     const textarea = document.getElementById('combinedPromptText');
     if (!textarea || !textarea.value) {
-        alert('沒有可複製的合併提示詞！');
+        showToast('沒有可複製的合併提示詞！', 'error');
+        return;
+    }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        showToast('瀏覽器不支援自動複製，請手動全選複製', 'error');
         return;
     }
     navigator.clipboard.writeText(textarea.value)
         .then(() => showToast('全班合併提示詞已複製！'))
-        .catch(() => alert('複製失敗，請手動複製。'));
+        .catch(() => showToast('複製失敗，請手動全選複製', 'error'));
 }
 
 // 歷史紀錄相關函式
+function getHistoryObject() {
+    const savedHistory = safeGetStorage('promptGeneratorHistory');
+    if (!savedHistory) return {};
+    try {
+        return safeParseJsonObject(savedHistory);
+    } catch (e) {
+        console.error('歷史紀錄格式異常，已清除：', e);
+        safeRemoveStorage('promptGeneratorHistory');
+        return {};
+    }
+}
+
 function updateHistoryDropdown() {
     const select = document.getElementById('historySelect');
     if (!select) return;
     select.innerHTML = '<option value="">-- 選擇載入歷史紀錄以進行編輯 --</option>';
     
-    const savedHistory = localStorage.getItem('promptGeneratorHistory');
-    if (savedHistory) {
-        const history = JSON.parse(savedHistory);
-        Object.keys(history).sort().forEach(name => {
-            const option = document.createElement('option');
-            option.value = name;
-            option.textContent = name;
-            select.appendChild(option);
-        });
-    }
+    const history = getHistoryObject();
+    Object.keys(history).sort().forEach(name => {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = name;
+        select.appendChild(option);
+    });
 }
 
 function saveCurrentToHistory() {
@@ -357,12 +435,7 @@ function saveCurrentToHistory() {
     const month = String(now.getMonth() + 1).padStart(2, '0');
     const baseName = `${rocYear}年${month}月{${gradeName}}評語提示詞紀錄`;
     
-    let history = {};
-    const savedHistory = localStorage.getItem('promptGeneratorHistory');
-    if (savedHistory) {
-        history = JSON.parse(savedHistory);
-    }
-    
+    const history = getHistoryObject();
     const uniqueName = getUniqueRecordName(baseName, Object.keys(history));
     
     const state = {
@@ -375,7 +448,10 @@ function saveCurrentToHistory() {
     };
     
     history[uniqueName] = state;
-    localStorage.setItem('promptGeneratorHistory', JSON.stringify(history));
+    if (!safeSetStorage('promptGeneratorHistory', JSON.stringify(history))) {
+        showToast('儲存失敗：瀏覽器封鎖了本機儲存空間或容量已滿', 'error');
+        return;
+    }
     
     updateHistoryDropdown();
     document.getElementById('historySelect').value = uniqueName;
@@ -398,45 +474,43 @@ function loadRecordFromHistory() {
     const selectedName = select.value;
     if (!selectedName) return;
     
-    const savedHistory = localStorage.getItem('promptGeneratorHistory');
-    if (savedHistory) {
-        const history = JSON.parse(savedHistory);
-        const state = history[selectedName];
-        if (state) {
-            document.getElementById('grade').value = state.grade || '';
-            document.getElementById('wordCount').value = state.wordCount || '100';
-            if (state.template) {
-                document.getElementById('promptTemplate').value = state.template;
-            }
-            studentsData = state.studentsData || [];
-            generatedPrompts = state.generatedPrompts || [];
-            
-            const studentNamesText = studentsData.map(s => s.name).join('\n');
-            document.getElementById('studentNames').value = studentNamesText;
-            generateStudentButtons();
-            
-            if (generatedPrompts.length > 0) {
-                generatedPrompts.forEach(p => {
-                    const studentKey = `${p.studentId}.${p.studentName}`;
-                    const buttons = document.querySelectorAll('.student-button');
-                    buttons.forEach(button => {
-                        if (button.textContent === studentKey) {
-                            button.classList.add('generated');
-                            button.style.display = 'none';
-                        }
-                    });
-                });
-            }
-            
-            if (state.theme) {
-                setTheme(state.theme);
-            }
-            
-            renderPromptPreview();
-            updateCombinedPromptDisplay();
-            saveToLocalStorage();
-            showToast(`已載入歷史紀錄：「${selectedName}」`);
+    const history = getHistoryObject();
+    const state = history[selectedName];
+    if (state && typeof state === 'object') {
+        document.getElementById('grade').value = state.grade || '';
+        document.getElementById('wordCount').value = state.wordCount || '100';
+        if (state.template) {
+            document.getElementById('promptTemplate').value = state.template;
         }
+        studentsData = Array.isArray(state.studentsData) ? state.studentsData : [];
+        generatedPrompts = Array.isArray(state.generatedPrompts) ? state.generatedPrompts : [];
+        
+        const studentNamesText = studentsData.map(s => s && s.name ? s.name : '').filter(Boolean).join('\n');
+        document.getElementById('studentNames').value = studentNamesText;
+        generateStudentButtons();
+        
+        if (generatedPrompts.length > 0) {
+            generatedPrompts.forEach(p => {
+                if (!p) return;
+                const studentKey = `${p.studentId}.${p.studentName}`;
+                const buttons = document.querySelectorAll('.student-button');
+                buttons.forEach(button => {
+                    if (button.textContent === studentKey) {
+                        button.classList.add('generated');
+                        button.style.display = 'none';
+                    }
+                });
+            });
+        }
+        
+        if (state.theme) {
+            setTheme(state.theme);
+        }
+        
+        renderPromptPreview();
+        updateCombinedPromptDisplay();
+        saveToLocalStorage();
+        showToast(`已載入歷史紀錄：「${selectedName}」`);
     }
 }
 
@@ -444,25 +518,22 @@ function deleteSelectedHistory() {
     const select = document.getElementById('historySelect');
     const selectedName = select.value;
     if (!selectedName) {
-        alert('請先選擇要刪除的紀錄！');
+        showToast('請先選擇要刪除的紀錄！', 'error');
         return;
     }
     if (confirm(`確定要刪除此筆歷史紀錄嗎？「${selectedName}」`)) {
-        const savedHistory = localStorage.getItem('promptGeneratorHistory');
-        if (savedHistory) {
-            const history = JSON.parse(savedHistory);
-            delete history[selectedName];
-            localStorage.setItem('promptGeneratorHistory', JSON.stringify(history));
-            updateHistoryDropdown();
-            showToast(`已刪除紀錄：「${selectedName}」`);
-        }
+        const history = getHistoryObject();
+        delete history[selectedName];
+        safeSetStorage('promptGeneratorHistory', JSON.stringify(history));
+        updateHistoryDropdown();
+        showToast(`已刪除紀錄：「${selectedName}」`);
     }
 }
 
 function exportTextFile() {
     const textarea = document.getElementById('combinedPromptText');
     if (!textarea || !textarea.value) {
-        alert('沒有可匯出的提示詞內容！');
+        showToast('沒有可匯出的提示詞內容！', 'error');
         return;
     }
     
@@ -483,7 +554,7 @@ function exportTextFile() {
 }
 
 function exportBackupJson() {
-    const savedHistory = localStorage.getItem('promptGeneratorHistory') || '{}';
+    const savedHistory = safeGetStorage('promptGeneratorHistory') || '{}';
     const gradeVal = document.getElementById('grade').value;
     const gradeName = gradeVal ? `${gradeVal}年級` : '未指定年級';
     const now = new Date();
@@ -507,15 +578,11 @@ function importBackupJson(event) {
     const reader = new FileReader();
     reader.onload = function(e) {
         try {
-            const imported = JSON.parse(e.target.result);
-            let history = {};
-            const savedHistory = localStorage.getItem('promptGeneratorHistory');
-            if (savedHistory) {
-                history = JSON.parse(savedHistory);
-            }
+            const imported = safeParseJsonObject(e.target.result);
+            const history = getHistoryObject();
             
             Object.assign(history, imported);
-            localStorage.setItem('promptGeneratorHistory', JSON.stringify(history));
+            safeSetStorage('promptGeneratorHistory', JSON.stringify(history));
             updateHistoryDropdown();
             
             // 自動選取並載入匯入的第一筆紀錄
@@ -529,7 +596,7 @@ function importBackupJson(event) {
                 showToast('匯入備份紀錄成功！');
             }
         } catch (err) {
-            alert('匯入失敗：檔案格式不正確！');
+            showToast('匯入失敗：檔案格式不正確！', 'error');
         }
     };
     reader.readAsText(file);
@@ -561,7 +628,7 @@ function resetAll() {
     });
     
     document.getElementById('customTraitInput').value = '';
-    localStorage.removeItem('promptGeneratorState');
+    safeRemoveStorage('promptGeneratorState');
     showToast('已重置所有資料');
 }
 
@@ -574,28 +641,39 @@ function saveToLocalStorage() {
         generatedPrompts: generatedPrompts,
         theme: currentTheme
     };
-    localStorage.setItem('promptGeneratorState', JSON.stringify(state));
+    safeSetStorage('promptGeneratorState', JSON.stringify(state));
 }
 
 function loadFromLocalStorage() {
-    const saved = localStorage.getItem('promptGeneratorState');
+    const saved = safeGetStorage('promptGeneratorState');
     if (saved) {
-        const state = JSON.parse(saved);
+        let state;
+        try {
+            state = safeParseJsonObject(saved);
+        } catch (e) {
+            console.error('本機暫存格式異常，已清除：', e);
+            safeRemoveStorage('promptGeneratorState');
+            setTheme('blue', false);
+            loadCustomTraitsFromStorage();
+            return;
+        }
         document.getElementById('grade').value = state.grade || '';
         document.getElementById('wordCount').value = state.wordCount || '100';
-        if (state.template) {
+        if (typeof state.template === 'string' && state.template) {
             document.getElementById('promptTemplate').value = state.template;
         }
-        if (state.generatedPrompts) {
-            generatedPrompts = state.generatedPrompts;
-        }
-        if (state.theme) {
-            setTheme(state.theme);
+        if (Array.isArray(state.generatedPrompts)) {
+            generatedPrompts = state.generatedPrompts.filter(p => p && typeof p === 'object');
         } else {
-            setTheme('blue');
+            generatedPrompts = [];
         }
-        if (state.studentsData) {
-            studentsData = state.studentsData;
+        if (typeof state.theme === 'string' && state.theme) {
+            setTheme(state.theme, false);
+        } else {
+            setTheme('blue', false);
+        }
+        if (Array.isArray(state.studentsData)) {
+            studentsData = state.studentsData.filter(s => s && typeof s === 'object' && s.name);
             const studentNamesText = studentsData.map(s => s.name).join('\n');
             document.getElementById('studentNames').value = studentNamesText;
             generateStudentButtons();
@@ -614,7 +692,7 @@ function loadFromLocalStorage() {
             }
         }
     } else {
-        setTheme('blue');
+        setTheme('blue', false);
     }
     
     loadCustomTraitsFromStorage();
@@ -711,13 +789,21 @@ function clearCustomTraits() {
 }
 
 function saveCustomTraitsToStorage() {
-    localStorage.setItem('customTraits', JSON.stringify(traits.custom));
+    safeSetStorage('customTraits', JSON.stringify(traits.custom));
 }
 
 function loadCustomTraitsFromStorage() {
-    const saved = localStorage.getItem('customTraits');
+    const saved = safeGetStorage('customTraits');
     if (saved) {
-        const customTraits = JSON.parse(saved);
+        let customTraits;
+        try {
+            customTraits = JSON.parse(saved);
+            if (!Array.isArray(customTraits)) customTraits = [];
+        } catch (e) {
+            console.error('自定義特質格式異常，已清除：', e);
+            safeRemoveStorage('customTraits');
+            customTraits = [];
+        }
         traits.custom = customTraits;
         
         const container = document.querySelector('.trait-group.custom .buttons');
@@ -730,12 +816,15 @@ function loadCustomTraitsFromStorage() {
     }
 }
 
-function showToast(msg) {
+function showToast(msg, type = 'info') {
     const oldToast = document.querySelector('.toast-notification');
     if (oldToast) oldToast.remove();
 
     const toast = document.createElement('div');
     toast.className = 'toast-notification';
+    if (type === 'error') {
+        toast.style.background = '#dc2626';
+    }
     toast.textContent = msg;
     document.body.appendChild(toast);
     
@@ -744,7 +833,7 @@ function showToast(msg) {
     setTimeout(() => {
         toast.classList.remove('show');
         setTimeout(() => toast.remove(), 350);
-    }, 2500);
+    }, 2800);
 }
 
 window.switchTab = function(tabId) {
@@ -1058,7 +1147,7 @@ function generateDragPrompts() {
     const preview = document.getElementById('dragPromptPreview');
     
     if (!grade) {
-        alert('請選擇年級！');
+        showToast('請先選擇年級！', 'error');
         return;
     }
 
@@ -1073,7 +1162,7 @@ function generateDragPrompts() {
 
         buttons.forEach(btn => {
             const studentKey = btn.getAttribute('data-student-key');
-            const [id, name] = studentKey.split('.');
+            const { id, name } = parseStudentKey(studentKey);
             classifiedStudents.push({
                 id: id,
                 name: name,
@@ -1084,7 +1173,7 @@ function generateDragPrompts() {
     });
 
     if (classifiedStudents.length === 0) {
-        alert('請先將學生拖曳或點擊移入分類區！');
+        showToast('請先將學生拖曳或點擊移入分類區！', 'error');
         return;
     }
 
@@ -1093,7 +1182,7 @@ function generateDragPrompts() {
 
     // 生成提示詞
     const prompts = classifiedStudents.map(student => 
-        `請為${grade}年級的學生「${student.id}.${student.name}」，根據他的特質「${student.type}：${student.desc}」，用「正面、溫慢、鼓勵」的評語風格，生成「${wordCount}字」有創意、不重複的期末評語。\n\n`
+        `請為${grade}年級的學生「${student.id}.${student.name}」，根據他的特質「${student.type}：${student.desc}」，用「正面、溫暖、鼓勵」的評語風格，生成「${wordCount}字」有創意、不重複的期末評語。\n\n`
     );
 
     preview.value = prompts.join('');
@@ -1104,13 +1193,17 @@ function generateDragPrompts() {
 function copyDragPrompts() {
     const preview = document.getElementById('dragPromptPreview');
     if (!preview || !preview.value) {
-        alert('沒有可複製的提示詞！');
+        showToast('沒有可複製的提示詞！', 'error');
+        return;
+    }
+    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+        showToast('瀏覽器不支援自動複製，請手動全選複製', 'error');
         return;
     }
 
     navigator.clipboard.writeText(preview.value)
         .then(() => showToast('提示詞已複製到剪貼簿！'))
-        .catch(() => alert('複製失敗，請手動複製。'));
+        .catch(() => showToast('複製失敗，請手動全選複製', 'error'));
 }
 
 function confirmDragReset() {
@@ -1133,7 +1226,7 @@ function confirmDragReset() {
         document.getElementById('dragWordCount').value = '150';
         document.getElementById('dragPromptPreview').value = '';
         
-        localStorage.removeItem('dragPromptGeneratorState');
+        safeRemoveStorage('dragPromptGeneratorState');
         showToast('已重置快速分類所有資料與卡片設定');
     }
 }
@@ -1160,34 +1253,36 @@ function saveDragStateToLocalStorage() {
         studentsData: dragStudentsData,
         typeConfigs: dragTypeConfigs
     };
-    localStorage.setItem('dragPromptGeneratorState', JSON.stringify(state));
+    safeSetStorage('dragPromptGeneratorState', JSON.stringify(state));
 }
 
 function loadDragStateFromLocalStorage() {
-    const saved = localStorage.getItem('dragPromptGeneratorState');
+    const saved = safeGetStorage('dragPromptGeneratorState');
     if (saved) {
         try {
-            const state = JSON.parse(saved);
+            const state = safeParseJsonObject(saved);
             document.getElementById('dragGrade').value = state.grade || '';
             document.getElementById('dragWordCount').value = state.wordCount || '150';
             document.getElementById('dragStudentNames').value = state.studentNames || '';
             
             // 載入自訂標題與說明
-            if (state.typeConfigs) {
+            if (state.typeConfigs && typeof state.typeConfigs === 'object') {
                 dragTypeConfigs = state.typeConfigs;
             } else {
                 dragTypeConfigs = JSON.parse(JSON.stringify(defaultDragTypeConfigs));
             }
             applyCardConfigsToDOM();
 
-            dragClassification = state.classification || {};
-            dragStudentsData = state.studentsData || [];
+            dragClassification = (state.classification && typeof state.classification === 'object') ? state.classification : {};
+            dragStudentsData = Array.isArray(state.studentsData) ? state.studentsData : [];
 
             if (dragStudentsData.length > 0) {
                 renderDragStudentButtons();
             }
         } catch (e) {
-            console.error('載入快速分類快取失敗', e);
+            console.error('載入快速分類快取失敗，已清除：', e);
+            safeRemoveStorage('dragPromptGeneratorState');
+            applyCardConfigsToDOM();
         }
     } else {
         // 沒有存檔時，使用預設卡片設定
