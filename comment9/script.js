@@ -1546,7 +1546,7 @@ function loadDragStateFromLocalStorage() {
             dragStudentsData = Array.isArray(state.studentsData) ? state.studentsData.filter(s => s && typeof s === 'object' && s.name) : [];
 
             renderDragStudentButtons();
-            if (preview && dragStudentsData.length === 0) preview.value = '';
+            if (preview) preview.value = '';
         } catch (e) {
             console.error('載入快速分類快取失敗，已清除：', e);
             safeRemoveStorage('dragPromptGeneratorState');
