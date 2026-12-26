@@ -207,15 +207,29 @@ function setTheme(theme, persist = true) {
     }
 }
 
+function parseStudentEntry(rawName, index) {
+    let cleanName = rawName;
+    let idStr = String(index + 1).padStart(2, '0');
+    const match = rawName.match(/^(\d+)[.．、\s]+(.+)$/);
+    if (match) {
+        const parsedName = match[2].trim();
+        if (parsedName) {
+            idStr = String(parseInt(match[1], 10)).padStart(2, '0');
+            cleanName = parsedName;
+        }
+    }
+    return {
+        id: idStr,
+        name: cleanName
+    };
+}
+
 function generateStudentButtons() {
     const names = document.getElementById('studentNames').value.split('\n')
         .map(name => name.trim())
         .filter(name => name);
     
-    studentsData = names.map((name, index) => ({
-        id: String(index + 1).padStart(2, '0'),
-        name: name
-    }));
+    studentsData = names.map((name, index) => parseStudentEntry(name, index));
 
     const container = document.getElementById('studentButtons');
     container.innerHTML = '';
@@ -253,8 +267,16 @@ function toggleTrait(button, trait) {
 }
 
 function generatePrompt() {
-    if (selectedStudents.size === 0 || selectedTraits.size === 0) {
-        showToast('請先點選至少一位學生與一個特質！', 'error');
+    if (selectedStudents.size === 0 && selectedTraits.size === 0) {
+        showToast('請先點選「學生」與至少一個「特質」！', 'error');
+        return;
+    }
+    if (selectedStudents.size === 0) {
+        showToast('請先點選至少一位「學生」按鈕！', 'error');
+        return;
+    }
+    if (selectedTraits.size === 0) {
+        showToast('請先點選至少一個「特質」按鈕！', 'error');
         return;
     }
 
@@ -485,7 +507,7 @@ function loadRecordFromHistory() {
         studentsData = Array.isArray(state.studentsData) ? state.studentsData : [];
         generatedPrompts = Array.isArray(state.generatedPrompts) ? state.generatedPrompts : [];
         
-        const studentNamesText = studentsData.map(s => s && s.name ? s.name : '').filter(Boolean).join('\n');
+        const studentNamesText = studentsData.map(s => s && s.name ? (s.id ? `${s.id}.${s.name}` : s.name) : '').filter(Boolean).join('\n');
         document.getElementById('studentNames').value = studentNamesText;
         generateStudentButtons();
         
@@ -674,7 +696,7 @@ function loadFromLocalStorage() {
         }
         if (Array.isArray(state.studentsData)) {
             studentsData = state.studentsData.filter(s => s && typeof s === 'object' && s.name);
-            const studentNamesText = studentsData.map(s => s.name).join('\n');
+            const studentNamesText = studentsData.map(s => s.id ? `${s.id}.${s.name}` : s.name).join('\n');
             document.getElementById('studentNames').value = studentNamesText;
             generateStudentButtons();
             
@@ -824,16 +846,19 @@ function showToast(msg, type = 'info') {
     toast.className = 'toast-notification';
     if (type === 'error') {
         toast.style.background = '#dc2626';
+        toast.style.fontWeight = '700';
+        toast.style.boxShadow = '0 10px 25px -5px rgba(220, 38, 38, 0.45)';
     }
     toast.textContent = msg;
     document.body.appendChild(toast);
     
     toast.offsetHeight; // force reflow
     toast.classList.add('show');
+    const duration = type === 'error' ? 3500 : 2800;
     setTimeout(() => {
         toast.classList.remove('show');
         setTimeout(() => toast.remove(), 350);
-    }, 2800);
+    }, duration);
 }
 
 window.switchTab = function(tabId) {
@@ -1062,23 +1087,11 @@ function generateDragStudentButtons() {
         .filter(name => name);
     
     if (names.length === 0) {
-        alert('請輸入學生名單！');
+        showToast('請輸入學生名單！', 'error');
         return;
     }
 
-    dragStudentsData = names.map((name, index) => {
-        let cleanName = name;
-        let idStr = String(index + 1).padStart(2, '0');
-        const match = name.match(/^(\d+)[.．、\s]+(.*)$/);
-        if (match) {
-            idStr = String(parseInt(match[1])).padStart(2, '0');
-            cleanName = match[2].trim();
-        }
-        return {
-            id: idStr,
-            name: cleanName
-        };
-    });
+    dragStudentsData = names.map((name, index) => parseStudentEntry(name, index));
 
     renderDragStudentButtons();
     saveDragStateToLocalStorage();
