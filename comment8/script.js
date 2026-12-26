@@ -34,10 +34,21 @@ let currentTheme = 'blue';
 
 // Initialize the app
 document.addEventListener('DOMContentLoaded', () => {
-    loadFromLocalStorage();
-    initializeTraitButtons();
     setupEventListeners();
-    updateHistoryDropdown();
+    initializeTraitButtons();
+    try {
+        loadFromLocalStorage();
+    } catch (e) {
+        console.error('載入本機狀態失敗，已重置異常資料：', e);
+        localStorage.removeItem('promptGeneratorState');
+        setTheme('blue');
+    }
+    try {
+        updateHistoryDropdown();
+    } catch (e) {
+        console.error('載入歷史紀錄失敗：', e);
+        localStorage.removeItem('promptGeneratorHistory');
+    }
     renderPromptPreview();
     updateCombinedPromptDisplay();
     
@@ -580,7 +591,16 @@ function saveToLocalStorage() {
 function loadFromLocalStorage() {
     const saved = localStorage.getItem('promptGeneratorState');
     if (saved) {
-        const state = JSON.parse(saved);
+        let state;
+        try {
+            state = JSON.parse(saved);
+        } catch (e) {
+            console.error('本機暫存格式異常，已清除：', e);
+            localStorage.removeItem('promptGeneratorState');
+            setTheme('blue');
+            loadCustomTraitsFromStorage();
+            return;
+        }
         document.getElementById('grade').value = state.grade || '';
         document.getElementById('wordCount').value = state.wordCount || '100';
         if (state.template) {
@@ -717,7 +737,15 @@ function saveCustomTraitsToStorage() {
 function loadCustomTraitsFromStorage() {
     const saved = localStorage.getItem('customTraits');
     if (saved) {
-        const customTraits = JSON.parse(saved);
+        let customTraits;
+        try {
+            customTraits = JSON.parse(saved);
+            if (!Array.isArray(customTraits)) customTraits = [];
+        } catch (e) {
+            console.error('自定義特質格式異常，已清除：', e);
+            localStorage.removeItem('customTraits');
+            customTraits = [];
+        }
         traits.custom = customTraits;
         
         const container = document.querySelector('.trait-group.custom .buttons');
@@ -1093,7 +1121,7 @@ function generateDragPrompts() {
 
     // 生成提示詞
     const prompts = classifiedStudents.map(student => 
-        `請為${grade}年級的學生「${student.id}.${student.name}」，根據他的特質「${student.type}：${student.desc}」，用「正面、溫慢、鼓勵」的評語風格，生成「${wordCount}字」有創意、不重複的期末評語。\n\n`
+        `請為${grade}年級的學生「${student.id}.${student.name}」，根據他的特質「${student.type}：${student.desc}」，用「正面、溫暖、鼓勵」的評語風格，生成「${wordCount}字」有創意、不重複的期末評語。\n\n`
     );
 
     preview.value = prompts.join('');
