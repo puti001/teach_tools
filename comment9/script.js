@@ -274,6 +274,35 @@ function formatDuplicateIdMessage(duplicates) {
     return `發現重複座號：${detail}。請修正編號後再試，以免資料互相覆蓋！`;
 }
 
+function renderStudentButtons() {
+    selectedStudents.clear();
+    const container = document.getElementById('studentButtons');
+    if (!container) return;
+    container.innerHTML = '';
+
+    studentsData.forEach(student => {
+        const button = document.createElement('button');
+        button.className = 'student-button';
+        button.textContent = `${student.id}.${student.name}`;
+        button.onclick = () => toggleStudent(button, student);
+        container.appendChild(button);
+    });
+
+    if (generatedPrompts.length > 0) {
+        generatedPrompts.forEach(p => {
+            if (!p) return;
+            const studentKey = `${p.studentId}.${p.studentName}`;
+            const buttons = document.querySelectorAll('#studentButtons .student-button');
+            buttons.forEach(button => {
+                if (button.textContent === studentKey) {
+                    button.classList.add('generated');
+                    button.style.display = 'none';
+                }
+            });
+        });
+    }
+}
+
 function generateStudentButtons() {
     const names = document.getElementById('studentNames').value.split('\n')
         .map(name => name.trim())
@@ -287,19 +316,7 @@ function generateStudentButtons() {
     }
 
     studentsData = parsedStudents;
-    selectedStudents.clear();
-
-    const container = document.getElementById('studentButtons');
-    container.innerHTML = '';
-    
-    studentsData.forEach(student => {
-        const button = document.createElement('button');
-        button.className = 'student-button';
-        button.textContent = `${student.id}.${student.name}`;
-        button.onclick = () => toggleStudent(button, student);
-        container.appendChild(button);
-    });
-    
+    renderStudentButtons();
     saveToLocalStorage();
     return true;
 }
@@ -594,26 +611,12 @@ function loadRecordFromHistory() {
         if (state.template) {
             document.getElementById('promptTemplate').value = state.template;
         }
-        studentsData = Array.isArray(state.studentsData) ? state.studentsData : [];
-        generatedPrompts = Array.isArray(state.generatedPrompts) ? state.generatedPrompts : [];
+        studentsData = Array.isArray(state.studentsData) ? state.studentsData.filter(s => s && typeof s === 'object' && s.name) : [];
+        generatedPrompts = Array.isArray(state.generatedPrompts) ? state.generatedPrompts.filter(p => p && typeof p === 'object') : [];
         
-        const studentNamesText = studentsData.map(s => s && s.name ? (s.id ? `${s.id}.${s.name}` : s.name) : '').filter(Boolean).join('\n');
-        document.getElementById('studentNames').value = studentNamesText;
-        generateStudentButtons();
-        
-        if (generatedPrompts.length > 0) {
-            generatedPrompts.forEach(p => {
-                if (!p) return;
-                const studentKey = `${p.studentId}.${p.studentName}`;
-                const buttons = document.querySelectorAll('#studentButtons .student-button');
-                buttons.forEach(button => {
-                    if (button.textContent === studentKey) {
-                        button.classList.add('generated');
-                        button.style.display = 'none';
-                    }
-                });
-            });
-        }
+        const fallbackText = studentsData.map(s => s.id ? `${s.id}.${s.name}` : s.name).join('\n');
+        document.getElementById('studentNames').value = typeof state.studentNamesRaw === 'string' ? state.studentNamesRaw : fallbackText;
+        renderStudentButtons();
         
         if (state.theme) {
             setTheme(state.theme);
@@ -860,27 +863,12 @@ function loadFromLocalStorage() {
         } else {
             setTheme('blue', false);
         }
-        if (Array.isArray(state.studentsData) && state.studentsData.length > 0) {
-            studentsData = state.studentsData.filter(s => s && typeof s === 'object' && s.name);
-            const fallbackText = studentsData.map(s => s.id ? `${s.id}.${s.name}` : s.name).join('\n');
-            document.getElementById('studentNames').value = typeof state.studentNamesRaw === 'string' ? state.studentNamesRaw : fallbackText;
-            generateStudentButtons();
-            
-            if (generatedPrompts.length > 0) {
-                generatedPrompts.forEach(p => {
-                    const studentKey = `${p.studentId}.${p.studentName}`;
-                    const buttons = document.querySelectorAll('#studentButtons .student-button');
-                    buttons.forEach(button => {
-                        if (button.textContent === studentKey) {
-                            button.classList.add('generated');
-                            button.style.display = 'none';
-                        }
-                    });
-                });
-            }
-        } else if (typeof state.studentNamesRaw === 'string') {
-            document.getElementById('studentNames').value = state.studentNamesRaw;
-        }
+        studentsData = Array.isArray(state.studentsData)
+            ? state.studentsData.filter(s => s && typeof s === 'object' && s.name)
+            : [];
+        const fallbackText = studentsData.map(s => s.id ? `${s.id}.${s.name}` : s.name).join('\n');
+        document.getElementById('studentNames').value = typeof state.studentNamesRaw === 'string' ? state.studentNamesRaw : fallbackText;
+        renderStudentButtons();
     } else {
         setTheme('blue', false);
     }
@@ -1536,6 +1524,8 @@ function saveDragStateToLocalStorage() {
 }
 
 function loadDragStateFromLocalStorage() {
+    dragSelectedButtons.clear();
+    const preview = document.getElementById('dragPromptPreview');
     const saved = safeGetStorage('dragPromptGeneratorState');
     if (saved) {
         try {
@@ -1545,26 +1535,35 @@ function loadDragStateFromLocalStorage() {
             document.getElementById('dragStudentNames').value = state.studentNames || '';
             
             // 載入自訂標題與說明
-            if (state.typeConfigs && typeof state.typeConfigs === 'object') {
+            if (state.typeConfigs && typeof state.typeConfigs === 'object' && !Array.isArray(state.typeConfigs)) {
                 dragTypeConfigs = state.typeConfigs;
             } else {
                 dragTypeConfigs = JSON.parse(JSON.stringify(defaultDragTypeConfigs));
             }
             applyCardConfigsToDOM();
 
-            dragClassification = (state.classification && typeof state.classification === 'object') ? state.classification : {};
-            dragStudentsData = Array.isArray(state.studentsData) ? state.studentsData : [];
+            dragClassification = (state.classification && typeof state.classification === 'object' && !Array.isArray(state.classification)) ? state.classification : {};
+            dragStudentsData = Array.isArray(state.studentsData) ? state.studentsData.filter(s => s && typeof s === 'object' && s.name) : [];
 
-            if (dragStudentsData.length > 0) {
-                renderDragStudentButtons();
-            }
+            renderDragStudentButtons();
+            if (preview && dragStudentsData.length === 0) preview.value = '';
         } catch (e) {
             console.error('載入快速分類快取失敗，已清除：', e);
             safeRemoveStorage('dragPromptGeneratorState');
+            dragClassification = {};
+            dragStudentsData = [];
+            dragTypeConfigs = JSON.parse(JSON.stringify(defaultDragTypeConfigs));
+            renderDragStudentButtons();
+            if (preview) preview.value = '';
             applyCardConfigsToDOM();
         }
     } else {
-        // 沒有存檔時，使用預設卡片設定
+        // 沒有存檔時，使用預設卡片設定並確保畫面乾淨
+        dragClassification = {};
+        dragStudentsData = [];
+        dragTypeConfigs = JSON.parse(JSON.stringify(defaultDragTypeConfigs));
+        renderDragStudentButtons();
+        if (preview) preview.value = '';
         applyCardConfigsToDOM();
     }
 }
