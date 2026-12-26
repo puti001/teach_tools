@@ -182,6 +182,35 @@ function setupEventListeners() {
         }
     });
 
+    // 設定變更時即時更新合併預覽並儲存（避免複製到舊的年級／字數／模板）
+    const onSettingsChanged = () => {
+        updateCombinedPromptDisplay();
+        saveToLocalStorage();
+    };
+    ['grade', 'wordCount', 'promptTemplate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('input', onSettingsChanged);
+            el.addEventListener('change', onSettingsChanged);
+        }
+    });
+
+    // 快速分類設定變更時自動存檔；若預覽區已有內容則即時更新
+    const onDragSettingsChanged = () => {
+        saveDragStateToLocalStorage();
+        const preview = document.getElementById('dragPromptPreview');
+        if (preview && preview.value.trim()) {
+            renderDragPromptsText(false);
+        }
+    };
+    ['dragGrade', 'dragWordCount'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('input', onDragSettingsChanged);
+            el.addEventListener('change', onDragSettingsChanged);
+        }
+    });
+
     document.querySelectorAll('.theme-opt').forEach(opt => {
         opt.onclick = () => {
             const theme = opt.getAttribute('data-theme');
@@ -224,12 +253,38 @@ function parseStudentEntry(rawName, index) {
     };
 }
 
+function findDuplicateStudentIds(students) {
+    const byId = new Map();
+    students.forEach(s => {
+        if (!byId.has(s.id)) byId.set(s.id, []);
+        byId.get(s.id).push(s.name);
+    });
+    const duplicates = [];
+    byId.forEach((names, id) => {
+        if (names.length > 1) duplicates.push({ id, names });
+    });
+    return duplicates;
+}
+
+function formatDuplicateIdMessage(duplicates) {
+    const detail = duplicates.map(d => `${d.id}（${d.names.join('、')}）`).join('；');
+    return `發現重複座號：${detail}。請修正編號後再試，以免資料互相覆蓋！`;
+}
+
 function generateStudentButtons() {
     const names = document.getElementById('studentNames').value.split('\n')
         .map(name => name.trim())
         .filter(name => name);
     
-    studentsData = names.map((name, index) => parseStudentEntry(name, index));
+    const parsedStudents = names.map((name, index) => parseStudentEntry(name, index));
+    const duplicates = findDuplicateStudentIds(parsedStudents);
+    if (duplicates.length > 0) {
+        showToast(formatDuplicateIdMessage(duplicates), 'error');
+        return false;
+    }
+
+    studentsData = parsedStudents;
+    selectedStudents.clear();
 
     const container = document.getElementById('studentButtons');
     container.innerHTML = '';
@@ -243,6 +298,7 @@ function generateStudentButtons() {
     });
     
     saveToLocalStorage();
+    return true;
 }
 
 function toggleStudent(button, student) {
@@ -286,16 +342,37 @@ function generatePrompt() {
     const template = document.getElementById('promptTemplate').value;
     
     const selectedStudentArray = Array.from(selectedStudents);
-    selectedStudentArray.forEach(studentKey => {
-        const { id, name } = parseStudentKey(studentKey);
-        
+    const parsedSelected = selectedStudentArray.map(studentKey => ({
+        studentKey,
+        ...parseStudentKey(studentKey)
+    }));
+
+    // 防呆：檢查選取中是否有重複座號，或與已排入的不同姓名學生撞號
+    const dupSelected = findDuplicateStudentIds(parsedSelected);
+    if (dupSelected.length > 0) {
+        showToast(formatDuplicateIdMessage(dupSelected), 'error');
+        return;
+    }
+    const idConflicts = parsedSelected.filter(sel =>
+        generatedPrompts.some(p => p.studentId === sel.id && p.studentName !== sel.name)
+    );
+    if (idConflicts.length > 0) {
+        const msg = idConflicts.map(c => {
+            const exist = generatedPrompts.find(p => p.studentId === c.id);
+            return `${c.id}（${exist.studentName}／${c.name}）`;
+        }).join('；');
+        showToast(`座號與已排入學生衝突：${msg}，已阻止覆蓋！`, 'error');
+        return;
+    }
+
+    parsedSelected.forEach(({ studentKey, id, name }) => {
         const prompt = template
             .replace(/{grade}/g, grade)
             .replace(/{name}/g, `${id}.${name}`)
             .replace(/\{\{traits\}\}|\{traits\}/g, traitsText)
             .replace(/{wordCount}/g, wordCount);
             
-        const existingIndex = generatedPrompts.findIndex(p => p.studentId === id);
+        const existingIndex = generatedPrompts.findIndex(p => p.studentId === id && p.studentName === name);
         const promptData = {
             studentId: id,
             studentName: name,
@@ -381,18 +458,28 @@ function renderPromptPreview() {
         card.style.justifyContent = 'space-between';
         card.style.alignItems = 'center';
         card.style.padding = '12px 20px';
-        card.innerHTML = `
-            <strong>${item.studentId}. ${item.studentName}</strong>
-            <div class="card-actions">
-                <button class="card-btn restore" onclick="restoreStudent('${item.studentId}', '${item.studentName}')">復原</button>
-            </div>
-        `;
+
+        // 安全建立 DOM 節點與事件監聽，避免特殊姓名（如 '）失效或 XSS 注入
+        const titleEl = document.createElement('strong');
+        titleEl.textContent = `${item.studentId}. ${item.studentName}`;
+
+        const actionsEl = document.createElement('div');
+        actionsEl.className = 'card-actions';
+
+        const restoreBtn = document.createElement('button');
+        restoreBtn.className = 'card-btn restore';
+        restoreBtn.textContent = '復原';
+        restoreBtn.addEventListener('click', () => window.restoreStudent(item.studentId, item.studentName));
+
+        actionsEl.appendChild(restoreBtn);
+        card.appendChild(titleEl);
+        card.appendChild(actionsEl);
         previewContainer.appendChild(card);
     });
 }
 
 window.restoreStudent = function(id, name) {
-    generatedPrompts = generatedPrompts.filter(p => p.studentId !== id);
+    generatedPrompts = generatedPrompts.filter(p => !(p.studentId === id && p.studentName === name));
     renderPromptPreview();
     updateCombinedPromptDisplay();
     
@@ -575,22 +662,51 @@ function exportTextFile() {
     showToast(`已下載純文字檔`);
 }
 
+function getCurrentStateSnapshot() {
+    return {
+        grade: document.getElementById('grade').value,
+        wordCount: document.getElementById('wordCount').value,
+        template: document.getElementById('promptTemplate').value,
+        studentsData: studentsData,
+        generatedPrompts: generatedPrompts,
+        theme: currentTheme
+    };
+}
+
+function getCurrentDragStateSnapshot() {
+    return {
+        grade: document.getElementById('dragGrade').value,
+        wordCount: document.getElementById('dragWordCount').value,
+        studentNames: document.getElementById('dragStudentNames').value,
+        classification: dragClassification,
+        studentsData: dragStudentsData,
+        typeConfigs: dragTypeConfigs
+    };
+}
+
 function exportBackupJson() {
-    const savedHistory = safeGetStorage('promptGeneratorHistory') || '{}';
+    const backup = {
+        _putiBackupVersion: 2,
+        exportedAt: new Date().toISOString(),
+        history: getHistoryObject(),
+        currentState: getCurrentStateSnapshot(),
+        customTraits: Array.isArray(traits.custom) ? traits.custom : [],
+        dragState: getCurrentDragStateSnapshot()
+    };
     const gradeVal = document.getElementById('grade').value;
     const gradeName = gradeVal ? `${gradeVal}年級` : '未指定年級';
     const now = new Date();
     const rocYear = now.getFullYear() - 1911;
     const month = String(now.getMonth() + 1).padStart(2, '0');
-    const filename = `${rocYear}年${month}月{${gradeName}}評語提示詞備份.json`;
+    const filename = `${rocYear}年${month}月{${gradeName}}評語提示詞完整備份.json`;
     
-    const blob = new Blob([savedHistory], { type: 'application/json;charset=utf-8' });
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json;charset=utf-8' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(blob);
     link.download = filename;
     link.click();
     URL.revokeObjectURL(link.href);
-    showToast(`已下載備份檔`);
+    showToast('已下載完整備份檔（含歷史紀錄、目前進度、自訂特質與快速分類）');
 }
 
 function importBackupJson(event) {
@@ -601,22 +717,77 @@ function importBackupJson(event) {
     reader.onload = function(e) {
         try {
             const imported = safeParseJsonObject(e.target.result);
+            const isV2 = imported._putiBackupVersion === 2;
+            const importedHistory = isV2
+                ? (imported.history && typeof imported.history === 'object' && !Array.isArray(imported.history) ? imported.history : {})
+                : imported;
+
             const history = getHistoryObject();
-            
-            Object.assign(history, imported);
+            let addedCount = 0;
+            let renamedCount = 0;
+            let skippedCount = 0;
+            let firstLoadedKey = null;
+
+            Object.keys(importedHistory).forEach(key => {
+                const record = importedHistory[key];
+                if (!record || typeof record !== 'object' || Array.isArray(record)) return;
+
+                if (!Object.prototype.hasOwnProperty.call(history, key)) {
+                    history[key] = record;
+                    addedCount++;
+                    if (!firstLoadedKey) firstLoadedKey = key;
+                } else {
+                    const uniqueKey = getUniqueRecordName(key, Object.keys(history));
+                    const keepBoth = confirm(
+                        `發現同名紀錄「${key}」！\n` +
+                        `按「確定」→ 自動改名為「${uniqueKey}」保留兩份\n` +
+                        `按「取消」→ 跳過不匯入（保留原本紀錄）`
+                    );
+                    if (keepBoth) {
+                        history[uniqueKey] = record;
+                        renamedCount++;
+                        if (!firstLoadedKey) firstLoadedKey = uniqueKey;
+                    } else {
+                        skippedCount++;
+                    }
+                }
+            });
+
             safeSetStorage('promptGeneratorHistory', JSON.stringify(history));
             updateHistoryDropdown();
-            
-            // 自動選取並載入匯入的第一筆紀錄
-            const importedKeys = Object.keys(imported);
-            if (importedKeys.length > 0) {
-                const firstKey = importedKeys.sort()[0];
-                document.getElementById('historySelect').value = firstKey;
-                loadRecordFromHistory();
-                showToast(`匯入成功，已自動載入紀錄：「${firstKey}」`);
-            } else {
-                showToast('匯入備份紀錄成功！');
+
+            let restoredExtras = false;
+            if (isV2) {
+                const hasExtras = imported.currentState || Array.isArray(imported.customTraits) || imported.dragState;
+                if (hasExtras && confirm('偵測到這份備份包含「目前未儲存進度／自訂特質／快速分類」，是否一併還原？\n（按「取消」則僅匯入歷史紀錄）')) {
+                    if (imported.currentState && typeof imported.currentState === 'object') {
+                        safeSetStorage('promptGeneratorState', JSON.stringify(imported.currentState));
+                        loadFromLocalStorage();
+                        renderPromptPreview();
+                        updateCombinedPromptDisplay();
+                    }
+                    if (Array.isArray(imported.customTraits)) {
+                        safeSetStorage('customTraits', JSON.stringify(imported.customTraits));
+                        loadCustomTraitsFromStorage();
+                    }
+                    if (imported.dragState && typeof imported.dragState === 'object') {
+                        safeSetStorage('dragPromptGeneratorState', JSON.stringify(imported.dragState));
+                        loadDragStateFromLocalStorage();
+                    }
+                    restoredExtras = true;
+                }
             }
+
+            if (!restoredExtras && firstLoadedKey) {
+                document.getElementById('historySelect').value = firstLoadedKey;
+                loadRecordFromHistory();
+            }
+
+            const summary = [`新增 ${addedCount} 筆`];
+            if (renamedCount > 0) summary.push(`改名保留 ${renamedCount} 筆`);
+            if (skippedCount > 0) summary.push(`略過 ${skippedCount} 筆`);
+            if (restoredExtras) summary.push('已還原目前進度與快速分類');
+            showToast(`匯入完成：${summary.join('、')}`);
         } catch (err) {
             showToast('匯入失敗：檔案格式不正確！', 'error');
         }
@@ -1124,7 +1295,14 @@ function generateDragStudentButtons() {
         return;
     }
 
-    dragStudentsData = names.map((name, index) => parseStudentEntry(name, index));
+    const parsedStudents = names.map((name, index) => parseStudentEntry(name, index));
+    const duplicates = findDuplicateStudentIds(parsedStudents);
+    if (duplicates.length > 0) {
+        showToast(formatDuplicateIdMessage(duplicates), 'error');
+        return;
+    }
+
+    dragStudentsData = parsedStudents;
     // 移除已不在新名單中的舊分類紀錄
     const validKeys = new Set(dragStudentsData.map(s => `${s.id}.${s.name}`));
     Object.keys(dragClassification).forEach(k => {
@@ -1179,10 +1357,15 @@ function renderDragStudentButtons() {
             }
         });
 
-        // 依據名稱匹配對應的 data-type 分類區
+        // 依據名稱匹配對應的 data-type 分類區（直接比對屬性，避免特殊字元破壞 CSS selector）
         const assignedZoneType = dragClassification[studentKey];
         if (assignedZoneType) {
-            const targetZone = document.querySelector(`.drag-type-card[data-type="${assignedZoneType}"] .drag-drop-zone`);
+            let targetZone = null;
+            document.querySelectorAll('.drag-type-card').forEach(card => {
+                if (!targetZone && card.getAttribute('data-type') === assignedZoneType) {
+                    targetZone = card.querySelector('.drag-drop-zone');
+                }
+            });
             if (targetZone) {
                 targetZone.appendChild(button);
                 return;
@@ -1192,19 +1375,8 @@ function renderDragStudentButtons() {
     });
 }
 
-function generateDragPrompts() {
-    const grade = document.getElementById('dragGrade').value;
-    const wordCount = document.getElementById('dragWordCount').value;
-    const preview = document.getElementById('dragPromptPreview');
-    
-    if (!grade) {
-        showToast('請先選擇年級！', 'error');
-        return;
-    }
-
-    let classifiedStudents = [];
-
-    // 收集所有分類區的學生
+function collectDragStudentsStatus() {
+    const classifiedStudents = [];
     document.querySelectorAll('.drag-type-card').forEach(card => {
         const type = card.getAttribute('data-type');
         const desc = card.querySelector('.drag-type-desc').textContent.trim();
@@ -1214,18 +1386,50 @@ function generateDragPrompts() {
         buttons.forEach(btn => {
             const studentKey = btn.getAttribute('data-student-key');
             const { id, name } = parseStudentKey(studentKey);
-            classifiedStudents.push({
-                id: id,
-                name: name,
-                type: type,
-                desc: desc
-            });
+            classifiedStudents.push({ id, name, type, desc });
         });
     });
 
-    if (classifiedStudents.length === 0) {
-        showToast('請先將學生拖曳或點擊移入分類區！', 'error');
+    const unclassifiedStudents = [];
+    const pool = document.getElementById('dragStudentButtons');
+    if (pool) {
+        pool.querySelectorAll('.student-button').forEach(btn => {
+            const studentKey = btn.getAttribute('data-student-key');
+            if (studentKey) unclassifiedStudents.push(studentKey);
+        });
+    }
+
+    return { classifiedStudents, unclassifiedStudents };
+}
+
+function renderDragPromptsText(warnMissing = true) {
+    const grade = document.getElementById('dragGrade').value;
+    const wordCount = document.getElementById('dragWordCount').value;
+    const preview = document.getElementById('dragPromptPreview');
+    if (!preview) return;
+    if (!grade) {
+        if (warnMissing) showToast('請先選擇年級！', 'error');
         return;
+    }
+
+    const { classifiedStudents, unclassifiedStudents } = collectDragStudentsStatus();
+    if (classifiedStudents.length === 0) {
+        if (warnMissing) showToast('請先將學生拖曳或點擊移入分類區！', 'error');
+        return;
+    }
+
+    // 生成時若還有未分類學生，明確提醒人數與名單，避免默默漏掉學生
+    if (warnMissing && unclassifiedStudents.length > 0) {
+        const previewList = unclassifiedStudents.slice(0, 8).join('、') +
+            (unclassifiedStudents.length > 8 ? ` 等 ${unclassifiedStudents.length} 人` : '');
+        const proceed = confirm(
+            `還有 ${unclassifiedStudents.length} 位學生尚未分類：${previewList}。\n` +
+            `確定仍要只為已分類的 ${classifiedStudents.length} 位學生生成提示詞嗎？`
+        );
+        if (!proceed) {
+            showToast(`已取消生成，請先完成剩餘 ${unclassifiedStudents.length} 位學生分類`, 'error');
+            return;
+        }
     }
 
     // 排序學生：依座號
@@ -1238,7 +1442,17 @@ function generateDragPrompts() {
 
     preview.value = prompts.join('');
     saveDragStateToLocalStorage();
-    showToast('評語提示詞已成功生成！');
+    if (warnMissing) {
+        if (unclassifiedStudents.length > 0) {
+            showToast(`已生成 ${classifiedStudents.length} 位（尚有 ${unclassifiedStudents.length} 位未分類）`, 'error');
+        } else {
+            showToast(`已為全部 ${classifiedStudents.length} 位學生生成評語提示詞！`);
+        }
+    }
+}
+
+function generateDragPrompts() {
+    renderDragPromptsText(true);
 }
 
 function copyDragPrompts() {
