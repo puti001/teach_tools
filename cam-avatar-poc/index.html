@@ -124,7 +124,7 @@
 </head>
 <body>
 <div class="wrap">
-  <h1>Puti-AI - 鏡頭追蹤分身 POC<span class="ver">v0.1 POC</span></h1>
+  <h1>Puti-AI - 鏡頭追蹤分身 POC<span class="ver">v0.2 POC</span></h1>
   <p class="sub">最小驗證版：開啟前鏡頭後，<b>頭部轉動、張嘴、眨眼</b>會即時同步到下面的機器人身上。
   先證明「鏡頭權限＋追蹤」在你的裝置上跑得穩，正式版再換小吉／泡咩的分層插畫素材。</p>
 
@@ -182,10 +182,10 @@
     <button class="danger" id="btnStop" disabled>停止鏡頭</button>
     <button id="btnGreen" aria-pressed="false">🟩 綠幕背景</button>
     <button id="btnCalib" disabled>設為正臉基準</button>
-    <button id="btnFlip" aria-pressed="false">左右方向反轉</button>
+    <button id="btnFlip" aria-pressed="true">左右方向反轉</button>
   </div>
   <p class="hint">第一次開啟會下載追蹤模型（約 4 MB），請稍等幾秒。正對鏡頭後按「設為正臉基準」，角度會歸零比較準。
-  若機器人轉頭方向跟你相反，按「左右方向反轉」。</p>
+  預設鏡像模式：機器人跟真人小窗同方向（歪頭、轉頭都同邊）。若需要非鏡像模式，按「左右方向反轉」切換關閉。</p>
 
   <div class="alert" id="alert" role="alert"></div>
 
@@ -243,7 +243,7 @@
 
   var landmarker=null, stream=null, rafId=null, running=false, starting=false;
   var lastVideoTime=-1, lastFaceAt=0, fpsEma=0, lastFrameAt=0, lastReadoutAt=0;
-  var flip=false;
+  var flip=true; // 預設鏡像模式：與真人小窗同方向
   // smoothed values
   var cur={jaw:0,blinkL:0,blinkR:0,yaw:0,pitch:0,roll:0};
   var raw={yaw:0,pitch:0,roll:0};       // latest raw angles (deg)
