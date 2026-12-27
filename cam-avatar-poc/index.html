@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Puti-AI - 鏡頭追蹤分身 POC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --deep:#0D47A1; --blue:#1565C0; --sky:#E3F0FC; --sky2:#BBDEFB;
+    --amber:#FFB300; --amber-dark:#E65100; --ink:#10243E; --muted:#4A6076;
+    --ok:#1B8A4B; --warn:#C62828; --card:#FFFFFF; --line:#C9DDF2;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+    background:linear-gradient(180deg,#DCECFA 0,#EFF6FE 220px,#F7FBFF 100%);
+    color:var(--ink);
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:18px 16px 28px}
+  h1{font-size:clamp(24px,6vw,36px);font-weight:900;color:var(--deep);margin:4px 0 6px;line-height:1.25}
+  .ver{display:inline-block;vertical-align:middle;background:var(--amber);color:#4A2C00;font-size:13px;font-weight:900;
+    padding:2px 10px;border-radius:999px;margin-left:8px;letter-spacing:.04em}
+  .sub{margin:0 0 14px;color:var(--muted);font-size:16px;line-height:1.6}
+  .sub b{color:var(--deep)}
+
+  /* ---------- stage ---------- */
+  .stage{
+    position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--sky2);
+    background:
+      radial-gradient(circle at 50% 30%, #FFFFFF 0, #E3F0FC 55%, #C7E2FA 100%);
+    aspect-ratio:4/4.4; perspective:900px;
+    box-shadow:0 10px 28px rgba(13,71,161,.14);
+  }
+  @media(min-width:640px){ .stage{aspect-ratio:16/10} }
+  .stage.green{background:#00FF00;border-color:#00C853}
+  .stage.green .pip,.stage.green .stage-note{display:none}
+  .floor{position:absolute;left:8%;right:8%;bottom:7%;height:26px;border-radius:50%;
+    background:rgba(21,101,192,.16);filter:blur(2px)}
+  .stage.green .floor{display:none}
+
+  .robot{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .head-wrap{width:min(58%,300px);transform-style:preserve-3d;will-change:transform}
+  @media(min-width:640px){ .head-wrap{width:min(38%,300px)} }
+  .head-wrap svg{display:block;width:100%;height:auto;overflow:visible}
+  .body{width:min(46%,230px);margin-top:-6px}
+  @media(min-width:640px){ .body{width:min(30%,230px)} }
+  .body svg{display:block;width:100%;height:auto}
+  .eye{transform-box:fill-box;transform-origin:center}
+  .stage-note{position:absolute;left:12px;bottom:10px;background:rgba(13,71,161,.88);color:#fff;
+    font-size:13px;font-weight:700;padding:5px 12px;border-radius:999px}
+
+  .pip{position:absolute;top:12px;right:12px;width:27%;max-width:180px;aspect-ratio:3/4;
+    border-radius:14px;overflow:hidden;border:3px solid #fff;background:#0B2A52;
+    box-shadow:0 6px 18px rgba(0,0,0,.25)}
+  @media(min-width:640px){ .pip{aspect-ratio:4/3;width:24%} }
+  .pip video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+  .pip .pip-label{position:absolute;left:0;right:0;bottom:0;background:rgba(11,42,82,.82);color:#fff;
+    font-size:12px;font-weight:700;text-align:center;padding:3px 0}
+  .pip .pip-off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#BBDEFB;font-size:13px;font-weight:700;text-align:center;padding:8px;line-height:1.5}
+  .pip.live .pip-off{display:none}
+
+  /* ---------- status + controls ---------- */
+  .statusbar{display:flex;align-items:center;gap:10px;margin:14px 0 10px;flex-wrap:wrap}
+  .status{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:2px solid var(--line);
+    border-radius:999px;padding:7px 16px;font-weight:900;font-size:16px;color:var(--deep)}
+  .dot{width:13px;height:13px;border-radius:50%;background:#90A4AE;flex:none}
+  .status.loading .dot{background:var(--amber);animation:pulse 1s infinite alternate}
+  .status.tracking .dot{background:var(--ok)}
+  .status.noface .dot{background:var(--amber-dark)}
+  .status.error .dot{background:var(--warn)}
+  @keyframes pulse{from{opacity:.35}to{opacity:1}}
+  @media(prefers-reduced-motion:reduce){ .status.loading .dot{animation:none} }
+  .fps{font-weight:700;color:var(--muted);font-size:15px}
+  .fps b{color:var(--deep);font-variant-numeric:tabular-nums}
+
+  .controls{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 4px}
+  button{font-family:inherit;cursor:pointer;border-radius:14px;border:2px solid var(--blue);
+    background:#fff;color:var(--deep);font-weight:900;font-size:16px;padding:12px 18px;min-height:52px;
+    transition:background .15s,transform .05s}
+  button:active{transform:scale(.98)}
+  button:disabled{opacity:.42;cursor:not-allowed}
+  button.primary{background:var(--blue);color:#fff;border-color:var(--deep);flex:1 1 220px;font-size:18px}
+  button.primary:not(:disabled):hover{background:var(--deep)}
+  button.danger{border-color:#E57373;color:var(--warn)}
+  button[aria-pressed="true"]{background:var(--amber);border-color:var(--amber-dark);color:#4A2C00}
+  .hint{color:var(--muted);font-size:14px;line-height:1.6;margin:8px 2px 0}
+
+  .alert{display:none;margin:14px 0 0;background:#FFF3E0;border:2px solid #FFB74D;color:#5D3200;
+    border-radius:16px;padding:14px 16px;line-height:1.7;font-size:15px}
+  .alert.show{display:block}
+  .alert b{color:var(--amber-dark)}
+
+  /* ---------- readouts ---------- */
+  .panel{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:16px}
+  .panel h2{margin:0 0 12px;font-size:18px;font-weight:900;color:var(--deep)}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media(min-width:640px){ .grid{grid-template-columns:repeat(4,1fr)} }
+  .metric{background:var(--sky);border-radius:14px;padding:10px 12px}
+  .metric .name{font-size:13px;font-weight:700;color:var(--muted)}
+  .metric .val{font-size:24px;font-weight:900;color:var(--deep);font-variant-numeric:tabular-nums;line-height:1.25}
+  .metric .val small{font-size:13px;color:var(--muted);font-weight:700}
+  .bar{height:8px;border-radius:99px;background:#fff;margin-top:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:100%;background:var(--blue);border-radius:99px;
+    transform:scaleX(0);transform-origin:left}
+  .bar.amber i{background:var(--amber)}
+
+  .steps{margin:0;padding-left:1.35em;line-height:1.95;font-size:16px}
+  .steps b{color:var(--deep)}
+  .privacy{background:#E8F5E9;border:2px solid #A5D6A7;border-radius:16px;padding:14px 16px;
+    margin-top:16px;line-height:1.75;font-size:15px}
+  .privacy b{color:#1B5E20}
+  footer{margin-top:22px;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+  footer a{color:var(--blue);font-weight:700;text-decoration:none;padding:6px 2px;display:inline-block}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Puti-AI - 鏡頭追蹤分身 POC<span class="ver">v0.1 POC</span></h1>
+  <p class="sub">最小驗證版：開啟前鏡頭後，<b>頭部轉動、張嘴、眨眼</b>會即時同步到下面的機器人身上。
+  先證明「鏡頭權限＋追蹤」在你的裝置上跑得穩，正式版再換小吉／泡咩的分層插畫素材。</p>
+
+  <div class="stage" id="stage">
+    <div class="floor"></div>
+    <div class="robot" aria-hidden="true">
+      <div class="head-wrap" id="headWrap">
+        <svg viewBox="0 0 320 270" role="img" aria-label="POC 佔位機器人">
+          <!-- antenna -->
+          <line x1="160" y1="38" x2="160" y2="12" stroke="#1565C0" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="160" cy="12" r="11" fill="#FFB300" stroke="#E65100" stroke-width="3"/>
+          <!-- ears -->
+          <rect x="18" y="118" width="26" height="58" rx="12" fill="#1565C0"/>
+          <rect x="276" y="118" width="26" height="58" rx="12" fill="#1565C0"/>
+          <!-- head -->
+          <rect x="40" y="38" width="240" height="205" rx="58" fill="#FFFFFF" stroke="#1565C0" stroke-width="7"/>
+          <rect x="58" y="56" width="204" height="169" rx="44" fill="#E3F0FC"/>
+          <!-- face features (parallax group) -->
+          <g id="features">
+            <circle cx="92" cy="168" r="15" fill="#FFCCBC" opacity=".85"/>
+            <circle cx="228" cy="168" r="15" fill="#FFCCBC" opacity=".85"/>
+            <ellipse class="eye" id="eyeL" cx="112" cy="128" rx="15" ry="21" fill="#0D47A1"/>
+            <ellipse class="eye" id="eyeR" cx="208" cy="128" rx="15" ry="21" fill="#0D47A1"/>
+            <circle cx="117" cy="120" r="5" fill="#fff"/>
+            <circle cx="213" cy="120" r="5" fill="#fff"/>
+            <ellipse id="mouth" cx="160" cy="190" rx="27" ry="5" fill="#7A2E1D"/>
+            <ellipse id="tongue" cx="160" cy="196" rx="15" ry="0" fill="#EF9A9A"/>
+          </g>
+        </svg>
+      </div>
+      <div class="body">
+        <svg viewBox="0 0 240 120" aria-hidden="true">
+          <path d="M52 18 Q120 -4 188 18 L204 112 Q120 128 36 112 Z" fill="#1565C0"/>
+          <circle cx="120" cy="58" r="21" fill="#FFB300" stroke="#fff" stroke-width="5"/>
+          <path d="M52 34 Q14 52 10 92" fill="none" stroke="#0D47A1" stroke-width="17" stroke-linecap="round"/>
+          <path d="M188 34 Q226 52 230 92" fill="none" stroke="#0D47A1" stroke-width="17" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+    <div class="pip" id="pip">
+      <video id="cam" playsinline muted autoplay></video>
+      <div class="pip-off">真人小窗<br>（鏡頭未開啟）</div>
+      <div class="pip-label">真人（鏡像）</div>
+    </div>
+    <div class="stage-note">POC 佔位角色，正式版換分層插畫素材</div>
+  </div>
+
+  <div class="statusbar">
+    <span class="status" id="status"><span class="dot"></span><span id="statusText">未開啟</span></span>
+    <span class="fps">追蹤 FPS：<b id="fpsVal">—</b></span>
+  </div>
+
+  <div class="controls">
+    <button class="primary" id="btnStart">📷 開啟鏡頭，開始追蹤</button>
+    <button class="danger" id="btnStop" disabled>停止鏡頭</button>
+    <button id="btnGreen" aria-pressed="false">🟩 綠幕背景</button>
+    <button id="btnCalib" disabled>設為正臉基準</button>
+    <button id="btnFlip" aria-pressed="false">左右方向反轉</button>
+  </div>
+  <p class="hint">第一次開啟會下載追蹤模型（約 4 MB），請稍等幾秒。正對鏡頭後按「設為正臉基準」，角度會歸零比較準。
+  若機器人轉頭方向跟你相反，按「左右方向反轉」。</p>
+
+  <div class="alert" id="alert" role="alert"></div>
+
+  <section class="panel" aria-label="即時追蹤數值">
+    <h2>即時數值（判斷追蹤穩不穩看這裡）</h2>
+    <div class="grid">
+      <div class="metric"><div class="name">嘴巴開合 jawOpen</div>
+        <div class="val" id="vJaw">—</div><div class="bar amber"><i id="bJaw"></i></div></div>
+      <div class="metric"><div class="name">眨眼（左／右）</div>
+        <div class="val" id="vBlink">—</div><div class="bar"><i id="bBlink"></i></div></div>
+      <div class="metric"><div class="name">左右轉頭 yaw</div>
+        <div class="val" id="vYaw">—</div></div>
+      <div class="metric"><div class="name">點頭 pitch／歪頭 roll</div>
+        <div class="val" id="vPitchRoll">—</div></div>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="測試步驟">
+    <h2>這樣測（約 30 秒）</h2>
+    <ol class="steps">
+      <li>按<b>「開啟鏡頭」</b>並允許權限，正對鏡頭，按<b>「設為正臉基準」</b>。</li>
+      <li><b>左右轉頭、點頭、歪頭</b>——機器人的頭跟著動嗎？方向對嗎？</li>
+      <li><b>張嘴說話、眨眼</b>——嘴巴和眼睛跟得上嗎？會不會抖？</li>
+      <li>看 <b>FPS</b>：15 以上算順；低於 10 就是這台裝置跑起來吃力。</li>
+      <li>按<b>「綠幕背景」</b>看純綠底效果；測完按<b>「停止鏡頭」</b>。</li>
+    </ol>
+    <p class="hint">測完把結果告訴小吉：能不能開鏡頭、方向對不對、順不順（FPS 大概多少），再決定要不要投資正式素材。</p>
+  </section>
+
+  <div class="privacy">
+    🔒 <b>隱私：</b>鏡頭影像只在你這台裝置的瀏覽器裡即時運算，<b>不上傳、不錄影、不儲存</b>。
+    網路只用來下載追蹤函式庫與模型檔（MediaPipe CDN）。按「停止鏡頭」會立刻關閉鏡頭。
+  </div>
+
+  <footer>
+    屏東縣後庄國小黃朝榮老師作品，請尊重著作權 ｜
+    <a href="https://padlet.com/clongwh/puti_ai_tools" target="_blank" rel="noopener">更多 Puti-AI 教學工具</a> ｜<a href="https://www.facebook.com/paomie.today" target="_blank" rel="noopener">追蹤🐑泡咩的家</a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var VISION_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+  var WASM_URL   = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
+  var MODEL_URL  = "https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var stage=$("stage"), pip=$("pip"), video=$("cam"),
+      statusEl=$("status"), statusText=$("statusText"), alertEl=$("alert"),
+      btnStart=$("btnStart"), btnStop=$("btnStop"), btnGreen=$("btnGreen"),
+      btnCalib=$("btnCalib"), btnFlip=$("btnFlip"),
+      headWrap=$("headWrap"), features=$("features"),
+      eyeL=$("eyeL"), eyeR=$("eyeR"), mouth=$("mouth"), tongue=$("tongue");
+
+  var landmarker=null, stream=null, rafId=null, running=false, starting=false;
+  var lastVideoTime=-1, lastFaceAt=0, fpsEma=0, lastFrameAt=0, lastReadoutAt=0;
+  var flip=false;
+  // smoothed values
+  var cur={jaw:0,blinkL:0,blinkR:0,yaw:0,pitch:0,roll:0};
+  var raw={yaw:0,pitch:0,roll:0};       // latest raw angles (deg)
+  var base={yaw:0,pitch:0,roll:0};      // calibration offsets
+
+  function setStatus(cls,text){
+    statusEl.className="status"+(cls?" "+cls:"");
+    statusText.textContent=text;
+  }
+  function showAlert(html){ alertEl.innerHTML=html; alertEl.classList.add("show"); }
+  function hideAlert(){ alertEl.classList.remove("show"); alertEl.innerHTML=""; }
+  function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+  function lerp(a,b,t){ return a+(b-a)*t; }
+
+  /* ---------- avatar rendering ---------- */
+  function renderAvatar(){
+    var yaw   = clamp((cur.yaw   - base.yaw)   * (flip?-1:1), -45, 45);
+    var pitch = clamp((cur.pitch - base.pitch), -35, 35);
+    var roll  = clamp((cur.roll  - base.roll)  * (flip?-1:1), -35, 35);
+    headWrap.style.transform =
+      "rotateZ("+roll.toFixed(2)+"deg) rotateX("+(-pitch*0.8).toFixed(2)+"deg) rotateY("+yaw.toFixed(2)+"deg)";
+    // parallax: features drift with head direction
+    features.setAttribute("transform",
+      "translate("+(yaw*0.55).toFixed(1)+" "+(pitch*0.45).toFixed(1)+")");
+    // mirror: user's left eye appears on avatar's screen-right
+    eyeR.style.transform="scaleY("+clamp(1-cur.blinkL*0.94,0.06,1).toFixed(3)+")";
+    eyeL.style.transform="scaleY("+clamp(1-cur.blinkR*0.94,0.06,1).toFixed(3)+")";
+    var jaw=clamp(cur.jaw*1.7,0,1);
+    mouth.setAttribute("ry",(4+jaw*30).toFixed(1));
+    mouth.setAttribute("rx",(27-jaw*5).toFixed(1));
+    tongue.setAttribute("ry",(jaw*9).toFixed(1));
+    tongue.setAttribute("cy",(196+jaw*14).toFixed(1));
+  }
+  function decayToNeutral(){
+    ["jaw","blinkL","blinkR"].forEach(function(k){ cur[k]=lerp(cur[k],0,0.12); });
+    ["yaw","pitch","roll"].forEach(function(k){ cur[k]=lerp(cur[k],base[k],0.08); });
+    renderAvatar();
+  }
+
+  /* ---------- readouts ---------- */
+  function updateReadouts(now){
+    if(now-lastReadoutAt<100) return;
+    lastReadoutAt=now;
+    $("vJaw").textContent=cur.jaw.toFixed(2);
+    $("bJaw").style.transform="scaleX("+clamp(cur.jaw*1.7,0,1).toFixed(3)+")";
+    $("vBlink").textContent=cur.blinkL.toFixed(2)+"／"+cur.blinkR.toFixed(2);
+    $("bBlink").style.transform="scaleX("+clamp(Math.max(cur.blinkL,cur.blinkR),0,1).toFixed(3)+")";
+    var yaw=(cur.yaw-base.yaw)*(flip?-1:1);
+    $("vYaw").innerHTML=yaw.toFixed(0)+"<small>°</small>";
+    $("vPitchRoll").innerHTML=(cur.pitch-base.pitch).toFixed(0)+"<small>°／</small>"+
+      ((cur.roll-base.roll)*(flip?-1:1)).toFixed(0)+"<small>°</small>";
+    $("fpsVal").textContent=fpsEma?fpsEma.toFixed(0):"—";
+  }
+  function resetReadouts(){
+    $("vJaw").textContent="—"; $("vBlink").textContent="—";
+    $("vYaw").textContent="—"; $("vPitchRoll").textContent="—";
+    $("fpsVal").textContent="—";
+    $("bJaw").style.transform="scaleX(0)"; $("bBlink").style.transform="scaleX(0)";
+  }
+
+  /* ---------- tracking ---------- */
+  function blendScore(categories,name){
+    for(var i=0;i<categories.length;i++){
+      if(categories[i].categoryName===name) return categories[i].score;
+    }
+    return 0;
+  }
+  function anglesFromMatrix(m){
+    // MediaPipe facial transformation matrix, column-major 4x4.
+    // R00=m[0] R10=m[1] R20=m[2] R21=m[6] R22=m[10]
+    var rad2deg=180/Math.PI;
+    var pitch=Math.atan2(m[6],m[10])*rad2deg;
+    var yaw  =Math.atan2(-m[2],Math.sqrt(m[6]*m[6]+m[10]*m[10]))*rad2deg;
+    var roll =Math.atan2(m[1],m[0])*rad2deg;
+    return {yaw:yaw,pitch:pitch,roll:roll};
+  }
+  function loop(){
+    if(!running) return;
+    rafId=requestAnimationFrame(loop);
+    if(video.readyState<2 || video.currentTime===lastVideoTime) return;
+    lastVideoTime=video.currentTime;
+    var now=performance.now();
+    if(lastFrameAt){
+      var fps=1000/Math.max(1,now-lastFrameAt);
+      fpsEma=fpsEma?lerp(fpsEma,fps,0.15):fps;
+    }
+    lastFrameAt=now;
+
+    var result;
+    try{
+      result=landmarker.detectForVideo(video,now);
+    }catch(e){
+      stopAll();
+      setStatus("error","追蹤出錯，已停止");
+      showAlert("<b>追蹤運算出錯：</b>"+(e&&e.message?e.message:e)+
+        "<br>下一步：重新整理頁面再試一次；若一直發生，換 Chrome 瀏覽器開啟本頁測試。");
+      return;
+    }
+
+    var hasFace=result && result.faceBlendshapes && result.faceBlendshapes.length>0;
+    if(hasFace){
+      lastFaceAt=now;
+      var cats=result.faceBlendshapes[0].categories;
+      cur.jaw   =lerp(cur.jaw,   blendScore(cats,"jawOpen"),       0.55);
+      cur.blinkL=lerp(cur.blinkL,blendScore(cats,"eyeBlinkLeft"),  0.65);
+      cur.blinkR=lerp(cur.blinkR,blendScore(cats,"eyeBlinkRight"), 0.65);
+      if(result.facialTransformationMatrixes && result.facialTransformationMatrixes.length>0){
+        raw=anglesFromMatrix(result.facialTransformationMatrixes[0].data);
+        cur.yaw  =lerp(cur.yaw,  raw.yaw,  0.35);
+        cur.pitch=lerp(cur.pitch,raw.pitch,0.35);
+        cur.roll =lerp(cur.roll, raw.roll, 0.35);
+      }
+      setStatus("tracking","追蹤中");
+      btnCalib.disabled=false;
+      renderAvatar();
+    }else{
+      decayToNeutral();
+      if(now-lastFaceAt>450){
+        setStatus("noface","找不到臉，請正對鏡頭");
+        btnCalib.disabled=true;
+      }
+    }
+    updateReadouts(now);
+  }
+
+  /* ---------- model loading ---------- */
+  function loadLandmarker(){
+    if(landmarker) return Promise.resolve(landmarker);
+    setStatus("loading","載入模型中…");
+    return import(VISION_URL).then(function(vision){
+      return vision.FilesetResolver.forVisionTasks(WASM_URL).then(function(fileset){
+        function create(delegate){
+          return vision.FaceLandmarker.createFromOptions(fileset,{
+            baseOptions:{modelAssetPath:MODEL_URL,delegate:delegate},
+            runningMode:"VIDEO",
+            numFaces:1,
+            outputFaceBlendshapes:true,
+            outputFacialTransformationMatrixes:true
+          });
+        }
+        return create("GPU").catch(function(){ return create("CPU"); });
+      });
+    }).then(function(lm){ landmarker=lm; return lm; });
+  }
+
+  /* ---------- camera ---------- */
+  function cameraErrorMessage(e){
+    var name=e&&e.name?e.name:"";
+    if(name==="NotAllowedError"||name==="SecurityError"){
+      return "<b>鏡頭權限被拒絕或被封鎖。</b>下一步："+
+        "①看瀏覽器網址列旁的鏡頭圖示，改成「允許」後再按一次開啟；"+
+        "②若是在 App 內開啟本頁，App 可能封鎖鏡頭——改用手機瀏覽器（Chrome）開啟本頁再測；"+
+        "③檢查手機系統設定裡，瀏覽器的相機權限是否開啟。";
+    }
+    if(name==="NotFoundError"||name==="OverconstrainedError"){
+      return "<b>找不到可用的前鏡頭。</b>下一步：確認裝置有前鏡頭、沒有被其他程式佔用，再按一次開啟。";
+    }
+    if(name==="NotReadableError"||name==="AbortError"){
+      return "<b>鏡頭被其他程式佔用或暫時無法讀取。</b>下一步：關閉其他正在用鏡頭的 App（視訊、相機），再按一次開啟。";
+    }
+    return "<b>開啟鏡頭失敗：</b>"+(e&&e.message?e.message:name||e)+
+      "<br>下一步：重新整理頁面再試；若一直失敗，換 Chrome 瀏覽器開啟本頁測試。";
+  }
+
+  function start(){
+    if(starting||running) return;
+    hideAlert();
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      setStatus("error","此環境不支援鏡頭");
+      showAlert("<b>這個瀏覽環境拿不到鏡頭功能</b>（需要 HTTPS 安全連線與支援 getUserMedia 的瀏覽器）。"+
+        "下一步：改用手機或電腦的 Chrome 瀏覽器開啟本頁再測。");
+      return;
+    }
+    starting=true;
+    btnStart.disabled=true;
+    setStatus("loading","開啟鏡頭中…");
+    navigator.mediaDevices.getUserMedia({
+      video:{facingMode:"user",width:{ideal:1280},height:{ideal:720}},
+      audio:false
+    }).then(function(s){
+      stream=s;
+      video.srcObject=s;
+      pip.classList.add("live");
+      return video.play();
+    }).then(function(){
+      return loadLandmarker();
+    }).then(function(){
+      starting=false; running=true;
+      btnStart.disabled=true; btnStop.disabled=false;
+      lastVideoTime=-1; lastFrameAt=0; fpsEma=0; lastFaceAt=performance.now();
+      setStatus("noface","找不到臉，請正對鏡頭");
+      loop();
+    }).catch(function(e){
+      starting=false;
+      btnStart.disabled=false; btnStop.disabled=true;
+      if(stream){ // camera opened but model failed: keep preview, say so
+        setStatus("error","鏡頭已開，模型載入失敗");
+        showAlert("<b>鏡頭開得起來（好消息，權限沒問題），但追蹤模型載入失敗：</b>"+
+          (e&&e.message?e.message:e)+
+          "<br>下一步：確認網路連線後，再按一次「開啟鏡頭」重試下載模型。");
+        btnStop.disabled=false;
+      }else{
+        setStatus("error","鏡頭開啟失敗");
+        showAlert(cameraErrorMessage(e));
+      }
+    });
+  }
+
+  function stopAll(){
+    running=false;
+    if(rafId) cancelAnimationFrame(rafId);
+    rafId=null;
+    if(stream){
+      stream.getTracks().forEach(function(t){ t.stop(); });
+      stream=null;
+    }
+    video.srcObject=null;
+    pip.classList.remove("live");
+    btnStart.disabled=false; btnStop.disabled=true; btnCalib.disabled=true;
+    cur={jaw:0,blinkL:0,blinkR:0,yaw:base.yaw,pitch:base.pitch,roll:base.roll};
+    renderAvatar();
+    resetReadouts();
+  }
+
+  btnStart.addEventListener("click",start);
+  btnStop.addEventListener("click",function(){
+    stopAll();
+    setStatus("","未開啟");
+  });
+  btnGreen.addEventListener("click",function(){
+    var on=stage.classList.toggle("green");
+    btnGreen.setAttribute("aria-pressed",on?"true":"false");
+    btnGreen.textContent=on?"⬜ 關閉綠幕":"🟩 綠幕背景";
+  });
+  btnCalib.addEventListener("click",function(){
+    base={yaw:cur.yaw,pitch:cur.pitch,roll:cur.roll};
+    renderAvatar();
+    btnCalib.textContent="✓ 已設為正臉基準";
+    setTimeout(function(){ btnCalib.textContent="設為正臉基準"; },1600);
+  });
+  btnFlip.addEventListener("click",function(){
+    flip=!flip;
+    btnFlip.setAttribute("aria-pressed",flip?"true":"false");
+    renderAvatar();
+  });
+
+  renderAvatar();
+})();
+</script>
+</body>
+</html>
