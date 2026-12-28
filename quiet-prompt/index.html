@@ -41,6 +41,7 @@
   .page-title .hl::after{content:""; position:absolute; left:0; right:0; bottom:3px; height:.3em; background:#ffe082; z-index:-1; border-radius:4px}
   .steps{display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 22px; padding:0; list-style:none}
   .steps li{
+    cursor:pointer; user-select:none; -webkit-user-select:none;
     display:flex; align-items:center; gap:9px; background:var(--card); border:1.5px solid var(--line);
     border-radius:999px; padding:7px 16px 7px 8px; font-weight:700; font-size:15.5px; box-shadow:var(--shadow);
   }
@@ -152,14 +153,16 @@
     transition:filter .25s;
   }
   @media (max-width:979px){
-    .mock{height:312px}
+    .mock{height:262px}
+    .char-unit{width:118px; height:118px}
+    .prompt-text{height:190px}
     .preview-panel{padding:12px}
     .preview-head{margin:0 2px 9px}
     .preview-head h2{font-size:16px}
     .preview-head .tag{font-size:11.5px}
     .preview-note{display:none}
     .mock-inner{padding:9px 10px 10px}
-    .mock-status{font-size:19px; margin-top:3px}
+    .mock-status{font-size:17.5px; margin-top:3px; padding:0 34px}
     .mock-goals .goal{width:21px; height:21px}
     .mock-style{display:none}
     .mock-countdown{font-size:23px; padding:5px 12px}
@@ -299,7 +302,7 @@
 
   footer{max-width:1180px; margin:0 auto; padding:26px 20px 30px; text-align:center;
     font-size:13px; line-height:1.8; color:var(--ink-soft)}
-  footer a{color:var(--blue); font-weight:900; text-decoration:underline; text-underline-offset:3px; padding:4px 2px}
+  footer a{white-space:nowrap; color:var(--blue); font-weight:900; text-decoration:underline; text-underline-offset:3px; padding:4px 2px}
   footer a:hover{color:var(--blue-deep)}
   footer a:focus-visible{outline:3px solid var(--amber); outline-offset:2px; border-radius:4px}
   @media (prefers-reduced-motion:reduce){
@@ -313,9 +316,9 @@
   <header>
     <h1 class="page-title"><span class="nowrap">Puti-AI</span> <span class="hl">班級安靜工具</span><span class="nowrap">提示詞產生器</span></h1>
     <ol class="steps">
-      <li><span class="n">1</span>客製你的安靜工具</li>
-      <li><span class="n">2</span>看預覽</li>
-      <li><span class="n">3</span>複製提示詞貼給 AI</li>
+      <li data-goto=".area-options"><span class="n">1</span>客製你的安靜工具</li>
+      <li data-goto=".area-preview"><span class="n">2</span>看預覽</li>
+      <li data-goto=".area-prompt"><span class="n">3</span>複製提示詞貼給 AI</li>
     </ol>
   </header>
 
@@ -436,7 +439,7 @@ function zzz(x, y, color){
   return '<g class="sleep-only svg-zzz" fill="' + color + '" font-weight="900">'
     + '<text x="' + x + '" y="' + y + '" font-size="15" transform="rotate(-10 ' + x + ' ' + y + ')">z</text>'
     + '<text x="' + (x+13) + '" y="' + (y-15) + '" font-size="21" transform="rotate(-6 ' + (x+13) + ' ' + (y-15) + ')">z</text>'
-    + '<text x="' + (x+29) + '" y="' + (y-34) + '" font-size="29">Z</text></g>';
+    + '<text x="' + (x+25) + '" y="' + (y-25) + '" font-size="26">Z</text></g>';
 }
 function eyesClosed(y){
   return '<g class="eyes-closed" stroke="#4a3428" stroke-width="5" stroke-linecap="round" fill="none">'
@@ -595,7 +598,7 @@ function charSVG(id){
     + '</g>' + zzz(152,48,"#6f5fc0") + '</svg>';
 }
 function neutralDeco(){
-  return '<svg style="right:5%;top:6%" width="56" height="56" viewBox="0 0 56 56"><circle cx="28" cy="28" r="15" fill="#ffd54f"/>'
+  return '<svg style="right:2%;top:21%" width="44" height="44" viewBox="0 0 56 56"><circle cx="28" cy="28" r="15" fill="#ffd54f"/>'
     + '<circle cx="23" cy="23" r="5" fill="#ffecb3"/><g stroke="#ffb300" stroke-width="4" stroke-linecap="round">'
     + '<path d="M28 2v7M28 47v7M2 28h7M47 28h7M9 9l5 5M42 42l5 5M47 9l-5 5M14 42l-5 5"/></g></svg>'
     + '<svg style="left:4%;top:9%" width="104" height="42" viewBox="0 0 104 42"><g fill="#ffffff" opacity=".92">'
@@ -806,7 +809,7 @@ function customRow(id, placeholder, note){
     chips.appendChild(chip);
   });
   fs.appendChild(chips);
-  fs.appendChild(el('<input class="text-input" id="reward" type="text" placeholder="點上面的靈感（可複選），或自己打獎勵" />'));
+  fs.appendChild(el('<input class="text-input" id="reward" type="text" placeholder="點靈感或自訂獎勵" />'));
 })();
 /* 6 style */
 (function(){
@@ -1129,6 +1132,12 @@ if(window.ResizeObserver){
 
 resetDemo();
 render();
+document.querySelectorAll(".steps li[data-goto]").forEach(function(li){
+  li.addEventListener("click", function(){
+    var t = document.querySelector(li.getAttribute("data-goto"));
+    if(t) t.scrollIntoView({behavior:"smooth", block:"start"});
+  });
+});
 </script>
 </body>
 </html>
