@@ -598,7 +598,7 @@ function charSVG(id){
     + '</g>' + zzz(152,48,"#6f5fc0") + '</svg>';
 }
 function neutralDeco(){
-  return '<svg style="right:2%;top:21%" width="44" height="44" viewBox="0 0 56 56"><circle cx="28" cy="28" r="15" fill="#ffd54f"/>'
+  return '<svg style="right:2%;top:21%;opacity:.55" width="44" height="44" viewBox="0 0 56 56"><circle cx="28" cy="28" r="15" fill="#ffd54f"/>'
     + '<circle cx="23" cy="23" r="5" fill="#ffecb3"/><g stroke="#ffb300" stroke-width="4" stroke-linecap="round">'
     + '<path d="M28 2v7M28 47v7M2 28h7M47 28h7M9 9l5 5M42 42l5 5M47 9l-5 5M14 42l-5 5"/></g></svg>'
     + '<svg style="left:4%;top:9%" width="104" height="42" viewBox="0 0 104 42"><g fill="#ffffff" opacity=".92">'
@@ -934,7 +934,7 @@ function tickDemo(){
 function runDemo(){
   demo.phase="running";
   mock.classList.remove("awake","react-hide","react-ears");
-  mockStatus.textContent = charPlural() + "睡得香甜，安靜累積中…";
+  mockStatus.textContent = "安靜累積中…";
   startBtn.textContent = "⏸ 暫停示範"; noisyBtn.hidden = false;
   noisyBtn.textContent = "🔊 模擬太吵"; noisyBtn.onclick = null;
   setVol(24); updateCountdown();
@@ -1028,7 +1028,7 @@ function render(){
   renderGoals();
   updateCountdown();
   if(demo.phase==="idle") mockStatus.textContent = "準備好了嗎？";
-  else if(demo.phase==="running") mockStatus.textContent = charPlural() + "睡得香甜，安靜累積中…";
+  else if(demo.phase==="running") mockStatus.textContent = "安靜累積中…";
   else if(demo.phase==="noisy") mockStatus.textContent = noisyLine();
   else if(demo.phase==="done") mockStatus.textContent = doneLine() + (trim(state.reward) ? " 獎勵：" + trim(state.reward) : "");
 
