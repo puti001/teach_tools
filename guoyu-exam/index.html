@@ -46,6 +46,7 @@ font-size:14.5px;font-weight:600;color:var(--ink);display:inline-flex;align-item
 border-radius:10px;padding:9px 11px;font-size:13.5px;line-height:1.6}
 .alert.show{display:block}.alert b{color:#92400e}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#blankStyleModes{grid-template-columns:repeat(3,1fr)}
 .mode{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 6px 8px;
 text-align:center;font-weight:700;font-size:15px;line-height:1.3;color:var(--ink)}
 .mode small{display:block;font-weight:400;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.35}
@@ -207,7 +208,7 @@ page-break-after:always;break-after:page;transform:none!important;position:relat
 
 <aside class="panel" aria-label="設定面板">
 <h1>Puti-AI - 國語考卷產生器（A4橫放直書版）</h1>
-<p class="sub">台灣國小國語考卷版式：A4 橫放、直書由右而左。右側標題欄固定一整塊，左邊內文可選上下兩欄或單欄，國字注音可選低年級方格版或中高年級括號版。</p>
+<p class="sub">台灣國小國語考卷版式：A4 橫放、直書由右而左。右側標題欄固定一整塊，左邊內文可選上下兩欄或單欄，國字注音可選低年級方格版、中高年級括號版或段落答案欄版。</p>
 
 <section class="sec">
 <h2><span class="no">1</span>考卷標題（右側固定欄）</h2>
@@ -236,7 +237,7 @@ page-break-after:always;break-after:page;transform:none!important;position:relat
 <section class="sec">
 <h2><span class="no">2</span>輸入考題文字</h2>
 <textarea id="inputText" aria-label="考題文字" placeholder="貼上考題，每按一次 Enter 就是新的一欄……"></textarea>
-<p class="hint">每一行從新的一欄開始排（直書由上而下、欄序由右而左）。<b>點國字，國字挖空</b>（給注音、寫國字）；<b>點注音，注音挖空</b>（給國字、寫注音）；再點一次復原。也可以標記：<code>[糖果]</code>＝挖國字、<code>{白}</code>＝挖注音。中高年級括號版會自動把空格改成題號後「（　）」寫答案、句中「」給提示，標記方式不變。大題標題用「一、……」開頭會自動加粗。多音字可寫 <code>行(ㄒㄧㄥˊ)走</code> 指定注音。</p>
+<p class="hint">每一行從新的一欄開始排（直書由上而下、欄序由右而左）。<b>點國字，國字挖空</b>（給注音、寫國字）；<b>點注音，注音挖空</b>（給國字、寫注音）；再點一次復原。也可以標記：<code>[糖果]</code>＝挖國字、<code>{白}</code>＝挖注音。中高年級括號版會自動把空格改成題號後「（　）」寫答案、句中「」給提示；段落答案欄版則是整段句中「」給提示、段落後下一欄「↓（　）（　）」依序寫答案；兩種標記方式都不變。大題標題用「一、……」開頭會自動加粗。多音字可寫 <code>行(ㄒㄧㄥˊ)走</code> 指定注音。</p>
 <div class="btnrow">
 <button class="btn" id="btnSample" type="button">載入範例</button>
 <button class="btn warn" id="btnClear" type="button">清空</button>
@@ -250,9 +251,10 @@ page-break-after:always;break-after:page;transform:none!important;position:relat
 <h2><span class="no">3</span>版面設定</h2>
 <div class="field">
 <label class="lab">國字注音方式</label>
-<div class="modes" id="blankStyleModes" role="group" aria-label="低年級方格版或中高年級括號版">
+<div class="modes" id="blankStyleModes" role="group" aria-label="低年級方格版、中高年級括號版或段落答案欄版">
 <button class="mode" type="button" data-blankstyle="grid" aria-pressed="true">低年級方格版<small>空格畫方格，注音在格旁</small></button>
 <button class="mode" type="button" data-blankstyle="bracket" aria-pressed="false">中高年級括號版<small>題號後（　）寫答案，句中「」給提示</small></button>
+<button class="mode" type="button" data-blankstyle="para" aria-pressed="false">段落答案欄版<small>整段「」給提示，段後↓（　）依序寫答案</small></button>
 </div>
 <p class="hint" id="blankStyleHint"></p>
 </div>
@@ -294,7 +296,7 @@ page-break-after:always;break-after:page;transform:none!important;position:relat
 <input type="range" id="colGap" min="2" max="24" step="1">
 </div>
 </div>
-<p class="hint">字距是直書一字到下一字的距離，拉大時括號裡的書寫空間也跟著變大；欄距是直欄與直欄之間的距離。兩種版式各自記住自己的字距與欄距。</p>
+<p class="hint">字距是直書一字到下一字的距離，拉大時括號裡的書寫空間也跟著變大；欄距是直欄與直欄之間的距離。括號版與段落答案欄版共用收緊的字距與欄距，方格版另外記住。</p>
 <div class="two">
 <div class="field">
 <label class="lab" for="gridStyle">空格格線</label>
@@ -313,7 +315,7 @@ page-break-after:always;break-after:page;transform:none!important;position:relat
 </select>
 </div>
 </div>
-<p class="hint">中高年級括號版預設字距收緊到接近一般考卷，上下兩欄時每欄約 18 字；字體或字距放大時，每欄字數和每頁欄數會自動重算，排不下的內容自動接到下一頁，標題欄每頁都會出現。題目太長換到下一欄時，續欄文字會自動下移兩字、低於題號，每一題的起點一眼可辨。</p>
+<p class="hint">中高年級括號版與段落答案欄版預設字距收緊到接近一般考卷，上下兩欄時每欄約 18 字；字體或字距放大時，每欄字數和每頁欄數會自動重算，排不下的內容自動接到下一頁，標題欄每頁都會出現。題目太長換到下一欄時，續欄文字會自動下移兩字、低於題號，每一題的起點一眼可辨。</p>
 </section>
 
 <section class="sec">
@@ -485,7 +487,8 @@ Object.assign(ZY, {
 "共":"ㄍㄨㄥˋ","十":"ㄕˊ","八":"ㄅㄚ","填":"ㄊㄧㄢˊ","寫":"ㄒㄧㄝˇ","請":"ㄑㄧㄥˇ",
 "號":"ㄏㄠˋ","四":"ㄙˋ","六":"ㄌㄧㄡˋ","想":"ㄒㄧㄤˇ","要":"ㄧㄠˋ","自":"ㄗˋ",
 "己":"ㄐㄧˇ","照":"ㄓㄠˋ","著":"ㄓㄜ˙","河":"ㄏㄜˊ","月":"ㄩㄝˋ","亮":"ㄌㄧㄤˋ",
-"小":"ㄒㄧㄠˇ","從":"ㄘㄨㄥˊ","前":"ㄑㄧㄢˊ","四":"ㄙˋ","處":"ㄔㄨˋ","見":"ㄐㄧㄢˋ","和":"ㄏㄜˊ"
+"小":"ㄒㄧㄠˇ","從":"ㄘㄨㄥˊ","前":"ㄑㄧㄢˊ","四":"ㄙˋ","處":"ㄔㄨˋ","見":"ㄐㄧㄢˋ","和":"ㄏㄜˊ",
+"濃":"ㄋㄨㄥˊ","靠":"ㄎㄠˋ","菇":"ㄍㄨ","雄":"ㄒㄩㄥˊ","潭":"ㄊㄢˊ","絲":"ㄙ","陪":"ㄆㄟˊ","伴":"ㄅㄢˋ"
 });
 
 /* ================================================================
@@ -680,7 +683,10 @@ return html;
    不畫方格。字距與欄寬收緊到接近一般中高年級考卷（上下兩欄每欄約 18 字）：
    括號書寫空間靠括號本身佔的格數保留，不再把整體字距拉寬。
    點選挖空的標記邏輯與方格版完全相同。 */
-function isBracket(){ return state.blankStyle === "bracket";}
+function isPara(){ return state.blankStyle === "para";}
+/* 括號版與段落答案欄版同家族：不畫方格、字距收緊、句中「」提示 */
+function isBracket(){ return state.blankStyle === "bracket" || isPara();}
+function blankStyleName(){ return isPara()? "段落答案欄版": isBracket()? "中高年級括號版": "低年級方格版";}
 /* 兩種版式各自記住字距（pitch，字體格高的百分比）與欄距，老師可用滑桿微調 */
 function pitchPct(){ return isBracket()? state.pitchBracket: state.pitchGrid;}
 function colGap(){ return isBracket()? state.gapBracket: state.gapGrid;}
@@ -703,7 +709,7 @@ head:false, zyOverride:null};
 if(extra) Object.assign(c, extra);
 return c;
 }
-function transformParaBracket(cells){
+function transformParaBracket(cells, para){
 var order = [], byGroup = {};
 cells.forEach(function(c){
 if(c.groupId >= 0 && isBlank(c)){
@@ -716,7 +722,8 @@ if(!order.length) return cells;
 var prefix = [];
 order.forEach(function(gid){
 var units = byGroup[gid], kind = units[0].kind;
-var spaceN = Math.max(3, units.length + 1);
+/* 段落答案欄一欄要排下多組括號，書寫空間收一點（單字兩格高仍夠寫） */
+var spaceN = para? Math.max(2, units.length + 1): Math.max(3, units.length + 1);
 var offset = Math.max(0, Math.floor((spaceN - units.length) / 2));
 prefix.push(synthCell("（", "bracketOpen", gid));
 for(var i = 0; i < spaceN; i++){
@@ -746,6 +753,11 @@ var pos = 0;
 while(pos < body.length && /[0-9０-９]/.test(body[pos].ch)) pos++;
 if(pos > 0 && pos < body.length && (body[pos].ch === "." || body[pos].ch === "．")) pos++;
 else if(pos === body.length) pos = 0;
+if(para){
+/* 段落答案欄版：答案括號不放題號後，改放段落結束的下一欄，
+   欄首先「↓」，再依空格順序一組一組（　）讓學生依序填。 */
+return body.concat([synthCell("", "colBreak", -1), synthCell("↓", "arrow", -1)], prefix);
+}
 return body.slice(0, pos).concat(prefix, body.slice(pos));
 }
 
@@ -763,13 +775,20 @@ var perCol = Math.max(4, Math.floor(bandH / m.pitch));
 var colsPerBand = Math.max(1, Math.floor((CONTENT_W + m.gap) / (m.unitW + m.gap)));
 var cols = [];
 parseText(state.text).paras.forEach(function(rawCells){
-var cells = isBracket()? transformParaBracket(rawCells): rawCells;
-var rest = cells, first = true;
+var cells = isBracket()? transformParaBracket(rawCells, isPara()): rawCells;
+/* colBreak（段落答案欄）之後另起一欄，答案欄不做懸掛縮排，↓ 在欄首 */
+var segments = [[]];
+cells.forEach(function(c){
+if(c.display === "colBreak") segments.push([]);
+else segments[segments.length - 1].push(c);
+});
+segments.filter(function(seg){ return seg.length; }).forEach(function(seg, si){
+var rest = seg, first = true, noHang = si > 0;
 while(rest.length){
-var cap = first? perCol: Math.max(1, perCol - HANG_INDENT);
+var cap = (first || noHang)? perCol: Math.max(1, perCol - HANG_INDENT);
 var chunk = rest.slice(0, cap);
 rest = rest.slice(cap);
-if(!first){
+if(!first && !noHang){
 var spacers = [];
 for(var s = 0; s < HANG_INDENT; s++) spacers.push(synthCell("", "spacer", -1));
 chunk = spacers.concat(chunk);
@@ -777,6 +796,7 @@ chunk = spacers.concat(chunk);
 cols.push(chunk);
 first = false;
 }
+});
 });
 var colsPerPage = colsPerBand * bandsPerPage;
 var pages = [];
@@ -841,8 +861,11 @@ return html + "</span>";
 function cellHTML(cell){
 /* 中高年級括號版的合成格：答案括號、引號、句中提示 */
 if(cell.kind === "synthetic"){
-if(cell.display === "spacer"){
+if(cell.display === "spacer" || cell.display === "colBreak"){
 return '<div class="cell spacer" aria-hidden="true"><div class="main"></div><div class="zy"></div></div>';
+}
+if(cell.display === "arrow"){
+return '<div class="cell" aria-hidden="true"><div class="main"><span class="ch">↓</span></div><div class="zy"></div></div>';
 }
 if(cell.display === "quote"){
 var qspec = punctSpec(cell.ch);
@@ -879,8 +902,8 @@ var pzy = cellZy(cell);
 var pLabel = state.clickMode === "zy"
 ? cell.ch + "，點按修正注音"
 : cell.display === "promptZy"
-? "注音提示" + (pzy? " " + pzy: "") + "，學生在題首括號寫國字；點按取消挖空"
-: "國字提示「" + cell.ch + "」，學生在題首括號寫注音；點按取消挖空";
+? "注音提示" + (pzy? " " + pzy: "") + (isPara()? "，學生在段落後答案欄寫國字；點按取消挖空": "，學生在題首括號寫國字；點按取消挖空")
+: "國字提示「" + cell.ch + "」" + (isPara()? "，學生在段落後答案欄寫注音；點按取消挖空": "，學生在題首括號寫注音；點按取消挖空");
 var pZone = cell.display === "promptZy"? "char": "zy";
 var pInner = cell.display === "promptZy"
 ? promptZyHTML(pzy, false)
@@ -984,16 +1007,17 @@ $("statBlanks").textContent = totalBlanks;
 $("statCols").textContent = lay.cols.length;
 $("statPages").textContent = lay.pages.length;
 $("statMode").textContent = (state.answer? "答案卷": "學生卷") + "・" +
-(isBracket()? "中高年級括號版": "低年級方格版") + "・" +
+blankStyleName() + "・" +
 (state.cols === "two"? "上下兩欄": "單欄") + "・每欄" + lay.perCol + "字";
 $("statHint").textContent = state.clickMode === "zy"
 ? "改注音中：點字修正注音（挖空請切回「挖空格」）"
 : isBracket()
-? "點國字挖國字・點注音側挖注音，括號自動出現在題號後；點提示或括號取消"
+? (isPara()? "點國字挖國字・點注音側挖注音，答案括號自動排在段落後下一欄；點提示或括號取消"
+: "點國字挖國字・點注音側挖注音，括號自動出現在題號後；點提示或括號取消")
 : "點國字挖國字・點注音挖注音，再點復原";
 $("statHint").classList.toggle("hot", state.clickMode!== "zy");
 $("printBarText").innerHTML = "<b>列印預覽（A4 橫放・直書由右而左・" +
-(isBracket()? "中高年級括號版": "低年級方格版") + "・" +
+blankStyleName() + "・" +
 (state.cols === "two"? "上下兩欄": "單欄") + "・" + (state.answer? "答案卷": "學生卷") +
 "・共" + lay.pages.length + "頁）</b>　用瀏覽器選單的「列印」，或按 Ctrl／⌘ + P，紙張選 A4、方向選橫向，即可列印或另存 PDF；控制面板不會印出來。";
 var alert = $("unknownAlert");
@@ -1127,7 +1151,9 @@ document.querySelectorAll("#blankStyleModes .mode").forEach(function(b){
 b.setAttribute("aria-pressed", b.dataset.blankstyle === state.blankStyle ? "true" : "false");
 });
 $("gridStyle").disabled = isBracket();
-$("blankStyleHint").textContent = isBracket()
+$("blankStyleHint").textContent = isPara()
+? "如整段文章考卷：一整段句子裡用「」框住提示（給注音寫國字、給國字寫注音），段落結束後下一欄先「↓」，再依順序一組一組「（　）」讓學生填答案，括號數量自動依空格數產生。每一行就是一段；不畫方格、字距收緊，一般內文注音已自動關閉，需要時可再勾選。"
+: isBracket()
 ? "如中高年級考卷：題號後「（　）」是寫答案的地方，句子裡「」框住提示（給注音寫國字、給國字寫注音），不畫方格，字距收緊到接近一般考卷（上下兩欄每欄約 18 字），括號仍留書寫空間（兩字答案約 14 mm 高），覺得太小可拉大下方字距。一般內文注音已自動關閉，需要時可再勾選。"
 : "低年級考卷：空格畫方格，國字與注音各占一欄，點哪邊挖哪邊。";
 var m = metrics(), pitchSlider = $("charPitch");
@@ -1186,7 +1212,9 @@ state.blankStyle = b.dataset.blankstyle;
 state.showBodyZy = !isBracket();
 $("showBodyZy").checked = state.showBodyZy;
 syncVals(); render();
-toast(isBracket()
+toast(isPara()
+? "段落答案欄版：整段「」給提示，答案括號排在段落後下一欄"
+: isBracket()
 ? "中高年級括號版：字距已收緊，每欄約 " + layoutData().perCol + " 字，括號仍留書寫空間"
 : "低年級方格版：空格方格，注音在格旁");
 });
@@ -1360,7 +1388,7 @@ function fontFamilyCSS(){ return FONTS[state.font] || FONTS.kai; }
 function fileBase(){
 var base = (state.school + state.exam + "國語考卷").replace(/[\\/:*?"<>|\s]/g, "");
 return base + "-" + (state.answer ? "答案卷" : "學生卷") + "-A4橫放直書" +
-(isBracket() ? "中高年級括號版" : "低年級方格版") +
+blankStyleName() +
 (state.cols === "two" ? "上下兩欄" : "單欄");
 }
 function downloadBlob(blob, name){
@@ -1399,7 +1427,7 @@ ctx.fillText(p.tone, (cx + cell * 0.24) * S,
 ctx.restore();
 }
 function drawCellPNG(ctx, x, y, cell, data, S){
-if(!data || data.display === "spacer") return; /* 續欄縮排空白：只佔高度不畫 */
+if(!data || data.display === "spacer" || data.display === "colBreak") return; /* 續欄縮排空白：只佔高度不畫 */
 var m = metrics(), pitch = m.pitch, cy = y + pitch / 2, mainCx = x + m.mainW / 2;
 ctx.save();
 ctx.textAlign = "center"; ctx.textBaseline = "middle";
@@ -1419,6 +1447,12 @@ ctx.restore(); return;
 }
 if(data.display === "promptZy"){
 drawPromptZyPNG(ctx, mainCx, cy, m.glyph, cellZy(data), S, false);
+ctx.restore(); return;
+}
+if(data.display === "arrow"){
+ctx.fillStyle = "#1c2733";
+ctx.font = Math.round(m.font * S) + "px " + fontFamilyCSS();
+ctx.fillText("↓", mainCx * S, (cy + m.font * 0.03) * S);
 ctx.restore(); return;
 }
 if(data.display === "promptChar"){
