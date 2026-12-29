@@ -97,8 +97,8 @@ input[type=range]{width:100%;accent-color:var(--blue-800);min-height:36px}
 .thumb.deleted canvas{filter:grayscale(1)}
 .thumb canvas{max-width:100%;height:auto;border:1px solid #e2ebf7;border-radius:6px;background:#fff;transition:transform .2s}
 .thumb .pn{font-size:12.5px;color:var(--muted);margin:5px 0}
-.thumb .ops{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}
-.thumb .ops button{min-height:36px;min-width:36px;padding:3px 8px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:14px}
+.thumb .ops{display:flex;justify-content:center;gap:4px;flex-wrap:nowrap}
+.thumb .ops button{flex:1 1 0;min-height:36px;min-width:0;padding:3px 2px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:14px;white-space:nowrap}
 .thumb .ops button:hover{border-color:var(--blue-600)}
 .thumb .badge{position:absolute;top:6px;left:6px;background:var(--blue-800);color:#fff;font-size:11.5px;border-radius:999px;padding:1px 8px}
 .thumb .del-badge{position:absolute;top:6px;right:6px;background:var(--err);color:#fff;font-size:11.5px;border-radius:999px;padding:1px 8px;display:none}
@@ -205,7 +205,17 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 function hexRgb(hex){ const n = parseInt(hex.slice(1),16); return rgb(((n>>16)&255)/255, ((n>>8)&255)/255, (n&255)/255); }
 function setStatus(msg, kind){ const el = $("status"); el.textContent = msg; el.className = "status" + (kind ? " " + kind : ""); }
 function setProgress(p){ const w = $("progress"); if(p == null){ w.style.display = "none"; return; } w.style.display = "block"; $("progressBar").style.width = Math.round(p*100) + "%"; }
-function logLine(msg){ const el = $("log"); el.textContent += (el.textContent ? "\n" : "") + msg; }
+/* 錯誤訊息淨化：移除 data:...;base64,... 等長字串並截斷，避免函式庫原始碼灌爆畫面 */
+function cleanErr(s, max){
+  let t = String(s == null ? "" : s);
+  t = t.replace(/data:[^\s'"()<>]+/gi, "data:…（已省略）");
+  t = t.replace(/[A-Za-z0-9+/=_-]{100,}/g, "…（已省略）");
+  const cap = max || 500;
+  if(t.length > cap) t = t.slice(0, cap) + "…（已截斷）";
+  return t;
+}
+function errMsg(e){ return cleanErr(e && e.message ? e.message : e, 200); }
+function logLine(msg){ const el = $("log"); el.textContent += (el.textContent ? "\n" : "") + cleanErr(msg, 600); }
 
 /* ---------- qpdf（AES-256 加解密、無損壓縮、修復）懶載入 ---------- */
 let qpdfPromise = null;
@@ -312,7 +322,7 @@ function renderFileList(){
         ${multi && i < files.length-1 ? `<button type="button" class="btn small" data-act="down" data-id="${f.id}" aria-label="下移">↓</button>` : ""}
         <button type="button" class="btn small danger" data-act="remove" data-id="${f.id}">移除</button>
       </div>
-      ${f.encrypted && !f.workBytes ? `
+      ${f.encrypted && !f.workBytes && currentTool !== "decrypt" ? `
       <div class="pwrow">
         <input type="password" id="pw-${f.id}" placeholder="此檔案受密碼保護，請輸入開啟密碼" autocomplete="off">
         <button type="button" class="btn small primary" data-act="unlock" data-id="${f.id}">解鎖</button>
@@ -344,7 +354,7 @@ async function unlockFile(f, pw){
     f.status = "已解鎖，可處理"; f.statusKind = "ok";
     setStatus("解鎖成功，可以開始處理。", "ok");
     return true;
-  }catch(e){ f.status = "解鎖失敗：" + e.message; f.statusKind = "err"; setStatus("解鎖失敗：" + e.message, "err"); return false; }
+  }catch(e){ f.status = "解鎖失敗：" + errMsg(e); f.statusKind = "err"; setStatus("解鎖失敗：" + errMsg(e), "err"); return false; }
 }
 
 /* ---------- 接收檔案 ---------- */
@@ -395,7 +405,7 @@ async function inspectPdf(f){
           f.status = "已修復並就緒"; f.statusKind = "ok"; return;
         }
       }catch(e2){}
-      f.status = "無法讀取：" + e.message.slice(0, 80); f.statusKind = "err";
+      f.status = "無法讀取：" + cleanErr(e.message, 80); f.statusKind = "err";
     }
   }
 }
@@ -510,7 +520,7 @@ function renderOptions(){
     o.innerHTML = `<div class="field"><label>表單欄位</label>
         <div class="form-fields" id="formFields"><p class="hint">放入有表單欄位的 PDF 後，這裡會列出可填寫的欄位。</p></div></div>
       <label class="check"><input type="checkbox" id="formFlatten" checked>填寫後壓平（flatten）：把內容固定在頁面上，之後不能再修改欄位</label>
-      ${noteHtml("<b>限制：</b>數位簽章欄位無法在此簽署；中文填寫內容以圖片方式壓平嵌入（不勾壓平時，中文可能在部分閱讀器不顯示，建議勾選壓平）。", false)}`;
+      ${noteHtml("<b>限制：</b>數位簽章欄位無法在此簽署；中文內容（文字欄位與中文下拉選項）以圖片方式壓平嵌入，<b>請勾選壓平</b>——未壓平時瀏覽器函式庫無法儲存中文欄位，會直接報錯。", false)}`;
   } else if(t === "pdf2img"){
     o.innerHTML = `
       <div class="grid3">
@@ -536,8 +546,8 @@ function renderOptions(){
       <div class="field"><label for="textOut">提取結果</label>
         <textarea id="textOut" rows="10" placeholder="按「提取文字」後，結果會顯示在這裡，可直接複製。" readonly></textarea></div>
       <div class="seg">
-        <button type="button" class="btn small" id="copyTextBtn">複製全部文字</button>
-        <button type="button" class="btn small" id="dlTextBtn">下載 .txt</button>
+        <button type="button" class="btn small" id="copyTextBtn" disabled>複製全部文字</button>
+        <button type="button" class="btn small" id="dlTextBtn" disabled>下載 .txt</button>
       </div>
       ${noteHtml("<b>限制：</b>只能提取 PDF 內建的文字層；掃描或拍照做成的 PDF 沒有文字層，本工具不含 OCR（光學字元辨識），結果會是空白。表格與多欄排版的順序可能與原版面不同。", false)}`;
     $("copyTextBtn").addEventListener("click", async () => {
@@ -589,8 +599,8 @@ function renderOptions(){
       ${noteHtml("採用 <b>AES-256</b> 加密（PDF 2.0 規格，R=6）。<b>密碼忘記將無法復原</b>，本工具也不會保存你的密碼。", false)}`;
   } else if(t === "decrypt"){
     o.innerHTML = `
-      <div class="field"><label for="decPw">檔案的開啟密碼</label>
-        <input type="password" id="decPw" autocomplete="off" placeholder="輸入正確密碼後輸出無密碼版本">
+      <div class="field"><label for="decPw">檔案的開啟密碼（在這裡輸入即可，不必先解鎖）</label>
+        <input type="password" id="decPw" autocomplete="off" placeholder="輸入正確密碼後按下方「解密並下載」">
         <div class="hint">若檔案沒有密碼保護，也可以直接處理（會原樣輸出）。</div></div>
       ${noteHtml("解密使用 qpdf 引擎，通常能保留表單欄位與書籤；解密後任何人都能開啟該檔，請留意分享對象。僅移除你有權處理的檔案密碼。", true)}`;
   }
@@ -640,7 +650,7 @@ async function buildThumbs(){
     syncThumbBadges();
     await pdf.destroy();
   }catch(e){
-    wrap.innerHTML = `<p class="hint">預覽產生失敗：${esc(e.message)}</p>`;
+    wrap.innerHTML = `<p class="hint">預覽產生失敗：${esc(errMsg(e))}</p>`;
   }
   updateRunBtn();
 }
@@ -722,7 +732,7 @@ async function buildFormFields(){
     }
     setStatus("找到 " + fields.length + " 個欄位，填寫後按下方按鈕下載。", "ok");
   }catch(e){
-    wrap.innerHTML = `<p class="hint">讀取表單失敗：${esc(e.message)}</p>`;
+    wrap.innerHTML = `<p class="hint">讀取表單失敗：${esc(errMsg(e))}</p>`;
   }
 }
 
@@ -929,8 +939,9 @@ const PROCESSORS = {
     const doc = await PDFDocument.load(f.workBytes);
     const form = doc.getForm();
     const font = await doc.embedFont(StandardFonts.Helvetica);
-    const cjkDraws = []; // 中文文字欄位：壓平時以圖片繪製
-    const hasCjk = s => /[^\x00-\xFF]/.test(s);
+    const cjkDraws = []; // 中文內容：壓平時以圖片繪製（文字欄位、下拉選單、選項清單）
+    let cjkUnflattened = false; // 未壓平又含中文：pdf-lib 存檔重算外觀時會 WinAnsi 崩潰，改給清楚錯誤
+    const hasCjk = s => /[^\x00-\xFF]/.test(s || "");
     for(const def of formFields){
       if(def.unsupported) continue;
       const els = document.querySelectorAll('[data-field="' + CSS.escape(def.name) + '"]');
@@ -939,8 +950,8 @@ const PROCESSORS = {
         const v = els[0].value;
         const field = form.getTextField(def.name);
         if(hasCjk(v)){
-          cjkDraws.push({ field, value: v });
-          field.setText(flatten ? "" : v);
+          if(flatten){ cjkDraws.push({ field, value: v }); field.setText(""); }
+          else { cjkUnflattened = true; field.setText(v); }
         } else {
           field.setText(v);
           try{ field.updateAppearances(font); }catch(e){}
@@ -954,34 +965,51 @@ const PROCESSORS = {
         if(sel){ const field = form.getRadioGroup(def.name); field.select(sel.value); try{ field.updateAppearances(font); }catch(e){} }
       } else if(def.type === "dropdown" || def.type === "optionlist"){
         const v = els[0].value;
-        if(v){
-          const field = def.type === "dropdown" ? form.getDropdown(def.name) : form.getOptionList(def.name);
-          field.select(v); try{ field.updateAppearances(font); }catch(e){}
+        const field = def.type === "dropdown" ? form.getDropdown(def.name) : form.getOptionList(def.name);
+        const options = field.getOptions ? field.getOptions() : [];
+        // 選項清單壓平時會把全部選項畫出來，任一選項含中文都會崩潰；下拉選單則看選到的值
+        const cjkRisk = hasCjk(v) || (def.type === "optionlist" && options.some(hasCjk));
+        if(flatten && (cjkRisk || options.some(hasCjk))){
+          // 比照中文文字欄位：選到的值改以圖片壓平，並清除原選項／選取／外觀，避免 WinAnsi 崩潰
+          if(v) cjkDraws.push({ field, value: v });
+          try{ field.clear(); }catch(e){}
+          try{ field.setOptions([]); }catch(e){}
+        } else if(flatten){
+          if(v){ field.select(v); try{ field.updateAppearances(font); }catch(e){} }
+          else { try{ field.clear(); }catch(e){} }
+        } else {
+          if(cjkRisk) cjkUnflattened = true;
+          if(v){ field.select(v); try{ field.updateAppearances(font); }catch(e){} }
+          else { try{ field.clear(); }catch(e){} }
         }
       }
     }
+    if(!flatten && cjkUnflattened)
+      throw new Error("未壓平時無法儲存中文欄位內容（瀏覽器函式庫限制），請勾選「填寫後壓平」再試。");
     if(flatten){
-      // 先把中文內容畫到欄位位置，再壓平其餘欄位
+      // 先記下中文內容要畫的位置，壓平後再畫上圖片，確保不被欄位外觀蓋住
+      const jobs = [];
       for(const { field, value } of cjkDraws){
         for(const widget of field.acroField.getWidgets()){
           const rect = widget.getRectangle();
           const page = form.findWidgetPage(widget);
-          if(!page) continue;
-          const fontPx = Math.min(16, Math.max(9, rect.height * 0.62));
-          const png = await textPng(value, fontPx, "#111111", 1);
-          const img = await doc.embedPng(png.bytes);
-          const maxW = rect.width - 6;
-          const w = Math.min(png.wPt, maxW), h = png.hPt * (w / png.wPt);
-          page.drawImage(img, { x: rect.x + 3, y: rect.y + (rect.height - h)/2, width: w, height: h });
+          if(page) jobs.push({ page, rect, value });
         }
       }
       form.flatten();
+      for(const { page, rect, value } of jobs){
+        const fontPx = Math.min(16, Math.max(9, rect.height * 0.62));
+        const png = await textPng(value, fontPx, "#111111", 1);
+        const img = await doc.embedPng(png.bytes);
+        const maxW = Math.max(10, rect.width - 6);
+        const w = Math.min(png.wPt, maxW), h = png.hPt * (w / png.wPt);
+        page.drawImage(img, { x: rect.x + 3, y: rect.y + (rect.height - h)/2, width: w, height: h });
+      }
     }
     const bytes = await doc.save({ updateFields: false });
     return { items: [{ name: baseName(f.name) + "_填寫完成.pdf", blob: pdfBlob(bytes),
                         info: flatten ? "已壓平，內容固定" : "欄位仍可再修改" }],
-             msg: flatten ? "填寫完成並已壓平。" : "填寫完成（未壓平，欄位仍可修改）。" +
-               (cjkDraws.length ? "提醒：中文欄位未壓平時，部分閱讀器可能不顯示，建議勾選壓平。" : "") };
+             msg: flatten ? "填寫完成並已壓平。" : "填寫完成（未壓平，欄位仍可修改）。" };
   },
 
   async pdf2img(){
@@ -1056,6 +1084,7 @@ const PROCESSORS = {
     const f = readyFiles()[0];
     const pdf = await loadPdfJs(f.workBytes);
     const parts = [];
+    let bodyChars = 0;
     for(let i = 1; i <= pdf.numPages; i++){
       setStatus("提取中（" + i + "/" + pdf.numPages + "）…"); setProgress((i-1) / pdf.numPages);
       const page = await pdf.getPage(i);
@@ -1069,15 +1098,21 @@ const PROCESSORS = {
         if(item.hasEOL){ lines.push(line); line = ""; lastY = null; }
       }
       if(line.trim()) lines.push(line);
-      parts.push("【第 " + i + " 頁】\n" + lines.map(s => s.trim()).filter(Boolean).join("\n"));
+      const body = lines.map(s => s.trim()).filter(Boolean).join("\n");
+      parts.push("【第 " + i + " 頁】\n" + body);
+      bodyChars += body.replace(/\s/g, "").length; // 只算實際文字，不算頁標
       await sleep(5);
     }
     await pdf.destroy();
-    const text = parts.join("\n\n");
-    $("textOut").value = text;
-    const chars = text.replace(/\s/g, "").length;
-    if(chars < 20) throw new Error("幾乎提取不到文字：這份 PDF 可能沒有文字層（掃描或拍照型），本工具不含 OCR，無法辨識圖片中的文字。");
-    return { items: [], msg: "提取完成，共約 " + chars + " 字，可複製或下載 .txt。" };
+    const setTextBtns = on => { $("copyTextBtn").disabled = !on; $("dlTextBtn").disabled = !on; };
+    if(bodyChars < 20){
+      $("textOut").value = "";
+      setTextBtns(false);
+      throw new Error("幾乎提取不到文字：這份 PDF 可能沒有文字層（掃描或拍照型），本工具不含 OCR，無法辨識圖片中的文字。");
+    }
+    $("textOut").value = parts.join("\n\n");
+    setTextBtns(true);
+    return { items: [], msg: "提取完成，共約 " + bodyChars + " 字，可複製或下載 .txt。" };
   },
 
   async compress(){
@@ -1169,8 +1204,8 @@ async function runTool(){
     setStatus(res.msg, "ok");
     if(res.items.length === 1) downloadBlob(res.items[0].blob, res.items[0].name);
   }catch(e){
-    setStatus("處理失敗：" + e.message, "err");
-    logLine("錯誤細節：" + (e.stack || e.message));
+    setStatus("處理失敗：" + errMsg(e), "err");
+    logLine("錯誤細節：" + cleanErr(e.stack || e.message, 480));
   }finally{
     busy = false; setProgress(null); updateRunBtn();
   }
@@ -1240,7 +1275,7 @@ document.addEventListener("drop", e => e.preventDefault());
 $("runBtn").addEventListener("click", runTool);
 $("sampleBtn").addEventListener("click", async () => {
   try{ setStatus("產生範例檔中…"); await makeSample(); }
-  catch(e){ setStatus("範例檔產生失敗：" + e.message, "err"); }
+  catch(e){ setStatus("範例檔產生失敗：" + errMsg(e), "err"); }
 });
 
 /* ---------- 初始化 ---------- */
