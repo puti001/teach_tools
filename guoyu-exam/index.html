@@ -118,7 +118,9 @@ width:calc(var(--u)*var(--zySymN,7.8));text-align:center;font-size:calc(var(--u)
 .cell .zy.ans{color:var(--rose)}
 /* 括號／段落答案欄版內文不注音，但編輯預覽顯示淡色注音當點選目標，
    老師才能點注音挖注音、與挖國字在同一題並存；列印不出現 */
-.cell .zy.editzy{color:#5b8cc0;opacity:.6}
+.cell .zy.editzy{color:#2f6db3;opacity:.9}
+.cell .zy.editzy .sym{font-size:calc(var(--u)*var(--zySymN,7.8)*1.65);font-weight:700;line-height:1.08}
+.cell .zy.editzy .tone{font-size:calc(var(--u)*var(--zyToneN,7.2)*1.65);font-weight:700}
 body.printing .cell .zy.editzy{visibility:hidden}
 .cell.blank-cell{background:#fff;border:calc(var(--u)*1.7) solid #4c5a66}
 .cell.blank-cell .zy{border-left:calc(var(--u)*1.3) solid #4c5a66}
