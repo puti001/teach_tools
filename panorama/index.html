@@ -113,7 +113,7 @@
   #cvStatus.failed{background:#fee2e2;color:#991b1b}
   #panoBox{display:none}
   #panoBox.show{display:block}
-  #panoImg{width:100%;border-radius:14px;border:1.5px solid var(--line);display:block;background:#0b2a52}
+  #panoImg{width:100%;border-radius:14px;border:1.5px solid var(--line);display:block;background:#fff}
   .stats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
   .stats span{background:var(--blue-50);border:1px solid var(--line);border-radius:999px;padding:4px 14px;font-size:15px;font-weight:700;color:var(--blue-900)}
   .viewer-wrap{position:relative;border-radius:16px;overflow:hidden;background:#0b2a52;border:2px solid var(--blue-900)}
@@ -593,7 +593,7 @@
     }
     return new Promise(function(resolve,reject){
       var url=URL.createObjectURL(file), img=new Image();
-      img.onload=function(){ resolve(img); };
+      img.onload=function(){ resolve(img); setTimeout(function(){ URL.revokeObjectURL(url); },0); };
       img.onerror=function(){ URL.revokeObjectURL(url); reject(new Error("讀不到這張照片")); };
       img.src=url;
     });
@@ -815,7 +815,12 @@
   }
   $("reverseBtn").addEventListener("click", function(){ photos.reverse(); renderPhotos(); });
   $("clearBtn").addEventListener("click", function(){
-    photos=[]; seams=[]; lastReport=null; rawPanoCanvas=null; panoCanvas=null; seamArea.innerHTML=""; renderPhotos(); setStep(1); clearStatus();
+    photos=[]; seams=[]; lastReport=null; rawPanoCanvas=null; panoCanvas=null; workCanvases=[]; seamArea.innerHTML="";
+    $("panoBox").classList.remove("show"); $("panoEmpty").style.display="";
+    $("panoImg").removeAttribute("src"); $("panoStats").innerHTML="";
+    autoRotate=false; clearInterval(autoTimer); $("autoBtn").textContent="自動旋轉：關";
+    wrap=false; $("wrapCheck").checked=false; yaw=0; pitch=0;
+    renderPhotos(); setStep(1); clearStatus(); drawViewer();
   });
 
   /* ---------- 設定滑桿 ---------- */
@@ -1150,7 +1155,7 @@
     var out=document.createElement("canvas");
     out.width=totalW; out.height=maxY-minY;
     var g=out.getContext("2d");
-    g.fillStyle="#0b2a52"; g.fillRect(0,0,out.width,out.height);
+    /* 不填底色：空白保持透明，避免匯出帶深藍邊條 */
     var blend=24+(+$("blendRange").value)*14; // 手動備援的羽化寬度（px）
 
     workCanvases.forEach(function(c,idx){
@@ -1174,7 +1179,7 @@
     if($("cropCheck").checked && seams.length){
       var top=Math.max.apply(null,pos.map(function(p){return p.y;}))-minY;
       var bottom=Math.min.apply(null,pos.map(function(p,idx){return p.y+workCanvases[idx].height;}))-minY;
-      if(bottom-top>H*0.45 && (top>0||bottom<out.height)){
+      if(bottom-top>8 && (top>0||bottom<out.height)){
         var cropped=document.createElement("canvas");
         cropped.width=out.width; cropped.height=bottom-top;
         cropped.getContext("2d").drawImage(out,0,top,out.width,bottom-top,0,0,out.width,bottom-top);
@@ -1189,7 +1194,9 @@
   function finishPano(msg){
     $("panoEmpty").style.display="none";
     $("panoBox").classList.add("show");
-    $("panoImg").src=panoCanvas.toDataURL("image/jpeg",0.9);
+    var prev=document.createElement("canvas"); prev.width=panoCanvas.width; prev.height=panoCanvas.height;
+    var pg=prev.getContext("2d"); pg.fillStyle="#ffffff"; pg.fillRect(0,0,prev.width,prev.height); pg.drawImage(panoCanvas,0,0);
+    $("panoImg").src=prev.toDataURL("image/jpeg",0.9);
     var aspect=(panoCanvas.width/panoCanvas.height).toFixed(2);
     $("panoStats").innerHTML="";
     ["全景尺寸 "+panoCanvas.width+" × "+panoCanvas.height+" px",
@@ -1364,9 +1371,13 @@
       var dh=destH*curve, dy=(h-dh)/2+pitch;
       var sx0=srcX-srcSliceW/2;
       if(wrap && sx0<0){
-        vg.drawImage(panoCanvas,panoCanvas.width+sx0,0,srcSliceW,panoCanvas.height,sx,dy,step+1,dh);
+        var leftW=-sx0, rightW=srcSliceW-leftW;
+        vg.drawImage(panoCanvas,panoCanvas.width-leftW,0,leftW,panoCanvas.height,sx,dy,(step+1)*leftW/srcSliceW,dh);
+        vg.drawImage(panoCanvas,0,0,rightW,panoCanvas.height,sx+(step+1)*leftW/srcSliceW,dy,(step+1)*rightW/srcSliceW,dh);
       }else if(wrap && sx0+srcSliceW>panoCanvas.width){
-        vg.drawImage(panoCanvas,sx0-panoCanvas.width,0,srcSliceW,panoCanvas.height,sx,dy,step+1,dh);
+        var firstW=panoCanvas.width-sx0, secondW=srcSliceW-firstW;
+        vg.drawImage(panoCanvas,sx0,0,firstW,panoCanvas.height,sx,dy,(step+1)*firstW/srcSliceW,dh);
+        vg.drawImage(panoCanvas,0,0,secondW,panoCanvas.height,sx+(step+1)*firstW/srcSliceW,dy,(step+1)*secondW/srcSliceW,dh);
       }else{
         sx0=Math.max(0,Math.min(panoCanvas.width-srcSliceW,sx0));
         vg.drawImage(panoCanvas,sx0,0,srcSliceW,panoCanvas.height,sx,dy,step+1,dh);
@@ -1431,6 +1442,9 @@
     wrap=this.checked;
     if(wrap){
       coverage=360; $("coverageRange").value=360; $("coverageVal").textContent="360°";
+    }else if(panoCanvas){
+      var est=Math.max(60,Math.min(355,Math.round(panoCanvas.width/panoCanvas.height*48/5)*5));
+      coverage=est; $("coverageRange").value=est; $("coverageVal").textContent=est+"°";
     }
     drawViewer();
   });
