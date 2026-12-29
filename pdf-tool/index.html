@@ -103,6 +103,26 @@ input[type=range]{width:100%;accent-color:var(--blue-800);min-height:36px}
 .thumb .badge{position:absolute;top:6px;left:6px;background:var(--blue-800);color:#fff;font-size:11.5px;border-radius:999px;padding:1px 8px}
 .thumb .del-badge{position:absolute;top:6px;right:6px;background:var(--err);color:#fff;font-size:11.5px;border-radius:999px;padding:1px 8px;display:none}
 .thumb.deleted .del-badge{display:block}
+/* viewer */
+.view-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.view-nav .view-info{flex:1 1 150px;text-align:center;font-weight:700;color:var(--blue-900);font-size:15px}
+.view-jump{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.view-jump input{width:110px}
+.view-scroll{overflow:auto;border:1.5px solid var(--line);border-radius:14px;background:#dfe9f5;padding:12px;max-height:78vh}
+.view-grid{display:grid;gap:12px;margin:0 auto}
+.view-page{margin:0;text-align:center;min-width:0}
+.view-page canvas{width:100%;height:auto;display:block;background:#fff;border-radius:4px;box-shadow:0 3px 12px rgba(13,47,102,.22)}
+.view-page figcaption{font-size:12.5px;color:var(--muted);margin-top:5px}
+.view-empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:14.5px}
+/* image slim results */
+.slim-list{display:flex;flex-direction:column;gap:8px}
+.slim-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdff}
+.slim-row .meta{flex:1 1 200px;min-width:0}
+.slim-row .fn{font-weight:600;word-break:break-all;font-size:14.5px}
+.slim-row .fi{font-size:12.5px;color:var(--muted)}
+.slim-row .save{font-weight:700;color:var(--ok)}
+.slim-row .grow{font-weight:700;color:var(--err)}
+input[type=range]:disabled{opacity:.4}
 /* run + results */
 .run-row{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .run-row .btn.primary{font-size:16.5px;padding:11px 26px}
@@ -136,7 +156,7 @@ footer a{color:var(--blue-800);font-weight:600;padding:8px 2px}
 <header class="hero">
   <div class="wrap">
     <h1>Puti-AI - PDF 工具</h1>
-    <p>合併、拆分、壓縮、加密、填表單等 13 種常用功能，全部在你的瀏覽器裡完成。檔案不會上傳到任何伺服器，關掉頁面就消失。</p>
+    <p>檢視、合併、拆分、壓縮、加密、填表單、圖片瘦身等 15 種常用功能，全部在你的瀏覽器裡完成。檔案不會上傳到任何伺服器，關掉頁面就消失。</p>
     <div class="chips">
       <span class="chip">🔒 <b>本地處理</b>・不上傳</span>
       <span class="chip">📦 函式庫打包在空間內・不連外部 CDN</span>
@@ -249,13 +269,16 @@ let currentTool = "merge";
 let files = [];           // {id,name,size,bytes,workBytes,pages,encrypted,status,statusKind,kind}
 let pageState = [];       // 刪除/重排、旋轉用：{origIndex, deleted, rotate}
 let formFields = [];      // 填表單欄位定義
+let viewState = null;     // PDF 檢視：{pdf,total,fileId,start,seq}
+let slimResults = [];     // 圖片瘦身結果：{name,blob,origSize,ow,oh,w,h,note}
 let busy = false;
 let uid = 1;
 
 const TOOLS = [
   { group:"整理頁面", items:[
+    { id:"view",   ic:"📖", nm:"PDF 檢視",     ds:"多頁攤開・欄×列版面", sub:"把多頁同時攤開檢視，可設定欄×列與縮放，適合投影上課與快速瀏覽整份文件。", accept:".pdf,application/pdf", multiple:false, hint:"一次檢視一份 PDF" },
     { id:"merge",  ic:"🧩", nm:"合併 PDF",     ds:"多個 PDF 合成一份", sub:"放入兩個以上的 PDF，依清單順序合併成一份。可在清單用 ↑↓ 調整順序。", accept:".pdf,application/pdf", multiple:true, hint:"可一次選多個 PDF" },
-    { id:"split",  ic:"✂️", nm:"拆分 PDF",     ds:"指定範圍／每頁／每 N 頁", sub:"把一份 PDF 拆成多份，結果打包成 ZIP 下載。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
+    { id:"split",  ic:"✂️", nm:"拆分 PDF",     ds:"範圍／每頁／每 N 頁／平均拆", sub:"把一份 PDF 拆成多份（指定範圍、每頁、每 N 頁或平均拆成幾份），結果打包成 ZIP 下載。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
     { id:"pages",  ic:"🗂️", nm:"刪除／重排頁面", ds:"逐頁預覽再決定", sub:"逐頁預覽，用 ← → 調整順序、✕ 標記刪除，最後輸出新 PDF。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
     { id:"rotate", ic:"🔄", nm:"旋轉頁面",     ds:"全部或逐頁旋轉", sub:"可全部頁面一起轉，也可逐頁點按鈕旋轉 90°。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
   ]},
@@ -267,6 +290,7 @@ const TOOLS = [
   { group:"轉換與提取", items:[
     { id:"pdf2img", ic:"🖼️", nm:"PDF 轉圖片", ds:"PNG／JPG・多頁打包", sub:"把每頁轉成圖片，多頁會打包成 ZIP。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
     { id:"img2pdf", ic:"📸", nm:"圖片轉 PDF", ds:"多張圖片合成一份", sub:"把 JPG／PNG 等圖片依順序合成一份 PDF，可用 ↑↓ 調整順序。", accept:"image/*", multiple:true, hint:"可一次選多張圖片（JPG、PNG、WebP、GIF）" },
+    { id:"imgslim", ic:"🪶", nm:"圖片瘦身", ds:"壓縮尺寸・轉格式・轉 PDF", sub:"批次把圖片縮小尺寸、調整品質或轉換格式，顯示每張瘦身前後大小；可打包 ZIP，或直接轉成 PDF。", accept:"image/*", multiple:true, hint:"可一次選多張圖片（JPG、PNG、WebP、GIF）" },
     { id:"text",    ic:"🔤", nm:"提取文字",   ds:"複製或下載 .txt", sub:"把 PDF 裡可選取的文字提取出來。掃描圖片型 PDF 沒有文字層，本工具不含 OCR，提取結果會是空白。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
   ]},
   { group:"壓縮與安全", items:[
@@ -291,14 +315,16 @@ function renderTools(){
 }
 function selectTool(id){
   currentTool = id;
-  files = []; pageState = []; formFields = [];
+  files = []; pageState = []; formFields = []; slimResults = [];
+  if(viewState && viewState.pdf){ try{ viewState.pdf.destroy(); }catch(e){} }
+  viewState = null;
   renderTools(); renderFileList(); renderResults([]);
   $("log").textContent = ""; setProgress(null);
   const t = toolById(id);
   $("wsTitle").textContent = t.ic + " " + t.nm;
   $("wsSub").textContent = t.sub;
   $("dropHint").textContent = t.hint + "，也可直接拖放進來";
-  $("dropText").textContent = id === "img2pdf" ? "把圖片拖放到這裡，或" : "把 PDF 拖放到這裡，或";
+  $("dropText").textContent = (id === "img2pdf" || id === "imgslim") ? "把圖片拖放到這裡，或" : "把 PDF 拖放到這裡，或";
   const inp = $("fileInput"); inp.accept = t.accept; inp.multiple = t.multiple;
   renderOptions();
   updateRunBtn();
@@ -368,7 +394,7 @@ async function addFiles(fileList){
     const bytes = new Uint8Array(await file.arrayBuffer());
     const f = { id: uid++, name: file.name, size: file.size, bytes, workBytes: null, pages: 0,
                 encrypted: false, password: "", status: "讀取中…", statusKind: "warn",
-                kind: currentTool === "img2pdf" ? "image" : "pdf" };
+                kind: (currentTool === "img2pdf" || currentTool === "imgslim") ? "image" : "pdf" };
     files.push(f); renderFileList();
     if(f.kind === "image"){
       if(!/^image\//.test(file.type) && !/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name)){
@@ -382,7 +408,8 @@ async function addFiles(fileList){
   await refreshToolState();
   updateRunBtn();
   const ready = files.filter(f => f.workBytes).length;
-  if(ready) setStatus("已放入 " + files.length + " 個檔案，設定選項後按「開始處理」。");
+  if(ready && currentTool === "view") setStatus("檢視中：共 " + (viewState ? viewState.total : readyFiles()[0].pages) + " 頁，用欄×列、縮放與翻頁按鈕調整版面。", "ok");
+  else if(ready) setStatus("已放入 " + files.length + " 個檔案，設定選項後按「開始處理」。");
 }
 async function inspectPdf(f){
   try{
@@ -416,13 +443,13 @@ function updateRunBtn(){
   if(busy){ $("runBtn").disabled = true; return; }
   if(t === "merge") ok = readyFiles().length >= 2;
   else if(t === "decrypt") ok = files.length >= 1 && (!!files[0].workBytes || files[0].encrypted);
-  else if(t === "img2pdf") ok = readyFiles().length >= 1;
+  else if(t === "img2pdf" || t === "imgslim") ok = readyFiles().length >= 1;
   else ok = readyFiles().length >= 1;
   if(t === "pages") ok = ok && pageState.some(p => !p.deleted);
   $("runBtn").disabled = !ok;
-  $("runBtn").textContent = { merge:"合併並下載", split:"拆分並下載 ZIP", pages:"輸出新 PDF", rotate:"旋轉並下載",
+  $("runBtn").textContent = { view:"開始檢視", merge:"合併並下載", split:"拆分並下載 ZIP", pages:"輸出新 PDF", rotate:"旋轉並下載",
     pagenum:"加頁碼並下載", watermark:"加水印並下載", form:"填寫完成，下載 PDF", pdf2img:"轉成圖片下載",
-    img2pdf:"合成 PDF 下載", text:"提取文字", compress:"壓縮並下載", encrypt:"加密並下載", decrypt:"解密並下載" }[t];
+    img2pdf:"合成 PDF 下載", imgslim:"開始瘦身", text:"提取文字", compress:"壓縮並下載", encrypt:"加密並下載", decrypt:"解密並下載" }[t];
 }
 
 
@@ -440,6 +467,7 @@ function renderOptions(){
           <label><input type="radio" name="splitMode" value="range" checked>指定範圍</label>
           <label><input type="radio" name="splitMode" value="each">每頁一份</label>
           <label><input type="radio" name="splitMode" value="every">每 N 頁一份</label>
+          <label><input type="radio" name="splitMode" value="even">平均拆成幾份</label>
         </div>
       </div>
       <div class="field" id="splitRangeWrap"><label for="splitRange">頁面範圍</label>
@@ -449,12 +477,58 @@ function renderOptions(){
       <div class="field" id="splitEveryWrap" hidden><label for="splitEvery">每幾頁拆一份（N）</label>
         <input type="number" id="splitEvery" value="2" min="1" max="999">
       </div>
-      ${noteHtml("拆分結果會打包成一個 ZIP 檔下載；手機解壓縮可用內建檔案 App。", true)}`;
+      <div class="field" id="splitEvenWrap" hidden><label for="splitParts">平均拆成幾份</label>
+        <input type="number" id="splitParts" value="3" min="2" max="999">
+        <div class="hint" id="splitEvenHint">依總頁數盡量平均分配，例如 10 頁拆 3 份＝4／3／3 頁；份數不能大於總頁數。</div>
+      </div>
+      ${noteHtml("拆分結果會打包成一個 ZIP 檔下載，檔名會標示頁碼範圍；手機解壓縮可用內建檔案 App。", true)}`;
     o.querySelectorAll('input[name="splitMode"]').forEach(r => r.addEventListener("change", () => {
       const v = o.querySelector('input[name="splitMode"]:checked').value;
       $("splitRangeWrap").hidden = v !== "range";
       $("splitEveryWrap").hidden = v !== "every";
+      $("splitEvenWrap").hidden = v !== "even";
     }));
+  } else if(t === "view"){
+    o.innerHTML = `
+      <div class="grid3">
+        <div class="field"><label for="viewCols">欄（寬）</label>
+          <select id="viewCols"><option value="1">1 欄</option><option value="2" selected>2 欄</option><option value="3">3 欄</option><option value="4">4 欄</option></select></div>
+        <div class="field"><label for="viewRows">列（高）</label>
+          <select id="viewRows"><option value="1">1 列</option><option value="2" selected>2 列</option><option value="3">3 列</option><option value="4">4 列</option></select></div>
+        <div class="field"><label for="viewZoom">縮放</label>
+          <select id="viewZoom"><option value="0.5">50%</option><option value="0.75">75%</option><option value="1" selected>100%（適合寬度）</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></div>
+      </div>
+      <div class="view-nav">
+        <button type="button" class="btn small" id="viewPrevGroup" disabled>⏮ 上一組</button>
+        <button type="button" class="btn small" id="viewPrev" disabled>◀ 上一頁</button>
+        <span class="view-info" id="viewInfo">放入 PDF 後開始檢視</span>
+        <button type="button" class="btn small" id="viewNext" disabled>下一頁 ▶</button>
+        <button type="button" class="btn small" id="viewNextGroup" disabled>下一組 ⏭</button>
+      </div>
+      <div class="view-jump">
+        <label for="viewJump" style="font-weight:600;color:var(--blue-900);font-size:14.5px">跳到第</label>
+        <input type="number" id="viewJump" min="1" placeholder="頁碼">
+        <span>頁</span>
+        <button type="button" class="btn small" id="viewJumpBtn" disabled>前往</button>
+        <span class="hint">鍵盤 ← → 也可翻頁；一次只渲染目前這一組頁面，大檔案也不吃記憶體。</span>
+      </div>
+      <div class="view-scroll" id="viewScroll">
+        <div class="view-grid" id="viewerGrid"><div class="view-empty">放入 PDF 後，這裡會把多頁同時攤開顯示。<br>受密碼保護的檔案，輸入密碼解鎖後即可檢視。</div></div>
+      </div>
+      ${noteHtml("檢視只在瀏覽器內渲染，不會修改原檔；縮放超過 100% 時可在檢視區內捲動查看。", true)}`;
+    ["viewCols","viewRows","viewZoom"].forEach(id => $(id).addEventListener("change", () => { if(viewState) renderViewGroup(); }));
+    $("viewPrev").addEventListener("click", () => viewNav(-1));
+    $("viewNext").addEventListener("click", () => viewNav(1));
+    $("viewPrevGroup").addEventListener("click", () => viewNav(-viewGroupSize()));
+    $("viewNextGroup").addEventListener("click", () => viewNav(viewGroupSize()));
+    const doJump = () => {
+      if(!viewState) return;
+      const n = parseInt($("viewJump").value, 10);
+      if(!n || n < 1 || n > viewState.total){ setStatus("請輸入 1–" + viewState.total + " 之間的頁碼。", "err"); return; }
+      viewState.start = n - 1; renderViewGroup();
+    };
+    $("viewJumpBtn").addEventListener("click", doJump);
+    $("viewJump").addEventListener("keydown", e => { if(e.key === "Enter"){ e.preventDefault(); doJump(); } });
   } else if(t === "pages"){
     o.innerHTML = `<div class="field"><label>逐頁預覽（← → 調順序，✕ 標記刪除）</label>
       <div class="thumbs" id="thumbs"><p class="hint">放入 PDF 後，這裡會顯示每一頁的預覽圖。</p></div></div>
@@ -541,6 +615,68 @@ function renderOptions(){
           <select id="ipMargin"><option value="0">無邊距</option><option value="24" selected>小邊距</option><option value="48">大邊距</option></select></div>
       </div>
       ${noteHtml("JPG、PNG 直接嵌入；WebP、GIF 等格式會先在瀏覽器轉成 JPG 再放入，動畫 GIF 只取第一格。", true)}`;
+  } else if(t === "imgslim"){
+    o.innerHTML = `
+      <div class="grid2">
+        <div class="field"><label>輸出格式</label>
+          <div class="seg" id="slimFormatSeg">
+            <label><input type="radio" name="slimFormat" value="jpeg" checked>JPEG</label>
+            <label><input type="radio" name="slimFormat" value="png">PNG</label>
+            <label><input type="radio" name="slimFormat" value="webp">WebP</label>
+          </div>
+          <div class="hint" id="slimFormatHint">JPEG 適合照片，檔案最小；不支援透明背景，透明處會變成白底。</div>
+        </div>
+        <div class="field"><label for="slimQuality">品質 <span id="slimQualityVal">80%</span></label>
+          <input type="range" id="slimQuality" min="10" max="100" value="80">
+          <div class="hint">品質越低檔案越小、畫面越模糊；80% 是常用平衡點。</div>
+        </div>
+      </div>
+      <div class="field"><label>尺寸調整</label>
+        <div class="seg" id="slimSizeSeg">
+          <label><input type="radio" name="slimSizeMode" value="percent" checked>依百分比縮放</label>
+          <label><input type="radio" name="slimSizeMode" value="width">固定寬度（維持比例）</label>
+          <label><input type="radio" name="slimSizeMode" value="height">固定高度（維持比例）</label>
+        </div>
+      </div>
+      <div class="grid3">
+        <div class="field" id="slimPercentWrap"><label for="slimPercent">縮放百分比（%）</label>
+          <input type="number" id="slimPercent" value="80" min="5" max="100">
+          <div class="hint">100%＝不改尺寸，只調整格式與品質。</div></div>
+        <div class="field" id="slimWidthWrap" hidden><label for="slimWidth">目標寬度（px）</label>
+          <input type="number" id="slimWidth" value="1280" min="16" max="8000">
+          <div class="hint">高度依比例自動縮放；原圖較窄時不放大。</div></div>
+        <div class="field" id="slimHeightWrap" hidden><label for="slimHeight">目標高度（px）</label>
+          <input type="number" id="slimHeight" value="1280" min="16" max="8000">
+          <div class="hint">寬度依比例自動縮放；原圖較矮時不放大。</div></div>
+      </div>
+      <div class="field"><label>結果輸出</label>
+        <div class="seg" id="slimOutSeg">
+          <label><input type="radio" name="slimOut" value="zip" checked>打包 ZIP 下載</label>
+          <label><input type="radio" name="slimOut" value="pdf">轉成 PDF 下載</label>
+          <label><input type="radio" name="slimOut" value="both">兩者都要</label>
+        </div>
+        <div class="hint">轉成 PDF 時，每頁依圖片比例（無邊距）；下方也會列出每張的瘦身結果，可逐張下載。</div>
+      </div>
+      <div class="slim-list" id="slimResults"></div>
+      ${noteHtml("<b>格式限制：</b>PNG 是無損格式，<b>沒有品質參數</b>，照片類圖片轉 PNG 可能比原檔還大；JPEG 不支援透明背景（變白底）；WebP 支援透明且檔案小，但部分舊軟體可能打不開。動畫 GIF 只取第一格；照片的方向會自動轉正，拍攝位置等中繼資料不會保留。", false)}`;
+    const fmtHints = {
+      jpeg: "JPEG 適合照片，檔案最小；不支援透明背景，透明處會變成白底。",
+      png: "PNG 無損、支援透明，適合截圖與線條圖；沒有品質參數，照片類可能比原檔還大。",
+      webp: "WebP 支援透明、檔案小；部分舊軟體或舊手機可能打不開。"
+    };
+    o.querySelectorAll('input[name="slimFormat"]').forEach(r => r.addEventListener("change", () => {
+      const v = o.querySelector('input[name="slimFormat"]:checked').value;
+      $("slimFormatHint").textContent = fmtHints[v];
+      $("slimQuality").disabled = v === "png";
+      $("slimQualityVal").textContent = v === "png" ? "（PNG 不適用）" : $("slimQuality").value + "%";
+    }));
+    $("slimQuality").addEventListener("input", e => $("slimQualityVal").textContent = e.target.value + "%");
+    o.querySelectorAll('input[name="slimSizeMode"]').forEach(r => r.addEventListener("change", () => {
+      const v = o.querySelector('input[name="slimSizeMode"]:checked').value;
+      $("slimPercentWrap").hidden = v !== "percent";
+      $("slimWidthWrap").hidden = v !== "width";
+      $("slimHeightWrap").hidden = v !== "height";
+    }));
   } else if(t === "text"){
     o.innerHTML = `
       <div class="field"><label for="textOut">提取結果</label>
@@ -610,6 +746,12 @@ function renderOptions(){
 async function refreshToolState(){
   if(currentTool === "pages" || currentTool === "rotate") await buildThumbs();
   if(currentTool === "form") await buildFormFields();
+  if(currentTool === "view") await buildViewer();
+  if(currentTool === "imgslim"){ slimResults = []; renderSlimResults(); }
+  if(currentTool === "split"){
+    const hint = $("splitEvenHint"), f = readyFiles()[0];
+    if(hint && f) hint.textContent = "這份 PDF 共 " + f.pages + " 頁；例如平均拆 3 份會盡量均分（餘數放前面的份），份數不能大於 " + f.pages + "。";
+  }
 }
 async function loadPdfJs(bytes){
   return pdfjsLib.getDocument({ data: bytes.slice() }).promise;
@@ -736,6 +878,133 @@ async function buildFormFields(){
   }
 }
 
+/* ---------- PDF 檢視（多頁攤開，只渲染目前這一組） ---------- */
+function viewGroupSize(){
+  const cols = +($("viewCols") ? $("viewCols").value : 2) || 2;
+  const rows = +($("viewRows") ? $("viewRows").value : 2) || 2;
+  return cols * rows;
+}
+async function buildViewer(){
+  const grid = $("viewerGrid"); if(!grid) return;
+  const f = readyFiles()[0];
+  if(!f){
+    if(viewState && viewState.pdf){ try{ viewState.pdf.destroy(); }catch(e){} }
+    viewState = null;
+    grid.style.gridTemplateColumns = ""; grid.style.width = "";
+    grid.innerHTML = `<div class="view-empty">放入 PDF 後，這裡會把多頁同時攤開顯示。<br>受密碼保護的檔案，輸入密碼解鎖後即可檢視。</div>`;
+    $("viewInfo").textContent = "放入 PDF 後開始檢視";
+    ["viewPrev","viewNext","viewPrevGroup","viewNextGroup","viewJumpBtn"].forEach(id => $(id).disabled = true);
+    return;
+  }
+  if(!viewState || viewState.fileId !== f.id){
+    if(viewState && viewState.pdf){ try{ viewState.pdf.destroy(); }catch(e){} }
+    grid.innerHTML = `<div class="view-empty">載入中…</div>`;
+    try{
+      const pdf = await loadPdfJs(f.workBytes);
+      viewState = { pdf, total: pdf.numPages, fileId: f.id, start: 0, seq: 0 };
+    }catch(e){
+      grid.innerHTML = `<div class="view-empty">檢視載入失敗：${esc(errMsg(e))}</div>`;
+      return;
+    }
+  }
+  await renderViewGroup();
+}
+async function renderViewGroup(){
+  const grid = $("viewerGrid");
+  if(!grid || !viewState) return;
+  const cols = +$("viewCols").value || 2, rows = +$("viewRows").value || 2;
+  const zoom = +$("viewZoom").value || 1;
+  const total = viewState.total, per = cols * rows;
+  viewState.start = Math.max(0, Math.min(viewState.start, total - 1));
+  const start = viewState.start, end = Math.min(total, start + per);
+  const groups = Math.ceil(total / per), groupNo = Math.floor(start / per) + 1;
+  $("viewInfo").textContent = "第 " + (start + 1) + (end - 1 > start ? "–" + end : "") + " 頁／共 " + total + " 頁（第 " + groupNo + "／" + groups + " 組）";
+  $("viewPrev").disabled = start <= 0;
+  $("viewPrevGroup").disabled = start <= 0;
+  $("viewNext").disabled = start >= total - 1;
+  $("viewNextGroup").disabled = end >= total;
+  $("viewJumpBtn").disabled = false;
+  $("viewJump").max = total;
+  const seq = ++viewState.seq;
+  grid.style.gridTemplateColumns = "repeat(" + cols + ", 1fr)";
+  grid.style.width = (zoom * 100) + "%";
+  grid.innerHTML = "";
+  const figures = [];
+  for(let i = start; i < end; i++){
+    const fig = document.createElement("figure");
+    fig.className = "view-page";
+    const canvas = document.createElement("canvas");
+    const cap = document.createElement("figcaption");
+    cap.textContent = "第 " + (i + 1) + " 頁";
+    fig.appendChild(canvas); fig.appendChild(cap);
+    grid.appendChild(fig);
+    figures.push({ i, canvas });
+  }
+  await sleep(0); // 等版面定下來再量欄寬
+  if(seq !== viewState.seq) return;
+  const gap = 12;
+  const cellW = Math.max(80, (grid.clientWidth - gap * (cols - 1)) / cols);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  for(const { i, canvas } of figures){
+    if(seq !== viewState.seq) return; // 已翻到別組，停止渲染舊組，控制記憶體
+    try{
+      const page = await viewState.pdf.getPage(i + 1);
+      const vp1 = page.getViewport({ scale: 1 });
+      const targetW = Math.min(cellW * dpr, 1600);
+      const scale = Math.max(0.1, Math.min(3, targetW / vp1.width));
+      const vp = page.getViewport({ scale });
+      canvas.width = Math.ceil(vp.width); canvas.height = Math.ceil(vp.height);
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    }catch(e){ if(seq === viewState.seq) logLine("第 " + (i + 1) + " 頁渲染失敗：" + errMsg(e)); }
+  }
+  const sc = $("viewScroll"); if(sc) sc.scrollTop = 0;
+}
+function viewNav(delta){
+  if(!viewState) return;
+  viewState.start = Math.max(0, Math.min(viewState.total - 1, viewState.start + delta));
+  renderViewGroup();
+}
+
+/* ---------- 圖片瘦身結果清單 ---------- */
+function renderSlimResults(){
+  const wrap = $("slimResults"); if(!wrap) return;
+  if(!slimResults.length){ wrap.innerHTML = ""; return; }
+  const totOrig = slimResults.reduce((s, r) => s + r.origSize, 0);
+  const totNew = slimResults.reduce((s, r) => s + r.blob.size, 0);
+  const pct = totOrig ? Math.round((1 - totNew / totOrig) * 100) : 0;
+  wrap.innerHTML =
+    `<div class="slim-row"><div class="meta"><div class="fn">瘦身結果（共 ${slimResults.length} 張）</div>
+     <div class="fi">合計 ${fmtSize(totOrig)} → ${fmtSize(totNew)}・<span class="${pct >= 0 ? "save" : "grow"}">${pct >= 0 ? "減少 " + pct + "%" : "變大 " + (-pct) + "%"}</span></div></div></div>` +
+    slimResults.map((r, i) => {
+      const p = r.origSize ? Math.round((1 - r.blob.size / r.origSize) * 100) : 0;
+      return `<div class="slim-row">
+        <div class="meta"><div class="fn">${esc(r.name)}</div>
+        <div class="fi">${r.ow}×${r.oh}（${fmtSize(r.origSize)}）→ ${r.w}×${r.h}（${fmtSize(r.blob.size)}）・<span class="${p >= 0 ? "save" : "grow"}">${p >= 0 ? "減少 " + p + "%" : "變大 " + (-p) + "%"}</span>${r.note ? "・" + esc(r.note) : ""}</div></div>
+        <button type="button" class="btn small" data-slim-dl="${i}">下載這張</button>
+      </div>`;
+    }).join("");
+  wrap.querySelectorAll("[data-slim-dl]").forEach(b => b.addEventListener("click", () => {
+    const r = slimResults[+b.dataset.slimDl]; downloadBlob(r.blob, r.name);
+  }));
+}
+async function decodeImage(bytes){
+  const blob = new Blob([bytes]);
+  try{ return await createImageBitmap(blob, { imageOrientation: "from-image" }); }
+  catch(e){
+    try{ return await createImageBitmap(blob); }
+    catch(e2){
+      return await new Promise((resolve, reject) => {
+        const img = new Image(); const url = URL.createObjectURL(blob);
+        img.onload = () => resolve(img);
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("圖片無法讀取，格式可能不受支援")); };
+        img.src = url;
+      });
+    }
+  }
+}
+
 /* ---------- 下載與結果 ---------- */
 function downloadBlob(blob, name){
   const a = document.createElement("a");
@@ -807,6 +1076,14 @@ async function copyPagesTo(srcBytes, indices){
 }
 
 const PROCESSORS = {
+  async view(){
+    await buildViewer();
+    if(!viewState) throw new Error("請先放入 PDF（受密碼保護的檔案請先輸入密碼解鎖）");
+    const sc = $("viewScroll");
+    if(sc) sc.scrollIntoView({ behavior: "smooth", block: "center" });
+    return { items: [], msg: "檢視中：共 " + viewState.total + " 頁，用上方欄×列、縮放與上一組／下一組調整版面。" };
+  },
+
   async merge(){
     const out = await PDFDocument.create();
     let total = 0;
@@ -834,19 +1111,34 @@ const PROCESSORS = {
       const n = Math.max(1, +$("splitEvery").value || 1);
       segs = [];
       for(let i = 0; i < total; i += n) segs.push(Array.from({ length: Math.min(n, total - i) }, (_, k) => i + k));
+    } else if(mode === "even"){
+      const parts = parseInt($("splitParts").value, 10);
+      if(!parts || parts < 2) throw new Error("份數至少要 2 份，請輸入 2 以上的整數。");
+      if(parts > total) throw new Error("份數（" + parts + " 份）不能大於總頁數（共 " + total + " 頁），請輸入 2–" + total + " 之間的份數。");
+      const baseN = Math.floor(total / parts), rem = total % parts; // 餘數放前面的份：10 頁拆 3 份＝4/3/3
+      segs = []; let at = 0;
+      for(let k = 0; k < parts; k++){
+        const len = baseN + (k < rem ? 1 : 0);
+        segs.push(Array.from({ length: len }, (_, j) => at + j));
+        at += len;
+      }
     } else segs = parseRangeSegments($("splitRange").value, total);
     const zip = new JSZip();
     const base = baseName(f.name);
     for(const [i, seg] of segs.entries()){
       setStatus("拆分中（" + (i+1) + "/" + segs.length + "）…"); setProgress(i / segs.length);
       const bytes = await copyPagesTo(f.workBytes, seg);
-      const label = seg.length === 1 ? "第" + (seg[0]+1) + "頁" : "第" + (seg[0]+1) + "-" + (seg[seg.length-1]+1) + "頁";
+      const range = seg.length === 1 ? "第" + (seg[0]+1) + "頁" : "第" + (seg[0]+1) + "-" + (seg[seg.length-1]+1) + "頁";
+      const label = mode === "even" ? "第" + (i+1) + "份_" + range : range;
       zip.file(base + "_" + label + ".pdf", bytes);
       await sleep(10);
     }
     const blob = await zip.generateAsync({ type: "blob" });
-    return { items: [{ name: base + "_拆分.zip", blob, info: "內含 " + segs.length + " 份 PDF" }],
-             msg: "拆分完成，共 " + segs.length + " 份，已打包 ZIP。" };
+    const evenInfo = mode === "even" ? "（每份 " + segs.map(s => s.length).join("／") + " 頁）" : "";
+    return { items: [{ name: base + "_拆分.zip", blob, info: "內含 " + segs.length + " 份 PDF" + evenInfo }],
+             msg: mode === "even"
+               ? "平均拆成 " + segs.length + " 份" + evenInfo + "，已打包 ZIP。"
+               : "拆分完成，共 " + segs.length + " 份，已打包 ZIP。" };
   },
 
   async pages(){
@@ -1080,6 +1372,89 @@ const PROCESSORS = {
              msg: "合成完成，共 " + list.length + " 頁。" };
   },
 
+  async imgslim(){
+    const list = readyFiles();
+    if(!list.length) throw new Error("請先放入圖片");
+    const format = document.querySelector('input[name="slimFormat"]:checked').value;
+    const quality = Math.min(100, Math.max(10, +$("slimQuality").value || 80)) / 100;
+    const sizeMode = document.querySelector('input[name="slimSizeMode"]:checked').value;
+    const percent = Math.min(100, Math.max(5, +$("slimPercent").value || 80));
+    const targetW = Math.max(16, +$("slimWidth").value || 1280);
+    const targetH = Math.max(16, +$("slimHeight").value || 1280);
+    const outMode = document.querySelector('input[name="slimOut"]:checked').value;
+    const mime = { jpeg: "image/jpeg", png: "image/png", webp: "image/webp" }[format];
+    const ext = { jpeg: "jpg", png: "png", webp: "webp" }[format];
+    slimResults = [];
+    const usedNames = new Set();
+    for(const [i, f] of list.entries()){
+      setStatus("瘦身中（" + (i+1) + "/" + list.length + "）：" + f.name);
+      setProgress(i / list.length);
+      const bmp = await decodeImage(f.bytes);
+      const ow = bmp.width || bmp.naturalWidth, oh = bmp.height || bmp.naturalHeight;
+      if(!ow || !oh) throw new Error("「" + f.name + "」無法讀取尺寸，格式可能不受支援");
+      let w = ow, h = oh;
+      if(sizeMode === "percent"){ w = Math.round(ow * percent / 100); h = Math.round(oh * percent / 100); }
+      else if(sizeMode === "width" && ow > targetW){ w = targetW; h = Math.round(oh * targetW / ow); }
+      else if(sizeMode === "height" && oh > targetH){ h = targetH; w = Math.round(ow * targetH / oh); }
+      w = Math.max(1, w); h = Math.max(1, h);
+      const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      if(format === "jpeg"){ ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, w, h); } // JPEG 無透明，透明處變白底
+      ctx.drawImage(bmp, 0, 0, w, h);
+      if(bmp.close) bmp.close();
+      const blob = await new Promise(r => canvas.toBlob(r, mime, format === "png" ? undefined : quality));
+      if(!blob) throw new Error("「" + f.name + "」轉換失敗，瀏覽器可能不支援此格式輸出");
+      let note = "", outExt = ext;
+      if(blob.type && blob.type !== mime){ // 例如舊瀏覽器不支援 WebP 編碼，會退回 PNG
+        outExt = blob.type === "image/png" ? "png" : blob.type === "image/jpeg" ? "jpg" : ext;
+        note = "瀏覽器不支援 " + format.toUpperCase() + " 輸出，實際輸出 " + outExt.toUpperCase();
+      }
+      let name = baseName(f.name) + "_瘦身." + outExt, k = 2;
+      while(usedNames.has(name)) name = baseName(f.name) + "_瘦身-" + (k++) + "." + outExt;
+      usedNames.add(name);
+      slimResults.push({ name, blob, origSize: f.size, ow, oh, w, h, note });
+      await sleep(10);
+    }
+    renderSlimResults();
+    const totOrig = slimResults.reduce((s, r) => s + r.origSize, 0);
+    const totNew = slimResults.reduce((s, r) => s + r.blob.size, 0);
+    const pct = totOrig ? Math.round((1 - totNew / totOrig) * 100) : 0;
+    const summary = fmtSize(totOrig) + " → " + fmtSize(totNew) + "（" + (pct >= 0 ? "減少 " + pct + "%" : "變大 " + (-pct) + "%") + "）";
+    const items = [];
+    if(outMode === "zip" || outMode === "both"){
+      const zip = new JSZip();
+      slimResults.forEach(r => zip.file(r.name, r.blob));
+      const zipBlob = await zip.generateAsync({ type: "blob" });
+      items.push({ name: "圖片瘦身.zip", blob: zipBlob, info: "內含 " + slimResults.length + " 張・" + summary });
+    }
+    if(outMode === "pdf" || outMode === "both"){
+      setStatus("把瘦身後圖片轉成 PDF…");
+      const out = await PDFDocument.create();
+      for(const r of slimResults){
+        const bytes = new Uint8Array(await r.blob.arrayBuffer());
+        let img;
+        if(r.blob.type === "image/png") img = await out.embedPng(bytes);
+        else if(r.blob.type === "image/jpeg") img = await out.embedJpg(bytes);
+        else { // WebP 等格式先經 canvas 轉 JPG 再嵌入
+          const bmp = await decodeImage(bytes);
+          const canvas = document.createElement("canvas"); canvas.width = r.w; canvas.height = r.h;
+          const ctx = canvas.getContext("2d");
+          ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, r.w, r.h);
+          ctx.drawImage(bmp, 0, 0, r.w, r.h);
+          if(bmp.close) bmp.close();
+          const jpg = await new Promise(res => canvas.toBlob(res, "image/jpeg", 0.92));
+          img = await out.embedJpg(new Uint8Array(await jpg.arrayBuffer()));
+        }
+        const s = Math.min(1, 1200 / Math.max(r.w, r.h));
+        const page = out.addPage([r.w * s * 0.75, r.h * s * 0.75]);
+        page.drawImage(img, { x: 0, y: 0, width: r.w * s * 0.75, height: r.h * s * 0.75 });
+      }
+      const pdfBytes = await out.save();
+      items.push({ name: "圖片瘦身.pdf", blob: pdfBlob(pdfBytes), info: slimResults.length + " 頁（每頁依圖片比例）" });
+    }
+    return { items, msg: "瘦身完成，共 " + slimResults.length + " 張，合計 " + summary + "。每張結果列在上方選項區，也可逐張下載。" };
+  },
+
   async text(){
     const f = readyFiles()[0];
     const pdf = await loadPdfJs(f.workBytes);
@@ -1213,18 +1588,29 @@ async function runTool(){
 
 /* ---------- 範例檔（練習用，含表單欄位） ---------- */
 async function makeSample(){
-  if(currentTool === "img2pdf"){
-    const canvas = document.createElement("canvas"); canvas.width = 900; canvas.height = 620;
+  if(currentTool === "img2pdf" || currentTool === "imgslim"){
+    const slim = currentTool === "imgslim";
+    const W = slim ? 1600 : 900, H = slim ? 1200 : 620;
+    const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
     const ctx = canvas.getContext("2d");
-    const g = ctx.createLinearGradient(0, 0, 900, 620);
+    const g = ctx.createLinearGradient(0, 0, W, H);
     g.addColorStop(0, "#1565c0"); g.addColorStop(1, "#42a5f5");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, 900, 620);
-    ctx.fillStyle = "#ffffff"; ctx.font = "bold 64px 'Noto Sans TC',sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("範例圖片", 450, 290);
-    ctx.font = "32px 'Noto Sans TC',sans-serif";
-    ctx.fillText("Puti-AI PDF 工具練習用", 450, 360);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    if(slim){ // 畫得豐富一點，瘦身前後大小差異才看得出來
+      for(let i = 0; i < 260; i++){
+        ctx.fillStyle = "hsla(" + Math.floor(Math.random() * 360) + ",75%,60%,0.55)";
+        ctx.beginPath();
+        ctx.arc(Math.random() * W, Math.random() * H, 14 + Math.random() * 90, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    ctx.fillStyle = "#ffffff"; ctx.font = "bold " + (slim ? 96 : 64) + "px 'Noto Sans TC',sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("範例圖片", W / 2, H / 2 - 20);
+    ctx.font = (slim ? 44 : 32) + "px 'Noto Sans TC',sans-serif";
+    ctx.fillText("Puti-AI PDF 工具練習用", W / 2, H / 2 + (slim ? 70 : 50));
     const blob = await new Promise(r => canvas.toBlob(r, "image/png"));
     await addFiles([new File([blob], "範例圖片.png", { type: "image/png" })]);
+    if(slim) setStatus("範例圖片已放入（1600×1200 PNG），按「開始瘦身」看前後大小。", "ok");
     return;
   }
   const doc = await PDFDocument.create();
@@ -1273,6 +1659,13 @@ drop.addEventListener("drop", e => addFiles(e.dataTransfer.files));
 document.addEventListener("dragover", e => e.preventDefault());
 document.addEventListener("drop", e => e.preventDefault());
 $("runBtn").addEventListener("click", runTool);
+document.addEventListener("keydown", e => {
+  if(currentTool !== "view" || !viewState) return;
+  const tag = (e.target && e.target.tagName) || "";
+  if(tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+  if(e.key === "ArrowRight"){ e.preventDefault(); viewNav(1); }
+  if(e.key === "ArrowLeft"){ e.preventDefault(); viewNav(-1); }
+});
 $("sampleBtn").addEventListener("click", async () => {
   try{ setStatus("產生範例檔中…"); await makeSample(); }
   catch(e){ setStatus("範例檔產生失敗：" + errMsg(e), "err"); }
