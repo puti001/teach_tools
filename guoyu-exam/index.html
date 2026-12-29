@@ -116,6 +116,10 @@ align-items:flex-start;justify-content:center;font-family:var(--char-font)}
 .cell .zy .tone{position:absolute;left:calc(var(--u)*var(--zyToneXN,12.45));transform:translate(-50%,-50%);
 width:calc(var(--u)*var(--zySymN,7.8));text-align:center;font-size:calc(var(--u)*var(--zyToneN,7.2));line-height:1}
 .cell .zy.ans{color:var(--rose)}
+/* 括號／段落答案欄版內文不注音，但編輯預覽顯示淡色注音當點選目標，
+   老師才能點注音挖注音、與挖國字在同一題並存；列印不出現 */
+.cell .zy.editzy{color:#5b8cc0;opacity:.6}
+body.printing .cell .zy.editzy{visibility:hidden}
 .cell.blank-cell{background:#fff;border:calc(var(--u)*1.7) solid #4c5a66}
 .cell.blank-cell .zy{border-left:calc(var(--u)*1.3) solid #4c5a66}
 .pcol .cell.blank-cell{margin-top:calc(var(--u)*-1.7)}
@@ -200,6 +204,7 @@ body{background:#fff;padding:0}
 page-break-after:always;break-after:page;transform:none!important;position:relative!important;left:auto!important;top:auto!important}
 .page:last-child{page-break-after:auto;break-after:auto}
 .cell,.titlezone,.band.second{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.cell .zy.editzy{visibility:hidden}
 }
 </style>
 </head>
@@ -957,8 +962,9 @@ h += '<div class="main"' + zoneAttrs("char", mainLabel) + ">" +
 if(rule.showChar)
 h += '<span class="ch' + (rule.charRed? " ans": "") + '">' + escapeHTML(cell.ch) + "</span>";
 h += "</div>";
-h += '<div class="zy' + (rule.zyRed && rule.showZy? " ans": "") + '"' +
-zoneAttrs("zy", zyLabel) + ">" + (rule.showZy? zyHTML(zy): "") + "</div>";
+var editZy = isBracket() && !state.showBodyZy && cell.kind === "normal" && !cell.head && !!zy;
+h += '<div class="zy' + (rule.zyRed && rule.showZy? " ans": "") + (editZy? " editzy": "") + '"' +
+zoneAttrs("zy", zyLabel) + ">" + ((rule.showZy || editZy)? zyHTML(zy): "") + "</div>";
 return h + "</div>";
 }
 function render(){
@@ -1012,8 +1018,8 @@ blankStyleName() + "・" +
 $("statHint").textContent = state.clickMode === "zy"
 ? "改注音中：點字修正注音（挖空請切回「挖空格」）"
 : isBracket()
-? (isPara()? "點國字挖國字・點注音側挖注音，答案括號自動排在段落後下一欄；點提示或括號取消"
-: "點國字挖國字・點注音側挖注音，括號自動出現在題號後；點提示或括號取消")
+? (isPara()? "點國字挖國字・點淡色注音挖注音，同一段可混用；答案括號自動排在段落後下一欄，淡色注音列印不出現"
+: "點國字挖國字・點淡色注音挖注音，同一題可混用；括號自動出現在題號後，淡色注音列印不出現")
 : "點國字挖國字・點注音挖注音，再點復原";
 $("statHint").classList.toggle("hot", state.clickMode!== "zy");
 $("printBarText").innerHTML = "<b>列印預覽（A4 橫放・直書由右而左・" +
@@ -1152,9 +1158,9 @@ b.setAttribute("aria-pressed", b.dataset.blankstyle === state.blankStyle ? "true
 });
 $("gridStyle").disabled = isBracket();
 $("blankStyleHint").textContent = isPara()
-? "如整段文章考卷：一整段句子裡用「」框住提示（給注音寫國字、給國字寫注音），段落結束後下一欄先「↓」，再依順序一組一組「（　）」讓學生填答案，括號數量自動依空格數產生。每一行就是一段；不畫方格、字距收緊，一般內文注音已自動關閉，需要時可再勾選。"
+? "如整段文章考卷：一整段句子裡用「」框住提示（給注音寫國字、給國字寫注音），段落結束後下一欄先「↓」，再依順序一組一組「（　）」讓學生填答案，括號數量自動依空格數產生。每一行就是一段；不畫方格、字距收緊。預覽裡的淡色注音只是給你點選挖空用（點國字挖國字、點淡色注音挖注音，同一段兩種可並存），列印、PNG、Word 都不會出現；想讓內文真的印注音，再勾選「一般內文注音」。"
 : isBracket()
-? "如中高年級考卷：題號後「（　）」是寫答案的地方，句子裡「」框住提示（給注音寫國字、給國字寫注音），不畫方格，字距收緊到接近一般考卷（上下兩欄每欄約 18 字），括號仍留書寫空間（兩字答案約 14 mm 高），覺得太小可拉大下方字距。一般內文注音已自動關閉，需要時可再勾選。"
+? "如中高年級考卷：題號後「（　）」是寫答案的地方，句子裡「」框住提示（給注音寫國字、給國字寫注音），不畫方格，字距收緊到接近一般考卷（上下兩欄每欄約 18 字），括號仍留書寫空間（兩字答案約 14 mm 高），覺得太小可拉大下方字距。預覽裡的淡色注音只是給你點選挖空用（點國字挖國字、點淡色注音挖注音，同一題兩種可並存），列印、PNG、Word 都不會出現；想讓內文真的印注音，再勾選「一般內文注音」。"
 : "低年級考卷：空格畫方格，國字與注音各占一欄，點哪邊挖哪邊。";
 var m = metrics(), pitchSlider = $("charPitch");
 pitchSlider.min = isBracket()? 50: 100;
