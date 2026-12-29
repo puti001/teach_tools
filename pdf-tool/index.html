@@ -296,7 +296,7 @@ const TOOLS = [
   ]},
   { group:"編輯與加註", items:[
     { id:"pagenum",   ic:"🔢", nm:"加頁碼",   ds:"位置／格式／起始號", sub:"在每頁加上頁碼，支援「第 X 頁／共 Y 頁」中文格式。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
-    { id:"watermark", ic:"💧", nm:"加中文水印", ds:"文字／角度／濃淡", sub:"在每頁加上半透明中文水印，例如「僅供教學使用」。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
+    { id:"watermark", ic:"💧", nm:"加浮水印", ds:"文字／角度／濃淡", sub:"在每頁加上半透明浮水印，中英文、數字皆可，例如「僅供教學使用」。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
     { id:"form",      ic:"📝", nm:"填表單",   ds:"填寫後可壓平", sub:"讀出 PDF 表單欄位讓你填寫，可選擇壓平（flatten）讓內容固定不能再改。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
     { id:"sign",      ic:"✍️", nm:"簽名／蓋章", ds:"手寫簽名・印章圖片", sub:"手寫簽名或上傳印章圖片，在頁面預覽上拖到要簽的位置，壓平嵌入後下載新檔，原始檔不動。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
   ]},
@@ -464,7 +464,7 @@ function updateRunBtn(){
   if(t === "sign") ok = ok && !!(sigState && sigState.ready);
   $("runBtn").disabled = !ok;
   $("runBtn").textContent = { view:"開始檢視", merge:"合併並下載", split:"拆分並下載 ZIP", pages:"輸出新 PDF", rotate:"旋轉並下載",
-    pagenum:"加頁碼並下載", watermark:"加水印並下載", form:"填寫完成，下載 PDF", sign:"簽署並下載", pdf2img:"轉成圖片下載",
+    pagenum:"加頁碼並下載", watermark:"加浮水印並下載", form:"填寫完成，下載 PDF", sign:"簽署並下載", pdf2img:"轉成圖片下載",
     img2pdf:"合成 PDF 下載", imgslim:"開始瘦身", text:"提取文字", compress:"壓縮並下載", encrypt:"加密並下載", decrypt:"解密並下載" }[t];
 }
 
@@ -590,7 +590,7 @@ function renderOptions(){
       ${noteHtml("中文頁碼以瀏覽器字型繪製成透明圖片嵌入，不會因 PDF 缺字變成方框；放大看邊緣會比向量文字稍柔和。", true)}`;
   } else if(t === "watermark"){
     o.innerHTML = `
-      <div class="field"><label for="wmText">水印文字</label>
+      <div class="field"><label for="wmText">浮水印文字</label>
         <input type="text" id="wmText" value="僅供教學使用" maxlength="40">
         <div class="hint">中文、英文、數字都可以。</div></div>
       <div class="grid3">
@@ -603,8 +603,8 @@ function renderOptions(){
       </div>
       <div class="field"><label for="wmOpacity">濃淡（不透明度）<span id="wmOpacityVal">18%</span></label>
         <input type="range" id="wmOpacity" min="5" max="60" value="18"></div>
-      <label class="check"><input type="checkbox" id="wmTile">整頁重複鋪滿（平鋪多個水印）</label>
-      ${noteHtml("中文水印以瀏覽器字型繪製成透明圖片嵌入，確保不缺字、不變方框；水印是圖片，無法被選取或搜尋。", true)}`;
+      <label class="check"><input type="checkbox" id="wmTile">整頁重複鋪滿（平鋪多個浮水印）</label>
+      ${noteHtml("浮水印以瀏覽器字型繪製成透明圖片嵌入，中英文、數字皆可，不缺字、不變方框；浮水印是圖片，無法被選取或搜尋。", true)}`;
     $("wmOpacity").addEventListener("input", e => $("wmOpacityVal").textContent = e.target.value + "%");
   } else if(t === "form"){
     o.innerHTML = `<div class="field"><label>表單欄位</label>
@@ -1420,7 +1420,7 @@ function parseRangeSegments(str, total){
   return segs;
 }
 
-/* ---------- 文字轉透明 PNG（中文頁碼/水印/表單壓平，避免缺字方框） ---------- */
+/* ---------- 文字轉透明 PNG（中文頁碼/浮水印/表單壓平，避免缺字方框） ---------- */
 function textPng(text, fontPx, color, opacity){
   const scale = 3; // 高解析繪製再縮放嵌入，邊緣較平滑
   const meas = document.createElement("canvas").getContext("2d");
@@ -1566,7 +1566,7 @@ const PROCESSORS = {
   async watermark(){
     const f = readyFiles()[0];
     const text = $("wmText").value.trim();
-    if(!text) throw new Error("請輸入水印文字");
+    if(!text) throw new Error("請輸入浮水印文字");
     const size = Math.min(120, Math.max(10, +$("wmSize").value || 42));
     const angle = +$("wmAngle").value, color = $("wmColor").value;
     const opacity = (+$("wmOpacity").value || 18) / 100, tile = $("wmTile").checked;
@@ -1592,8 +1592,8 @@ const PROCESSORS = {
       await sleep(5);
     }
     const bytes = await doc.save();
-    return { items: [{ name: baseName(f.name) + "_加水印.pdf", blob: pdfBlob(bytes), info: doc.getPageCount() + " 頁" }],
-             msg: "水印已加上。" };
+    return { items: [{ name: baseName(f.name) + "_加浮水印.pdf", blob: pdfBlob(bytes), info: doc.getPageCount() + " 頁" }],
+             msg: "浮水印已加上。" };
   },
 
   async form(){
