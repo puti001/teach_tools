@@ -141,6 +141,17 @@ input[type=range]:disabled{opacity:.4}
 .log:empty{display:none}
 .form-fields{display:flex;flex-direction:column;gap:12px}
 footer{margin-top:30px;text-align:center;font-size:13.5px;color:var(--muted);line-height:2}
+/* 簽名／蓋章 */
+.sig-pad{width:100%;height:auto;display:block;background:linear-gradient(180deg,#ffffff 0,#ffffff 78%,#fdf6e3 78.2%,#ffffff 80%);border:2px dashed #9db8d6;border-radius:12px;touch-action:none;cursor:crosshair}
+.pen-dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;border:1px solid rgba(0,0,0,.18)}
+.checker{background-image:conic-gradient(#e2e8f0 25%,#ffffff 0 50%,#e2e8f0 0 75%,#ffffff 0);background-size:16px 16px}
+.sig-upload-preview{max-width:220px;max-height:110px;border:1px solid var(--line);border-radius:10px;padding:6px;display:none}
+.sig-upload-preview.show{display:block}
+.sign-stage{position:relative;border:1.5px solid var(--line);border-radius:14px;background:#dfe9f5;overflow:hidden;max-width:760px;margin:0 auto}
+.sign-stage>canvas{width:100%;height:auto;display:block;background:#fff}
+.sig-overlay{position:absolute;z-index:2;cursor:move;touch-action:none;outline:1.5px dashed rgba(21,101,192,.7);outline-offset:2px}
+.sig-overlay img{width:100%;height:auto;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.sig-handle{position:absolute;right:-11px;bottom:-11px;width:22px;height:22px;border-radius:50%;background:var(--blue-800);border:2.5px solid #fff;box-shadow:0 2px 8px rgba(13,47,102,.4);cursor:nwse-resize;touch-action:none}
 footer a{color:var(--blue-800);font-weight:600;padding:8px 2px}
 .libs{font-size:12px;color:#8aa3bf;margin-top:2px}
 @media (max-width:560px){
@@ -156,7 +167,7 @@ footer a{color:var(--blue-800);font-weight:600;padding:8px 2px}
 <header class="hero">
   <div class="wrap">
     <h1>Puti-AI - PDF 工具</h1>
-    <p>檢視、合併、拆分、壓縮、加密、填表單、圖片瘦身等 15 種常用功能，全部在你的瀏覽器裡完成。檔案不會上傳到任何伺服器，關掉頁面就消失。</p>
+    <p>檢視、合併、拆分、簽名蓋章、壓縮、加密、填表單、圖片瘦身等 16 種常用功能，全部在你的瀏覽器裡完成。檔案不會上傳到任何伺服器，關掉頁面就消失。</p>
     <div class="chips">
       <span class="chip">🔒 <b>本地處理</b>・不上傳</span>
       <span class="chip">📦 函式庫打包在空間內・不連外部 CDN</span>
@@ -271,6 +282,7 @@ let pageState = [];       // 刪除/重排、旋轉用：{origIndex, deleted, ro
 let formFields = [];      // 填表單欄位定義
 let viewState = null;     // PDF 檢視：{pdf,total,fileId,start,seq}
 let slimResults = [];     // 圖片瘦身結果：{name,blob,origSize,ow,oh,w,h,note}
+let sigState = null;      // 簽名／蓋章狀態（見 newSigState，簽名圖不儲存、只在記憶體）
 let busy = false;
 let uid = 1;
 
@@ -286,6 +298,7 @@ const TOOLS = [
     { id:"pagenum",   ic:"🔢", nm:"加頁碼",   ds:"位置／格式／起始號", sub:"在每頁加上頁碼，支援「第 X 頁／共 Y 頁」中文格式。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
     { id:"watermark", ic:"💧", nm:"加中文水印", ds:"文字／角度／濃淡", sub:"在每頁加上半透明中文水印，例如「僅供教學使用」。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
     { id:"form",      ic:"📝", nm:"填表單",   ds:"填寫後可壓平", sub:"讀出 PDF 表單欄位讓你填寫，可選擇壓平（flatten）讓內容固定不能再改。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
+    { id:"sign",      ic:"✍️", nm:"簽名／蓋章", ds:"手寫簽名・印章圖片", sub:"手寫簽名或上傳印章圖片，在頁面預覽上拖到要簽的位置，壓平嵌入後下載新檔，原始檔不動。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
   ]},
   { group:"轉換與提取", items:[
     { id:"pdf2img", ic:"🖼️", nm:"PDF 轉圖片", ds:"PNG／JPG・多頁打包", sub:"把每頁轉成圖片，多頁會打包成 ZIP。", accept:".pdf,application/pdf", multiple:false, hint:"一次處理一份 PDF" },
@@ -318,6 +331,8 @@ function selectTool(id){
   files = []; pageState = []; formFields = []; slimResults = [];
   if(viewState && viewState.pdf){ try{ viewState.pdf.destroy(); }catch(e){} }
   viewState = null;
+  if(sigState && sigState.pdf){ try{ sigState.pdf.destroy(); }catch(e){} }
+  sigState = newSigState();
   renderTools(); renderFileList(); renderResults([]);
   $("log").textContent = ""; setProgress(null);
   const t = toolById(id);
@@ -446,9 +461,10 @@ function updateRunBtn(){
   else if(t === "img2pdf" || t === "imgslim") ok = readyFiles().length >= 1;
   else ok = readyFiles().length >= 1;
   if(t === "pages") ok = ok && pageState.some(p => !p.deleted);
+  if(t === "sign") ok = ok && !!(sigState && sigState.ready);
   $("runBtn").disabled = !ok;
   $("runBtn").textContent = { view:"開始檢視", merge:"合併並下載", split:"拆分並下載 ZIP", pages:"輸出新 PDF", rotate:"旋轉並下載",
-    pagenum:"加頁碼並下載", watermark:"加水印並下載", form:"填寫完成，下載 PDF", pdf2img:"轉成圖片下載",
+    pagenum:"加頁碼並下載", watermark:"加水印並下載", form:"填寫完成，下載 PDF", sign:"簽署並下載", pdf2img:"轉成圖片下載",
     img2pdf:"合成 PDF 下載", imgslim:"開始瘦身", text:"提取文字", compress:"壓縮並下載", encrypt:"加密並下載", decrypt:"解密並下載" }[t];
 }
 
@@ -595,6 +611,75 @@ function renderOptions(){
         <div class="form-fields" id="formFields"><p class="hint">放入有表單欄位的 PDF 後，這裡會列出可填寫的欄位。</p></div></div>
       <label class="check"><input type="checkbox" id="formFlatten" checked>填寫後壓平（flatten）：把內容固定在頁面上，之後不能再修改欄位</label>
       ${noteHtml("<b>限制：</b>數位簽章欄位無法在此簽署；中文內容（文字欄位與中文下拉選項）以圖片方式壓平嵌入，<b>請勾選壓平</b>——未壓平時瀏覽器函式庫無法儲存中文欄位，會直接報錯。", false)}`;
+  } else if(t === "sign"){
+    o.innerHTML = `
+      <div class="field"><label>1. 簽名來源</label>
+        <div class="seg">
+          <label><input type="radio" name="sigSource" value="draw" checked>✍️ 手寫簽名</label>
+          <label><input type="radio" name="sigSource" value="upload">🖼️ 上傳印章／簽名圖片</label>
+        </div>
+      </div>
+      <div id="sigDrawPanel">
+        <div class="field"><label for="sigPad">在下方簽名板手寫（手指、滑鼠或觸控筆都可以）</label>
+          <canvas id="sigPad" class="sig-pad" width="880" height="300" aria-label="手寫簽名板"></canvas>
+          <div class="hint">簽名會自動裁掉周圍空白、輸出透明背景；虛線框是目前簽名範圍，蓋到頁面上可再拖動與縮放。</div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label>筆色</label>
+            <div class="seg">
+              <label><input type="radio" name="sigPenColor" value="#111111"><span class="pen-dot" style="background:#111111"></span>黑</label>
+              <label><input type="radio" name="sigPenColor" value="#1a3fae" checked><span class="pen-dot" style="background:#1a3fae"></span>藍</label>
+              <label><input type="radio" name="sigPenColor" value="#c0272d"><span class="pen-dot" style="background:#c0272d"></span>紅</label>
+            </div>
+          </div>
+          <div class="field"><label for="sigPenWidth">筆粗 <span id="sigPenWidthVal">5</span></label>
+            <input type="range" id="sigPenWidth" min="2" max="12" value="5"></div>
+        </div>
+        <button type="button" class="btn small danger" id="sigClearBtn">清除重簽</button>
+      </div>
+      <div id="sigUploadPanel" hidden>
+        <div class="field"><label>上傳印章／簽名圖片（PNG、JPG、WebP）</label>
+          <div class="seg">
+            <button type="button" class="btn" id="sigUploadBtn">選擇印章圖片</button>
+            <span class="hint" id="sigUploadName">尚未選擇圖片；透明背景 PNG 效果最好。</span>
+          </div>
+          <input type="file" id="sigUploadInput" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <label class="check"><input type="checkbox" id="sigRemoveWhite" checked>去白底：把近白色像素轉成透明（白底印章照片適用）</label>
+        <img id="sigUploadPreview" class="sig-upload-preview checker" alt="印章圖片處理後預覽">
+        <div class="hint">去白底效果依圖片而異：白底越乾淨、印章顏色越深，效果越好；若印章本身有白色或淺色部分被誤刪，請取消勾選改用透明 PNG。</div>
+      </div>
+      <div class="field"><label>2. 定位：把簽名拖到頁面上要簽的位置</label>
+        <div class="view-nav">
+          <button type="button" class="btn small" id="signPrev" disabled>◀ 上一頁</button>
+          <span class="view-info" id="signPageInfo">放入 PDF 後顯示頁面預覽</span>
+          <button type="button" class="btn small" id="signNext" disabled>下一頁 ▶</button>
+        </div>
+        <div class="sign-stage" id="signStage">
+          <canvas id="signCanvas" hidden></canvas>
+          <div class="sig-overlay" id="sigOverlay" hidden>
+            <img id="sigOverlayImg" alt="簽名預覽（可拖動）">
+            <div class="sig-handle" id="sigHandle" aria-hidden="true"></div>
+          </div>
+          <div class="view-empty" id="signEmpty">放入 PDF 後，這裡會顯示頁面預覽，簽名圖可直接拖放定位。<br>受密碼保護的檔案，輸入密碼解鎖後即可簽署。</div>
+        </div>
+        <div class="hint">拖動簽名圖移動位置，拖右下角圓點或用下方滑桿調整大小（維持長寬比、不變形）。位置以相對座標記錄，不同頁面尺寸與旋轉方向都會正確換算。</div>
+      </div>
+      <div class="field"><label for="sigSize">簽名寬度（佔頁面寬度）<span id="sigSizeVal">32%</span></label>
+        <input type="range" id="sigSize" min="5" max="85" value="32"></div>
+      <div class="field"><label>3. 套用範圍</label>
+        <div class="seg">
+          <label><input type="radio" name="signScope" value="current" checked><span id="signCurLabel">目前頁（第 1 頁）</span></label>
+          <label><input type="radio" name="signScope" value="all">全部頁面</label>
+          <label><input type="radio" name="signScope" value="range">指定頁碼範圍</label>
+        </div>
+      </div>
+      <div class="field" id="signRangeWrap" hidden><label for="signRange">頁碼範圍</label>
+        <input type="text" id="signRange" placeholder="例如：1, 3-5">
+        <div class="hint">用逗號分隔，可混用單頁與範圍；超出總頁數會提示錯誤、不會產出。</div>
+      </div>
+      ${noteHtml("<b>重要限制：</b>這是「看得見的簽名圖」壓平嵌入，<b>不是數位憑證簽章</b>，沒有防竄改的法律效力，簽名圖也可能被他人複製。學校公文、家長通知、作業批改等日常用途沒問題；合約等級的正式簽署請用合格的數位簽章服務。<br>簽名圖只在你的瀏覽器本地處理、不上傳，<b>不會被儲存</b>（不寫入 localStorage），關掉頁面就消失，每次需重新簽名或上傳。", false)}`;
+    wireSignOptions();
   } else if(t === "pdf2img"){
     o.innerHTML = `
       <div class="grid3">
@@ -747,6 +832,7 @@ async function refreshToolState(){
   if(currentTool === "pages" || currentTool === "rotate") await buildThumbs();
   if(currentTool === "form") await buildFormFields();
   if(currentTool === "view") await buildViewer();
+  if(currentTool === "sign") await buildSignPreview();
   if(currentTool === "imgslim"){ slimResults = []; renderSlimResults(); }
   if(currentTool === "split"){
     const hint = $("splitEvenHint"), f = readyFiles()[0];
@@ -1003,6 +1089,292 @@ async function decodeImage(bytes){
       });
     }
   }
+}
+
+/* ---------- 簽名／蓋章 ----------
+   定位以「顯示座標相對比例」記錄：xFrac/yFrac 為簽名左上角佔顯示頁寬/高的比例，
+   wFrac 為簽名寬佔顯示頁寬的比例（高依圖片長寬比推算，不變形）。
+   嵌入時用 PDF.js viewport 的 transform 反矩陣把顯示座標換回 PDF 使用者座標，
+   因此頁面旋轉（/Rotate）與不同頁面尺寸、CropBox 位移都能正確處理。
+   簽名圖只存在記憶體，不寫入任何瀏覽器儲存。 */
+function newSigState(){
+  return { source:"draw", ready:false, pngBytes:null, dataUrl:"", aspect:0,
+           xFrac:0.58, yFrac:0.78, wFrac:0.32,
+           page:0, total:0, pdf:null, fileId:null, seq:0, pageRatio:0.707,
+           uploadBytes:null, uploadName:"", penColor:"#1a3fae", penWidth:5,
+           drawing:false, last:null, imgSeq:0 };
+}
+function sigHFrac(){ return sigState.aspect ? sigState.wFrac * sigState.pageRatio / sigState.aspect : 0; }
+function clampSig(){
+  if(!sigState.aspect) return;
+  const maxW = Math.min(0.85, 0.98 * sigState.aspect / sigState.pageRatio); // 高不可超出頁面
+  sigState.wFrac = Math.max(0.05, Math.min(maxW, sigState.wFrac));
+  sigState.xFrac = Math.max(0, Math.min(1 - sigState.wFrac, sigState.xFrac));
+  sigState.yFrac = Math.max(0, Math.min(1 - sigHFrac(), sigState.yFrac));
+  const slider = $("sigSize"), val = $("sigSizeVal");
+  if(slider) slider.value = Math.round(sigState.wFrac * 100);
+  if(val) val.textContent = Math.round(sigState.wFrac * 100) + "%";
+}
+function positionSigOverlay(){
+  const ov = $("sigOverlay"); if(!ov) return;
+  const show = sigState.ready && sigState.total > 0;
+  ov.hidden = !show;
+  if(!show) return;
+  const img = $("sigOverlayImg");
+  if(img.src !== sigState.dataUrl) img.src = sigState.dataUrl;
+  ov.style.left = (sigState.xFrac * 100) + "%";
+  ov.style.top = (sigState.yFrac * 100) + "%";
+  ov.style.width = (sigState.wFrac * 100) + "%";
+}
+function clearSigImage(){
+  sigState.ready = false; sigState.pngBytes = null; sigState.dataUrl = ""; sigState.aspect = 0;
+  const prev = $("sigUploadPreview"); if(prev) prev.classList.remove("show");
+  positionSigOverlay(); updateRunBtn();
+}
+function setSigImage(canvas){
+  sigState.aspect = canvas.width / canvas.height;
+  sigState.dataUrl = canvas.toDataURL("image/png");
+  sigState.ready = true;
+  const seq = ++sigState.imgSeq;
+  canvas.toBlob(async b => {
+    if(seq !== sigState.imgSeq || !b) return;
+    sigState.pngBytes = new Uint8Array(await b.arrayBuffer());
+  }, "image/png");
+  const prev = $("sigUploadPreview");
+  if(prev && sigState.source === "upload"){ prev.src = sigState.dataUrl; prev.classList.add("show"); }
+  clampSig(); positionSigOverlay(); updateRunBtn();
+  if(readyFiles().length) setStatus("簽名圖已就緒，在頁面預覽上拖到要簽的位置，再按「簽署並下載」。", "ok");
+  else setStatus("簽名圖已就緒，請放入要簽署的 PDF。", "ok");
+}
+function trimCanvas(src){
+  const w = src.width, h = src.height;
+  const data = src.getContext("2d").getImageData(0, 0, w, h).data;
+  let minX = w, minY = h, maxX = -1, maxY = -1;
+  for(let y = 0; y < h; y++){
+    const row = y * w;
+    for(let x = 0; x < w; x++){
+      if(data[(row + x) * 4 + 3] > 8){
+        if(x < minX) minX = x; if(x > maxX) maxX = x;
+        if(y < minY) minY = y; if(y > maxY) maxY = y;
+      }
+    }
+  }
+  if(maxX < 0) return null;
+  const pad = 6;
+  minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
+  maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);
+  const out = document.createElement("canvas");
+  out.width = maxX - minX + 1; out.height = maxY - minY + 1;
+  out.getContext("2d").drawImage(src, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+  return out;
+}
+function updateSigFromPad(){
+  const pad = $("sigPad"); if(!pad) return;
+  const trimmed = trimCanvas(pad);
+  if(!trimmed){ clearSigImage(); return; }
+  setSigImage(trimmed);
+}
+async function processStampUpload(){
+  if(!sigState.uploadBytes) return;
+  try{
+    const bmp = await decodeImage(sigState.uploadBytes);
+    const ow = bmp.width || bmp.naturalWidth, oh = bmp.height || bmp.naturalHeight;
+    if(!ow || !oh) throw new Error("圖片無法讀取，格式可能不受支援");
+    const s = Math.min(1, 1200 / Math.max(ow, oh));
+    const w = Math.max(1, Math.round(ow * s)), h = Math.max(1, Math.round(oh * s));
+    const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d");
+    ctx.drawImage(bmp, 0, 0, w, h);
+    if(bmp.close) bmp.close();
+    if($("sigRemoveWhite").checked){
+      // 去白底：近白色像素轉透明，門檻間羽化，並反推原始顏色避免白邊
+      const img = ctx.getImageData(0, 0, w, h), d = img.data;
+      for(let i = 0; i < d.length; i += 4){
+        const a0 = d[i + 3] / 255;
+        if(a0 === 0) continue;
+        const mn = Math.min(d[i], d[i + 1], d[i + 2]);
+        let a = mn >= 246 ? 0 : mn <= 198 ? 1 : (246 - mn) / 48;
+        a *= a0;
+        if(a <= 0){ d[i + 3] = 0; continue; }
+        if(a < 1) for(let k = 0; k < 3; k++)
+          d[i + k] = Math.max(0, Math.min(255, Math.round((d[i + k] - (1 - a) * 255) / a)));
+        d[i + 3] = Math.round(a * 255);
+      }
+      ctx.putImageData(img, 0, 0);
+    }
+    const trimmed = trimCanvas(canvas);
+    if(!trimmed){
+      clearSigImage();
+      setStatus("去白底後圖片變成全透明，請取消「去白底」或換一張對比更明顯的印章圖。", "err");
+      return;
+    }
+    setSigImage(trimmed);
+  }catch(e){
+    clearSigImage();
+    setStatus("印章圖片處理失敗：" + errMsg(e), "err");
+  }
+}
+async function buildSignPreview(){
+  const stage = $("signStage"); if(!stage) return;
+  const f = readyFiles()[0];
+  if(!f){
+    if(sigState.pdf){ try{ sigState.pdf.destroy(); }catch(e){} }
+    sigState.pdf = null; sigState.total = 0; sigState.fileId = null;
+    $("signCanvas").hidden = true;
+    $("signEmpty").hidden = false;
+    $("signPageInfo").textContent = "放入 PDF 後顯示頁面預覽";
+    $("signPrev").disabled = true; $("signNext").disabled = true;
+    positionSigOverlay();
+    return;
+  }
+  if(!sigState.pdf || sigState.fileId !== f.id){
+    if(sigState.pdf){ try{ sigState.pdf.destroy(); }catch(e){} }
+    try{
+      sigState.pdf = await loadPdfJs(f.workBytes);
+      sigState.total = sigState.pdf.numPages;
+      sigState.fileId = f.id;
+      sigState.page = Math.max(0, Math.min(sigState.page, sigState.total - 1));
+    }catch(e){
+      $("signEmpty").hidden = false;
+      $("signEmpty").textContent = "頁面預覽載入失敗：" + errMsg(e);
+      return;
+    }
+  }
+  await renderSignPage();
+}
+async function renderSignPage(){
+  if(!sigState.pdf) return;
+  const seq = ++sigState.seq;
+  sigState.page = Math.max(0, Math.min(sigState.page, sigState.total - 1));
+  $("signPageInfo").textContent = "第 " + (sigState.page + 1) + " / " + sigState.total + " 頁";
+  $("signPrev").disabled = sigState.page <= 0;
+  $("signNext").disabled = sigState.page >= sigState.total - 1;
+  const cur = $("signCurLabel");
+  if(cur) cur.textContent = "目前頁（第 " + (sigState.page + 1) + " 頁）";
+  try{
+    const page = await sigState.pdf.getPage(sigState.page + 1);
+    if(seq !== sigState.seq) return;
+    const vp1 = page.getViewport({ scale: 1 });
+    sigState.pageRatio = vp1.width / vp1.height;
+    const stage = $("signStage");
+    const stageW = stage.clientWidth || 640;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const scale = Math.max(0.4, Math.min(1600 / vp1.width, stageW * dpr / vp1.width));
+    const vp = page.getViewport({ scale });
+    const canvas = $("signCanvas");
+    canvas.width = Math.ceil(vp.width); canvas.height = Math.ceil(vp.height);
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    if(seq !== sigState.seq) return;
+    canvas.hidden = false;
+    $("signEmpty").hidden = true;
+    clampSig(); positionSigOverlay();
+  }catch(e){
+    if(seq === sigState.seq) logLine("簽名預覽渲染失敗：" + errMsg(e));
+  }
+}
+function wireSignOptions(){
+  // 簽名來源切換
+  document.querySelectorAll('input[name="sigSource"]').forEach(r => r.addEventListener("change", () => {
+    sigState.source = document.querySelector('input[name="sigSource"]:checked').value;
+    $("sigDrawPanel").hidden = sigState.source !== "draw";
+    $("sigUploadPanel").hidden = sigState.source !== "upload";
+    if(sigState.source === "draw") updateSigFromPad();
+    else if(sigState.uploadBytes) processStampUpload();
+    else { clearSigImage(); setStatus("請上傳印章／簽名圖片。"); }
+  }));
+  // 手寫簽名板
+  const pad = $("sigPad"), pctx = pad.getContext("2d");
+  pctx.lineCap = "round"; pctx.lineJoin = "round";
+  const padPos = e => {
+    const r = pad.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * pad.width / r.width,
+             y: (e.clientY - r.top) * pad.height / r.height };
+  };
+  pad.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    try{ pad.setPointerCapture(e.pointerId); }catch(err){}
+    sigState.drawing = true;
+    sigState.last = padPos(e);
+    pctx.strokeStyle = sigState.penColor; pctx.fillStyle = sigState.penColor;
+    pctx.lineWidth = sigState.penWidth;
+    pctx.beginPath();
+    pctx.arc(sigState.last.x, sigState.last.y, sigState.penWidth / 2, 0, Math.PI * 2);
+    pctx.fill();
+  });
+  pad.addEventListener("pointermove", e => {
+    if(!sigState.drawing) return;
+    e.preventDefault();
+    const p = padPos(e);
+    pctx.beginPath();
+    pctx.moveTo(sigState.last.x, sigState.last.y);
+    pctx.lineTo(p.x, p.y);
+    pctx.stroke();
+    sigState.last = p;
+  });
+  const endStroke = () => { if(sigState.drawing){ sigState.drawing = false; updateSigFromPad(); } };
+  pad.addEventListener("pointerup", endStroke);
+  pad.addEventListener("pointercancel", endStroke);
+  document.querySelectorAll('input[name="sigPenColor"]').forEach(r => r.addEventListener("change", () => {
+    sigState.penColor = document.querySelector('input[name="sigPenColor"]:checked').value;
+  }));
+  $("sigPenWidth").addEventListener("input", e => {
+    sigState.penWidth = +e.target.value;
+    $("sigPenWidthVal").textContent = e.target.value;
+  });
+  $("sigClearBtn").addEventListener("click", () => {
+    pctx.clearRect(0, 0, pad.width, pad.height);
+    clearSigImage();
+    setStatus("簽名板已清除，請重新簽名。");
+  });
+  // 上傳印章圖
+  $("sigUploadBtn").addEventListener("click", () => $("sigUploadInput").click());
+  $("sigUploadInput").addEventListener("change", async e => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if(!file) return;
+    sigState.uploadBytes = new Uint8Array(await file.arrayBuffer());
+    sigState.uploadName = file.name;
+    $("sigUploadName").textContent = file.name + "（" + fmtSize(file.size) + "）";
+    await processStampUpload();
+  });
+  $("sigRemoveWhite").addEventListener("change", () => { if(sigState.uploadBytes) processStampUpload(); });
+  // 頁面預覽翻頁
+  $("signPrev").addEventListener("click", () => { sigState.page--; renderSignPage(); });
+  $("signNext").addEventListener("click", () => { sigState.page++; renderSignPage(); });
+  // 大小滑桿
+  $("sigSize").addEventListener("input", e => {
+    sigState.wFrac = +e.target.value / 100;
+    clampSig(); positionSigOverlay();
+  });
+  // 拖放移動／拖角縮放
+  const ov = $("sigOverlay");
+  let drag = null;
+  ov.addEventListener("pointerdown", e => {
+    e.preventDefault();
+    try{ ov.setPointerCapture(e.pointerId); }catch(err){}
+    const rect = $("signStage").getBoundingClientRect();
+    drag = { mode: e.target.id === "sigHandle" ? "resize" : "move",
+             startX: e.clientX, startY: e.clientY, rectW: rect.width, rectH: rect.height,
+             x: sigState.xFrac, y: sigState.yFrac, w: sigState.wFrac };
+  });
+  ov.addEventListener("pointermove", e => {
+    if(!drag) return;
+    e.preventDefault();
+    const dx = (e.clientX - drag.startX) / drag.rectW;
+    const dy = (e.clientY - drag.startY) / drag.rectH;
+    if(drag.mode === "move"){ sigState.xFrac = drag.x + dx; sigState.yFrac = drag.y + dy; }
+    else sigState.wFrac = drag.w + dx;
+    clampSig(); positionSigOverlay();
+  });
+  const endDrag = () => { drag = null; };
+  ov.addEventListener("pointerup", endDrag);
+  ov.addEventListener("pointercancel", endDrag);
+  // 套用範圍
+  document.querySelectorAll('input[name="signScope"]').forEach(r => r.addEventListener("change", () => {
+    $("signRangeWrap").hidden = document.querySelector('input[name="signScope"]:checked').value !== "range";
+  }));
 }
 
 /* ---------- 下載與結果 ---------- */
@@ -1302,6 +1674,49 @@ const PROCESSORS = {
     return { items: [{ name: baseName(f.name) + "_填寫完成.pdf", blob: pdfBlob(bytes),
                         info: flatten ? "已壓平，內容固定" : "欄位仍可再修改" }],
              msg: flatten ? "填寫完成並已壓平。" : "填寫完成（未壓平，欄位仍可修改）。" };
+  },
+
+  async sign(){
+    const f = readyFiles()[0];
+    if(!f) throw new Error("請先放入 PDF（受密碼保護的檔案請先輸入密碼解鎖）");
+    if(!sigState.ready || !sigState.pngBytes)
+      throw new Error(sigState.source === "draw" ? "請先在簽名板上手寫簽名" : "請先上傳印章／簽名圖片");
+    const total = f.pages;
+    const scope = document.querySelector('input[name="signScope"]:checked').value;
+    let indices;
+    if(scope === "current") indices = [Math.max(0, Math.min(sigState.page, total - 1))];
+    else if(scope === "all") indices = Array.from({ length: total }, (_, i) => i);
+    else indices = [...new Set(parseRangeSegments($("signRange").value, total).flat())].sort((a, b) => a - b);
+    const doc = await PDFDocument.load(f.workBytes);
+    const img = await doc.embedPng(sigState.pngBytes);
+    const pdf = await loadPdfJs(f.workBytes);
+    try{
+      for(const [k, idx] of indices.entries()){
+        setStatus("簽署中（第 " + (idx + 1) + " 頁）…"); setProgress(k / indices.length);
+        // 顯示座標（左上原點、含頁面旋轉）→ PDF 使用者座標：用 viewport transform 的反矩陣
+        const vp = (await pdf.getPage(idx + 1)).getViewport({ scale: 1 });
+        const Wd = vp.width, Hd = vp.height, ratio = Wd / Hd;
+        const wFrac = Math.min(sigState.wFrac, 0.98 * sigState.aspect / ratio); // 高不可超出此頁
+        const W = wFrac * Wd, H = W / sigState.aspect;
+        const u0 = Math.min(sigState.xFrac, 1 - wFrac) * Wd;
+        const v0 = Math.min(sigState.yFrac, Math.max(0, 1 - H / Hd)) * Hd;
+        const [a, b, c, d, e, ff] = vp.transform;
+        const det = a * d - b * c;
+        const inv = (u, v) => ({ x: (d * (u - e) - c * (v - ff)) / det,
+                                 y: (-b * (u - e) + a * (v - ff)) / det });
+        const pbl = inv(u0, v0 + H), pbr = inv(u0 + W, v0 + H), ptl = inv(u0, v0);
+        const width = Math.hypot(pbr.x - pbl.x, pbr.y - pbl.y);
+        const height = Math.hypot(ptl.x - pbl.x, ptl.y - pbl.y);
+        const theta = Math.atan2(pbr.y - pbl.y, pbr.x - pbl.x) * 180 / Math.PI;
+        doc.getPage(idx).drawImage(img, { x: pbl.x, y: pbl.y, width, height, rotate: degrees(theta) });
+        await sleep(5);
+      }
+    } finally { try{ await pdf.destroy(); }catch(e){} }
+    const bytes = await doc.save();
+    const scopeText = scope === "all" ? "全部 " + total + " 頁"
+      : "第 " + indices.map(i => i + 1).join("、") + " 頁";
+    return { items: [{ name: baseName(f.name) + "_已簽署.pdf", blob: pdfBlob(bytes), info: scopeText }],
+             msg: "簽署完成（" + scopeText + "），原始檔未更動，請下載新檔。" };
   },
 
   async pdf2img(){
