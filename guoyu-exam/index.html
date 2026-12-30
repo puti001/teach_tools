@@ -1803,8 +1803,10 @@ tcBordersSides(topBorder, false, false, false) +
 function titleTc(col, width, firstRow){
 var borders = tcBordersSides(false, true, false, false);
 if(!firstRow){
-return '<w:tc><w:tcPr><w:tcW w:w="' + width + '" w:type="dxa"/>' + borders +
-'<w:vMerge/>' + tcMarZero() + "</w:tcPr>" + docxPara("", null, 2) + "</w:tc>";
+/* tcPr 子元素順序須依 OOXML schema：tcW→vMerge→tcBorders→tcMar→vAlign，
+   順序錯 LibreOffice 能開、Microsoft Word 會直接拒開 */
+return '<w:tc><w:tcPr><w:tcW w:w="' + width + '" w:type="dxa"/>' +
+'<w:vMerge/>' + borders + tcMarZero() + "</w:tcPr>" + docxPara("", null, 2) + "</w:tc>";
 }
 /* 一字一段直排（不用 textDirection，Word／LibreOffice 都穩定） */
 var paras = "";
@@ -1824,8 +1826,8 @@ paras += docxPara(docxRun(glyph, 15, null, true), "center", 19);
 }
 });
 });
-return '<w:tc><w:tcPr><w:tcW w:w="' + width + '" w:type="dxa"/>' + borders +
-'<w:vMerge w:val="restart"/>' +
+return '<w:tc><w:tcPr><w:tcW w:w="' + width + '" w:type="dxa"/>' +
+'<w:vMerge w:val="restart"/>' + borders +
 tcMarZero() + '<w:vAlign w:val="top"/></w:tcPr>' + paras + "</w:tc>";
 }
 function buildDocx(){
@@ -1948,9 +1950,14 @@ var enc = new TextEncoder(), chunks = [], central = [], offset = 0;
 files.forEach(function(f){
 var nameBytes = enc.encode(f.name), data = enc.encode(f.data);
 var crc = crc32(data);
+var now = new Date();
+var dosTime = (now.getHours() << 11) | (now.getMinutes() << 5) | Math.floor(now.getSeconds() / 2);
+var dosDate = ((Math.max(1980, now.getFullYear()) - 1980) << 9) |
+((now.getMonth() + 1) << 5) | now.getDate();
 var head = new DataView(new ArrayBuffer(30));
 head.setUint32(0, 0x04034b50, true); head.setUint16(4, 20, true);
 head.setUint16(6, 0x0800, true); head.setUint16(8, 0, true);
+head.setUint16(10, dosTime, true); head.setUint16(12, dosDate, true);
 head.setUint32(14, crc, true);
 head.setUint32(18, data.length, true); head.setUint32(22, data.length, true);
 head.setUint16(26, nameBytes.length, true);
@@ -1958,6 +1965,8 @@ chunks.push(new Uint8Array(head.buffer), nameBytes, data);
 var cen = new DataView(new ArrayBuffer(46));
 cen.setUint32(0, 0x02014b50, true); cen.setUint16(4, 20, true); cen.setUint16(6, 20, true);
 cen.setUint16(8, 0x0800, true); cen.setUint16(10, 0, true);
+cen.setUint16(12, dosTime, true); cen.setUint16(14, dosDate, true);
+cen.setUint32(38, 0x81A40000, true); /* 一般檔案 0644 */
 cen.setUint32(16, crc, true);
 cen.setUint32(20, data.length, true); cen.setUint32(24, data.length, true);
 cen.setUint16(28, nameBytes.length, true);
